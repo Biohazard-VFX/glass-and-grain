@@ -53,6 +53,8 @@ bun test
 bun run build    # site, API and SDK into dist/
 ```
 
+Every push to `main` goes live. Pull requests get their own preview.
+
 | Folder | Holds |
 | --- | --- |
 | `data/` | The catalog. Each file is one record. |
