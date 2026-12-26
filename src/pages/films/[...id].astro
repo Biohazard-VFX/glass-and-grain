@@ -1,122 +1,420 @@
 ---
-import Evidence from "../../components/Evidence.astro";
-import Plot from "../../components/Plot.astro";
+import Record from "../../components/Record.astro";
 import Specs from "../../components/Specs.astro";
-import { negative } from "~/lib/draw";
+import Plot from "../../components/Plot.astro";
 import { petzvalGrain } from "~/lib/petzval";
 import { films, maker } from "../../catalog";
-import Base from "../../layouts/Base.astro";
-
 export const getStaticPaths = () => films.map((f) => ({ params: { id: f.id }, props: { f } }));
 const { f } = Astro.props;
-const look = negative(f);
-const frames = look.filter((s) => Number.isInteger(s.stop) && s.stop >= -5 && s.stop <= 7);
-const base = look[0]?.colour;
-const grain = petzvalGrain(f);
-const RGB = [["red", "Red"], ["green", "Green"], ["blue", "Blue"]] as const;
-const g = f.granularity;
-const items = [
-  { label: "Kind", value: `${f.kind[0].toUpperCase()}${f.kind.slice(1)}`, path: "kind" },
-  { label: "Codes", value: f.codes.join(", "), path: "codes" },
-  { label: "Balanced for", value: f.balance_k && `${f.balance_k} K`, path: "balance_k" },
-  { label: "Exposure index, tungsten", value: f.exposure_index?.tungsten, path: "exposure_index.tungsten" },
-  { label: "Exposure index, daylight", value: f.exposure_index?.daylight, path: "exposure_index.daylight" },
-  { label: "Process", value: f.process, path: "process" },
-  { label: "Diffuse rms granularity", value: f.rms_granularity, path: "rms_granularity" },
-];
-const nm = (v: number[]) => [300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800].filter((t) => t >= v[0] - 10 && t <= v.at(-1)! + 10);
+const g = f.granularity,
+  grain = petzvalGrain(f);
+const RGB = [
+  ["red", "Red"],
+  ["green", "Green"],
+  ["blue", "Blue"],
+] as const;
+const nm = (values: number[]) =>
+  [350, 400, 450, 500, 550, 600, 650, 700, 750, 800].filter((x) => x >= values[0] - 10 && x <= values.at(-1)! + 10);
+const mono = f.kind === "black and white negative";
 ---
-<Base title={`${maker(f.maker)} ${f.name}`} description={`${maker(f.maker)} ${f.name}: density, grain, sharpness, spectral and dye curves as numbers, traced from the data sheet.`} section="/films/" paper>
-  {frames.length > 0 && (
-    <figure class="roll">
-      <svg viewBox="0 0 1300 196" role="img" aria-label="A strip of the negative showing a grey card, from five stops under to seven stops over" preserveAspectRatio="xMidYMid slice">
-        <defs><pattern id="perf" width="25" height="196" patternUnits="userSpaceOnUse"><rect x="6.5" y="9" width="12" height="17" rx="3.4" /><rect x="6.5" y="170" width="12" height="17" rx="3.4" /></pattern></defs>
-        <rect width="1300" height="196" fill={base} />
-        <g class="holes"><rect width="1300" height="196" fill="url(#perf)" /></g>
-        {frames.map((s, i) => <g><rect x={i * 100 + 3} y="35" width="94" height="126" fill={s.colour} /><text x={i * 100 + 12} y="54">{s.stop > 0 ? `+${s.stop}` : s.stop}</text></g>)}
-      </svg>
-      <figcaption>A grey card on the developed negative, stop by stop, worked out from the dye and density curves below.</figcaption>
-    </figure>
-  )}
-  <div class="title"><p class="maker">{maker(f.maker)}</p><h1>{f.name}</h1></div>
-  <div class="split">
-    <Specs evidence={f.evidence} items={items} />
-    {grain && g && (
-      <figure class="swatch" data-grain={JSON.stringify({ strength: [grain.strength.red[24], grain.strength.green[24], grain.strength.blue[24]], cycles: grain.cycles_per_mm, texture: [grain.texture.red, grain.texture.green, grain.texture.blue] })}>
-        <canvas width="256" height="256" role="img" aria-label="Simulated grain at middle grey"></canvas>
-        <figcaption>Grain at middle grey, 1.5 mm across on a 4-perf scan. Simulated from the granularity curve, with clump size assumed.</figcaption>
-      </figure>
-    )}
-  </div>
 
-  <section class="block charts">
-    {f.characteristic && <Plot title="Density by exposure" x={{ label: "Stops from a normal grey card", range: [-8, 8], ticks: [-8, -6, -4, -2, 0, 2, 4, 6, 8] }} y={{ label: `Density, ${f.characteristic.densitometry}`, range: [0, 3], ticks: [0, 0.5, 1, 1.5, 2, 2.5, 3] }} lines={RGB.map(([k, name]) => ({ name, x: f.characteristic!.stops, y: f.characteristic!.density[k], tone: k }))} />}
-    {f.spectral && <Plot title="What light it sees" x={{ label: "Wavelength, nm", range: [350, 700], ticks: nm(f.spectral.nm) }} y={{ label: "Log sensitivity", range: [0, 3.5], ticks: [0, 1, 2, 3] }} lines={[{ name: "Cyan layer", x: f.spectral.nm, y: f.spectral.cyan_forming, tone: "red", at: 0.55 }, { name: "Magenta layer", x: f.spectral.nm, y: f.spectral.magenta_forming, tone: "green", at: 0.55 }, { name: "Yellow layer", x: f.spectral.nm, y: f.spectral.yellow_forming, tone: "blue", at: 0.4 }]} />}
-    {g && <Plot title="Grain by exposure" x={{ label: "Relative log exposure", range: [0, 5], ticks: [0, 1, 2, 3, 4, 5] }} y={{ label: "RMS granularity, sigma D", range: [0.001, 0.05], ticks: [0.001, 0.002, 0.005, 0.01, 0.02, 0.05], log: true }} lines={RGB.map(([k, name]) => ({ name, x: g.log_exposure, y: g.sigma_d[k], tone: k, at: 0.7 }))} />}
-    {f.mtf && <Plot title="Sharpness" x={{ label: "Cycles per mm", range: [2.5, 100], ticks: [2.5, 5, 10, 20, 50, 100], log: true }} y={{ label: "Response, percent", range: [10, 200], ticks: [10, 20, 50, 100, 200], log: true }} lines={RGB.map(([k, name]) => ({ name, x: f.mtf!.cycles_per_mm, y: f.mtf!.percent[k], tone: k, at: 1 }))} note={f.evidence.mtf?.disputed ? "The red and blue labels may be swapped in Kodak's chart. See the note below." : undefined} />}
-    {f.dye && <Plot title="Dyes" x={{ label: "Wavelength, nm", range: [400, 800], ticks: nm(f.dye.nm) }} y={{ label: "Diffuse density", range: [0, 1.8], ticks: [0, 0.5, 1, 1.5] }} lines={[{ name: "Cyan", x: f.dye.nm, y: f.dye.cyan, tone: "red", at: 0.72 }, { name: "Magenta", x: f.dye.nm, y: f.dye.magenta, tone: "green", at: 0.36 }, { name: "Yellow", x: f.dye.nm, y: f.dye.yellow, tone: "blue", at: 0.12 }, { name: "Neutral", x: f.dye.nm, y: f.dye.neutral, at: 0.12 }, { name: "Base", x: f.dye.nm, y: f.dye.minimum, dash: true, at: 0.55 }]} />}
-  </section>
-  {grain && <div class="block links"><a class="button go" href={`/api/v1/petzval/grain/${f.id.replace("/", "-")}.json`} download>Download grain for Petzval</a></div>}
-  <Evidence record={f} kind="films" />
-</Base>
+<Record
+  record={f}
+  kind="films"
+  title={`${maker(f.maker)} ${f.name}`}
+  file={grain ? `grain/${f.id.replace("/", "-")}` : undefined}
+>
+  <figure class="strip" data-response={JSON.stringify(f.characteristic ?? null)}>
+    <div class:list={["perf", { mono }]}>
+      {(f.characteristic ? [-3, -2, -1, 0, 1, 2, 3] : [0]).map((n) => (
+        <div>
+          <canvas width="400" height="224" data-ev={n} aria-label={`${n} stops`}></canvas>
+          {f.characteristic && (
+            <span>
+              {n > 0 ? "+" : ""}
+              {n} EV
+            </span>
+          )}
+        </div>
+      ))}
+    </div>
+    <figcaption class="spread">
+      <span class="meta">
+        {f.characteristic ? "Simulated exposure bracket" : "Monochrome reference · No density curve available"}
+      </span>
+      {f.characteristic && (
+        <button class="label" data-print aria-pressed="false">
+          View positive
+        </button>
+      )}
+    </figcaption>
+  </figure>
+  <div class="layout">
+    <div class="plots">
+      {f.spectral && (
+        <Plot
+          title="Spectral sensitivity"
+          x={{ label: "Wavelength, nm", range: [350, 700], ticks: nm(f.spectral.nm) }}
+          y={{ label: "Log sensitivity", range: [0, 3.5], ticks: [0, 1, 2, 3] }}
+          lines={[
+            { name: "Cyan-forming", x: f.spectral.nm, y: f.spectral.cyan_forming, tone: "red" },
+            { name: "Magenta-forming", x: f.spectral.nm, y: f.spectral.magenta_forming, tone: "green" },
+            { name: "Yellow-forming", x: f.spectral.nm, y: f.spectral.yellow_forming, tone: "blue" },
+          ]}
+        />
+      )}
+      {f.characteristic && (
+        <Plot
+          title="Characteristic curves"
+          x={{ label: "Exposure (stops from 18% gray)", range: [-8, 8], ticks: [-8, -6, -4, -2, 0, 2, 4, 6, 8] }}
+          y={{
+            label: `Density, ${f.characteristic.densitometry}`,
+            range: [0, 3],
+            ticks: [0, 0.5, 1, 1.5, 2, 2.5, 3],
+          }}
+          lines={RGB.map(([k, name]) => ({
+            name,
+            x: f.characteristic!.stops,
+            y: f.characteristic!.density[k],
+            tone: k,
+          }))}
+        />
+      )}
+      {g && (
+        <Plot
+          title="RMS granularity"
+          x={{ label: "Relative log exposure", range: [0, 5], ticks: [0, 1, 2, 3, 4, 5] }}
+          y={{
+            label: "RMS granularity, σD",
+            range: [0.001, 0.05],
+            ticks: [0.001, 0.002, 0.005, 0.01, 0.02, 0.05],
+            log: true,
+          }}
+          lines={RGB.map(([k, name]) => ({ name, x: g.log_exposure, y: g.sigma_d[k], tone: k }))}
+        />
+      )}
+      {f.mtf && (
+        <Plot
+          title="Modulation transfer"
+          x={{ label: "Cycles per mm", range: [2.5, 100], ticks: [2.5, 5, 10, 20, 50, 100], log: true }}
+          y={{ label: "Response, percent", range: [10, 200], ticks: [10, 20, 50, 100, 200], log: true }}
+          lines={RGB.map(([k, name]) => ({ name, x: f.mtf!.cycles_per_mm, y: f.mtf!.percent[k], tone: k }))}
+          note={f.evidence.mtf?.disputed ? "Possible red/blue channel reversal in Kodak’s MTF chart." : undefined}
+        />
+      )}
+      {f.dye && (
+        <Plot
+          title="Spectral dye density"
+          x={{ label: "Wavelength, nm", range: [400, 800], ticks: nm(f.dye.nm) }}
+          y={{ label: "Diffuse density", range: [-0.1, 1.8], ticks: [0, 0.5, 1, 1.5] }}
+          lines={[
+            { name: "Cyan", x: f.dye.nm, y: f.dye.cyan, tone: "red" },
+            { name: "Magenta", x: f.dye.nm, y: f.dye.magenta, tone: "green" },
+            { name: "Yellow", x: f.dye.nm, y: f.dye.yellow, tone: "blue" },
+            { name: "Neutral", x: f.dye.nm, y: f.dye.neutral },
+            { name: "Base", x: f.dye.nm, y: f.dye.minimum, dash: true },
+          ]}
+        />
+      )}
+    </div>
+    <aside class="panel">
+      <h2>Film stock</h2>
+      <Specs
+        items={[
+          ["Emulsion", mono ? "B&W negative" : "Color negative"],
+          ["Stock codes", f.codes.join(" / ")],
+          ["Color balance", f.balance_k && `${f.balance_k} K`],
+          ["Daylight EI", f.exposure_index?.daylight],
+          ["Tungsten EI", f.exposure_index?.tungsten],
+          ["Process", f.process],
+          ["RMS granularity", f.rms_granularity],
+        ]}
+      />
+      {grain && (
+        <figure
+          class="swatch"
+          data-grain={JSON.stringify({
+            strength: [grain.strength.red[24], grain.strength.green[24], grain.strength.blue[24]],
+            cycles: grain.cycles_per_mm,
+            texture: [grain.texture.red, grain.texture.green, grain.texture.blue],
+          })}
+        >
+          <canvas width="256" height="256" aria-label="Simulated film grain"></canvas>
+          <figcaption class="meta">
+            Grain simulation
+            <br />
+            18% gray · 1.56 mm
+          </figcaption>
+        </figure>
+      )}
+      <nav class="block panel" aria-label="Film stocks">
+        <h2>Film stocks</h2>
+        {films.map((stock) => (
+          <a href={`/films/${stock.id}/`} aria-current={f.id === stock.id ? "page" : undefined}>
+            {stock.name} <span>↗</span>
+          </a>
+        ))}
+      </nav>
+    </aside>
+  </div>
+</Record>
 <style>
-  .roll { margin-inline: calc(-1 * var(--gutter)); }
-  .roll svg { width: 100%; height: clamp(7.5rem, 15vw, 13rem); }
-  .roll text { font-size: 13px; font-weight: 600; fill: #fff; paint-order: stroke; stroke: rgb(0 0 0 / 0.35); stroke-width: 3px; }
-  .roll rect { shape-rendering: geometricPrecision; }
-  .holes :global(rect) { color: var(--ground); }
-  pattern rect { fill: var(--ground); }
-  .roll figcaption { padding: 0.6rem var(--gutter) 0; color: var(--soft); font-size: 0.875rem; }
-  .split { display: grid; gap: clamp(1.5rem, 4vw, 4rem); grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
-  .split :global(.specs) { columns: 1; }
-  .swatch { width: 16rem; }
-  .swatch canvas { width: 100%; aspect-ratio: 1; border: 1px solid var(--ink); image-rendering: pixelated; background: #777; }
-  .swatch figcaption { color: var(--soft); font-size: 0.8125rem; margin-top: 0.5rem; }
-  .charts { display: grid; gap: clamp(2.5rem, 4vw, 4rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
-  @media (max-width: 52rem) { .split { grid-template-columns: 1fr; } }
+  .perf {
+    display: flex;
+    gap: 4px;
+    background: #c87a39 url("/grain.png");
+    position: relative;
+    padding: 23px 6px;
+    box-shadow:
+      inset 0 0 10px #321d08,
+      0 1px 4px #59442260;
+    border-radius: 4px;
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+  .perf.mono {
+    background-color: #99988f;
+    padding: 0;
+    max-height: 270px;
+  }
+  .mono canvas {
+    height: 100%;
+    max-height: 270px;
+    object-fit: cover;
+    object-position: 50% 70%;
+  }
+  .perf > div {
+    flex: 1;
+    min-width: 125px;
+    position: relative;
+  }
+  .perf > div::before,
+  .perf > div::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -19px;
+    height: 11px;
+    background: radial-gradient(ellipse 6px 8px, var(--paper) 77%, #392614 90%, transparent 100%) left / 12.5% 100%;
+  }
+  .perf > div:after {
+    top: auto;
+    bottom: -19px;
+  }
+  .perf canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 2px;
+    outline: 1px solid #201a13;
+  }
+  .perf span {
+    position: absolute;
+    bottom: 4px;
+    left: 6px;
+    color: #f7efdb;
+    font: 11px var(--mono);
+    text-shadow: 0 1px 2px #12100c;
+    background: #16161596;
+    padding: 1px 4px;
+  }
+  .strip figcaption {
+    margin: 6px 0 22px;
+  }
+  .strip button {
+    min-height: 40px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+    gap: 5vw;
+  }
+  .plots {
+    display: grid;
+    gap: 38px;
+    min-width: 0;
+  }
+  .plots:empty {
+    display: none;
+  }
+  .plots:not(:has(figure)) + aside {
+    grid-column: 1/-1;
+    max-width: 660px;
+  }
+  .swatch {
+    display: flex;
+    gap: 20px;
+    align-items: end;
+    margin-top: 28px;
+  }
+  .swatch canvas {
+    width: 42%;
+    height: auto;
+    outline: 1px solid var(--rule);
+  }
+  .swatch figcaption {
+    line-height: 1.8;
+  }
+  .plots :global(figure) {
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+  }
+  nav a {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+  }
+  nav a[aria-current] {
+    color: var(--active);
+    font-weight: 600;
+  }
+  @media (max-width: 840px) {
+    .layout {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 28px;
+    }
+    .perf {
+      margin: 0 calc(-1 * var(--gutter));
+      scroll-snap-type: x mandatory;
+    }
+    .perf > div {
+      scroll-snap-align: center;
+      min-width: 45vw;
+    }
+    .strip figcaption {
+      gap: 5px;
+    }
+    .strip .meta,
+    .strip button {
+      font-size: 10px;
+    }
+    .swatch canvas {
+      width: 100px;
+    }
+    .swatch {
+      margin-top: 16px;
+    }
+    aside nav {
+      display: none;
+    }
+    .perf.mono > div {
+      min-width: 100%;
+    }
+  }
 </style>
 <script>
-  // White noise shaped by the grain's own spectrum. A sum of waves is slow but small, so it is done once.
-  const box = document.querySelector<HTMLElement>("[data-grain]");
-  if (box) {
-    const { strength, cycles, texture } = JSON.parse(box.dataset.grain!) as { strength: number[]; cycles: number[]; texture: number[][] };
-    const N = 256;
-    const canvas = box.querySelector("canvas")!;
-    const picture = new ImageData(N, N);
-    let seed = 7;
-    const random = () => {
-      seed = (seed + 0x6d2b79f5) | 0;
-      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return (((t ^ (t >>> 14)) >>> 0) + 0.5) / 4294967296;
-    };
-    const normal = () => Math.sqrt(-2 * Math.log(random())) * Math.cos(2 * Math.PI * random());
-    const power = (f: number, t: number[]) => {
-      const i = cycles.findIndex((v) => v > f);
-      return i < 1 ? (i ? 0 : t[0]) : t[i - 1] + ((t[i] - t[i - 1]) * (f - cycles[i - 1])) / (cycles[i] - cycles[i - 1]);
-    };
-    const reach = 5;
-    for (let c = 0; c < 3; c++) {
-      // The kernel is the transform of the square root of the power, taken on the pixel grid.
-      const kernel: number[] = [];
-      for (let y = -reach; y <= reach; y++)
-        for (let x = -reach; x <= reach; x++) {
-          let sum = 0;
-          for (let v = -16; v < 16; v++) for (let u = -16; u < 16; u++) sum += Math.sqrt(Math.max(0, power(Math.hypot(u, v) / 32 / 0.006084, texture[c]))) * Math.cos((2 * Math.PI * (u * x + v * y)) / 32);
-          kernel.push(sum);
+  import { onPage } from "~/src/on-page";
+
+  onPage("[data-response]", (strip) => {
+    const chart = JSON.parse(strip.dataset.response!);
+    const frames = [...strip.querySelectorAll<HTMLCanvasElement>("[data-ev]")];
+    const toggle = strip.querySelector<HTMLButtonElement>("[data-print]")!;
+    const source = new Image();
+    source.src = "/frame.webp";
+    const channels = ["red", "green", "blue"];
+    function draw() {
+      const positive = toggle?.getAttribute("aria-pressed") === "true";
+      for (const frame of frames) {
+        const ctx = frame.getContext("2d")!,
+          ev = Number(frame.dataset.ev);
+        ctx.drawImage(source, 0, 0, frame.width, frame.height);
+        const pixels = ctx.getImageData(0, 0, frame.width, frame.height),
+          p = pixels.data;
+        // Map a synthetic scene through the stock's channel density curves. Not a scan or a color transform.
+        const lut = channels.map((key, c) =>
+          Array.from({ length: 256 }, (_, j) => {
+            const exposure = Math.log2(Math.max(0.0001, (j / 255) ** 2.2) / 0.18) + ev;
+            if (!chart) return j;
+            const density = chart.density[key],
+              stops = chart.stops;
+            const u = Math.min(stops.length - 1, Math.max(0, (exposure - stops[0]) / (stops[1] - stops[0]))),
+              i = Math.floor(u);
+            const d = density[i] + (density[Math.ceil(u)] - density[i]) * (u - i);
+            return positive
+              ? 255 * Math.min(1, Math.max(0, (d - density[0]) / (density.at(-1) - density[0]))) ** 0.84
+              : 255 * 10 ** (-d / 1.9);
+          }),
+        );
+        for (let i = 0; i < p.length; i += 4) {
+          const gray = Math.round(0.2126 * p[i] + 0.7152 * p[i + 1] + 0.0722 * p[i + 2]);
+          for (let c = 0; c < 3; c++) p[i + c] = lut[c][chart ? p[i + c] : gray];
         }
-      const size = Math.hypot(...kernel);
-      const noise = Float32Array.from({ length: N * N }, normal);
-      for (let y = 0; y < N; y++)
-        for (let x = 0; x < N; x++) {
-          let sum = 0;
-          let k = 0;
-          for (let j = -reach; j <= reach; j++) for (let i = -reach; i <= reach; i++) sum += kernel[k++] * noise[((y + j + N) % N) * N + ((x + i + N) % N)];
-          const linear = Math.max(0, 0.18 * (1 + (strength[c] * sum) / size));
-          picture.data[4 * (y * N + x) + c] = 255 * (1.055 * linear ** (1 / 2.4) - 0.055);
-        }
+        ctx.putImageData(pixels, 0, 0);
+      }
     }
-    for (let i = 3; i < picture.data.length; i += 4) picture.data[i] = 255;
-    canvas.getContext("2d")!.putImageData(picture, 0, 0);
-  }
+    source.decode().then(() => {
+      if (!strip.isConnected) return;
+      draw();
+      const reel = frames[0].parentElement!.parentElement!;
+      reel.scrollLeft = (reel.scrollWidth - reel.clientWidth) / 2;
+    });
+    if (toggle)
+      toggle.onclick = () => {
+        const now = toggle.getAttribute("aria-pressed") !== "true";
+        toggle.setAttribute("aria-pressed", String(now));
+        toggle.textContent = now ? "View negative" : "View positive";
+        draw();
+      };
+    const box = document.querySelector<HTMLElement>("[data-grain]");
+    if (box) {
+      const { strength, cycles, texture } = JSON.parse(box.dataset.grain!) as {
+        strength: number[];
+        cycles: number[];
+        texture: number[][];
+      };
+      const N = 256;
+      const canvas = box.querySelector("canvas")!;
+      const picture = new ImageData(N, N);
+      let seed = 7;
+      const random = () => {
+        seed = (seed + 0x6d2b79f5) | 0;
+        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return (((t ^ (t >>> 14)) >>> 0) + 0.5) / 4294967296;
+      };
+      const normal = () => Math.sqrt(-2 * Math.log(random())) * Math.cos(2 * Math.PI * random());
+      const power = (f: number, t: number[]) => {
+        const i = cycles.findIndex((v) => v > f);
+        return i < 1
+          ? i
+            ? 0
+            : t[0]
+          : t[i - 1] + ((t[i] - t[i - 1]) * (f - cycles[i - 1])) / (cycles[i] - cycles[i - 1]);
+      };
+      const reach = 5;
+      for (let c = 0; c < 3; c++) {
+        // The kernel is the transform of the square root of the power, taken on the pixel grid.
+        const kernel: number[] = [];
+        for (let y = -reach; y <= reach; y++)
+          for (let x = -reach; x <= reach; x++) {
+            let sum = 0;
+            for (let v = -16; v < 16; v++)
+              for (let u = -16; u < 16; u++)
+                sum +=
+                  Math.sqrt(Math.max(0, power(Math.hypot(u, v) / 32 / 0.006084, texture[c]))) *
+                  Math.cos((2 * Math.PI * (u * x + v * y)) / 32);
+            kernel.push(sum);
+          }
+        const size = Math.hypot(...kernel);
+        const noise = Float32Array.from({ length: N * N }, normal);
+        for (let y = 0; y < N; y++)
+          for (let x = 0; x < N; x++) {
+            let sum = 0;
+            let k = 0;
+            for (let j = -reach; j <= reach; j++)
+              for (let i = -reach; i <= reach; i++)
+                sum += kernel[k++] * noise[((y + j + N) % N) * N + ((x + i + N) % N)];
+            const linear = Math.max(0, 0.18 * (1 + (strength[c] * sum) / size));
+            picture.data[4 * (y * N + x) + c] = 255 * (1.055 * linear ** (1 / 2.4) - 0.055);
+          }
+      }
+      for (let i = 3; i < picture.data.length; i += 4) picture.data[i] = 255;
+      canvas.getContext("2d")!.putImageData(picture, 0, 0);
+    }
+  });
 </script>

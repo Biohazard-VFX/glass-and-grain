@@ -1,141 +1,316 @@
 ---
-import Evidence from "../../components/Evidence.astro";
+import Record from "../../components/Record.astro";
 import Specs from "../../components/Specs.astro";
-import { cameras, colour, maker, mounts } from "../../catalog";
-import Base from "../../layouts/Base.astro";
-
+import { cameras, colour, maker } from "../../catalog";
 export const getStaticPaths = () => cameras.map((c) => ({ params: { id: c.id }, props: { c } }));
 const { c } = Astro.props;
-const s = c.sensor;
-const reach = Math.hypot(s.width_mm, s.height_mm) / 2;
-const named = c.mounts.map((m) => mounts.find((q) => q.id === m)!.name).join(" or ");
-const logs = (c.colour ?? []).map((k) => colour.find((q) => q.id === k)!);
-const view = reach * 1.12;
-const items = [
-  { label: "Sensor", value: `${s.width_mm} × ${s.height_mm} mm`, path: "sensor.width_mm" },
-  { label: "Photosites", value: s.photosites.join(" × "), path: "sensor.photosites" },
-  { label: "Diagonal", value: `${(2 * reach).toFixed(2)} mm`, path: "sensor.width_mm" },
-  { label: "Photosite pitch", value: s.pitch_um && `${s.pitch_um} µm`, path: "sensor.pitch_um" },
-  { label: "Technology", value: s.technology, path: "sensor.technology" },
-  { label: "Colour filter", value: s.filter, path: "sensor.filter" },
-  { label: "Shutter", value: s.shutter && `${s.shutter[0].toUpperCase()}${s.shutter.slice(1)}`, path: "sensor.shutter" },
-  { label: "Base exposure index", value: c.exposure_index?.base?.join(", "), path: "exposure_index.base" },
-  { label: "Exposure index range", value: c.exposure_index?.min && `${c.exposure_index.min} to ${c.exposure_index.max}`, path: "exposure_index.min" },
-  { label: "Dynamic range, maker's claim", value: c.dynamic_range_stops && `${c.dynamic_range_stops} stops`, path: "dynamic_range_stops" },
-  { label: "Mount", value: named, path: "mounts" },
-  { label: "Weight", value: c.weight_kg && `${c.weight_kg} kg`, path: "weight_kg" },
-];
+const s = c.sensor,
+  ei = c.exposure_index;
+const logs = (c.colour ?? []).map((id) => colour.find((k) => k.id === id)!);
+const name = `${maker(c.maker)} ${c.name}`;
 ---
-<Base title={`${maker(c.maker)} ${c.name}`} description={`Sensor size, ${c.modes.length} recording modes and log curves for the ${maker(c.maker)} ${c.name}, with sources.`} section="/cameras/">
-  <div class="title"><p class="maker">{maker(c.maker)}</p><h1>{c.name}</h1></div>
-  <div class="split">
-    <figure class="gate">
-      <svg viewBox={`${-view} ${-view} ${2 * view} ${2 * view}`} role="img" aria-label="Recording modes drawn to scale on the sensor">
-        <path d={`M${-view} 0H${view}M0 ${-view}V${view}`} class="cross" />
-        <circle r={reach} class="circle" />
-        <rect x={-s.width_mm / 2} y={-s.height_mm / 2} width={s.width_mm} height={s.height_mm} class="sensor" />
-        {c.modes.map((m, i) => <rect data-gate={m.id} x={-m.width_mm / 2} y={-m.height_mm / 2} width={m.width_mm} height={m.height_mm} class:list={["mode", { on: i === 0 }]} />)}
-      </svg>
-      <figcaption>The circle is the smallest image a lens must throw to cover the whole sensor.</figcaption>
-    </figure>
-    <Specs evidence={c.evidence} items={items} />
-  </div>
 
-  <section class="block">
-    <h2>Recording modes</h2>
-    <div class="scroll" tabindex="0" role="region" aria-label="Recording modes">
-      <table class="data modes">
-        <thead><tr><th scope="col">Mode</th><th scope="col" class="n">Width, mm</th><th scope="col" class="n">Height, mm</th><th scope="col" class="n">Diagonal, mm</th><th scope="col" class="n">Photosites</th><th scope="col">Records</th><th scope="col" class="n">Most fps</th></tr></thead>
+<Record record={c} kind="cameras" title={name}>
+  <a class="btn primary" slot="actions" href={`/compare/?camera=${c.id}`} data-compare>
+    Compare ↗
+  </a>
+  <div
+    data-use={JSON.stringify(c.modes)}
+    data-camera={c.id}
+    data-width={s.width_mm}
+    data-height={s.height_mm}
+    data-name={name}
+  >
+    <div class="pair">
+      <section class="panel">
+        <h2>Camera body</h2>
+        <Specs
+          items={[
+            ["Sensor", s.technology],
+            ["Active area", `${s.width_mm} × ${s.height_mm} mm`],
+            ["Photosites", s.photosites.join(" × ")],
+            ["Pixel pitch", s.pitch_um && `${s.pitch_um} µm`],
+            ["Color filter array", s.filter],
+            ["Shutter", s.shutter],
+            ["Mount", c.mounts.join(" / ").toUpperCase()],
+            ["Base EI", ei?.base?.join(" / ")],
+            ["EI range", ei?.min && `${ei.min} – ${ei.max}`],
+            ["Dynamic range", c.dynamic_range_stops && `${c.dynamic_range_stops} stops`],
+            ["Weight", c.weight_kg && `${c.weight_kg} kg`],
+          ]}
+        />
+      </section>
+      <section class="panel">
+        <h2>Recording area</h2>
+        <label class="field">
+          <select data-pick aria-label="Recording mode">
+            {c.modes.map((m) => (
+              <option value={m.id}>{m.name}</option>
+            ))}
+          </select>
+        </label>
+        <div class="gate" aria-label="Illustrative sensor crop">
+          <div
+            class="sensor"
+            style={`aspect-ratio:${s.width_mm}/${s.height_mm};width:min(78cqw,calc(72cqh * ${s.width_mm / s.height_mm}))`}
+          >
+            <div data-rect>
+              <span class="num" data-size></span>
+              <i></i>
+            </div>
+          </div>
+        </div>
+        <div class="spread num">
+          <span data-resolution></span>
+          <span data-circle></span>
+        </div>
+      </section>
+    </div>
+    <section class="block panel">
+      <h2>Recording modes</h2>
+      <table class="data stack">
+        <thead>
+          <tr>
+            <th>Mode</th>
+            <th>Active area (mm)</th>
+            <th>Diagonal</th>
+            <th>Photosites</th>
+            <th>Output resolution</th>
+            <th>Max fps</th>
+          </tr>
+        </thead>
         <tbody>
           {c.modes.map((m) => (
-            <tr id={m.id} data-mode={m.id}>
-              <th scope="row">{m.name}{m.squeeze && !m.name.includes("x") && <small> for {m.squeeze}x lenses</small>}</th>
-              <td class="n">{m.width_mm.toFixed(2)}</td><td class="n">{m.height_mm.toFixed(2)}</td><td class="n">{Math.hypot(m.width_mm, m.height_mm).toFixed(2)}</td>
-              <td class="n">{m.photosites.join(" × ")}</td><td>{m.recorded?.map((r) => r.join(" × ")).join(", ")}</td><td class="n">{m.max_fps}</td>
+            <tr data-mode={m.id}>
+              <th>
+                <button>
+                  {m.name}
+                  {m.squeeze && !m.name.includes("x") ? ` · ${m.squeeze}×` : ""}
+                </button>
+              </th>
+              <td data-label="Gate (mm)">
+                {m.width_mm} × {m.height_mm}
+              </td>
+              <td data-label="Diagonal">{Math.hypot(m.width_mm, m.height_mm).toFixed(2)} mm</td>
+              <td data-label="Photosites">{m.photosites.join(" × ")}</td>
+              <td class="wide" data-label="Output">
+                {m.recorded?.map((p) => p.join(" × ")).join(", ")}
+              </td>
+              <td data-label="Max fps">{m.max_fps ?? "–"}</td>
             </tr>
           ))}
         </tbody>
       </table>
-    </div>
-  </section>
-
-  <section class="block" data-use={JSON.stringify(c.modes)} data-name={`${maker(c.maker)} ${c.name}`}>
-    <h2>Set up your camera</h2>
-    <div class="use">
-      <label>Mode <select data-pick>{c.modes.map((m) => <option value={m.id}>{m.name}</option>)}</select></label>
-      <label>Focal length, mm <input data-focal type="number" min="1" max="2000" value="35" inputmode="decimal" /></label>
-      <label>For <select data-app><option value="nuke">Nuke</option><option value="blender">Blender</option><option value="houdini">Houdini</option><option value="maya">Maya</option></select></label>
-      <button class="button go" data-copy>Copy</button>
-    </div>
-    <pre data-code></pre>
-    <p class="note" data-angle></p>
-  </section>
-
-  {logs.length > 0 && (
-    <section class="block">
-      <h2>Log and gamut</h2>
-      <div class="scroll" tabindex="0" role="region" aria-label="Log and gamut">
-        <table class="data">
-          <thead><tr><th scope="col">Name</th><th scope="col">Red, xy</th><th scope="col">Green, xy</th><th scope="col">Blue, xy</th><th scope="col" class="n">Middle grey lands at</th><th scope="col">Data</th></tr></thead>
-          <tbody>{logs.map((k) => <tr><th scope="row">{k.name}</th><td>{k.gamut.red.join(", ")}</td><td>{k.gamut.green.join(", ")}</td><td>{k.gamut.blue.join(", ")}</td><td class="n">{(k.curve.slope * Math.log10(k.curve.gain * 0.18 + k.curve.offset) + k.curve.lift).toFixed(3)}</td><td><a href={`/api/v1/colour/${k.id}.json`}>JSON</a></td></tr>)}</tbody>
-        </table>
+    </section>
+    <section class="block pair">
+      <div class="panel">
+        <h2>Camera export</h2>
+        <div class="tools">
+          <label class="field">
+            Focal length (mm)
+            <input data-focal type="number" min="1" max="2000" step="any" value="35" inputmode="decimal" />
+          </label>
+          <label class="field">
+            Application
+            <select data-app>
+              {["Nuke", "Blender", "Houdini", "Maya"].map((a) => (
+                <option value={a.toLowerCase()}>{a}</option>
+              ))}
+            </select>
+          </label>
+          <button class="btn" data-copy="camera-code">
+            Copy
+          </button>
+        </div>
+        <p class="note" data-angle></p>
       </div>
+      <pre id="camera-code" data-code></pre>
+    </section>
+  </div>
+  {logs.length > 0 && (
+    <section class="block panel">
+      <h2>Color spaces</h2>
+      <table class="data stack">
+        <thead>
+          <tr>
+            <th>Encoding</th>
+            <th>Red (xy)</th>
+            <th>Green (xy)</th>
+            <th>Blue (xy)</th>
+            <th>18% gray</th>
+          </tr>
+        </thead>
+        <tbody>
+          {logs.map((k) => (
+            <tr>
+              <th>
+                <a data-astro-reload href={`/api/v1/colour/${k.id}.json`}>{k.name} ↗</a>
+              </th>
+              {(["red", "green", "blue"] as const).map((ch) => (
+                <td data-label={ch + " (xy)"}>{k.gamut[ch].join(", ")}</td>
+              ))}
+              <td data-label="18% gray">
+                {(k.curve.slope * Math.log10(k.curve.gain * 0.18 + k.curve.offset) + k.curve.lift).toFixed(3)}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </section>
   )}
-  <p class="block"><a class="button" href={`/compare/?camera=${c.id}`}>Compare with another camera</a></p>
-  <Evidence record={c} kind="cameras" />
-</Base>
+</Record>
 <style>
-  .split { display: grid; gap: clamp(1.5rem, 4vw, 4rem); grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); align-items: center; }
-  .gate svg { width: 100%; }
-  .gate figcaption { color: var(--soft); font-size: 0.875rem; margin-top: 0.5rem; }
-  .cross { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 10 4 2 4; }
-  .circle, .sensor, .mode { fill: none; vector-effect: non-scaling-stroke; }
-  .circle { stroke: var(--soft); }
-  .sensor { stroke: var(--ink); stroke-width: 1.5; }
-  .mode { stroke: var(--soft); stroke-opacity: 0.45; }
-  .mode.on { stroke: var(--signal); stroke-opacity: 1; stroke-width: 2.5; }
-  small { color: var(--soft); font-weight: 400; }
-  .modes tbody tr:hover { background: var(--raised); }
-  .use { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
-  .use label { display: grid; gap: 0.3rem; color: var(--soft); font-size: 0.875rem; }
-  .use :is(select, input) { min-height: 2.75rem; padding: 0 0.75rem; background: var(--raised); border: 1px solid var(--soft); border-radius: 2px; color: var(--ink); font-size: 1rem; max-width: 100%; }
-  .use input { width: 7rem; }
-  pre { margin-top: 1rem; padding: 1rem 1.1rem; background: var(--raised); overflow-x: auto; line-height: 1.6; }
-  @media (max-width: 56rem) { .split { grid-template-columns: 1fr; } .gate { max-width: 26rem; } }
+  .gate,
+  .sensor,
+  [data-rect] {
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+  .gate {
+    overflow: hidden;
+    height: clamp(210px, 21vw, 310px);
+    container-type: size;
+    background:
+      linear-gradient(#8884, #8884) center/1px 100% no-repeat,
+      linear-gradient(#8884, #8884) center/100% 1px no-repeat;
+    margin: 16px 0;
+  }
+  .sensor {
+    outline: 1px dashed var(--soft);
+    background: url("/frame.webp") 50% 64% / cover;
+    isolation: isolate;
+  }
+  [data-rect] {
+    border: 1.5px solid var(--signal);
+    box-shadow: 0 0 0 100vmax #10100fc9;
+  }
+  [data-rect] span {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    white-space: nowrap;
+    background: var(--ground);
+    padding: 0 6px;
+    color: var(--active);
+  }
+  [data-rect] i {
+    background:
+      linear-gradient(var(--ink), var(--ink)) center/100% 1px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) center/1px 100% no-repeat;
+    width: 20px;
+    height: 20px;
+  }
+  .wide {
+    max-width: 26em;
+  }
+  .tools {
+    align-items: end;
+  }
+  .field input {
+    width: 9em;
+  }
+  .data button {
+    min-height: 28px;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--rule);
+  }
+  .data tr.selected button:before {
+    content: "● ";
+    font-size: 10px;
+  }
+  .data td:not(.wide) {
+    white-space: nowrap;
+  }
+  .spread {
+    font-size: 12px;
+  }
+  .data th a {
+    text-decoration: underline;
+  }
+  @media (max-width: 760px) {
+    .panel:first-child {
+      order: 1;
+    }
+    .block .panel:first-child {
+      order: 0;
+    }
+    .data button {
+      min-height: 42px;
+    }
+    .data.stack td {
+      white-space: normal;
+    }
+    .tools label {
+      flex: 1 1 120px;
+    }
+    .tools input {
+      width: 100%;
+    }
+  }
 </style>
 <script>
   import { fieldOfView } from "~/lib/geometry";
-  const root = document.querySelector<HTMLElement>("[data-use]")!;
-  const modes: { id: string; name: string; width_mm: number; height_mm: number; photosites: [number, number]; squeeze?: number }[] = JSON.parse(root.dataset.use!);
-  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
-  const pick = $<HTMLSelectElement>("[data-pick]");
-  const focal = $<HTMLInputElement>("[data-focal]");
-  const app = $<HTMLSelectElement>("[data-app]");
-  const code = $("[data-code]");
-  const copy = $<HTMLButtonElement>("[data-copy]");
+  import { onPage } from "~/src/on-page";
 
-  function write() {
-    const m = modes.find((q) => q.id === pick.value)!;
-    const f = Number(focal.value) || 35;
-    const [w, h] = [m.width_mm, m.height_mm];
-    const label = `${root.dataset.name}, ${m.name}`;
-    const text: Record<string, string> = {
-      nuke: `Camera2 {\n name Camera1\n label "${label}"\n focal ${f}\n haperture ${w}\n vaperture ${h}\n}`,
-      blender: `# ${label}\nimport bpy\ncam = bpy.context.scene.camera.data\ncam.sensor_fit = "HORIZONTAL"\ncam.sensor_width = ${w}\ncam.sensor_height = ${h}\ncam.lens = ${f}`,
-      houdini: `# ${label}\nimport hou\ncam = hou.node("/obj/cam1")\ncam.parmTuple("res").set((${m.photosites.join(", ")}))\ncam.parm("aperture").set(${w})\ncam.parm("focal").set(${f})`,
-      maya: `# ${label}. Maya stores film backs in inches.\nimport maya.cmds as cmds\ncmds.setAttr("cameraShape1.horizontalFilmAperture", ${(w / 25.4).toFixed(5)})\ncmds.setAttr("cameraShape1.verticalFilmAperture", ${(h / 25.4).toFixed(5)})\ncmds.setAttr("cameraShape1.focalLength", ${f})`,
-    };
-    code.textContent = text[app.value];
-    const v = fieldOfView(f, w, h, m.squeeze ?? 1);
-    $("[data-angle]").textContent = `${f} mm here sees ${v.horizontal.toFixed(1)} degrees across and ${v.vertical.toFixed(1)} degrees high${m.squeeze ? `, with a ${m.squeeze}x anamorphic lens` : ""}.`;
-    document.querySelectorAll("[data-gate]").forEach((r) => r.classList.toggle("on", (r as SVGElement).dataset.gate === m.id));
-  }
-  root.addEventListener("input", write);
-  copy.addEventListener("click", async () => {
-    await navigator.clipboard.writeText(code.textContent!);
-    copy.textContent = "Copied";
-    setTimeout(() => (copy.textContent = "Copy"), 1500);
+  onPage("[data-use]", (root) => {
+    const modes: {
+      id: string;
+      name: string;
+      width_mm: number;
+      height_mm: number;
+      photosites: [number, number];
+      squeeze?: number;
+    }[] = JSON.parse(root.dataset.use!);
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const pick = $<HTMLSelectElement>("[data-pick]");
+    const focal = $<HTMLInputElement>("[data-focal]");
+    const app = $<HTMLSelectElement>("[data-app]");
+    const code = $("[data-code]");
+
+    function write() {
+      const m = modes.find((q) => q.id === pick.value)!;
+      const valid = focal.value && focal.validity.valid;
+      $<HTMLButtonElement>("[data-copy]").disabled = !valid;
+      const f = Number(focal.value);
+      const [w, h] = [m.width_mm, m.height_mm];
+      const label = `${root.dataset.name}, ${m.name}`;
+      const text: Record<string, string> = {
+        nuke: `Camera2 {\n name Camera1\n label "${label}"\n focal ${f}\n haperture ${w}\n vaperture ${h}\n}`,
+        blender: `# ${label}\nimport bpy\ncam = bpy.context.scene.camera.data\ncam.sensor_fit = "HORIZONTAL"\ncam.sensor_width = ${w}\ncam.sensor_height = ${h}\ncam.lens = ${f}`,
+        houdini: `# ${label}\nimport hou\ncam = hou.node("/obj/cam1")\ncam.parmTuple("res").set((${m.photosites.join(", ")}))\ncam.parm("aperture").set(${w})\ncam.parm("focal").set(${f})`,
+        maya: `# ${label}. Maya stores film backs in inches.\nimport maya.cmds as cmds\ncmds.setAttr("cameraShape1.horizontalFilmAperture", ${(w / 25.4).toFixed(5)})\ncmds.setAttr("cameraShape1.verticalFilmAperture", ${(h / 25.4).toFixed(5)})\ncmds.setAttr("cameraShape1.focalLength", ${f})`,
+      };
+      code.textContent = valid ? text[app.value] : "Enter a focal length from 1 to 2000 mm.";
+      const v = fieldOfView(f, w, h, m.squeeze ?? 1);
+      const rect = $("[data-rect]");
+      rect.style.width = `${(100 * w) / Number(root.dataset.width)}%`;
+      rect.style.height = `${(100 * h) / Number(root.dataset.height)}%`;
+      $("[data-size]").textContent = `${w} × ${h} mm`;
+      $("[data-resolution]").textContent = m.photosites.join(" × ");
+      $("[data-circle]").textContent = `Diagonal ${Math.hypot(w, h).toFixed(2)} mm`;
+      $("[data-angle]").textContent = !valid
+        ? ""
+        : `${m.name} · ${v.horizontal.toFixed(1)}° H × ${v.vertical.toFixed(1)}° V${m.squeeze ? ` · ${m.squeeze}× desqueeze` : ""}`;
+      document.querySelector<HTMLAnchorElement>("[data-compare]")!.href =
+        `/compare/?camera=${root.dataset.camera}@${m.id}`;
+      root.querySelectorAll<HTMLTableRowElement>("[data-mode]").forEach((r) => {
+        r.classList.toggle("selected", r.dataset.mode === m.id);
+        r.querySelector("button")!.setAttribute("aria-pressed", String(r.dataset.mode === m.id));
+      });
+      const u = new URL(location.href);
+      u.searchParams.set("mode", m.id);
+      history.replaceState(history.state, "", u);
+    }
+    for (const r of root.querySelectorAll<HTMLTableRowElement>("[data-mode]"))
+      r.onclick = () => {
+        pick.value = r.dataset.mode!;
+        write();
+        pick.scrollIntoView({ block: "center" });
+      };
+    pick.value = modes.find((m) => m.id === new URL(location.href).searchParams.get("mode"))?.id ?? modes[0].id;
+    root.addEventListener("input", write);
+    write();
   });
-  write();
 </script>

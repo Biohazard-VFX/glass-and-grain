@@ -1,0 +1,88 @@
+---
+interface Props {
+  width: number;
+  height: number;
+  focal: number;
+  squeeze?: number;
+  label?: string;
+}
+const { width, height, focal, squeeze = 1, label = "Framing simulation" } = Astro.props;
+---
+
+<figure
+  class="viewer"
+  data-view
+  style={`--aspect:${(width * squeeze) / height};--zoom:${(focal * 2.15) / (width * squeeze)}`}
+>
+  <div class="window">
+    <i>
+      <img src="/frame.webp" alt="" />
+    </i>
+  </div>
+  <figcaption class="meta">
+    <span>{label}</span>
+    <span data-frame-caption></span>
+  </figcaption>
+</figure>
+<style>
+  .viewer {
+    min-width: 0;
+  }
+  .window {
+    position: relative;
+    overflow: hidden;
+    height: clamp(250px, 25vw, 425px);
+    display: grid;
+    place-items: center;
+    background: repeating-linear-gradient(-45deg, #151513, #151513 3px, #21211f 3px, #21211f 4px);
+    container-type: size;
+  }
+  .window img {
+    position: absolute;
+    left: 50%;
+    top: 67%;
+    width: calc(100% * var(--zoom));
+    max-width: none;
+    transform: translate(-50%, -67%);
+    z-index: -1;
+  }
+  .window i {
+    width: min(96cqw, calc(92cqh * var(--aspect)));
+    aspect-ratio: var(--aspect);
+    position: relative;
+    isolation: isolate;
+    outline: 1px solid #fff9;
+  }
+  .window i:before,
+  .window i:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .window i:before {
+    background:
+      linear-gradient(#fffc, #fffc) center / 1px 17px no-repeat,
+      linear-gradient(#fffc, #fffc) center / 17px 1px no-repeat;
+  }
+  .window i:after {
+    box-shadow:
+      0 0 0 100vmax #060606cb,
+      inset 0 0 0 1px #fff9;
+  }
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 12px;
+    font: 11px var(--mono);
+  }
+  @media (max-width: 760px) {
+    .window {
+      height: clamp(170px, 55vw, 320px);
+    }
+    figcaption {
+      font-size: 10px;
+    }
+  }
+</style>

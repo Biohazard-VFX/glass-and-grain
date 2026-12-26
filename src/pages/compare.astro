@@ -3,151 +3,417 @@ import { cameras, formats, lenses, maker } from "../catalog";
 import Base from "../layouts/Base.astro";
 
 const gates = [
-  ...cameras.map((c) => ({ id: c.id, maker: maker(c.maker), name: c.name, modes: c.modes.map((m) => ({ id: m.id, name: m.name, w: m.width_mm, h: m.height_mm, squeeze: m.squeeze ?? 1 })) })),
-  ...formats.map((f) => ({ id: `film/${f.id}`, maker: "Film", name: f.name, modes: [{ id: "full", name: "Full gate", w: f.width_mm, h: f.height_mm, squeeze: 1 }] })),
+  ...cameras.map((c) => ({
+    id: c.id,
+    maker: maker(c.maker),
+    name: c.name,
+    modes: c.modes.map((m) => ({ id: m.id, name: m.name, w: m.width_mm, h: m.height_mm, squeeze: m.squeeze ?? 1 })),
+  })),
+  ...formats.map((f) => ({
+    id: `film/${f.id}`,
+    maker: "Film",
+    name: f.name,
+    modes: [{ id: "full", name: "Full gate", w: f.width_mm, h: f.height_mm, squeeze: 1 }],
+  })),
 ];
-const circles = lenses.flatMap((s) => {
-  const sizes = new Map<number, string[]>();
-  for (const l of s.lenses) if (l.image_circle_mm ?? s.image_circle_mm) sizes.set(l.image_circle_mm ?? s.image_circle_mm!, [...(sizes.get(l.image_circle_mm ?? s.image_circle_mm!) ?? []), l.name]);
-  return [...sizes].map(([mm, names]) => ({ mm, name: `${maker(s.maker)} ${s.name}${sizes.size > 1 && names.length === 1 ? ` ${names[0]}` : ""}` }));
-}).sort((a, b) => a.mm - b.mm);
+const circles = lenses
+  .flatMap((s) => {
+    const sizes = new Map<number, string[]>();
+    for (const l of s.lenses)
+      if (l.image_circle_mm ?? s.image_circle_mm)
+        sizes.set(l.image_circle_mm ?? s.image_circle_mm!, [
+          ...(sizes.get(l.image_circle_mm ?? s.image_circle_mm!) ?? []),
+          l.name,
+        ]);
+    return [...sizes].map(([mm, names]) => ({
+      mm,
+      name: `${maker(s.maker)} ${s.name}${sizes.size > 1 ? (names.length === 1 ? ` ${names[0]}` : ` ${names[0]} – ${names.at(-1)}`) : ""}`,
+    }));
+  })
+  .sort((a, b) => a.mm - b.mm);
 ---
-<Base title="Compare sensors" description="Lay cinema camera sensors and film gates over each other to scale, and see which ones a lens covers." section="/compare/">
-  <div class="bench" data-bench data-gates={JSON.stringify(gates)}>
-    <aside>
-      <h1>Compare</h1>
-      <label class="circle">Lens image circle
-        <select data-circle><option value="">None</option>{circles.map((c) => <option value={c.mm}>{c.name}, {c.mm} mm</option>)}</select>
-      </label>
-      <fieldset>
-        <legend>Cameras and film, up to four</legend>
-        {gates.map((g) => <label class="pick"><input type="checkbox" value={g.id} /><span>{g.maker !== "Film" && <b>{g.maker}</b>} {g.name}</span></label>)}
-      </fieldset>
-    </aside>
-    <figure>
-      <svg data-stage role="img" aria-label="Chosen sensors drawn to the same scale"><defs><pattern id="hatch" width="0.6" height="0.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="0.27" height="0.6" /></pattern></defs><g data-drawing></g></svg>
-    </figure>
-    <div class="scroll out" tabindex="0" role="region" aria-label="Comparison">
-      <table class="data">
-        <thead><tr><th scope="col">Camera</th><th scope="col">Mode</th><th scope="col" class="n">Width, mm</th><th scope="col" class="n">Height, mm</th><th scope="col" class="n">Diagonal, mm</th><th scope="col" class="n">Area, mm²</th><th scope="col">Covered</th></tr></thead>
-        <tbody data-table></tbody>
-      </table>
-      <p class="note" data-hint>Pick a camera to begin.</p>
-    </div>
+
+<Base
+  title="Sensor comparison"
+  description="Compare recording formats, film gates and lens coverage."
+  section="/compare/"
+>
+  <div class="head">
+    <h1>Sensor comparison</h1>
+    <button class="btn" data-share>
+      Copy link
+    </button>
   </div>
+  <div class="studio" data-gates={JSON.stringify(gates)}>
+    <aside>
+      <label class="field">
+        Image circle
+        <select data-circle>
+          <option value="">No lens</option>
+          {circles.map((c) => (
+            <option value={c.mm}>
+              {c.name} · {c.mm} mm
+            </option>
+          ))}
+          <option value="custom">Custom diameter</option>
+        </select>
+      </label>
+      <label class="field" hidden data-custom>
+        Diameter (mm)
+        <input type="number" required min="1" max="300" step="any" value="40" />
+      </label>
+      <div data-controls></div>
+      <button class="btn" data-add>
+        + Add format
+      </button>
+    </aside>
+    <figure class="stage">
+      <svg data-stage role="img" aria-label="Sensor and lens coverage diagram">
+        <defs>
+          <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+            <rect width="1.7" height="5" fill="var(--signal)" />
+          </pattern>
+          <mask id="outside">
+            <rect x="-100%" y="-100%" width="200%" height="200%" fill="white" />
+            <circle fill="black" r="0" />
+          </mask>
+        </defs>
+        <g data-drawing></g>
+      </svg>
+      <figcaption class="meta">
+        <span data-scale></span>
+        <span data-dark aria-live="polite"></span>
+      </figcaption>
+    </figure>
+  </div>
+  <table class="data stack block">
+    <thead>
+      <tr>
+        <th>Format</th>
+        <th>Recording mode</th>
+        <th>Width</th>
+        <th>Height</th>
+        <th>Area</th>
+        <th>Diagonal</th>
+        <th>Coverage</th>
+      </tr>
+    </thead>
+    <tbody data-table></tbody>
+  </table>
 </Base>
 <style>
-  .bench { display: grid; grid-template-columns: 17rem minmax(0, 1fr); grid-template-rows: auto auto; gap: 1.5rem clamp(1.5rem, 4vw, 4rem); padding-top: 1.5rem; }
-  aside { grid-row: 1 / 3; }
-  h1 { font-size: 2rem; margin-bottom: 1.5rem; }
-  .circle { display: grid; gap: 0.35rem; color: var(--soft); font-size: 0.875rem; margin-bottom: 1.5rem; }
-  select { min-height: 2.75rem; padding: 0 0.6rem; background: var(--raised); border: 1px solid var(--soft); border-radius: 2px; font-size: 1rem; max-width: 100%; color: var(--ink); }
-  fieldset { border: 0; padding: 0; }
-  legend { color: var(--soft); font-size: 0.875rem; margin-bottom: 0.4rem; padding: 0; }
-  .pick { display: flex; gap: 0.75rem; align-items: center; min-height: 2.25rem; margin-inline: -0.6rem; padding: 0 0.6rem; cursor: pointer; }
-  .pick b { font-weight: 400; color: var(--soft); }
-  .pick input { appearance: none; width: 0.95rem; height: 0.95rem; border: 1.5px solid var(--soft); flex: none; cursor: pointer; }
-  .pick:hover { background: var(--raised); }
-  .pick:has(:checked) { background: var(--signal); color: var(--on-signal); font-weight: 600; }
-  .pick:has(:checked) b { color: inherit; }
-  .pick input:checked { border-color: var(--on-signal); background: var(--on-signal); box-shadow: inset 0 0 0 2.5px var(--signal); }
-  .pick:has(:disabled) { opacity: 0.45; cursor: not-allowed; }
-  figure svg { width: 100%; height: min(68vh, 44rem); }
-  svg :global(text) { fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: var(--ground); stroke-width: 0.22em; stroke-linejoin: round; }
-  .out :global(:is(td, th)) { vertical-align: middle; }
-  svg :global(rect.gate), svg :global(circle), svg :global(path) { fill: none; stroke: var(--ink); vector-effect: non-scaling-stroke; }
-  svg :global(rect.gate) { stroke-width: 1.5; }
-  svg :global(rect.g1) { stroke-dasharray: 9 4; }
-  svg :global(rect.g2) { stroke-dasharray: 2 3; }
-  svg :global(rect.g3) { stroke-dasharray: 12 4 2 4; }
-  svg :global(circle) { stroke-width: 1.2; }
-  svg :global(path.cross) { stroke: var(--line); stroke-dasharray: 10 4 2 4; }
-  svg :global(path.dark) { fill: url(#hatch); fill-rule: evenodd; stroke: none; }
-  pattern rect { fill: var(--signal); }
-  .out :global(select) { min-height: 2.25rem; background: var(--raised); border: 1px solid var(--line); color: var(--ink); max-width: 14rem; }
-  .out :global(.no) { color: #ff8558; }
-  @media (max-width: 56rem) {
-    .bench { grid-template-columns: minmax(0, 1fr); }
-    aside { grid-row: auto; display: contents; }
-    h1 { order: -3; margin: 0; } .circle { order: -2; margin: 0; }
-    figure { order: -1; } figure svg { height: 80vw; }
-    fieldset { order: 1; } .pick { min-height: 2.75rem; }
+  .studio {
+    display: grid;
+    grid-template-columns: minmax(285px, 25%) minmax(0, 1fr);
+    gap: var(--gap);
+  }
+  .field {
+    margin-bottom: 12px;
+  }
+  aside {
+    min-width: 0;
+  }
+  aside :global(.unit) {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: minmax(0, 1fr) 40px;
+    margin: 16px 0;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  aside :global(.unit select) {
+    grid-column: 1/-1;
+    width: 100%;
+    font-size: 14px;
+  }
+  aside :global(.unit .label) {
+    align-self: center;
+  }
+  aside :global(.unit button) {
+    font: 23px var(--mono);
+    height: 34px;
+  }
+  aside :global(.unit .label:before) {
+    content: "";
+    display: inline-block;
+    margin-right: 10px;
+    vertical-align: middle;
+    width: 30px;
+    border-top: 2px solid;
+  }
+  aside :global(.unit:nth-child(2) .label:before) {
+    border-top-style: dashed;
+  }
+  aside :global(.unit:nth-child(3) .label:before) {
+    border-top-style: dotted;
+  }
+  aside :global(.unit:nth-child(4) .label:before) {
+    border-top-style: double;
+    border-top-width: 4px;
+  }
+  .stage {
+    min-width: 0;
+    align-self: start;
+    position: sticky;
+    top: 12px;
+  }
+  .stage > svg {
+    width: 100%;
+    height: clamp(375px, 57vh, 680px);
+  }
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font: 11px var(--mono);
+  }
+  .data :global(.short) {
+    color: var(--active);
+  }
+  .data :global(th a) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .data :global(td) {
+    font: 13px var(--mono);
+  }
+  @media (max-width: 760px) {
+    .head h1 {
+      font-size: 1.45rem;
+    }
+    .head {
+      gap: 8px;
+      margin: 18px 0 8px;
+    }
+    .head button {
+      font-size: 10px;
+      padding-inline: 10px;
+    }
+    .studio {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 8px;
+    }
+    .stage {
+      width: 100%;
+      top: 99px;
+      background: var(--ground) url("/grain.png");
+      z-index: 2;
+      padding-bottom: 6px;
+    }
+    .stage > svg {
+      height: clamp(145px, 29svh, 300px);
+    }
+    figcaption {
+      font-size: 10px;
+    }
+    .data {
+      margin-top: 24px;
+    }
+    aside :global(.unit) {
+      gap: 5px;
+      margin: 10px 0;
+      padding-top: 4px;
+    }
+    aside :global(.unit button) {
+      height: 40px;
+    }
+    aside :global(.unit select) {
+      font-size: 16px;
+    }
   }
 </style>
 <script>
   import { coverage } from "~/lib/geometry";
-  type Mode = { id: string; name: string; w: number; h: number; squeeze: number };
-  type Gate = { id: string; maker: string; name: string; modes: Mode[] };
-  const root = document.querySelector<HTMLElement>("[data-bench]")!;
-  const gates: Gate[] = JSON.parse(root.dataset.gates!);
-  const boxes = [...root.querySelectorAll<HTMLInputElement>("input[type=checkbox]")];
-  const circle = root.querySelector<HTMLSelectElement>("[data-circle]")!;
-  const stage = root.querySelector<SVGSVGElement>("[data-stage]")!;
-  const drawing = root.querySelector<SVGGElement>("[data-drawing]")!;
-  const table = root.querySelector<HTMLElement>("[data-table]")!;
-  const hint = root.querySelector<HTMLElement>("[data-hint]")!;
-  const url = new URL(location.href);
-  const chosen = new Map<string, string>();
-  const from = url.searchParams.getAll("camera");
-  for (const v of from.length ? from : ["arri/alexa-35", "arri/alexa-mini-lf", "film/super-35-4-perf"]) {
-    const [id, mode] = v.split("@");
-    const g = gates.find((q) => q.id === id);
-    if (g && chosen.size < 4) chosen.set(id, g.modes.find((m) => m.id === mode)?.id ?? g.modes[0].id);
-  }
-  circle.value = url.searchParams.get("circle") ?? (from.length ? "" : "31.1");
+  import { onPage } from "~/src/on-page";
 
-  const box = (m: Mode) => `M${-m.w / 2} ${-m.h / 2}h${m.w}v${m.h}h${-m.w}z`;
-
-  function draw() {
-    const picked = [...chosen].map(([id, mode]) => { const g = gates.find((q) => q.id === id)!; return { g, m: g.modes.find((q) => q.id === mode)! }; });
-    const r = Number(circle.value) / 2;
-    const w = Math.max(r * 2, ...picked.map((p) => p.m.w), 10) * 1.16;
-    const h = Math.max(r * 2, ...picked.map((p) => p.m.h), 10) * 1.2;
-    stage.setAttribute("viewBox", `${-w / 2} ${-h / 2} ${w} ${h}`);
-    // Labels stay the same size on screen whatever the scale of the drawing.
-    const size = 14 / Math.min(stage.clientWidth / w, stage.clientHeight / h);
-    drawing.innerHTML = `<path class="cross" d="M${-w} 0H${w}M0 ${-h}V${h}"/>` + (r ? picked.filter((p) => !coverage(r * 2, p.m.w, p.m.h).covers).map((p, i) => `<clipPath id="in${i}"><path d="${box(p.m)}"/></clipPath><path class="dark" clip-path="url(#in${i})" d="${box(p.m)}M${-r} 0a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z"/>`).join("") + `<circle r="${r}"/>` : "") +
-      picked.map((p, i) => `<rect class="gate g${i}" x="${-p.m.w / 2}" y="${-p.m.h / 2}" width="${p.m.w}" height="${p.m.h}"/>`).join("");
-    const labels = picked.map((p, i) => ({ p, i, y: -p.m.h / 2 })).sort((a, b) => a.y - b.y);
-    let last = -Infinity;
-    for (const l of labels) {
-      const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
-      const y = Math.max(l.y + size * 1.25, last + size * 1.25);
-      last = y;
-      t.setAttribute("x", String(-l.p.m.w / 2 + size * 0.5));
-      t.setAttribute("y", String(y));
-      t.setAttribute("font-size", String(size));
-      t.textContent = l.p.g.name;
-      drawing.append(t);
+  onPage("[data-gates]", (root) => {
+    type Mode = { id: string; name: string; w: number; h: number };
+    type Gate = { id: string; maker: string; name: string; modes: Mode[] };
+    const gates = JSON.parse(root.dataset.gates!) as Gate[];
+    const preset = document.querySelector<HTMLSelectElement>("[data-circle]")!,
+      custom = document.querySelector<HTMLElement>("[data-custom]")!,
+      input = custom.querySelector("input")!;
+    const table = document.querySelector("tbody")!,
+      stage = document.querySelector<SVGSVGElement>("[data-stage]")!,
+      drawing = stage.querySelector("g")!;
+    const add = document.querySelector<HTMLButtonElement>("[data-add]")!,
+      controls = document.querySelector<HTMLElement>("[data-controls]")!;
+    const params = new URLSearchParams(location.search),
+      incoming = params.getAll("camera");
+    const chosen: { g: Gate; m: Mode }[] = [];
+    for (const pair of incoming.slice(0, 4)) {
+      const [id, mode] = pair.split("@"),
+        g = gates.find((x) => x.id === id);
+      if (g) chosen.push({ g, m: g.modes.find((m) => m.id === mode) ?? g.modes[0] });
     }
-    table.replaceChildren(...picked.map(({ g, m }) => {
-      const c = r ? coverage(r * 2, m.w, m.h) : undefined;
-      const tr = document.createElement("tr");
-      const cell = (text: string, cls = "") => { const td = document.createElement("td"); td.textContent = text; td.className = cls; return td; };
-      const th = document.createElement("th");
-      th.scope = "row";
-      th.textContent = g.maker === "Film" ? g.name : `${g.maker} ${g.name}`;
-      const pick = document.createElement("td");
-      if (g.modes.length > 1) {
-        const s = document.createElement("select");
-        s.setAttribute("aria-label", `Mode for ${g.name}`);
-        s.append(...g.modes.map((q) => new Option(q.name, q.id, false, q.id === m.id)));
-        s.addEventListener("change", () => { chosen.set(g.id, s.value); draw(); });
-        pick.append(s);
-      } else pick.textContent = g.modes[0].name;
-      tr.append(th, pick, cell(m.w.toFixed(2), "n"), cell(m.h.toFixed(2), "n"), cell(Math.hypot(m.w, m.h).toFixed(2), "n"), cell((m.w * m.h).toFixed(0), "n"),
-        cell(!c ? "Pick a lens" : c.covers ? `Yes, ${c.spare.toFixed(1)} mm to spare` : `No, ${(-c.spare).toFixed(1)} mm short`, c && !c.covers ? "no" : ""));
-      return tr;
-    }));
-    hint.hidden = picked.length > 0;
-    for (const b of boxes) { b.checked = chosen.has(b.value); b.disabled = !b.checked && chosen.size >= 4; }
-    const next = new URL(location.pathname, location.origin);
-    for (const [id, mode] of chosen) next.searchParams.append("camera", `${id}@${mode}`);
-    if (circle.value) next.searchParams.set("circle", circle.value);
-    history.replaceState(null, "", next);
-  }
-  for (const b of boxes) b.addEventListener("change", () => { b.checked ? chosen.set(b.value, gates.find((g) => g.id === b.value)!.modes[0].id) : chosen.delete(b.value); draw(); });
-  circle.addEventListener("change", draw);
-  addEventListener("resize", draw);
-  draw();
+    if (!chosen.length)
+      for (const id of ["arri/alexa-35", "arri/alexa-mini-lf"]) {
+        const g = gates.find((x) => x.id === id)!;
+        chosen.push({ g, m: g.modes[0] });
+      }
+    const diameter = params.get("circle") ?? (incoming.length ? "" : "43.3");
+    if (Number(diameter) > 0 && Number(diameter) <= 300 && ![...preset.options].some((o) => o.value === diameter)) {
+      preset.value = "custom";
+      input.value = diameter;
+    } else preset.value = diameter;
+    const letters = "ABCD";
+    function selectors() {
+      controls.replaceChildren(
+        ...chosen.map(({ g, m }, i) => {
+          const div = document.createElement("div");
+          div.className = "unit";
+          const label = document.createElement("span");
+          label.className = "label";
+          label.textContent = "Format " + letters[i];
+          const remove = document.createElement("button");
+          remove.textContent = "×";
+          remove.setAttribute("aria-label", `Remove format ${letters[i]}`);
+          remove.disabled = chosen.length === 1;
+          remove.style.visibility = remove.disabled ? "hidden" : "visible";
+          remove.onclick = () => {
+            chosen.splice(i, 1);
+            selectors();
+            add.focus();
+          };
+          const camera = document.createElement("select");
+          camera.setAttribute("aria-label", `Camera or film ${letters[i]}`);
+          camera.append(
+            ...gates.map((q) => new Option(q.maker === "Film" ? q.name : `${q.maker} ${q.name}`, q.id, false, q === g)),
+          );
+          camera.onchange = () => {
+            const next = gates.find((q) => q.id === camera.value)!;
+            chosen[i] = { g: next, m: next.modes[0] };
+            selectors();
+            controls.querySelectorAll<HTMLElement>(".unit")[i].querySelector("select")!.focus({ preventScroll: true });
+          };
+          div.append(label, remove, camera);
+          if (g.modes.length > 1) {
+            const mode = document.createElement("select");
+            mode.setAttribute("aria-label", `Recording mode ${letters[i]}`);
+            mode.append(...g.modes.map((q) => new Option(q.name, q.id, false, q === m)));
+            mode.onchange = () => {
+              chosen[i].m = g.modes[mode.selectedIndex];
+              draw();
+            };
+            div.append(mode);
+          }
+          return div;
+        }),
+      );
+      add.hidden = chosen.length >= 4;
+      draw();
+    }
+    function draw() {
+      custom.hidden = preset.value !== "custom";
+      const diameter = custom.hidden ? Number(preset.value) : input.validity.valid ? Number(input.value) : 0;
+      const W = stage.clientWidth,
+        H = stage.clientHeight;
+      const scale = Math.min(
+        (W - 56) / Math.max(diameter, ...chosen.map((x) => x.m.w)),
+        (H - 36) / Math.max(diameter, ...chosen.map((x) => x.m.h)),
+      );
+      const radius = (diameter * scale) / 2;
+      stage.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      drawing.setAttribute("transform", `translate(${W / 2} ${H / 2})`);
+      const mask = stage.querySelector("mask circle")!;
+      mask.setAttribute("r", String(radius));
+      const patterns = ["", "9 5", "2 3", "14 3 3 3"];
+      const cross = `<path d="M${-W / 2} 0H${W / 2}M0 ${-H / 2}V${H / 2}" stroke="#85847b" opacity=".6" stroke-dasharray="12 4 2 4"/><path d="M-8 0H8M0 -8V8" stroke="currentColor"/>`;
+      const ring = radius
+        ? `<circle r="${radius}" stroke="#dfddd6" fill="none"/>` +
+          Array.from(
+            { length: 72 },
+            (_, i) =>
+              `<path transform="rotate(${5 * i})" d="M0 ${radius}v${i % 9 ? 4 : 10}" stroke="#ccc8bd" opacity="${i % 9 ? 0.43 : 1}"/>`,
+          ).join("")
+        : "";
+      const fills: string[] = [],
+        markers: string[] = [];
+      const gates = chosen
+        .map(({ m }, i) => {
+          const x = (m.w * scale) / 2,
+            y = (m.h * scale) / 2;
+          const rect = `<rect x="${-x}" y="${-y}" width="${2 * x}" height="${2 * y}"`;
+          if (radius) fills.push(`${rect} fill="url(#hatch)" mask="url(#outside)"/>`);
+          markers.push(
+            `<g transform="translate(${i % 2 ? x : -x} ${i < 2 ? -y : y})"><rect x="-9" y="-9" width="18" height="18" fill="#eeece3"/><text y="4" font-size="12" font-weight="700" text-anchor="middle">${letters[i]}</text></g>`,
+          );
+          return `${rect} stroke="currentColor" stroke-dasharray="${patterns[i]}" fill="none"/>`;
+        })
+        .join("");
+      drawing.innerHTML = cross + fills.join("") + ring + gates + markers.join("");
+      document.querySelector("[data-scale]")!.textContent = diameter ? `Ø ${diameter} mm` : "Active area";
+      const summary = document.querySelector<HTMLElement>("[data-dark]")!;
+      const missed = chosen.flatMap(({ m }, i) => (coverage(diameter, m.w, m.h).covers ? [] : [letters[i]]));
+      summary.textContent =
+        !custom.hidden && !input.validity.valid
+          ? "Enter 1–300 mm"
+          : !diameter
+            ? ""
+            : missed.length
+              ? `Outside circle: ${missed.join(", ")}`
+              : "Full coverage";
+      const link = new URL(location.pathname, location.origin);
+      if (diameter) link.searchParams.set("circle", String(diameter));
+      table.replaceChildren(
+        ...chosen.map(({ g, m }, i) => {
+          link.searchParams.append("camera", `${g.id}@${m.id}`);
+          const tr = document.createElement("tr"),
+            th = document.createElement("th");
+          th.scope = "row";
+          const name = `${letters[i]} · ${g.name}`;
+          if (g.maker === "Film") th.textContent = name;
+          else {
+            const a = document.createElement("a");
+            a.href = `/cameras/${g.id}/?mode=${m.id}`;
+            a.textContent = name;
+            th.append(a);
+          }
+          tr.append(th);
+          const v = coverage(diameter, m.w, m.h);
+          for (const [label, value] of Object.entries({
+            Mode: m.name,
+            Width: m.w + " mm",
+            Height: m.h + " mm",
+            Area: (m.w * m.h).toFixed(1) + " mm²",
+            Diagonal: v.diagonal.toFixed(2) + " mm",
+            Coverage: diameter ? (v.covers ? "Covers" : "Short by " + (-v.spare).toFixed(2) + " mm") : "–",
+          })) {
+            const td = document.createElement("td");
+            td.dataset.label = label;
+            td.textContent = value;
+            if (label === "Mode" || label === "Coverage") td.classList.add("wide");
+            if (label === "Coverage" && diameter && !v.covers) td.classList.add("short");
+            tr.append(td);
+          }
+          return tr;
+        }),
+      );
+      history.replaceState(history.state, "", link);
+    }
+    add.onclick = () => {
+      const next = gates.find((g) => !chosen.some((c) => c.g === g))!;
+      chosen.push({ g: next, m: next.modes[0] });
+      selectors();
+      controls.lastElementChild!.querySelector("select")!.focus();
+    };
+    preset.onchange = draw;
+    input.oninput = draw;
+    selectors();
+    const observer = new ResizeObserver(draw);
+    observer.observe(stage);
+    document.addEventListener("astro:before-swap", () => observer.disconnect(), { once: true });
+    const share = document.querySelector<HTMLButtonElement>("[data-share]")!;
+    share.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        share.textContent = "Copied";
+        setTimeout(() => (share.textContent = "Copy link"), 1500);
+      } catch {
+        window.prompt("Copy comparison URL", location.href);
+      }
+    };
+  });
 </script>
