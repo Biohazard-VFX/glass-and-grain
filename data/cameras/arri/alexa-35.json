@@ -1,0 +1,135 @@
+{
+  "name": "ALEXA 35",
+  "maker": "arri",
+  "sensor": {
+    "technology": "ALEV 4 CMOS",
+    "filter": "Bayer",
+    "photosites": [4608, 3164],
+    "width_mm": 27.99,
+    "height_mm": 19.22,
+    "pitch_um": 6.075
+  },
+  "exposure_index": {
+    "min": 160,
+    "max": 6400
+  },
+  "dynamic_range_stops": 17,
+  "mounts": ["lpl"],
+  "weight_kg": 2.9,
+  "colour": ["arri/logc4"],
+  "modes": [
+    {
+      "id": "4.6k-3x2-open-gate",
+      "name": "4.6K 3:2 Open Gate",
+      "photosites": [4608, 3164],
+      "width_mm": 27.99,
+      "height_mm": 19.22,
+      "max_fps": 75,
+      "recorded": [[4608, 3164]]
+    },
+    {
+      "id": "4.6k-16x9",
+      "name": "4.6K 16:9",
+      "photosites": [4608, 2592],
+      "width_mm": 27.99,
+      "height_mm": 15.75,
+      "max_fps": 75,
+      "recorded": [[4608, 2592], [4096, 2304]]
+    },
+    {
+      "id": "4k-16x9",
+      "name": "4K 16:9",
+      "photosites": [4096, 2304],
+      "width_mm": 24.88,
+      "height_mm": 14.0,
+      "max_fps": 120,
+      "recorded": [[4096, 2304], [3840, 2160], [2048, 1152], [1920, 1080]]
+    },
+    {
+      "id": "4k-2x1",
+      "name": "4K 2:1",
+      "photosites": [4096, 2048],
+      "width_mm": 24.88,
+      "height_mm": 12.44,
+      "max_fps": 120,
+      "recorded": [[4096, 2048]]
+    },
+    {
+      "id": "3.8k-16x9",
+      "name": "3.8K 16:9",
+      "photosites": [3840, 2160],
+      "width_mm": 23.33,
+      "height_mm": 13.12,
+      "max_fps": 120,
+      "recorded": [[3840, 2160]]
+    },
+    {
+      "id": "3.3k-6x5",
+      "name": "3.3K 6:5",
+      "photosites": [3328, 2790],
+      "width_mm": 20.22,
+      "height_mm": 16.95,
+      "max_fps": 100,
+      "recorded": [[3328, 2790], [4096, 1716]],
+      "squeeze": 2
+    },
+    {
+      "id": "3k-1x1",
+      "name": "3K 1:1",
+      "photosites": [3072, 3072],
+      "width_mm": 18.65,
+      "height_mm": 18.65,
+      "max_fps": 100,
+      "recorded": [[3072, 3072], [3840, 1920]],
+      "squeeze": 2
+    },
+    {
+      "id": "2.7k-8x9",
+      "name": "2.7K 8:9",
+      "photosites": [2743, 3086],
+      "width_mm": 16.66,
+      "height_mm": 18.75,
+      "max_fps": 100,
+      "recorded": [[3840, 2160]],
+      "squeeze": 2
+    },
+    {
+      "id": "2k-16x9-s16",
+      "name": "2K 16:9 S16",
+      "photosites": [2048, 1152],
+      "width_mm": 12.44,
+      "height_mm": 7.0,
+      "max_fps": 120,
+      "recorded": [[2048, 1152]]
+    }
+  ],
+  "sources": {
+    "page": {
+      "title": "ALEXA 35 technical data",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/en/cine-systems/cine-cameras/legacy-cine-cameras/alexa-35",
+      "accessed": "2026-12-26"
+    },
+    "poster": {
+      "title": "ALEXA 35 recording formats",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/resource/blob/296424/d8021a56c5531d06b2aebd121944ed6e/alexa-35-recording-format-poster-data.pdf",
+      "accessed": "2026-12-26",
+      "note": "For Software Update Package 1.1"
+    }
+  },
+  "evidence": {
+    "*": { "source": "page", "grade": "published" },
+    "colour": { "source": "page", "grade": "published", "note": "The page names LogC4 as the camera colour space." },
+    "modes": { "source": "poster", "grade": "published" },
+    "modes.3.3k-6x5.recorded": {
+      "source": "page",
+      "grade": "published",
+      "note": "The page prints 3840 x 1608 for the desqueezed picture. The poster prints 4096 x 1716, used here.",
+      "disputed": true
+    },
+    "modes.3k-1x1.recorded": { "source": "page", "grade": "published" }
+  },
+  "gaps": ["Readout time per mode", "Spectral sensitivity", "Metadata names"],
+  "notes": "Weight is the body with antennas and the LPL mount."
+}

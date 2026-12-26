@@ -1,0 +1,47 @@
+---
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/archivo/wdth-italic.css";
+import "../styles/base.css";
+import wordmark from "../components/wordmark.svg?raw";
+import { REPO } from "../catalog";
+
+interface Props { title?: string; description: string; paper?: boolean; section?: string }
+const { title, description, paper = false, section } = Astro.props;
+const full = title ? `${title} | Glass and Grain` : "Glass and Grain: open data on cameras, lenses and film";
+const nav = [["Cameras", "/cameras/"], ["Lenses", "/lenses/"], ["Film stocks", "/films/"], ["Compare", "/compare/"], ["API", "/use/"]];
+---
+<!doctype html>
+<html lang="en" class:list={{ paper }}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content={paper ? "#e9e6de" : "#0d0d0d"} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL("/og.png", Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="mark" href="/" aria-label="Glass and Grain, home"><Fragment set:html={wordmark} /></a>
+      <nav aria-label="Main">
+        {nav.map(([label, href]) => <a href={href} aria-current={section === href ? "page" : undefined}>{label}</a>)}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <p>Open data, MIT licensed. By <a href="https://biohazardvfx.com">Biohazard VFX</a>.</p>
+      <nav aria-label="Project">
+        <a href="/contribute/">Add a lens</a>
+        <a href="/use/">API, MCP and SDK</a>
+        <a href={REPO}>GitHub</a>
+      </nav>
+    </footer>
+  </body>
+</html>

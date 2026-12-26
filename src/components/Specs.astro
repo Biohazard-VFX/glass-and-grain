@@ -1,0 +1,20 @@
+---
+/** A list of values, each marked with how it is known. */
+import { claimFor } from "~/lib/load";
+import type { Claim } from "~/lib/schema";
+import Mark from "./Mark.astro";
+
+interface Props { evidence: Record<string, Claim>; items: { label: string; value: string | number | undefined; path: string }[] }
+const { evidence, items } = Astro.props;
+---
+<dl class="specs">
+  {items.filter((i) => i.value !== undefined && i.value !== "").map((i) => (
+    <div><dt>{i.label}</dt><dd>{i.value}</dd><Mark claim={claimFor(evidence, i.path)} /></div>
+  ))}
+</dl>
+<style>
+  .specs { columns: 20rem 2; column-gap: clamp(2rem, 4vw, 4rem); }
+  .specs div { display: grid; grid-template-columns: 1fr auto 1rem; gap: 1rem; align-items: center; padding: 0.55rem 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+  dt { color: var(--soft); }
+  dd { text-align: right; }
+</style>

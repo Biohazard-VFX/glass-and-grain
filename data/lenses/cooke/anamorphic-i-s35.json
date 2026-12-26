@@ -1,0 +1,158 @@
+{
+  "name": "Anamorphic/i S35",
+  "maker": "cooke",
+  "use": "cinema",
+  "image_circle_mm": 31.1,
+  "squeeze": 2,
+  "mounts": ["pl", "lpl"],
+  "lenses": [
+    {
+      "id": "25",
+      "name": "25 mm",
+      "focal_mm": 25.0,
+      "t_stop": 2.3,
+      "t_closed": 22,
+      "close_focus_mm": 1000.0,
+      "length_mm": 204.0,
+      "front_diameter_mm": 136.0,
+      "filter": "M131 x 0.75",
+      "weight_kg": 4.2,
+      "angle_of_view": { "format": "Super 35 anamorphic", "horizontal": 96.9, "vertical": 41.0 }
+    },
+    {
+      "id": "32",
+      "name": "32 mm",
+      "focal_mm": 32.0,
+      "t_stop": 2.3,
+      "t_closed": 22,
+      "close_focus_mm": 850.0,
+      "length_mm": 198.0,
+      "front_diameter_mm": 110.0,
+      "weight_kg": 3.2,
+      "angle_of_view": { "format": "Super 35 anamorphic", "horizontal": 77.5, "vertical": 32.6 }
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40.0,
+      "t_stop": 2.3,
+      "t_closed": 22,
+      "close_focus_mm": 850.0,
+      "length_mm": 205.0,
+      "front_diameter_mm": 110.0,
+      "filter": "M105 x 0.75",
+      "weight_kg": 3.4,
+      "angle_of_view": { "format": "Super 35 anamorphic", "horizontal": 62.8, "vertical": 26.3 }
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50.0,
+      "t_stop": 2.3,
+      "t_closed": 22,
+      "close_focus_mm": 850.0,
+      "length_mm": 205.0,
+      "front_diameter_mm": 110.0,
+      "filter": "M105 x 0.75",
+      "weight_kg": 3.6,
+      "angle_of_view": { "format": "Super 35 anamorphic", "horizontal": 50.7, "vertical": 21.2 }
+    },
+    {
+      "id": "65",
+      "name": "65 mm Macro",
+      "focal_mm": 65.0,
+      "t_stop": 2.6,
+      "t_closed": 22,
+      "close_focus_mm": 440.0,
+      "length_mm": 266.0,
+      "front_diameter_mm": 136.0,
+      "filter": "M131 x 0.75",
+      "weight_kg": 5.2,
+      "angle_of_view": { "format": "Super 35 anamorphic", "horizontal": 36.9, "vertical": 15.6 },
+      "macro": true
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75.0,
+      "t_stop": 2.3,
+      "t_closed": 22,
+      "close_focus_mm": 1000.0,
+      "length_mm": 205.0,
+      "front_diameter_mm": 110.0,
+      "filter": "M105 x 0.75",
+      "weight_kg": 3.2,
+      "angle_of_view": { "format": "Super 35 anamorphic", "horizontal": 34.1, "vertical": 14.1 }
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100.0,
+      "t_stop": 2.3,
+      "t_closed": 22,
+      "close_focus_mm": 1200.0,
+      "length_mm": 205.0,
+      "front_diameter_mm": 110.0,
+      "filter": "M105 x 0.75",
+      "weight_kg": 3.4,
+      "angle_of_view": { "format": "Super 35 anamorphic", "horizontal": 25.7, "vertical": 10.7 }
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135.0,
+      "t_stop": 2.3,
+      "t_closed": 22,
+      "close_focus_mm": 1400.0,
+      "length_mm": 240.0,
+      "front_diameter_mm": 110.0,
+      "filter": "M105 x 0.75",
+      "weight_kg": 4.2,
+      "angle_of_view": { "format": "Super 35 anamorphic", "horizontal": 19.1, "vertical": 7.9 }
+    },
+    {
+      "id": "180",
+      "name": "180 mm",
+      "focal_mm": 180.0,
+      "t_stop": 2.8,
+      "t_closed": 22,
+      "close_focus_mm": 2000.0,
+      "length_mm": 302.0,
+      "front_diameter_mm": 110.0,
+      "filter": "M105 x 0.75",
+      "weight_kg": 5.8,
+      "angle_of_view": { "format": "Super 35 anamorphic", "horizontal": 13.9, "vertical": 5.7 }
+    },
+    {
+      "id": "300",
+      "name": "300 mm",
+      "focal_mm": 300.0,
+      "t_stop": 3.5,
+      "t_closed": 22,
+      "close_focus_mm": 3000.0,
+      "length_mm": 381.0,
+      "front_diameter_mm": 136.0,
+      "filter": "M131 x 0.75",
+      "weight_kg": 9.4,
+      "angle_of_view": { "format": "Super 35 anamorphic", "horizontal": 8.5, "vertical": 3.5 }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Anamorphic/i S35 T2.3 Primes: basic specification",
+      "publisher": "Cooke",
+      "url": "https://cookeoptics.com/wp-content/uploads/2022/10/COOKE_Anamorphic-i-S35_Specification_030623.pdf",
+      "date": "2023-03-06",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Cooke prints a minimum marked object distance without saying where it is measured from."
+    }
+  },
+  "notes": "Weights include the PL mount.",
+  "gaps": ["Entrance pupils on both axes", "Squeeze by focus distance", "Distortion and shading by focus and stop", "Breathing"]
+}

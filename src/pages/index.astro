@@ -1,0 +1,16 @@
+---
+import Index from "../components/Index.astro";
+import Base from "../layouts/Base.astro";
+---
+<Base description="Open, sourced data on cinema cameras, lenses and film stocks. Free to use in any tool, through an API, an MCP server or an SDK." section="/">
+  <div class="lead">
+    <h1>Cameras, lenses and film, with a source for every number.</h1>
+    <p>Free data for cinematographers and VFX artists. Look it up here, or load it straight into your tools.</p>
+  </div>
+  <Index kinds={["camera", "lens", "design", "film"]} all />
+</Base>
+<style>
+  .lead { padding: clamp(1.25rem, 4vw, 3.5rem) 0 clamp(1.5rem, 4vw, 3.5rem); display: grid; gap: 0.75rem; }
+  h1 { font-size: clamp(1.75rem, 3vw, 2.625rem); max-width: 26ch; }
+  p { color: var(--soft); font-size: 1.0625rem; }
+</style>

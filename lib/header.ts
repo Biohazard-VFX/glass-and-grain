@@ -1,0 +1,116 @@
+/** Writes the catalog as one C header, for tools that want no parser, files or network. */
+import type { Catalog } from "./load";
+import { petzvalGrain, petzvalLens } from "./petzval";
+
+const text = (s: string | undefined) => (s === undefined ? "0" : `"${s.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/[^\x20-\x7e]/g, (c) => [...new TextEncoder().encode(c)].map((b) => `\\${b.toString(8).padStart(3, "0")}`).join(""))}"`);
+/** Compilers limit the length of one literal, so long text is split into pieces the compiler joins. */
+const long = (s: string) => (s.match(/[\s\S]{1,900}/g) ?? []).map((p) => `\n    ${text(p)}`).join("");
+const num = (v: number | undefined) => String(v ?? 0);
+
+export function header(c: Catalog, version: string) {
+  const modes = c.cameras.flatMap((r) => r.modes.map((m) => `  {${text(m.id)}, ${text(m.name)}, ${m.photosites.join(", ")}, ${m.width_mm}, ${m.height_mm}, ${num(m.max_fps)}, ${m.squeeze ?? 1}}`));
+  let at = 0;
+  const cameras = c.cameras.map((r) => {
+    const line = `  {${text(r.id)}, ${text(c.makers[r.maker].name)}, ${text(r.name)}, ${r.sensor.width_mm}, ${r.sensor.height_mm}, ${num(r.sensor.pitch_um)}, ${text(r.colour?.[0])}, gg_mode_table + ${at}, ${r.modes.length}}`;
+    at += r.modes.length;
+    return line;
+  });
+  const lenses = c.lenses.flatMap((s) => s.lenses.map((l) => `  {${text(`${s.id}/${l.id}`)}, ${text(c.makers[s.maker].name)}, ${text(`${s.name} ${l.name}`)}, ${l.focal_mm}, ${num(l.focal_tele_mm)}, ${num(l.t_stop)}, ${num(l.close_focus_mm)}, ${num(l.entrance_pupil_mm)}, ${num(l.image_circle_mm ?? s.image_circle_mm)}, ${s.squeeze}}`));
+  const designs = c.designs.map((r) => {
+    const doc = JSON.stringify(petzvalLens(r));
+    return `  {${text(r.id)}, ${text(c.makers[r.maker].name)}, ${text(r.name)}, ${text(r.resembles)}, ${r.focal_mm}, ${r.f_number}, ${r.year},${long(doc)}, ${new TextEncoder().encode(doc).length}}`;
+  });
+  const films = c.films.map((r) => {
+    const grain = petzvalGrain(r);
+    const doc = grain && JSON.stringify(grain);
+    return `  {${text(r.id)}, ${text(c.makers[r.maker].name)}, ${text(r.name)}, ${Math.max(r.exposure_index?.daylight ?? 0, r.exposure_index?.tungsten ?? 0)}, ${num(r.balance_k)},${doc ? long(doc) : " 0"}, ${doc ? new TextEncoder().encode(doc).length : 0}}`;
+  });
+  const colours = c.colour.map((r) => {
+    const { gamut: g, curve: k } = r;
+    return `  {${text(r.id)}, ${text(r.name)}, {${[g.red, g.green, g.blue, g.white].map((p) => `{${p.join(", ")}}`).join(", ")}}, ${[k.cut, k.slope, k.gain, k.offset, k.lift, k.linear_slope, k.linear_lift].join(", ")}}`;
+  });
+  const table = (type: string, name: string, list: string[]) => `static const ${type} gg_${name}_table[] = {\n${list.join(",\n")}\n};\n`;
+  const finder = (type: string, name: string, plural: string) => `const ${type} *gg_${plural}(int *count) { if (count) *count = (int)(sizeof gg_${name}_table / sizeof *gg_${name}_table); return gg_${name}_table; }
+const ${type} *gg_find_${name}(const char *id) { int n, i; const ${type} *t = gg_${plural}(&n); for (i = 0; i < n; i++) if (!strcmp(t[i].id, id)) return t + i; return 0; }
+`;
+  return `/* Glass and Grain ${version}. https://glassandgrain.dev
+   MIT License. Copyright (c) 2026 Biohazard VFX.
+
+   Cameras, lenses and film as plain C tables. In one source file:
+
+       #define GLASS_AND_GRAIN_IMPLEMENTATION
+       #include "glass_and_grain.h"
+
+   Lengths are in millimetres. A number that isn't known is 0 and text that isn't known is null.
+   gg_design.petzval and gg_film.petzval are whole petzval.lens/1 and petzval.grain/1 documents.
+   Where each value came from is on the page of its record: https://glassandgrain.dev */
+#ifndef GLASS_AND_GRAIN_H
+#define GLASS_AND_GRAIN_H
+#include <stddef.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define GG_VERSION ${text(version)}
+
+typedef struct { const char *id, *name; int photosites_x, photosites_y; double width_mm, height_mm, max_fps, squeeze; } gg_mode;
+typedef struct { const char *id, *maker, *name; double width_mm, height_mm, pitch_um; const char *colour; const gg_mode *modes; int mode_count; } gg_camera;
+/* entrance_pupil_mm is measured forward from the image plane, focused at infinity. */
+typedef struct { const char *id, *maker, *name; double focal_mm, focal_tele_mm, t_stop, close_focus_mm, entrance_pupil_mm, image_circle_mm, squeeze; } gg_lens;
+/* A prescription from a patent. resembles names the lens it is believed to describe. */
+typedef struct { const char *id, *maker, *name, *resembles; double focal_mm, f_number; int year; const char *petzval; size_t petzval_length; } gg_design;
+typedef struct { const char *id, *maker, *name; double exposure_index, balance_k; const char *petzval; size_t petzval_length; } gg_film;
+/* primaries holds red, green, blue and white as CIE xy. */
+typedef struct { const char *id, *name; double primaries[4][2], cut, slope, gain, offset, lift, linear_slope, linear_lift; } gg_colour;
+
+const gg_camera *gg_cameras(int *count);
+const gg_lens *gg_lenses(int *count);
+const gg_design *gg_designs(int *count);
+const gg_film *gg_films(int *count);
+const gg_colour *gg_colours(int *count);
+
+/* Each returns null when there is no such id. */
+const gg_camera *gg_find_camera(const char *id);
+const gg_mode *gg_find_mode(const gg_camera *camera, const char *id);
+const gg_lens *gg_find_lens(const char *id);
+const gg_design *gg_find_design(const char *id);
+const gg_film *gg_find_film(const char *id);
+const gg_colour *gg_find_colour(const char *id);
+
+/* Scene linear, with middle grey at 0.18, to the camera's log signal from 0 to 1, and back. */
+double gg_encode(const gg_colour *colour, double linear);
+double gg_decode(const gg_colour *colour, double signal);
+
+#ifdef __cplusplus
+}
+#endif
+#endif
+
+#ifdef GLASS_AND_GRAIN_IMPLEMENTATION
+#undef GLASS_AND_GRAIN_IMPLEMENTATION
+#include <math.h>
+#include <string.h>
+
+${table("gg_mode", "mode", modes)}
+${table("gg_camera", "camera", cameras)}
+${table("gg_lens", "lens", lenses)}
+${table("gg_design", "design", designs)}
+${table("gg_film", "film", films)}
+${table("gg_colour", "colour", colours)}
+${finder("gg_camera", "camera", "cameras")}${finder("gg_lens", "lens", "lenses")}${finder("gg_design", "design", "designs")}${finder("gg_film", "film", "films")}${finder("gg_colour", "colour", "colours")}
+const gg_mode *gg_find_mode(const gg_camera *camera, const char *id) {
+    int i;
+    for (i = 0; camera && i < camera->mode_count; i++) if (!strcmp(camera->modes[i].id, id)) return camera->modes + i;
+    return 0;
+}
+
+double gg_encode(const gg_colour *c, double x) {
+    return x >= c->cut ? c->slope * log10(c->gain * x + c->offset) + c->lift : c->linear_slope * x + c->linear_lift;
+}
+
+double gg_decode(const gg_colour *c, double y) {
+    return y >= gg_encode(c, c->cut) ? (pow(10.0, (y - c->lift) / c->slope) - c->offset) / c->gain : (y - c->linear_lift) / c->linear_slope;
+}
+#endif
+`;
+}

@@ -1,0 +1,149 @@
+{
+  "name": "V-RAPTOR [X] 8K VV",
+  "maker": "red",
+  "sensor": {
+    "technology": "CMOS",
+    "shutter": "global",
+    "photosites": [8192, 4320],
+    "width_mm": 40.96,
+    "height_mm": 21.6,
+    "pitch_um": 5.0
+  },
+  "dynamic_range_stops": 17,
+  "mounts": ["z", "rf"],
+  "colour": ["red/log3g10"],
+  "modes": [
+    {
+      "id": "8k-17x9",
+      "name": "8K 17:9",
+      "photosites": [8192, 4320],
+      "width_mm": 40.96,
+      "height_mm": 21.6,
+      "max_fps": 120
+    },
+    {
+      "id": "8k-2x1",
+      "name": "8K 2:1",
+      "photosites": [8192, 4096],
+      "width_mm": 40.96,
+      "height_mm": 20.48
+    },
+    {
+      "id": "8k-2.4x1",
+      "name": "8K 2.4:1",
+      "photosites": [8192, 3456],
+      "width_mm": 40.96,
+      "height_mm": 17.28,
+      "max_fps": 150
+    },
+    {
+      "id": "8k-16x9",
+      "name": "8K 16:9",
+      "photosites": [7680, 4320],
+      "width_mm": 38.4,
+      "height_mm": 21.6
+    },
+    { "id": "8k-1x1", "name": "8K 1:1", "photosites": [4320, 4320], "width_mm": 21.6, "height_mm": 21.6 },
+    {
+      "id": "7k-17x9",
+      "name": "7K 17:9",
+      "photosites": [7168, 3780],
+      "width_mm": 35.84,
+      "height_mm": 18.9,
+      "max_fps": 140
+    },
+    {
+      "id": "6k-17x9",
+      "name": "6K 17:9",
+      "photosites": [6144, 3240],
+      "width_mm": 30.72,
+      "height_mm": 16.2,
+      "max_fps": 160
+    },
+    {
+      "id": "5k-17x9",
+      "name": "5K 17:9",
+      "photosites": [5120, 2700],
+      "width_mm": 25.6,
+      "height_mm": 13.5,
+      "max_fps": 192
+    },
+    {
+      "id": "4k-17x9",
+      "name": "4K 17:9",
+      "photosites": [4096, 2160],
+      "width_mm": 20.48,
+      "height_mm": 10.8,
+      "max_fps": 240
+    },
+    {
+      "id": "3k-17x9",
+      "name": "3K 17:9",
+      "photosites": [3072, 1620],
+      "width_mm": 15.36,
+      "height_mm": 8.1,
+      "max_fps": 320
+    },
+    {
+      "id": "2k-17x9",
+      "name": "2K 17:9",
+      "photosites": [2048, 1080],
+      "width_mm": 10.24,
+      "height_mm": 5.4,
+      "max_fps": 480
+    }
+  ],
+  "sources": {
+    "specs": {
+      "title": "V-RAPTOR [X] 8K VV technical specifications",
+      "publisher": "RED",
+      "url": "https://docs.red.com/955-0225/955-0225_V2.1%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20%5BX%5D.htm",
+      "accessed": "2026-12-26"
+    },
+    "formats": {
+      "title": "V-RAPTOR [X] 8K VV operation guide: VV (8K) sensor formats",
+      "publisher": "RED",
+      "url": "https://docs.red.com/955-0225/955-0225_V1.7%20Rev-B%20RED%20PS,%20V-RAPTOR%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/VV_8K.htm",
+      "accessed": "2026-12-26",
+      "note": "RED calls these dimensions close approximations."
+    },
+    "paper": {
+      "title": "White Paper on REDWideGamutRGB and Log3G10",
+      "publisher": "RED",
+      "url": "https://docs.red.com/955-0187/PDF/915-0187%20Rev-C%20%20%20RED%20OPS%2C%20White%20Paper%20on%20REDWideGamutRGB%20and%20Log3G10.pdf",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": { "source": "specs", "grade": "published" },
+    "modes": { "source": "formats", "grade": "published" },
+    "sensor.pitch_um": { "grade": "derived", "note": "Width over photosites" },
+    "colour": { "source": "paper", "grade": "published" },
+    "modes.8k-17x9.max_fps": { "source": "specs", "grade": "published" },
+    "modes.8k-2.4x1.max_fps": { "source": "specs", "grade": "published" },
+    "modes.7k-17x9": { "source": "specs", "grade": "published" },
+    "modes.7k-17x9.width_mm": { "grade": "derived", "note": "Photosites times the 5 um pitch" },
+    "modes.7k-17x9.height_mm": { "grade": "derived", "note": "Photosites times the 5 um pitch" },
+    "modes.6k-17x9": { "source": "specs", "grade": "published" },
+    "modes.6k-17x9.width_mm": { "grade": "derived", "note": "Photosites times the 5 um pitch" },
+    "modes.6k-17x9.height_mm": { "grade": "derived", "note": "Photosites times the 5 um pitch" },
+    "modes.5k-17x9": { "source": "specs", "grade": "published" },
+    "modes.5k-17x9.width_mm": { "grade": "derived", "note": "Photosites times the 5 um pitch" },
+    "modes.5k-17x9.height_mm": { "grade": "derived", "note": "Photosites times the 5 um pitch" },
+    "modes.4k-17x9": { "source": "specs", "grade": "published" },
+    "modes.4k-17x9.width_mm": { "grade": "derived", "note": "Photosites times the 5 um pitch" },
+    "modes.4k-17x9.height_mm": { "grade": "derived", "note": "Photosites times the 5 um pitch" },
+    "modes.3k-17x9": { "source": "specs", "grade": "published" },
+    "modes.3k-17x9.width_mm": { "grade": "derived", "note": "Photosites times the 5 um pitch" },
+    "modes.3k-17x9.height_mm": { "grade": "derived", "note": "Photosites times the 5 um pitch" },
+    "modes.2k-17x9": { "source": "specs", "grade": "published" },
+    "modes.2k-17x9.width_mm": { "grade": "derived", "note": "Photosites times the 5 um pitch" },
+    "modes.2k-17x9.height_mm": { "grade": "derived", "note": "Photosites times the 5 um pitch" },
+    "mounts": {
+      "source": "specs",
+      "grade": "published",
+      "note": "One or the other, fixed at purchase. PL through RED adapters."
+    }
+  },
+  "gaps": ["Anamorphic modes", "Remaining aspect ratios below 8K", "Spectral sensitivity", "Metadata names"]
+}

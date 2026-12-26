@@ -1,0 +1,46 @@
+---
+import { REPO } from "../catalog";
+import Base from "../layouts/Base.astro";
+---
+<Base title="Add a lens" description="Send a lens, camera or film stock to Glass and Grain. A name and a link to a source is enough.">
+  <div class="title"><h1>Add a lens</h1><p>Or a camera, or a film stock. A name and a link is enough. We read the source, fill in the numbers and check them.</p></div>
+  <form data-send>
+    <label>What is it?<input name="name" required maxlength="120" placeholder="Canon K-35 55 mm T1.3" autocomplete="off" /></label>
+    <label>Kind<select name="kind"><option>Lens</option><option>Lens set</option><option>Prescription from a patent</option><option>Camera</option><option>Film stock</option><option>Correction</option></select></label>
+    <label>Where can we read about it?<input name="source" type="url" required placeholder="https://" inputmode="url" /><small>A data sheet, manual or patent. Not a shop or another database.</small></label>
+    <label>Anything else? <textarea name="notes" rows="4" maxlength="3000"></textarea><small>Measurements, a lens grid, or what's wrong with a record.</small></label>
+    <label class="agree"><input type="checkbox" name="agree" required /><span>I'm allowed to share this, and it can be published under the MIT License.</span></label>
+    <button class="button go">Continue on GitHub</button>
+    <p class="note">Opens a filled-in issue. You need a free GitHub account to send it.</p>
+  </form>
+  <section class="block">
+    <h2>Know your way around Git?</h2>
+    <p>Each record is one JSON file. <a href={`${REPO}/blob/main/CONTRIBUTING.md`}>The guide</a> shows the format. Checks run on your pull request, and prescriptions are ray traced to make sure they add up.</p>
+  </section>
+  <section class="block">
+    <h2>What we need most</h2>
+    <p>Lens grids at a few focus distances, sensor readout times, entrance pupils, image circles, and the camera and lens names that turn up in file metadata. Nobody publishes these, so your own measurements are worth more than any brochure.</p>
+  </section>
+</Base>
+<style>
+  form { display: grid; gap: 1.25rem; max-width: 36rem; }
+  label { display: grid; gap: 0.35rem; font-weight: 600; }
+  :is(input:not([type="checkbox"]), select, textarea) { width: 100%; min-height: 2.9rem; padding: 0.6rem 0.8rem; background: var(--raised); border: 1px solid var(--soft); border-radius: 2px; font-size: 1rem; font-weight: 400; }
+  ::placeholder { color: var(--soft); opacity: 1; }
+  small { font-weight: 400; color: var(--soft); font-size: 0.8125rem; }
+  .agree { grid-template-columns: auto 1fr; align-items: start; gap: 0.7rem; font-weight: 400; }
+  .agree input { width: 1.15rem; height: 1.15rem; margin-top: 0.15rem; accent-color: var(--signal); }
+  .button { justify-self: start; }
+  form .note { margin: -0.5rem 0 0; }
+</style>
+<script define:vars={{ REPO }}>
+  document.querySelector("[data-send]").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const url = new URL(`${REPO}/issues/new`);
+    url.searchParams.set("template", "record.yml");
+    url.searchParams.set("title", `${f.get("kind")}: ${f.get("name")}`);
+    for (const k of ["name", "kind", "source", "notes"]) url.searchParams.set(k, f.get(k));
+    location.href = url;
+  });
+</script>

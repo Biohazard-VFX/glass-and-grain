@@ -1,0 +1,61 @@
+{
+  "name": "ALEXA 265",
+  "maker": "arri",
+  "sensor": {
+    "technology": "A3X Rev.B CMOS",
+    "filter": "Bayer",
+    "photosites": [6560, 3100],
+    "width_mm": 54.12,
+    "height_mm": 25.58,
+    "pitch_um": 8.25
+  },
+  "exposure_index": {
+    "min": 160,
+    "max": 6400
+  },
+  "dynamic_range_stops": 15,
+  "mounts": ["lpl"],
+  "weight_kg": 3.3,
+  "colour": ["arri/logc4"],
+  "modes": [
+    {
+      "id": "6.5k-2.12x1-open-gate",
+      "name": "6.5K 2.12:1 Open Gate",
+      "photosites": [6560, 3100],
+      "width_mm": 54.12,
+      "height_mm": 25.58,
+      "max_fps": 60,
+      "recorded": [[6560, 3100]]
+    },
+    {
+      "id": "5.1k-1.65x1",
+      "name": "5.1K 1.65:1",
+      "photosites": [5120, 3100],
+      "width_mm": 42.24,
+      "height_mm": 25.58,
+      "max_fps": 60,
+      "recorded": [[5120, 3100]]
+    },
+    {
+      "id": "4.5k-lf-3x2",
+      "name": "4.5K LF 3:2",
+      "photosites": [4448, 3096],
+      "width_mm": 36.7,
+      "height_mm": 25.54,
+      "max_fps": 60,
+      "recorded": [[4448, 3096]]
+    }
+  ],
+  "sources": {
+    "page": {
+      "title": "ALEXA 265 technical data",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/en/cine-systems/cine-cameras/alexa-265",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": { "source": "page", "grade": "published" }
+  },
+  "gaps": ["Readout time per mode", "Spectral sensitivity", "Metadata names"]
+}

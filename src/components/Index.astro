@@ -1,0 +1,183 @@
+---
+/** Every record as one table, with search and filters. Works without script as a plain table. */
+import { rows } from "~/lib/geometry";
+import { cameras, catalog, designs, films, lenses } from "../catalog";
+import Thumb from "./Thumb.astro";
+
+type Kind = "camera" | "lens" | "design" | "film";
+interface Props { kinds: Kind[]; all?: boolean }
+const { kinds, all = false } = Astro.props;
+const names: Record<Kind, string> = { camera: "Cameras", lens: "Lenses", design: "Prescriptions", film: "Film stocks" };
+const x = (a: number, b: number) => `${a.toFixed(1)} × ${b.toFixed(1)}`;
+
+const list = rows(catalog).filter((r) => kinds.includes(r.kind)).map((r) => {
+  if (r.kind === "camera") {
+    const c = cameras.find((q) => q.id === r.id)!;
+    return { ...r, thumb: { camera: c }, type: "Camera", focal: "", stop: "", picture: x(c.sensor.width_mm, c.sensor.height_mm), circle: Math.hypot(c.sensor.width_mm, c.sensor.height_mm).toFixed(1), weight: c.weight_kg?.toFixed(1), brief: [x(c.sensor.width_mm, c.sensor.height_mm), "mm"] };
+  }
+  if (r.kind === "lens") {
+    const s = lenses.find((q) => r.id.startsWith(`${q.id}/`))!;
+    const l = s.lenses.find((q) => `${s.id}/${q.id}` === r.id)!;
+    return { ...r, thumb: { lens: l }, type: s.squeeze > 1 ? `Anamorphic ${s.squeeze}x` : "Lens", focal: l.focal_mm, stop: l.t_stop && `T${l.t_stop}`, picture: "", circle: (l.image_circle_mm ?? s.image_circle_mm)?.toFixed(1), weight: l.weight_kg?.toFixed(1), brief: [`${l.focal_mm} mm`, `T${l.t_stop}`] };
+  }
+  if (r.kind === "design") {
+    const d = designs.find((q) => q.id === r.id)!;
+    return { ...r, thumb: { design: d }, type: `Prescription, ${d.year}`, focal: Math.round(d.focal_mm), stop: `f/${d.f_number}`, picture: "", circle: "", weight: "", brief: [`${Math.round(d.focal_mm)} mm`, `f/${d.f_number}`] };
+  }
+  const q = films.find((v) => v.id === r.id)!;
+  const speed = Math.max(q.exposure_index?.daylight ?? 0, q.exposure_index?.tungsten ?? 0);
+  return { ...r, thumb: { film: q }, type: `${q.kind[0].toUpperCase()}${q.kind.slice(1)}`, focal: "", stop: `EI ${speed}`, picture: "", circle: "", weight: "", brief: [`EI ${speed}`, q.balance_k ? `${q.balance_k} K` : ""] };
+});
+const count = Object.fromEntries(kinds.map((k) => [k, list.filter((r) => r.kind === k).length]));
+---
+<div class="finder" data-finder>
+  <form role="search" class="search" action="/" method="get">
+    <label for="q">Search</label>
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" /><path d="m13 13 5.5 5.5" /></svg>
+    <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder={all ? "Try 35mm zeiss, anamorphic or 5219" : "Search by maker, focal length or name"} />
+  </form>
+  {kinds.length > 1 && (
+    <fieldset class="chips">
+      <legend>Show</legend>
+      <label><input type="radio" name="kind" value="" checked /><span>Everything <i>{list.length}</i></span></label>
+      {kinds.map((k) => <label><input type="radio" name="kind" value={k} /><span>{names[k]} <i>{count[k]}</i></span></label>)}
+    </fieldset>
+  )}
+  <p class="count" role="status" data-count></p>
+  <div class="frame">
+    <table role="table">
+      <thead role="rowgroup"><tr role="row">
+        <th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Maker</th><th role="columnheader" scope="col">Type</th>
+        <th role="columnheader" scope="col" class="n">Focal, mm</th><th role="columnheader" scope="col" class="n">Speed</th><th role="columnheader" scope="col" class="n">Picture, mm</th>
+        <th role="columnheader" scope="col" class="n">Image circle, mm</th><th role="columnheader" scope="col" class="n">Weight, kg</th>
+      </tr></thead>
+      <tbody role="rowgroup">
+        {list.map((r) => (
+          <tr role="row" data-kind={r.kind} data-text={r.text}>
+            <th role="rowheader" scope="row"><span class="thumb"><Thumb {...r.thumb} /></span><a href={r.href}>{r.name}</a></th>
+            <td role="cell" class="maker">{r.maker}</td><td role="cell" class="type">{r.type}</td>
+            <td role="cell" class="n">{r.focal}</td><td role="cell" class="n">{r.stop}</td><td role="cell" class="n">{r.picture}</td><td role="cell" class="n">{r.circle}</td><td role="cell" class="n">{r.weight}</td>
+            <td class="brief" aria-hidden="true">{r.brief.map((b) => <span>{b}</span>)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="none" data-none hidden>Nothing matches yet. <a href="/contribute/">Add it</a>, or try fewer words.</p>
+</div>
+
+<style>
+  .search { position: relative; display: flex; align-items: center; border-bottom: 1px solid var(--soft); }
+  .search label, .chips legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .search svg { fill: none; stroke: var(--ink); stroke-width: 1.6; flex: none; }
+  .search input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; padding: 0.9rem 0.9rem; font-size: clamp(1.0625rem, 1.7vw, 1.375rem); }
+  .search input::placeholder { color: var(--soft); opacity: 1; }
+  .search:focus-within { border-color: var(--signal); box-shadow: 0 1px 0 var(--signal); }
+  .chips { border: 0; padding: 0; min-width: 0; display: flex; gap: 0.4rem; margin: 1rem 0 0; overflow-x: auto; scrollbar-width: none; }
+  .chips label { position: relative; flex: none; }
+  .chips input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .chips span { display: inline-flex; gap: 0.5rem; align-items: center; min-height: 2.25rem; padding: 0 0.9rem; border: 1px solid var(--line); border-radius: 0.6rem; }
+  .chips i { font-style: normal; color: var(--soft); }
+  .chips label:hover span { border-color: var(--soft); }
+  .chips input:checked + span { background: var(--signal); border-color: var(--signal); color: var(--on-signal); font-weight: 600; }
+  .chips input:checked + span i { color: inherit; }
+  .chips input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .count { color: var(--soft); min-height: 1.5rem; margin: 1.25rem 0 0.5rem; font-size: 0.875rem; }
+  table { width: 100%; font-size: 0.8125rem; line-height: 1.25; }
+  thead th { font-weight: 500; color: var(--soft); text-align: left; padding: 0 1rem 0.6rem 0; vertical-align: bottom; border-bottom: 1px solid var(--ink); }
+  tbody tr { position: relative; }
+  tbody :is(th, td) { text-align: left; font-weight: 400; padding: 0.42rem 1rem 0.42rem 0; border-bottom: 1px dotted var(--line); }
+  tbody th { font-weight: 600; }
+  tbody :is(th, td):first-child, thead th:first-child { padding-left: 0.5rem; }
+  tbody a { text-decoration: none; }
+  tbody a::after { content: ""; position: absolute; inset: 0; }
+  tbody a:focus-visible { outline: 0; }
+  tbody tr:has(a:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .n { text-align: right !important; }
+  .maker, .type { color: var(--soft); }
+  .thumb, .brief { display: none; }
+  /* The lit row burns out to the right, like the end of a roll. */
+  @media (min-width: 44.01rem) {
+  tbody tr:is(:hover, .lit, :has(a:focus-visible)) { background: var(--grain), linear-gradient(90deg, #ff8a1c, var(--signal) 28%, rgb(255 77 18 / 0.55) 52%, transparent 82%); background-size: 240px, 100% 100%; background-blend-mode: multiply, normal; }
+  tbody tr:is(:hover, .lit, :has(a:focus-visible)) :is(th, .maker, .type) { color: var(--on-signal); }
+  }
+  .none { padding: 2rem 0; }
+
+  @media (max-width: 62rem) { table :is(th, td):nth-child(6), table :is(th, td):nth-child(8) { display: none; } }
+  @media (max-width: 44rem) {
+    .finder { padding-bottom: 5rem; }
+    .chips { margin-inline: calc(-1 * var(--gutter)); padding: 0.25rem var(--gutter); }
+    .chips span { min-height: 2.75rem; border-radius: 0.9rem; padding: 0 1.1rem; }
+    .search { position: fixed; z-index: 5; left: var(--gutter); right: var(--gutter); bottom: max(0.9rem, env(safe-area-inset-bottom)); border: 1px solid var(--soft); border-radius: 1.6rem; background: var(--raised); padding-left: 1.1rem; box-shadow: 0 0 0 1.2rem var(--ground); clip-path: inset(-0.2rem -2rem -3rem -2rem); }
+    .search:focus-within { box-shadow: 0 0 0 1.2rem var(--ground); }
+    table, tbody { display: block; }
+    thead { display: none; }
+    tbody tr { display: grid; grid-template-columns: 6.25rem 1fr auto; column-gap: 1.1rem; align-items: center; min-height: 5.5rem; border-bottom: 1px solid var(--line); }
+    tbody tr[hidden] { display: none; }
+    tbody tr :is(th, td), tbody td { border: 0; padding: 0 !important; display: none; }
+    tbody tr th { display: contents; }
+    tbody tr th a { grid-column: 2; grid-row: 1; align-self: end; font-size: 0.9375rem; font-stretch: 112%; }
+    tbody tr .maker { display: block; grid-column: 2; grid-row: 2; align-self: start; font-size: 0.8125rem; }
+    .thumb { display: block; grid-column: 1; grid-row: 1 / 3; height: 3rem; }
+    tbody tr .brief { display: grid; grid-column: 3; grid-row: 1 / 3; text-align: right; gap: 0.15rem; font-size: 0.875rem; }
+    .brief span + span { color: var(--soft); }
+  }
+</style>
+
+<script>
+  import { matcher } from "~/lib/geometry";
+  const root = document.querySelector<HTMLElement>("[data-finder]")!;
+  const input = root.querySelector<HTMLInputElement>("input[type=search]")!;
+  const rows = [...root.querySelectorAll<HTMLTableRowElement>("tbody tr")];
+  const count = root.querySelector<HTMLElement>("[data-count]")!;
+  const none = root.querySelector<HTMLElement>("[data-none]")!;
+  let shown = rows;
+  let lit = 0;
+
+  const light = (i: number, scroll = false) => {
+    shown[lit]?.classList.remove("lit");
+    lit = Math.max(0, Math.min(i, shown.length - 1));
+    shown[lit]?.classList.add("lit");
+    if (scroll) shown[lit]?.scrollIntoView({ block: "nearest" });
+  };
+
+  function update() {
+    const matches = matcher(input.value);
+    const kind = root.querySelector<HTMLInputElement>("input[name=kind]:checked")?.value ?? "";
+    shown[lit]?.classList.remove("lit");
+    for (const r of rows) r.hidden = !((!kind || r.dataset.kind === kind) && matches(r.dataset.text!));
+    shown = rows.filter((r) => !r.hidden);
+    count.textContent = `${shown.length} ${shown.length === 1 ? "record" : "records"}`;
+    none.hidden = shown.length > 0;
+    light(0);
+    const url = new URL(location.href);
+    input.value ? url.searchParams.set("q", input.value) : url.searchParams.delete("q");
+    kind ? url.searchParams.set("kind", kind) : url.searchParams.delete("kind");
+    history.replaceState(null, "", url);
+  }
+
+  const start = new URL(location.href).searchParams;
+  input.value = start.get("q") ?? "";
+  const chosen = root.querySelector<HTMLInputElement>(`input[name=kind][value="${CSS.escape(start.get("kind") ?? "")}"]`);
+  if (chosen) chosen.checked = true;
+  input.addEventListener("input", update);
+  root.addEventListener("change", update);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      light(lit + (e.key === "ArrowDown" ? 1 : -1), true);
+    }
+  });
+  root.querySelector("form")!.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const link = shown[lit]?.querySelector("a");
+    if (link && input.value) location.href = link.href;
+  });
+  addEventListener("keydown", (e) => {
+    if (e.key === "/" && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) {
+      e.preventDefault();
+      input.focus();
+    }
+  });
+  update();
+</script>

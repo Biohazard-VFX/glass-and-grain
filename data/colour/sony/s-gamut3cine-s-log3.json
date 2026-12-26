@@ -1,0 +1,33 @@
+{
+  "name": "S-Gamut3.Cine / S-Log3",
+  "maker": "sony",
+  "gamut": {
+    "name": "S-Gamut3.Cine",
+    "red": [0.766, 0.275],
+    "green": [0.225, 0.8],
+    "blue": [0.089, -0.087],
+    "white": [0.3127, 0.329]
+  },
+  "curve": {
+    "name": "S-Log3",
+    "cut": 0.01125,
+    "slope": 0.25562072336265884,
+    "gain": 5.2631578947368425,
+    "offset": 0.05263157894736842,
+    "lift": 0.41055718475073316,
+    "linear_slope": 6.621943711775822,
+    "linear_lift": 0.09286412512218964
+  },
+  "sources": {
+    "summary": {
+      "title": "Technical Summary for S-Gamut3.Cine/S-Log3 and S-Gamut3/S-Log3",
+      "publisher": "Sony",
+      "url": "https://pro.sony/s3/cms-static-content/uploadfile/06/1237494271406.pdf",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "gamut": { "source": "summary", "grade": "published" },
+    "curve": { "source": "summary", "grade": "published", "note": "Rearranged from the ten-bit form Sony prints." }
+  }
+}

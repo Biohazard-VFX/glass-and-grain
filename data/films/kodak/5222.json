@@ -1,0 +1,25 @@
+{
+  "name": "DOUBLE-X 5222",
+  "maker": "kodak",
+  "codes": ["5222", "7222"],
+  "kind": "black and white negative",
+  "process": "D-96",
+  "exposure_index": {
+    "daylight": 250,
+    "tungsten": 200
+  },
+  "rms_granularity": 14,
+  "sources": {
+    "sheet": {
+      "title": "EASTMAN DOUBLE-X technical data, H-1-5222",
+      "publisher": "Kodak",
+      "url": "https://www.kodak.com/content/products-brochures/motion-picture/EASTMAN-DOUBLE-X-technical-information.pdf",
+      "date": "2026-03",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": { "source": "sheet", "grade": "published" }
+  },
+  "gaps": ["Characteristic, sharpness and spectral curves. The charts are pictures, so they need tracing by hand."]
+}

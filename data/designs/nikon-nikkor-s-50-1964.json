@@ -1,0 +1,63 @@
+{
+  "name": "Nikkor-S 50 mm f/1.4",
+  "maker": "nikon",
+  "use": "photo",
+  "year": 1964,
+  "inventors": ["Zenji Wakimoto", "Yoshiyuki Simizu"],
+  "patent": {
+    "number": "US 3,560,079",
+    "example": "Example 1",
+    "filed": "13 December 1968, priority Japan 12 November 1964"
+  },
+  "resembles": "Nikon Nikkor-S Auto 50 mm f/1.4",
+  "type": "Modified Gauss, seven elements",
+  "focal_mm": 50,
+  "f_number": 1.4,
+  "field_deg": 46,
+  "printed": {
+    "focal": 1,
+    "back_focus": 0.75
+  },
+  "stop": {
+    "after": 5,
+    "fraction": 0.5
+  },
+  "surfaces": [
+    { "radius": 0.7655, "thickness": 0.126, "n": 1.66446, "v": 35.9 },
+    { "radius": 2.5053, "thickness": 0.0019 },
+    { "radius": 0.5736, "thickness": 0.1686, "n": 1.6935, "v": 53.4 },
+    { "radius": 12.4041, "thickness": 0.0329, "n": 1.64831, "v": 33.8 },
+    { "radius": 0.324, "thickness": 0.3256 },
+    { "radius": -0.2892, "thickness": 0.0407, "n": 1.69895, "v": 30.1 },
+    { "radius": -3.876, "thickness": 0.1647, "n": 1.713, "v": 53.9 },
+    { "radius": -0.4535, "thickness": 0.0039 },
+    { "radius": -2.3256, "thickness": 0.0833, "n": 1.6779, "v": 55.5 },
+    { "radius": -0.6357, "thickness": 0.0019 },
+    { "radius": 1.5504, "thickness": 0.062, "n": 1.713, "v": 53.9 },
+    { "radius": -16.8774 }
+  ],
+  "gaps": ["Coatings", "Clear radii: worked out from the field and aperture"],
+  "sources": {
+    "patent": {
+      "title": "US 3,560,079: Photographic lens of large aperture ratio having long back focus",
+      "publisher": "Nippon Kogaku",
+      "url": "https://patents.google.com/patent/US3560079A/en",
+      "date": "1971-02-02",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": { "source": "patent", "grade": "patent" },
+    "focal_mm": { "grade": "derived", "note": "The size this record is scaled to" },
+    "resembles": {
+      "grade": "estimated",
+      "note": "Judged from the maker, date and shape. The patent does not name a product."
+    },
+    "stop": {
+      "source": "patent",
+      "grade": "estimated",
+      "note": "The patent marks which air space holds the diaphragm but not where in it. The middle is assumed."
+    },
+    "field_deg": { "source": "patent", "grade": "patent", "note": "Printed as plus or minus 23 degrees." }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "name": "Speed Panchro 50 mm f/2",
+  "maker": "cooke",
+  "use": "cinema",
+  "year": 1931,
+  "inventors": ["Horace William Lee"],
+  "patent": {
+    "number": "US 1,955,591",
+    "example": "The one example",
+    "filed": "11 November 1932, priority Great Britain 14 November 1931"
+  },
+  "resembles": "Cooke Speed Panchro 50 mm f/2",
+  "type": "Double Gauss, six elements",
+  "focal_mm": 50,
+  "f_number": 2,
+  "field_deg": 35,
+  "printed": {
+    "focal": 1
+  },
+  "stop": {
+    "after": 5,
+    "fraction": 0.5
+  },
+  "surfaces": [
+    { "radius": 0.766, "thickness": 0.08, "n": 1.61, "v": 53.3 },
+    { "radius": 3.948, "thickness": 0.005 },
+    { "radius": 0.401, "thickness": 0.15, "n": 1.615, "v": 56.1 },
+    { "radius": 1.035, "thickness": 0.044, "n": 1.6134, "v": 36.9 },
+    { "radius": 0.257, "thickness": 0.22 },
+    { "radius": -0.31, "thickness": 0.045, "n": 1.6469, "v": 33.7 },
+    { "radius": 0.5, "thickness": 0.157, "n": 1.6437, "v": 48.3 },
+    { "radius": -0.415, "thickness": 0.005 },
+    { "radius": 1.4, "thickness": 0.081, "n": 1.6234, "v": 56.3 },
+    { "radius": -1.01 }
+  ],
+  "notes": "Printed for a 1 inch lens on a 16 mm camera. Lengths are in inches.",
+  "gaps": ["Coatings", "Clear radii: worked out from the field and aperture"],
+  "sources": {
+    "patent": {
+      "title": "US 1,955,591: Lens",
+      "publisher": "Kapella Limited",
+      "url": "https://patents.google.com/patent/US1955591A/en",
+      "date": "1934-04-17",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": { "source": "patent", "grade": "patent" },
+    "focal_mm": { "grade": "derived", "note": "The size this record is scaled to" },
+    "resembles": {
+      "grade": "estimated",
+      "note": "Judged from the maker, date and shape. The patent does not name a product."
+    },
+    "stop": {
+      "source": "patent",
+      "grade": "estimated",
+      "note": "The patent marks which air space holds the diaphragm but not where in it. The middle is assumed."
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "name": "ALEXA Mini LF",
+  "maker": "arri",
+  "sensor": {
+    "filter": "Bayer",
+    "photosites": [4448, 3096],
+    "width_mm": 36.7,
+    "height_mm": 25.54,
+    "pitch_um": 8.25
+  },
+  "exposure_index": {
+    "min": 160,
+    "max": 3200,
+    "base": [800]
+  },
+  "dynamic_range_stops": 14,
+  "mounts": ["lpl"],
+  "weight_kg": 2.6,
+  "colour": ["arri/logc3-ei800"],
+  "modes": [
+    {
+      "id": "4.5k-lf-3x2-open-gate",
+      "name": "4.5K LF 3:2 Open Gate",
+      "photosites": [4448, 3096],
+      "width_mm": 36.7,
+      "height_mm": 25.54,
+      "max_fps": 40,
+      "recorded": [[4448, 3096]]
+    },
+    {
+      "id": "4.5k-lf-2.39x1",
+      "name": "4.5K LF 2.39:1",
+      "photosites": [4448, 1856],
+      "width_mm": 36.7,
+      "height_mm": 15.31,
+      "max_fps": 60,
+      "recorded": [[4448, 1856]]
+    },
+    {
+      "id": "4.3k-lf-16x9",
+      "name": "4.3K LF 16:9",
+      "photosites": [4320, 2430],
+      "width_mm": 35.64,
+      "height_mm": 20.05,
+      "max_fps": 48,
+      "recorded": [[3840, 2160], [1920, 1080]]
+    },
+    {
+      "id": "3.8k-lf-16x9",
+      "name": "3.8K LF 16:9",
+      "photosites": [3840, 2160],
+      "width_mm": 31.68,
+      "height_mm": 17.82,
+      "max_fps": 60,
+      "recorded": [[3840, 2160], [2048, 1152], [1920, 1080]]
+    },
+    {
+      "id": "2.8k-lf-1x1",
+      "name": "2.8K LF 1:1",
+      "photosites": [2880, 2880],
+      "width_mm": 23.76,
+      "height_mm": 23.76,
+      "max_fps": 60,
+      "recorded": [[2880, 2880]]
+    },
+    {
+      "id": "3.4k-s35-3x2",
+      "name": "3.4K S35 3:2",
+      "photosites": [3424, 2202],
+      "width_mm": 28.25,
+      "height_mm": 18.16,
+      "max_fps": 60,
+      "recorded": [[3424, 2202]]
+    },
+    {
+      "id": "3.2k-s35-16x9",
+      "name": "3.2K S35 16:9",
+      "photosites": [3200, 1800],
+      "width_mm": 26.4,
+      "height_mm": 14.85,
+      "max_fps": 75,
+      "recorded": [[3200, 1800]]
+    },
+    {
+      "id": "2.8k-s35-4x3",
+      "name": "2.8K S35 4:3",
+      "photosites": [2880, 2160],
+      "width_mm": 23.76,
+      "height_mm": 17.81,
+      "max_fps": 75,
+      "recorded": [[2880, 2160]]
+    },
+    {
+      "id": "2.8k-s35-16x9",
+      "name": "2.8K S35 16:9",
+      "photosites": [2880, 1620],
+      "width_mm": 23.76,
+      "height_mm": 13.36,
+      "max_fps": 100,
+      "recorded": [[1920, 1080]]
+    }
+  ],
+  "sources": {
+    "page": {
+      "title": "ALEXA Mini LF technical data",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/en/cine-systems/cine-cameras/alexa-mini-lf",
+      "accessed": "2026-12-26"
+    },
+    "logc": {
+      "title": "ALEXA Log C Curve: Usage in VFX",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/resource/blob/31918/66f56e6abb6e5b6553929edf9aa7483e/2017-03-alexa-logc-curve-in-vfx-data.pdf",
+      "date": "2017-03-09",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": { "source": "page", "grade": "published" },
+    "colour": {
+      "source": "logc",
+      "grade": "published",
+      "note": "Written for ALEXA cameras in general. The page above does not name the curve."
+    }
+  },
+  "gaps": ["Readout time per mode", "Spectral sensitivity", "Metadata names"]
+}

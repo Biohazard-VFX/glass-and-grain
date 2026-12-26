@@ -1,0 +1,189 @@
+{
+  "name": "Supreme Prime",
+  "maker": "zeiss",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": ["pl"],
+  "lenses": [
+    {
+      "id": "15",
+      "name": "15 mm",
+      "focal_mm": 15.0,
+      "t_stop": 1.8,
+      "t_closed": 22,
+      "close_focus_mm": 350,
+      "length_mm": 149.0,
+      "front_diameter_mm": 114.0,
+      "weight_kg": 2.24,
+      "angle_of_view": { "format": "Full frame, 36 x 24 mm", "horizontal": 98.9 }
+    },
+    {
+      "id": "18",
+      "name": "18 mm",
+      "focal_mm": 18.0,
+      "t_stop": 1.5,
+      "t_closed": 22,
+      "close_focus_mm": 350,
+      "length_mm": 163.0,
+      "front_diameter_mm": 114.0,
+      "weight_kg": 2.27,
+      "angle_of_view": { "format": "Full frame, 36 x 24 mm", "horizontal": 88.4 }
+    },
+    {
+      "id": "21",
+      "name": "21 mm",
+      "focal_mm": 21.0,
+      "t_stop": 1.5,
+      "t_closed": 22,
+      "close_focus_mm": 350,
+      "length_mm": 120.0,
+      "front_diameter_mm": 95.0,
+      "weight_kg": 1.61,
+      "angle_of_view": { "format": "Full frame, 36 x 24 mm", "horizontal": 79.5 }
+    },
+    {
+      "id": "25",
+      "name": "25 mm",
+      "focal_mm": 25.0,
+      "t_stop": 1.5,
+      "t_closed": 22,
+      "close_focus_mm": 260,
+      "length_mm": 119.0,
+      "front_diameter_mm": 95.0,
+      "weight_kg": 1.42,
+      "angle_of_view": { "format": "Full frame, 36 x 24 mm", "horizontal": 70.8 }
+    },
+    {
+      "id": "29",
+      "name": "29 mm",
+      "focal_mm": 29.0,
+      "t_stop": 1.5,
+      "t_closed": 22,
+      "close_focus_mm": 330,
+      "length_mm": 121.0,
+      "front_diameter_mm": 95.0,
+      "weight_kg": 1.61,
+      "angle_of_view": { "format": "Full frame, 36 x 24 mm", "horizontal": 64.0 }
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35.0,
+      "t_stop": 1.5,
+      "t_closed": 22,
+      "close_focus_mm": 320,
+      "length_mm": 119.0,
+      "front_diameter_mm": 95.0,
+      "weight_kg": 1.4,
+      "angle_of_view": { "format": "Full frame, 36 x 24 mm", "horizontal": 55.0 }
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40.0,
+      "t_stop": 1.5,
+      "t_closed": 22,
+      "close_focus_mm": 420,
+      "length_mm": 121.0,
+      "front_diameter_mm": 95.0,
+      "weight_kg": 1.49,
+      "angle_of_view": { "format": "Full frame, 36 x 24 mm", "horizontal": 47.4 }
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50.0,
+      "t_stop": 1.5,
+      "t_closed": 22,
+      "close_focus_mm": 450,
+      "length_mm": 119.0,
+      "front_diameter_mm": 95.0,
+      "weight_kg": 1.22,
+      "angle_of_view": { "format": "Full frame, 36 x 24 mm", "horizontal": 39.0 }
+    },
+    {
+      "id": "65",
+      "name": "65 mm",
+      "focal_mm": 65.0,
+      "t_stop": 1.5,
+      "t_closed": 22,
+      "close_focus_mm": 600,
+      "length_mm": 121.0,
+      "front_diameter_mm": 95.0,
+      "weight_kg": 1.63,
+      "angle_of_view": { "format": "Full frame, 36 x 24 mm", "horizontal": 30.5 }
+    },
+    {
+      "id": "85",
+      "name": "85 mm",
+      "focal_mm": 85.0,
+      "t_stop": 1.5,
+      "t_closed": 22,
+      "close_focus_mm": 840,
+      "length_mm": 119.0,
+      "front_diameter_mm": 95.0,
+      "weight_kg": 1.42,
+      "angle_of_view": { "format": "Full frame, 36 x 24 mm", "horizontal": 24.0 }
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100.0,
+      "t_stop": 1.5,
+      "t_closed": 22,
+      "close_focus_mm": 1100,
+      "length_mm": 119.0,
+      "front_diameter_mm": 95.0,
+      "weight_kg": 1.7,
+      "angle_of_view": { "format": "Full frame, 36 x 24 mm", "horizontal": 20.4 }
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135.0,
+      "t_stop": 1.5,
+      "t_closed": 22,
+      "close_focus_mm": 1400,
+      "length_mm": 146.0,
+      "front_diameter_mm": 114.0,
+      "weight_kg": 2.27,
+      "angle_of_view": { "format": "Full frame, 36 x 24 mm", "horizontal": 15.6 }
+    },
+    {
+      "id": "150",
+      "name": "150 mm",
+      "focal_mm": 150.0,
+      "t_stop": 1.8,
+      "t_closed": 22,
+      "close_focus_mm": 1500,
+      "length_mm": 146.0,
+      "front_diameter_mm": 114.0,
+      "weight_kg": 2.27,
+      "angle_of_view": { "format": "Full frame, 36 x 24 mm", "horizontal": 13.7 }
+    },
+    {
+      "id": "200",
+      "name": "200 mm",
+      "focal_mm": 200.0,
+      "t_stop": 2.2,
+      "t_closed": 22,
+      "close_focus_mm": 2000,
+      "length_mm": 183.0,
+      "front_diameter_mm": 114.0,
+      "weight_kg": 2.87,
+      "angle_of_view": { "format": "Full frame, 36 x 24 mm", "horizontal": 10.7 }
+    }
+  ],
+  "sources": {
+    "page": {
+      "title": "ZEISS Supreme Prime technical data",
+      "publisher": "ZEISS",
+      "url": "https://www.zeiss.com/photonics-and-optics/en/cinematography/lenses/supreme-prime-lenses.html",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": { "source": "page", "grade": "published" }
+  },
+  "gaps": ["Image circle in millimetres", "Entrance pupils", "Distortion and shading by focus and stop", "Breathing"]
+}

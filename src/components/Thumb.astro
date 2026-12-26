@@ -1,0 +1,28 @@
+---
+/** A small drawing of a record: a sensor, a barrel, a cross section or a piece of negative. */
+import type { Camera, Design, Film, Series } from "~/lib/schema";
+import { negative, section } from "~/lib/draw";
+
+interface Props { camera?: Camera; lens?: Series["lenses"][number]; design?: Design; film?: Film }
+const { camera, lens, design, film } = Astro.props;
+const cut = design && section(design);
+const strip = film && negative(film).filter((_, i) => i % 4 === 0);
+---
+{camera && (
+  <svg viewBox="-32 -20 64 40" aria-hidden="true"><circle r={Math.hypot(camera.sensor.width_mm, camera.sensor.height_mm) * 0.325} class="line faint" /><rect x={-camera.sensor.width_mm * 0.325} y={-camera.sensor.height_mm * 0.325} width={camera.sensor.width_mm * 0.65} height={camera.sensor.height_mm * 0.65} class="line" /></svg>
+)}
+{lens?.length_mm && lens.front_diameter_mm && (
+  <svg viewBox="-20 -85 340 170" aria-hidden="true"><path class="line" d={`M0 ${-lens.front_diameter_mm / 2}H${lens.length_mm * 0.32}L${lens.length_mm * 0.4} ${-lens.front_diameter_mm * 0.46}H${lens.length_mm * 0.86}L${lens.length_mm} -34V34L${lens.length_mm * 0.86} ${lens.front_diameter_mm * 0.46}H${lens.length_mm * 0.4}L${lens.length_mm * 0.32} ${lens.front_diameter_mm / 2}H0Z`} /></svg>
+)}
+{cut && (
+  <svg viewBox={`-2 ${-cut.semi * 1.1} ${Math.max(cut.image * 1.02, cut.semi * 4)} ${cut.semi * 2.2}`} aria-hidden="true">{cut.glass.map((d) => <path d={d} class="line glass" />)}<path d={`M${cut.image} ${-cut.semi}V${cut.semi}`} class="line faint" /></svg>
+)}
+{strip && strip.length > 0 && (
+  <svg viewBox="0 0 90 30" aria-hidden="true">{strip.map((s, i) => <rect x={i * 10} y="5" width="9.4" height="20" fill={s.colour} />)}</svg>
+)}
+<style>
+  svg { width: 100%; height: 100%; }
+  .line { fill: none; stroke: currentColor; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  .glass { fill: rgb(255 255 255 / 0.14); }
+  .faint { opacity: 0.45; }
+</style>

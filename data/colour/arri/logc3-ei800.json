@@ -1,0 +1,39 @@
+{
+  "name": "ARRI LogC3, EI 800",
+  "maker": "arri",
+  "gamut": {
+    "name": "ARRI Wide Gamut 3",
+    "red": [0.684, 0.313],
+    "green": [0.221, 0.848],
+    "blue": [0.0861, -0.102],
+    "white": [0.3127, 0.329]
+  },
+  "curve": {
+    "name": "LogC3",
+    "exposure_index": 800,
+    "cut": 0.010591,
+    "slope": 0.24719,
+    "gain": 5.555556,
+    "offset": 0.052272,
+    "lift": 0.385537,
+    "linear_slope": 5.367655,
+    "linear_lift": 0.092809
+  },
+  "sources": {
+    "spec": {
+      "title": "ALEXA Log C Curve: Usage in VFX",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/resource/blob/31918/66f56e6abb6e5b6553929edf9aa7483e/2017-03-alexa-logc-curve-in-vfx-data.pdf",
+      "date": "2017-03-09",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "spec",
+      "grade": "published",
+      "note": "LogC3 has a curve for each exposure index. This is EI 800 only."
+    }
+  },
+  "gaps": ["Curves for the other exposure indexes"]
+}

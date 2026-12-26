@@ -1,0 +1,23 @@
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+      - run: bun install --frozen-lockfile
+      - run: bunx tsc --noEmit
+      - run: bun test
+      - run: bun run build
+      - name: Compile the SDK header
+        run: |
+          cc -std=c99 -Wall -Wextra -Werror -pedantic -Wno-overlength-strings tests/sdk.c -lm -o sdk-c && ./sdk-c
+          c++ -std=c++17 -x c++ -Wall -Werror tests/sdk.c -lm -o sdk-cpp && ./sdk-cpp

@@ -1,0 +1,95 @@
+import { describe, expect, test } from "bun:test";
+import { check } from "../lib/check";
+import { coverage, fieldOfView, rows, search } from "../lib/geometry";
+import { claimFor, load } from "../lib/load";
+import { atD, build, field, firstOrder } from "../lib/optics";
+import { petzvalGrain, petzvalLens, STOPS } from "../lib/petzval";
+
+const { catalog, problems } = load();
+const design = (id: string) => structuredClone(catalog.designs.find((d) => d.id === id)!);
+
+test("every record is valid", () => {
+  expect(problems).toEqual([]);
+  expect(check(catalog)).toEqual([]);
+});
+
+describe("the checks catch", () => {
+  const broken = (change: (c: typeof catalog) => void) => {
+    const c = structuredClone(catalog);
+    change(c);
+    return check(c).join("\n");
+  };
+  test("a wrong digit in a prescription", () => expect(broken((c) => (c.designs.find((d) => d.id === "zeiss-sonnar-50-1931")!.surfaces[2].radius = 63.2))).toContain("traces to"));
+  test("a lost minus sign", () => expect(broken((c) => (c.designs.find((d) => d.id === "nikon-nikkor-s-50-1964")!.surfaces[5].radius = 0.2892))).toContain("traces to"));
+  test("a value without evidence", () => expect(broken((c) => delete c.cameras[0].evidence["*"])).toContain("has no evidence"));
+  test("a published value without a source", () => expect(broken((c) => delete c.mounts[0].evidence["*"].source)).toContain("without a source"));
+  test("a sensor size that doesn't fit its photosites", () => expect(broken((c) => (c.cameras[0].modes[0].height_mm -= 1))).toContain("gives a pitch"));
+  test("a curve of the wrong length", () => expect(broken((c) => c.films[0].mtf!.percent.red.pop())).toContain("points for"));
+  test("a log curve whose halves don't meet", () => expect(broken((c) => (c.colour[0].curve.cut += 0.05))).toContain("miss by"));
+});
+
+test("the closest claim wins", () => {
+  const claims = { "*": { grade: "published" }, modes: { grade: "patent" }, "modes.a.width_mm": { grade: "derived" } } as const;
+  expect(claimFor(claims, "modes.a.width_mm")?.grade).toBe("derived");
+  expect(claimFor(claims, "modes.a.height_mm")?.grade).toBe("patent");
+  expect(claimFor(claims, "sensor")?.grade).toBe("published");
+});
+
+describe("optics", () => {
+  test("a thin equiconvex lens follows the lensmaker's equation", () => {
+    const glass = { nd: 1.5, vd: 60 };
+    expect(firstOrder([{ radius: 100, thickness: 0, semi: 10, glass }, { radius: -100, thickness: 0, semi: 10 }]).focal).toBeCloseTo(100, 6);
+  });
+  test("indices move from the e line to the d line", () => {
+    // Schott N-BK7: ne 1.51872, ve 63.96, nd 1.51680, vd 64.17.
+    const g = atD(1.51872, 63.96, "e");
+    expect(g.nd).toBeCloseTo(1.5168, 3);
+    expect(Math.abs(g.vd - 64.17)).toBeLessThan(1);
+  });
+  test("distortion and light start clean and stay sensible", () => {
+    for (const d of catalog.designs) {
+      const points = field(build(d), d);
+      expect(points).toHaveLength(25);
+      expect(points[1].light).toBeGreaterThan(0.93);
+      expect(points[1].light).toBeLessThan(1.05);
+      expect(Math.abs(points[1].distortion)).toBeLessThan(0.05);
+      for (const p of points) expect(p.light).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe("Petzval documents", () => {
+  test("a lens has one stop and keeps its printed focal length", () => {
+    const doc = petzvalLens(design("zeiss-super-speed-35-1975"));
+    expect(doc.surfaces.filter((s) => s.shape === "stop")).toHaveLength(1);
+    expect(doc.surfaces[8]).toMatchObject({ shape: "asphere" });
+    // The asphere is printed for a focal length of 1, so its first term shrinks with the cube.
+    expect(doc.surfaces[8].even![0]).toBeCloseTo(-1.1482254 / 35 ** 3, 9);
+  });
+  test("cemented faces carry no coating", () => {
+    const doc = petzvalLens(design("schneider-cine-xenon-25-1957"));
+    expect(doc.surfaces[0].coating).toBeDefined();
+    expect(doc.surfaces[1].coating).toBeUndefined();
+  });
+  test("grain gets stronger with speed", () => {
+    const grey = (id: string) => petzvalGrain(catalog.films.find((f) => f.id === id)!)!.strength.green[STOPS.indexOf(0)];
+    expect(grey("kodak/5203")).toBeLessThan(grey("kodak/5207"));
+    expect(grey("kodak/5207")).toBeLessThan(grey("kodak/5219"));
+  });
+});
+
+describe("geometry", () => {
+  test("ARRI's printed angles match its focal lengths", () => {
+    const set = catalog.lenses.find((s) => s.id === "arri/signature-prime")!;
+    for (const l of set.lenses.filter((q) => q.focal_mm >= 25)) expect(Math.abs(fieldOfView(l.focal_mm, 36.7, 25.54).horizontal - l.angle_of_view!.horizontal!)).toBeLessThan(1.5);
+  });
+  test("coverage is measured corner to corner", () => {
+    expect(coverage(31.1, 24.9, 18.7).covers).toBe(false);
+    expect(coverage(31.2, 24.9, 18.7).covers).toBe(true);
+  });
+  test("35mm doesn't find 135mm, and accents don't matter", () => {
+    const all = rows(catalog);
+    expect(search(all, "zeiss 35mm").map((r) => r.id)).toEqual(["zeiss/supreme-prime/35", "zeiss-super-speed-35-1975"]);
+    expect(search(all, "angenieux")).toHaveLength(1);
+  });
+});

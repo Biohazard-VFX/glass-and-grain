@@ -1,0 +1,63 @@
+{
+  "name": "Biogon 21 mm f/4.5",
+  "maker": "zeiss",
+  "use": "photo",
+  "year": 1951,
+  "inventors": ["Ludwig Bertele"],
+  "patent": {
+    "number": "US 2,721,499",
+    "example": "Example 2, Fig. 2",
+    "filed": "5 July 1952, priority 12 July 1951"
+  },
+  "resembles": "ZEISS Biogon 21 mm f/4.5",
+  "type": "Near-symmetric wide angle, eight elements",
+  "focal_mm": 21,
+  "f_number": 4.5,
+  "field_deg": 90,
+  "printed": {
+    "focal": 100
+  },
+  "stop": {
+    "after": 7,
+    "fraction": 0.5
+  },
+  "surfaces": [
+    { "radius": 109.14, "thickness": 3.7, "n": 1.5038, "v": 66.7 },
+    { "radius": 52.63, "thickness": 13.2 },
+    { "radius": 110.25, "thickness": 3.7, "n": 1.48697, "v": 70.3 },
+    { "radius": 50.72, "thickness": 35.0 },
+    { "radius": 56.24, "thickness": 29.3, "n": 1.7205, "v": 50.3 },
+    { "radius": 25.37, "thickness": 13.3, "n": 1.60739, "v": 59.5 },
+    { "radius": -194.92, "thickness": 4.7 },
+    { "radius": -252.7, "thickness": 2.8, "n": 1.56993, "v": 57.5 },
+    { "radius": 30.59, "thickness": 23.7, "n": 1.625, "v": 53.3 },
+    { "radius": -25.51, "thickness": 18.2, "n": 1.71966, "v": 29.3 },
+    { "radius": -57.38, "thickness": 39.0 },
+    { "radius": -40.15, "thickness": 9.8, "n": 1.642, "v": 58.1 },
+    { "radius": -102.64 }
+  ],
+  "gaps": ["Coatings", "Clear radii: worked out from the field and aperture"],
+  "sources": {
+    "patent": {
+      "title": "US 2,721,499: Five component wide-angle objective",
+      "publisher": "Ludwig Bertele",
+      "url": "https://patents.google.com/patent/US2721499A/en",
+      "date": "1955-10-25",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": { "source": "patent", "grade": "patent" },
+    "focal_mm": { "grade": "derived", "note": "The size this record is scaled to" },
+    "resembles": {
+      "grade": "estimated",
+      "note": "Judged from the maker, date and shape. The patent does not name a product."
+    },
+    "stop": {
+      "source": "patent",
+      "grade": "estimated",
+      "note": "The patent marks which air space holds the diaphragm but not where in it. The middle is assumed."
+    },
+    "field_deg": { "source": "patent", "grade": "patent", "note": "The patent says more than 90 degrees." }
+  }
+}

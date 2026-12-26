@@ -1,0 +1,51 @@
+---
+/** Where every value on the page came from, and what is still missing. */
+import type { Claim, Source } from "~/lib/schema";
+import { REPO } from "../catalog";
+import Mark from "./Mark.astro";
+
+interface Props { record: { id: string; notes?: string; gaps?: string[]; sources: Record<string, Source>; evidence: Record<string, Claim> }; kind: string }
+const { record, kind } = Astro.props;
+const words = { published: "Published", patent: "Patent", measured: "Measured", derived: "Calculated", estimated: "Estimated" };
+const named: Record<string, string> = { "*": "Everything else", mtf: "Sharpness", characteristic: "Density by exposure", spectral: "What light it sees", dye: "Dyes" };
+const nice = (p: string) => (named[p] ?? p.replace(/^(modes|lenses|surfaces)\./, "").replace(/_/g, " ").replace(/\./g, ", ").replace(/^./, (c) => c.toUpperCase()));
+const claims = Object.entries(record.evidence).sort(([a], [b]) => Number(a === "*") - Number(b === "*"));
+---
+<section class="block" id="evidence">
+  <h2>Where this comes from</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Evidence">
+    <table class="data">
+      <thead><tr><th scope="col">Values</th><th scope="col">How we know</th><th scope="col">Source</th><th scope="col">Note</th></tr></thead>
+      <tbody>
+        {claims.map(([path, c]) => (
+          <tr>
+            <th scope="row">{claims.length === 1 ? "Everything" : nice(path)}</th>
+            <td><span class="how"><Mark claim={{ ...c, note: undefined }} />{words[c.grade]}{c.disputed && ", disputed"}</span></td>
+            <td class="wrap">{c.source ? <a href={record.sources[c.source].url}>{record.sources[c.source].publisher}, {record.sources[c.source].title}{record.sources[c.source].date && ` (${record.sources[c.source].date})`}</a> : "None"}</td>
+            <td class="wrap">{c.note ?? record.sources[c.source ?? ""]?.note}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {record.notes && <p class="note">{record.notes}</p>}
+  {record.gaps && (
+    <div class="gaps">
+      <h3>Still missing</h3>
+      <ul>{record.gaps.map((g) => <li>{g}</li>)}</ul>
+    </div>
+  )}
+  <div class="links">
+    <a class="button" href={`/api/v1/${kind}/${record.id}.json`}>JSON</a>
+    <a class="button" href={`${REPO}/edit/main/data/${kind}/${record.id}.json`}>Correct this record</a>
+  </div>
+</section>
+<style>
+  .data td.wrap { white-space: normal; min-width: 14rem; max-width: 34rem; vertical-align: top; }
+  .data th[scope="row"] { font-weight: 500; vertical-align: top; }
+  .data td { vertical-align: top; }
+  .how { display: inline-flex; gap: 0.5rem; align-items: center; }
+  .gaps { margin-top: 1.75rem; }
+  .gaps ul { padding-left: 1.1rem; margin-top: 0.4rem; color: var(--soft); max-width: 62ch; }
+  .links { margin-top: 1.75rem; }
+</style>

@@ -1,0 +1,17 @@
+{
+  "name": "Z",
+  "maker": "nikon",
+  "flange_mm": 16,
+  "diameter_mm": 55,
+  "sources": {
+    "page": {
+      "title": "Nikon Z mount system",
+      "publisher": "Nikon",
+      "url": "https://www.nikonusa.com/learn-and-explore/c/products-and-innovation/nikon-z-series-z-mount-system",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": { "source": "page", "grade": "published" }
+  }
+}

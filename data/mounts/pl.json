@@ -1,0 +1,17 @@
+{
+  "name": "PL",
+  "maker": "arri",
+  "flange_mm": 52,
+  "diameter_mm": 54,
+  "sources": {
+    "page": {
+      "title": "LPL lens mount",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/en/cine-systems/cine-camera-components/lens-mounts-and-adapters/lpl-mount",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": { "source": "page", "grade": "published" }
+  }
+}

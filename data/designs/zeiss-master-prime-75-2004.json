@@ -1,0 +1,75 @@
+{
+  "name": "Master Prime 75 mm",
+  "maker": "zeiss",
+  "use": "cinema",
+  "year": 2004,
+  "inventors": ["Jürgen Klein", "Jürgen Noffke", "Dietmar Gängler"],
+  "patent": {
+    "number": "US 2007/0236805",
+    "example": "Third embodiment, Fig. 3"
+  },
+  "resembles": "ARRI/ZEISS Master Prime 75 mm T1.3",
+  "type": "Spherical cine prime, twelve elements, one asphere",
+  "focal_mm": 74.98,
+  "f_number": 1.3,
+  "field_deg": 23.4,
+  "printed": {
+    "focal": 74.98,
+    "back_focus": 36.153
+  },
+  "stop": {
+    "after": 12,
+    "fraction": 0.706044
+  },
+  "surfaces": [
+    { "radius": -755.31, "thickness": 7.8, "n": 1.51635, "v": 64.14 },
+    { "radius": 74.452, "thickness": 11.0 },
+    { "radius": -446.68, "thickness": 4.5, "n": 1.51682, "v": 64.17 },
+    { "radius": 68.786, "thickness": 15.1, "n": 1.62017, "v": 63.48 },
+    { "radius": -403.88, "thickness": 5.76 },
+    { "radius": 103.66, "thickness": 14.0, "n": 1.43876, "v": 94.99 },
+    { "radius": -233.75, "thickness": 5.41 },
+    { "radius": 67.803, "thickness": 12.9, "n": 1.49702, "v": 81.54 },
+    { "radius": 453.16, "thickness": 16.753 },
+    { "radius": 70.795, "thickness": 11.85, "n": 1.71705, "v": 47.93 },
+    { "radius": -202.42, "thickness": 11.5, "n": 1.65416, "v": 39.63 },
+    { "radius": 81.752, "thickness": 9.083 },
+    {
+      "radius": -260.53296,
+      "thickness": 3.6,
+      "n": 1.71743,
+      "v": 29.51,
+      "even": [3.75e-06, 3.704e-10, -5.545e-13, 0]
+    },
+    { "radius": 37.047, "thickness": 8.9 },
+    { "radius": -35.227, "thickness": 3.6, "n": 1.61664, "v": 36.63 },
+    { "radius": 52.708, "thickness": 10.2, "n": 1.78805, "v": 47.37 },
+    { "radius": -53.088, "thickness": 0.2 },
+    { "radius": -202.42, "thickness": 5.7, "n": 1.81605, "v": 46.62 },
+    { "radius": -63.096, "thickness": 0.2 },
+    { "radius": 50.119, "thickness": 7.0, "n": 1.49702, "v": 81.54 },
+    { "radius": 1295.7 }
+  ],
+  "notes": "The flat first row of the table is left out. Rows 13 and 14 are joined, with the stop between them.",
+  "gaps": ["Coatings", "Clear radii: worked out from the field and aperture"],
+  "sources": {
+    "patent": {
+      "title": "US 2007/0236805 A1: Objective lens",
+      "publisher": "Carl Zeiss",
+      "url": "https://patents.google.com/patent/US20070236805A1/en",
+      "date": "2007-10-11",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": { "source": "patent", "grade": "patent" },
+    "focal_mm": { "grade": "derived", "note": "The size this record is scaled to" },
+    "resembles": {
+      "grade": "estimated",
+      "note": "Judged from the maker, date and shape. The patent does not name a product."
+    },
+    "stop": { "source": "patent", "grade": "patent" },
+    "field_deg": { "grade": "estimated", "note": "Not printed. A 31.1 mm image circle at this focal length." },
+    "f_number": { "grade": "estimated", "note": "Not printed. From the T1.3 of the lens on sale." }
+  }
+}

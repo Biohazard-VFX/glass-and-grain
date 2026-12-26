@@ -1,0 +1,73 @@
+{
+  "name": "Tessar 50 mm f/5.5",
+  "maker": "zeiss",
+  "use": "photo",
+  "year": 1902,
+  "inventors": ["Paul Rudolph"],
+  "patent": {
+    "number": "US 721,240",
+    "example": "The one example",
+    "filed": "15 July 1902"
+  },
+  "resembles": "ZEISS Tessar f/5.5",
+  "type": "Tessar, four elements in three groups",
+  "focal_mm": 50,
+  "f_number": 5.5,
+  "field_deg": 60,
+  "printed": {
+    "focal": 1
+  },
+  "stop": {
+    "after": 4,
+    "fraction": 0.5
+  },
+  "surfaces": [
+    { "radius": 0.215, "thickness": 0.033, "n": 1.61132, "v": 57.9 },
+    { "radius": null, "thickness": 0.019 },
+    { "radius": -0.742, "thickness": 0.011, "n": 1.60457, "v": 43.2 },
+    { "radius": 0.208, "thickness": 0.06 },
+    { "radius": -1.113, "thickness": 0.011, "n": 1.5211, "v": 51.3 },
+    { "radius": 0.252, "thickness": 0.03, "n": 1.61132, "v": 56.0 },
+    { "radius": -0.367 }
+  ],
+  "gaps": ["Coatings", "Clear radii: worked out from the field and aperture"],
+  "sources": {
+    "patent": {
+      "title": "US 721,240: Photographic objective",
+      "publisher": "Carl Zeiss",
+      "url": "https://patents.google.com/patent/US721240A/en",
+      "date": "1903-02-24",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": { "source": "patent", "grade": "patent" },
+    "focal_mm": { "grade": "derived", "note": "The size this record is scaled to" },
+    "resembles": {
+      "grade": "estimated",
+      "note": "Judged from the maker, date and shape. The patent does not name a product."
+    },
+    "stop": { "source": "patent", "grade": "patent", "note": "Printed as 0.030 on each side." },
+    "field_deg": { "source": "patent", "grade": "patent", "note": "The patent says about sixty degrees." },
+    "surfaces.0.v": {
+      "source": "patent",
+      "grade": "derived",
+      "note": "The patent prints indices at the D, F and G lines. This is fitted through D and F."
+    },
+    "surfaces.2.v": {
+      "source": "patent",
+      "grade": "derived",
+      "note": "The patent prints indices at the D, F and G lines. This is fitted through D and F."
+    },
+    "surfaces.4.v": {
+      "source": "patent",
+      "grade": "derived",
+      "note": "The patent prints indices at the D, F and G lines. This is fitted through D and F."
+    },
+    "surfaces.5.v": {
+      "source": "patent",
+      "grade": "derived",
+      "note": "The patent prints indices at the D, F and G lines. This is fitted through D and F."
+    }
+  }
+}

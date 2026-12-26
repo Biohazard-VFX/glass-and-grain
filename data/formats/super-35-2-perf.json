@@ -1,0 +1,21 @@
+{
+  "name": "35 mm, 2-perf",
+  "maker": "kodak",
+  "gauge": "35 mm",
+  "perforations": 2,
+  "width_mm": 24.9,
+  "height_mm": 9.35,
+  "sources": {
+    "chart": {
+      "title": "Film Format Choices",
+      "publisher": "Kodak",
+      "url": "https://www.kodak.com/content/products-brochures/Film/Film-Format-Choices-Infographic.pdf",
+      "date": "2024",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": { "source": "chart", "grade": "published" }
+  },
+  "notes": "Kodak rounds these. Camera gates and scanner areas differ by a few tenths of a millimetre."
+}

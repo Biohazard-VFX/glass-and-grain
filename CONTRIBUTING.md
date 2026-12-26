@@ -1,0 +1,67 @@
+# Contributing
+
+The quickest way is the [form](https://glassandgrain.dev/contribute/). A name and a link is enough.
+
+To add a record yourself, make a JSON file in `data/`, then run:
+
+```sh
+bun install
+bun run check
+```
+
+The path of a file is its id. `data/cameras/arri/alexa-35.json` is `arri/alexa-35`. Ids never change once published, because shots depend on them.
+
+## What goes where
+
+| Folder | Holds |
+| --- | --- |
+| `cameras/<maker>/` | One camera and every recording mode |
+| `lenses/<maker>/` | One set of lenses, as the maker describes them |
+| `designs/` | One optical prescription from a patent |
+| `films/<maker>/` | One film stock and its curves |
+| `formats/`, `mounts/`, `colour/` | Film gates, lens mounts, log curves and gamuts |
+
+The fields are in [`lib/schema.ts`](lib/schema.ts). The API serves them as [JSON Schema](https://glassandgrain.dev/api/v1/schema/cameras.json).
+
+## Rules
+
+1. **Read the original.** Use the maker's data sheet or manual, or the patent. Don't copy from another database, even a free one. Its license may not allow it, and its mistakes become ours.
+2. **Link to documents, don't add them.** The numbers in them are facts. The documents belong to their owners.
+3. **Leave out what you don't know.** Never guess to fill a field. List it in `gaps`.
+4. **Give evidence for everything.** `evidence` says where values came from. The closest path above a value wins, and `*` covers the rest:
+
+   ```json
+   "evidence": {
+     "*": { "source": "manual", "grade": "published" },
+     "sensor.pitch_um": { "grade": "derived", "note": "Width over photosites" }
+   }
+   ```
+
+   | Grade | Means |
+   | --- | --- |
+   | `published` | Printed by the maker |
+   | `patent` | Printed in a patent |
+   | `measured` | Measured by you. Say how in the source. |
+   | `derived` | Calculated from other values in the record |
+   | `estimated` | A reasoned guess. Say why in the note. |
+
+   Add `"disputed": true` when sources disagree or a number doesn't add up, and explain it in the note.
+
+## Prescriptions
+
+Copy the table exactly as the patent prints it, for the focal length it prints. `printed.focal` and `focal_mm` do the scaling, so anyone can hold the record against the patent.
+
+- A radius is positive when its centre is on the sensor side. Some patents use other signs.
+- Leave out `n` and `v` for air. Use `null` for a flat radius.
+- `stop.after` counts surfaces from 1.
+- Only name a lens in `resembles` if the maker, date and shape all fit. It is always graded `estimated`.
+
+The check traces a ray through your table. A focal length off by more than 1 percent, or a back focus off by more than 2, almost always means a misread digit or sign. Some patents really are wrong. If yours is, mark `focal_mm` as disputed and say what it traces to.
+
+## Film curves
+
+`tools/trace_kodak.py` reads curves from the vector drawings inside Kodak's PDFs, calibrated on their own tick labels. Add a stock to its table of charts. Don't trace a screenshot if a vector version exists.
+
+## Measurements
+
+We'd love lens grids, readout times, entrance pupils and image circles. Put the method, gear and date in the source, and link the footage if you can share it.

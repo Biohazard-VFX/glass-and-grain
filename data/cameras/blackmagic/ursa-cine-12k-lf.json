@@ -1,0 +1,136 @@
+{
+  "name": "URSA Cine 12K LF",
+  "maker": "blackmagic",
+  "sensor": {
+    "filter": "RGBW",
+    "photosites": [12288, 8040],
+    "width_mm": 35.64,
+    "height_mm": 23.32,
+    "pitch_um": 2.9
+  },
+  "dynamic_range_stops": 16,
+  "mounts": ["pl", "ef"],
+  "modes": [
+    {
+      "id": "open-gate-3x2",
+      "name": "Open gate 3:2",
+      "photosites": [12288, 8040],
+      "width_mm": 35.64,
+      "height_mm": 23.32,
+      "max_fps": 80,
+      "recorded": [[12288, 8040], [8192, 5360], [4096, 2680]]
+    },
+    {
+      "id": "16x9",
+      "name": "16:9",
+      "photosites": [12288, 6912],
+      "width_mm": 35.64,
+      "height_mm": 20.04,
+      "recorded": [[12288, 6912], [8192, 4608], [4096, 2304]]
+    },
+    {
+      "id": "17x9",
+      "name": "17:9",
+      "photosites": [12288, 6480],
+      "width_mm": 35.64,
+      "height_mm": 18.79,
+      "max_fps": 100,
+      "recorded": [[12288, 6480], [8192, 4320], [4096, 2160]]
+    },
+    {
+      "id": "2.4x1",
+      "name": "2.4:1",
+      "photosites": [12288, 5112],
+      "width_mm": 35.64,
+      "height_mm": 14.82,
+      "max_fps": 120,
+      "recorded": [[12288, 5112], [8192, 3408], [4096, 1704]]
+    },
+    {
+      "id": "6x5",
+      "name": "6:5",
+      "photosites": [9648, 8040],
+      "width_mm": 27.98,
+      "height_mm": 23.32,
+      "recorded": [[9648, 8040], [6432, 5360], [3216, 2680]]
+    },
+    {
+      "id": "super-35-3x2",
+      "name": "Super 35 3:2",
+      "photosites": [9408, 6264],
+      "width_mm": 27.28,
+      "height_mm": 18.17,
+      "max_fps": 100,
+      "recorded": [[9408, 6264]]
+    },
+    {
+      "id": "super-35-16x9",
+      "name": "Super 35 16:9",
+      "photosites": [8688, 4896],
+      "width_mm": 25.2,
+      "height_mm": 14.2,
+      "recorded": [[8688, 4896]]
+    },
+    {
+      "id": "super-35-17x9",
+      "name": "Super 35 17:9",
+      "photosites": [9312, 4896],
+      "width_mm": 27.0,
+      "height_mm": 14.2,
+      "recorded": [[9312, 4896]]
+    },
+    {
+      "id": "super-35-2.4x1",
+      "name": "Super 35 2.4:1",
+      "photosites": [9312, 3864],
+      "width_mm": 27.0,
+      "height_mm": 11.21,
+      "recorded": [[9312, 3864]]
+    },
+    {
+      "id": "super-35-6x5",
+      "name": "Super 35 6:5",
+      "photosites": [7680, 6408],
+      "width_mm": 22.27,
+      "height_mm": 18.58,
+      "recorded": [[7680, 6408]]
+    }
+  ],
+  "sources": {
+    "specs": {
+      "title": "URSA Cine 12K LF technical specifications",
+      "publisher": "Blackmagic Design",
+      "url": "https://www.blackmagicdesign.com/products/blackmagicursacine/techspecs",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": { "source": "specs", "grade": "published" },
+    "modes": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Blackmagic lists 12K, 8K and 4K pictures of the same shape separately. They read the same area, so they are one mode here. Frame rates are for the largest picture."
+    },
+    "modes.open-gate-3x2.width_mm": { "grade": "derived", "note": "Photosites times the 2.9 um pitch" },
+    "modes.open-gate-3x2.height_mm": { "grade": "derived", "note": "Photosites times the 2.9 um pitch" },
+    "modes.16x9.width_mm": { "grade": "derived", "note": "Photosites times the 2.9 um pitch" },
+    "modes.16x9.height_mm": { "grade": "derived", "note": "Photosites times the 2.9 um pitch" },
+    "modes.17x9.width_mm": { "grade": "derived", "note": "Photosites times the 2.9 um pitch" },
+    "modes.17x9.height_mm": { "grade": "derived", "note": "Photosites times the 2.9 um pitch" },
+    "modes.2.4x1.width_mm": { "grade": "derived", "note": "Photosites times the 2.9 um pitch" },
+    "modes.2.4x1.height_mm": { "grade": "derived", "note": "Photosites times the 2.9 um pitch" },
+    "modes.6x5.width_mm": { "grade": "derived", "note": "Photosites times the 2.9 um pitch" },
+    "modes.6x5.height_mm": { "grade": "derived", "note": "Photosites times the 2.9 um pitch" },
+    "modes.super-35-3x2.width_mm": { "grade": "derived", "note": "Photosites times the 2.9 um pitch" },
+    "modes.super-35-3x2.height_mm": { "grade": "derived", "note": "Photosites times the 2.9 um pitch" },
+    "modes.super-35-16x9.width_mm": { "grade": "derived", "note": "Photosites times the 2.9 um pitch" },
+    "modes.super-35-16x9.height_mm": { "grade": "derived", "note": "Photosites times the 2.9 um pitch" },
+    "modes.super-35-17x9.width_mm": { "grade": "derived", "note": "Photosites times the 2.9 um pitch" },
+    "modes.super-35-17x9.height_mm": { "grade": "derived", "note": "Photosites times the 2.9 um pitch" },
+    "modes.super-35-2.4x1.width_mm": { "grade": "derived", "note": "Photosites times the 2.9 um pitch" },
+    "modes.super-35-2.4x1.height_mm": { "grade": "derived", "note": "Photosites times the 2.9 um pitch" },
+    "modes.super-35-6x5.width_mm": { "grade": "derived", "note": "Photosites times the 2.9 um pitch" },
+    "modes.super-35-6x5.height_mm": { "grade": "derived", "note": "Photosites times the 2.9 um pitch" }
+  },
+  "gaps": ["Area read by the 4.6K B4 mode", "Film Gen 5 curve and gamut from Blackmagic itself", "Readout time per mode", "Spectral sensitivity", "Metadata names"]
+}

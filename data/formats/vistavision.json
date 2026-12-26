@@ -1,0 +1,21 @@
+{
+  "name": "VistaVision, 8-perf",
+  "maker": "kodak",
+  "gauge": "35 mm",
+  "perforations": 8,
+  "width_mm": 37.72,
+  "height_mm": 24.92,
+  "sources": {
+    "chart": {
+      "title": "Film Format Choices",
+      "publisher": "Kodak",
+      "url": "https://www.kodak.com/content/products-brochures/Film/Film-Format-Choices-Infographic.pdf",
+      "date": "2024",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": { "source": "chart", "grade": "published" }
+  },
+  "notes": "Kodak rounds these. Camera gates and scanner areas differ by a few tenths of a millimetre."
+}

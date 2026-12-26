@@ -1,0 +1,50 @@
+{
+  "arri": {
+    "name": "ARRI",
+    "url": "https://www.arri.com"
+  },
+  "sony": {
+    "name": "Sony",
+    "url": "https://pro.sony"
+  },
+  "red": {
+    "name": "RED",
+    "url": "https://www.red.com"
+  },
+  "blackmagic": {
+    "name": "Blackmagic Design",
+    "url": "https://www.blackmagicdesign.com"
+  },
+  "canon": {
+    "name": "Canon",
+    "url": "https://www.canon.com"
+  },
+  "cooke": {
+    "name": "Cooke",
+    "url": "https://cookeoptics.com"
+  },
+  "zeiss": {
+    "name": "ZEISS",
+    "url": "https://www.zeiss.com"
+  },
+  "kodak": {
+    "name": "Kodak",
+    "url": "https://www.kodak.com"
+  },
+  "leica": {
+    "name": "Leica",
+    "url": "https://leica-camera.com"
+  },
+  "nikon": {
+    "name": "Nikon",
+    "url": "https://www.nikon.com"
+  },
+  "schneider": {
+    "name": "Schneider-Kreuznach",
+    "url": "https://schneiderkreuznach.com"
+  },
+  "angenieux": {
+    "name": "Angénieux",
+    "url": "https://www.angenieux.com"
+  }
+}

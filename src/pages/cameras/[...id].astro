@@ -1,0 +1,141 @@
+---
+import Evidence from "../../components/Evidence.astro";
+import Specs from "../../components/Specs.astro";
+import { cameras, colour, maker, mounts } from "../../catalog";
+import Base from "../../layouts/Base.astro";
+
+export const getStaticPaths = () => cameras.map((c) => ({ params: { id: c.id }, props: { c } }));
+const { c } = Astro.props;
+const s = c.sensor;
+const reach = Math.hypot(s.width_mm, s.height_mm) / 2;
+const named = c.mounts.map((m) => mounts.find((q) => q.id === m)!.name).join(" or ");
+const logs = (c.colour ?? []).map((k) => colour.find((q) => q.id === k)!);
+const view = reach * 1.12;
+const items = [
+  { label: "Sensor", value: `${s.width_mm} × ${s.height_mm} mm`, path: "sensor.width_mm" },
+  { label: "Photosites", value: s.photosites.join(" × "), path: "sensor.photosites" },
+  { label: "Diagonal", value: `${(2 * reach).toFixed(2)} mm`, path: "sensor.width_mm" },
+  { label: "Photosite pitch", value: s.pitch_um && `${s.pitch_um} µm`, path: "sensor.pitch_um" },
+  { label: "Technology", value: s.technology, path: "sensor.technology" },
+  { label: "Colour filter", value: s.filter, path: "sensor.filter" },
+  { label: "Shutter", value: s.shutter && `${s.shutter[0].toUpperCase()}${s.shutter.slice(1)}`, path: "sensor.shutter" },
+  { label: "Base exposure index", value: c.exposure_index?.base?.join(", "), path: "exposure_index.base" },
+  { label: "Exposure index range", value: c.exposure_index?.min && `${c.exposure_index.min} to ${c.exposure_index.max}`, path: "exposure_index.min" },
+  { label: "Dynamic range, maker's claim", value: c.dynamic_range_stops && `${c.dynamic_range_stops} stops`, path: "dynamic_range_stops" },
+  { label: "Mount", value: named, path: "mounts" },
+  { label: "Weight", value: c.weight_kg && `${c.weight_kg} kg`, path: "weight_kg" },
+];
+---
+<Base title={`${maker(c.maker)} ${c.name}`} description={`Sensor size, ${c.modes.length} recording modes and log curves for the ${maker(c.maker)} ${c.name}, with sources.`} section="/cameras/">
+  <div class="title"><p class="maker">{maker(c.maker)}</p><h1>{c.name}</h1></div>
+  <div class="split">
+    <figure class="gate">
+      <svg viewBox={`${-view} ${-view} ${2 * view} ${2 * view}`} role="img" aria-label="Recording modes drawn to scale on the sensor">
+        <path d={`M${-view} 0H${view}M0 ${-view}V${view}`} class="cross" />
+        <circle r={reach} class="circle" />
+        <rect x={-s.width_mm / 2} y={-s.height_mm / 2} width={s.width_mm} height={s.height_mm} class="sensor" />
+        {c.modes.map((m, i) => <rect data-gate={m.id} x={-m.width_mm / 2} y={-m.height_mm / 2} width={m.width_mm} height={m.height_mm} class:list={["mode", { on: i === 0 }]} />)}
+      </svg>
+      <figcaption>The circle is the smallest image a lens must throw to cover the whole sensor.</figcaption>
+    </figure>
+    <Specs evidence={c.evidence} items={items} />
+  </div>
+
+  <section class="block">
+    <h2>Recording modes</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Recording modes">
+      <table class="data modes">
+        <thead><tr><th scope="col">Mode</th><th scope="col" class="n">Width, mm</th><th scope="col" class="n">Height, mm</th><th scope="col" class="n">Diagonal, mm</th><th scope="col" class="n">Photosites</th><th scope="col">Records</th><th scope="col" class="n">Most fps</th></tr></thead>
+        <tbody>
+          {c.modes.map((m) => (
+            <tr id={m.id} data-mode={m.id}>
+              <th scope="row">{m.name}{m.squeeze && !m.name.includes("x") && <small> for {m.squeeze}x lenses</small>}</th>
+              <td class="n">{m.width_mm.toFixed(2)}</td><td class="n">{m.height_mm.toFixed(2)}</td><td class="n">{Math.hypot(m.width_mm, m.height_mm).toFixed(2)}</td>
+              <td class="n">{m.photosites.join(" × ")}</td><td>{m.recorded?.map((r) => r.join(" × ")).join(", ")}</td><td class="n">{m.max_fps}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" data-use={JSON.stringify(c.modes)} data-name={`${maker(c.maker)} ${c.name}`}>
+    <h2>Set up your camera</h2>
+    <div class="use">
+      <label>Mode <select data-pick>{c.modes.map((m) => <option value={m.id}>{m.name}</option>)}</select></label>
+      <label>Focal length, mm <input data-focal type="number" min="1" max="2000" value="35" inputmode="decimal" /></label>
+      <label>For <select data-app><option value="nuke">Nuke</option><option value="blender">Blender</option><option value="houdini">Houdini</option><option value="maya">Maya</option></select></label>
+      <button class="button go" data-copy>Copy</button>
+    </div>
+    <pre data-code></pre>
+    <p class="note" data-angle></p>
+  </section>
+
+  {logs.length > 0 && (
+    <section class="block">
+      <h2>Log and gamut</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Log and gamut">
+        <table class="data">
+          <thead><tr><th scope="col">Name</th><th scope="col">Red, xy</th><th scope="col">Green, xy</th><th scope="col">Blue, xy</th><th scope="col" class="n">Middle grey lands at</th><th scope="col">Data</th></tr></thead>
+          <tbody>{logs.map((k) => <tr><th scope="row">{k.name}</th><td>{k.gamut.red.join(", ")}</td><td>{k.gamut.green.join(", ")}</td><td>{k.gamut.blue.join(", ")}</td><td class="n">{(k.curve.slope * Math.log10(k.curve.gain * 0.18 + k.curve.offset) + k.curve.lift).toFixed(3)}</td><td><a href={`/api/v1/colour/${k.id}.json`}>JSON</a></td></tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+  )}
+  <p class="block"><a class="button" href={`/compare/?camera=${c.id}`}>Compare with another camera</a></p>
+  <Evidence record={c} kind="cameras" />
+</Base>
+<style>
+  .split { display: grid; gap: clamp(1.5rem, 4vw, 4rem); grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); align-items: center; }
+  .gate svg { width: 100%; }
+  .gate figcaption { color: var(--soft); font-size: 0.875rem; margin-top: 0.5rem; }
+  .cross { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 10 4 2 4; }
+  .circle, .sensor, .mode { fill: none; vector-effect: non-scaling-stroke; }
+  .circle { stroke: var(--soft); }
+  .sensor { stroke: var(--ink); stroke-width: 1.5; }
+  .mode { stroke: var(--soft); stroke-opacity: 0.45; }
+  .mode.on { stroke: var(--signal); stroke-opacity: 1; stroke-width: 2.5; }
+  small { color: var(--soft); font-weight: 400; }
+  .modes tbody tr:hover { background: var(--raised); }
+  .use { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
+  .use label { display: grid; gap: 0.3rem; color: var(--soft); font-size: 0.875rem; }
+  .use :is(select, input) { min-height: 2.75rem; padding: 0 0.75rem; background: var(--raised); border: 1px solid var(--soft); border-radius: 2px; color: var(--ink); font-size: 1rem; max-width: 100%; }
+  .use input { width: 7rem; }
+  pre { margin-top: 1rem; padding: 1rem 1.1rem; background: var(--raised); overflow-x: auto; line-height: 1.6; }
+  @media (max-width: 56rem) { .split { grid-template-columns: 1fr; } .gate { max-width: 26rem; } }
+</style>
+<script>
+  import { fieldOfView } from "~/lib/geometry";
+  const root = document.querySelector<HTMLElement>("[data-use]")!;
+  const modes: { id: string; name: string; width_mm: number; height_mm: number; photosites: [number, number]; squeeze?: number }[] = JSON.parse(root.dataset.use!);
+  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const pick = $<HTMLSelectElement>("[data-pick]");
+  const focal = $<HTMLInputElement>("[data-focal]");
+  const app = $<HTMLSelectElement>("[data-app]");
+  const code = $("[data-code]");
+  const copy = $<HTMLButtonElement>("[data-copy]");
+
+  function write() {
+    const m = modes.find((q) => q.id === pick.value)!;
+    const f = Number(focal.value) || 35;
+    const [w, h] = [m.width_mm, m.height_mm];
+    const label = `${root.dataset.name}, ${m.name}`;
+    const text: Record<string, string> = {
+      nuke: `Camera2 {\n name Camera1\n label "${label}"\n focal ${f}\n haperture ${w}\n vaperture ${h}\n}`,
+      blender: `# ${label}\nimport bpy\ncam = bpy.context.scene.camera.data\ncam.sensor_fit = "HORIZONTAL"\ncam.sensor_width = ${w}\ncam.sensor_height = ${h}\ncam.lens = ${f}`,
+      houdini: `# ${label}\nimport hou\ncam = hou.node("/obj/cam1")\ncam.parmTuple("res").set((${m.photosites.join(", ")}))\ncam.parm("aperture").set(${w})\ncam.parm("focal").set(${f})`,
+      maya: `# ${label}. Maya stores film backs in inches.\nimport maya.cmds as cmds\ncmds.setAttr("cameraShape1.horizontalFilmAperture", ${(w / 25.4).toFixed(5)})\ncmds.setAttr("cameraShape1.verticalFilmAperture", ${(h / 25.4).toFixed(5)})\ncmds.setAttr("cameraShape1.focalLength", ${f})`,
+    };
+    code.textContent = text[app.value];
+    const v = fieldOfView(f, w, h, m.squeeze ?? 1);
+    $("[data-angle]").textContent = `${f} mm here sees ${v.horizontal.toFixed(1)} degrees across and ${v.vertical.toFixed(1)} degrees high${m.squeeze ? `, with a ${m.squeeze}x anamorphic lens` : ""}.`;
+    document.querySelectorAll("[data-gate]").forEach((r) => r.classList.toggle("on", (r as SVGElement).dataset.gate === m.id));
+  }
+  root.addEventListener("input", write);
+  copy.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(code.textContent!);
+    copy.textContent = "Copied";
+    setTimeout(() => (copy.textContent = "Copy"), 1500);
+  });
+  write();
+</script>

@@ -1,0 +1,66 @@
+---
+import Evidence from "../../components/Evidence.astro";
+import Mark from "../../components/Mark.astro";
+import Thumb from "../../components/Thumb.astro";
+import { claimFor } from "~/lib/load";
+import { designs, lenses, maker, mounts, plural } from "../../catalog";
+import Base from "../../layouts/Base.astro";
+
+export const getStaticPaths = () => lenses.map((s) => ({ params: { id: s.id }, props: { s } }));
+const { s } = Astro.props;
+type Lens = (typeof s.lenses)[number];
+const columns: [string, keyof Lens, (l: Lens) => string | number | undefined][] = [
+  ["T-stop", "t_stop", (l) => l.t_stop && `T${l.t_stop}${l.t_closed ? ` to T${l.t_closed}` : ""}`],
+  ["Close focus, mm", "close_focus_mm", (l) => l.close_focus_mm],
+  ["Entrance pupil, mm", "entrance_pupil_mm", (l) => l.entrance_pupil_mm],
+  ["Image circle, mm", "image_circle_mm", (l) => l.image_circle_mm],
+  ["Across", "angle_of_view", (l) => l.angle_of_view?.horizontal && `${l.angle_of_view.horizontal}°`],
+  ["High", "angle_of_view", (l) => l.angle_of_view?.vertical && `${l.angle_of_view.vertical}°`],
+  ["Corner to corner", "angle_of_view", (l) => l.angle_of_view?.diagonal && `${l.angle_of_view.diagonal}°`],
+  ["Magnification", "magnification", (l) => l.magnification && `1:${(1 / l.magnification).toFixed(1)}`],
+  ["Length, mm", "length_mm", (l) => l.length_mm],
+  ["Front, mm", "front_diameter_mm", (l) => l.front_diameter_mm],
+  ["Filter", "filter", (l) => l.filter],
+  ["Weight, kg", "weight_kg", (l) => l.weight_kg],
+];
+const used = columns.filter(([, , get]) => s.lenses.some((l) => get(l) !== undefined));
+const angle = s.lenses.find((l) => l.angle_of_view)?.angle_of_view?.format;
+const related = designs.filter((d) => d.maker === s.maker && d.use === "cinema");
+const facts = [plural(s.lenses.length, "lens", "lenses"), s.squeeze > 1 ? `${s.squeeze}x anamorphic` : "spherical", `${s.mounts.map((m) => mounts.find((q) => q.id === m)!.name).join(" or ")} mount`, s.image_circle_mm && `${s.image_circle_mm} mm image circle`].filter(Boolean);
+---
+<Base title={`${maker(s.maker)} ${s.name}`} description={`${maker(s.maker)} ${s.name}: ${facts.join(", ")}. Close focus, size, weight and angles for every focal length, with sources.`} section="/lenses/">
+  <div class="title"><p class="maker">{maker(s.maker)}</p><h1>{s.name}</h1><p>{facts.join(", ")}</p></div>
+  <ol class="barrels" aria-label="Each lens drawn to the same scale">
+    {s.lenses.map((l) => <li><a href={`#${l.id}`}><span><Thumb lens={l} /></span>{l.focal_mm}</a></li>)}
+  </ol>
+  <p class="note">Length and front diameter are to scale. The shape between them is only a sketch.</p>
+  <section class="block">
+    <h2>Every focal length</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Lens specifications">
+      <table class="data">
+        <thead><tr><th scope="col">Lens</th>{used.map(([label, key]) => <th scope="col" class="n"><span>{label}<Mark claim={claimFor(s.evidence, `lenses.${s.lenses[0].id}.${key}`)} /></span></th>)}</tr></thead>
+        <tbody>{s.lenses.map((l) => <tr id={l.id}><th scope="row">{l.name}</th>{used.map(([, , get]) => <td class="n">{get(l)}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+    <p class="note">{angle && `Angles are for ${angle}. `}{s.lenses.some((l) => l.entrance_pupil_mm) && "The entrance pupil is measured forward from the image plane. It is the no-parallax point, and where a CG camera belongs."}</p>
+  </section>
+  {related.length > 0 && (
+    <section class="block">
+      <h2>Prescriptions from {maker(s.maker)} patents</h2>
+      <ul class="related">{related.map((d) => <li><a href={`/designs/${d.id}/`}><span><Thumb design={d} /></span>{d.name}<small>{d.year}</small></a></li>)}</ul>
+    </section>
+  )}
+  <Evidence record={s} kind="lenses" />
+</Base>
+<style>
+  .barrels { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: 1rem 0.75rem; }
+  .barrels a { text-decoration: none; display: grid; gap: 0.25rem; font-weight: 600; }
+  .barrels span { height: 4rem; color: var(--soft); }
+  .barrels a:hover span { color: var(--signal); }
+  .data th span { display: inline-flex; gap: 0.4rem; align-items: center; }
+  .related { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1.5rem; }
+  .related a { text-decoration: none; display: grid; gap: 0.35rem; }
+  .related a:hover { color: var(--signal); }
+  .related span { height: 5rem; }
+  .related small { color: var(--soft); }
+</style>

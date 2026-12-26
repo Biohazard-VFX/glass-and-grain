@@ -1,0 +1,122 @@
+---
+import Evidence from "../../components/Evidence.astro";
+import Plot from "../../components/Plot.astro";
+import Specs from "../../components/Specs.astro";
+import { negative } from "~/lib/draw";
+import { petzvalGrain } from "~/lib/petzval";
+import { films, maker } from "../../catalog";
+import Base from "../../layouts/Base.astro";
+
+export const getStaticPaths = () => films.map((f) => ({ params: { id: f.id }, props: { f } }));
+const { f } = Astro.props;
+const look = negative(f);
+const frames = look.filter((s) => Number.isInteger(s.stop) && s.stop >= -5 && s.stop <= 7);
+const base = look[0]?.colour;
+const grain = petzvalGrain(f);
+const RGB = [["red", "Red"], ["green", "Green"], ["blue", "Blue"]] as const;
+const g = f.granularity;
+const items = [
+  { label: "Kind", value: `${f.kind[0].toUpperCase()}${f.kind.slice(1)}`, path: "kind" },
+  { label: "Codes", value: f.codes.join(", "), path: "codes" },
+  { label: "Balanced for", value: f.balance_k && `${f.balance_k} K`, path: "balance_k" },
+  { label: "Exposure index, tungsten", value: f.exposure_index?.tungsten, path: "exposure_index.tungsten" },
+  { label: "Exposure index, daylight", value: f.exposure_index?.daylight, path: "exposure_index.daylight" },
+  { label: "Process", value: f.process, path: "process" },
+  { label: "Diffuse rms granularity", value: f.rms_granularity, path: "rms_granularity" },
+];
+const nm = (v: number[]) => [300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800].filter((t) => t >= v[0] - 10 && t <= v.at(-1)! + 10);
+---
+<Base title={`${maker(f.maker)} ${f.name}`} description={`${maker(f.maker)} ${f.name}: density, grain, sharpness, spectral and dye curves as numbers, traced from the data sheet.`} section="/films/" paper>
+  {frames.length > 0 && (
+    <figure class="roll">
+      <svg viewBox="0 0 1300 196" role="img" aria-label="A strip of the negative showing a grey card, from five stops under to seven stops over" preserveAspectRatio="xMidYMid slice">
+        <defs><pattern id="perf" width="25" height="196" patternUnits="userSpaceOnUse"><rect x="6.5" y="9" width="12" height="17" rx="3.4" /><rect x="6.5" y="170" width="12" height="17" rx="3.4" /></pattern></defs>
+        <rect width="1300" height="196" fill={base} />
+        <g class="holes"><rect width="1300" height="196" fill="url(#perf)" /></g>
+        {frames.map((s, i) => <g><rect x={i * 100 + 3} y="35" width="94" height="126" fill={s.colour} /><text x={i * 100 + 12} y="54">{s.stop > 0 ? `+${s.stop}` : s.stop}</text></g>)}
+      </svg>
+      <figcaption>A grey card on the developed negative, stop by stop, worked out from the dye and density curves below.</figcaption>
+    </figure>
+  )}
+  <div class="title"><p class="maker">{maker(f.maker)}</p><h1>{f.name}</h1></div>
+  <div class="split">
+    <Specs evidence={f.evidence} items={items} />
+    {grain && g && (
+      <figure class="swatch" data-grain={JSON.stringify({ strength: [grain.strength.red[24], grain.strength.green[24], grain.strength.blue[24]], cycles: grain.cycles_per_mm, texture: [grain.texture.red, grain.texture.green, grain.texture.blue] })}>
+        <canvas width="256" height="256" role="img" aria-label="Simulated grain at middle grey"></canvas>
+        <figcaption>Grain at middle grey, 1.5 mm across on a 4-perf scan. Simulated from the granularity curve, with clump size assumed.</figcaption>
+      </figure>
+    )}
+  </div>
+
+  <section class="block charts">
+    {f.characteristic && <Plot title="Density by exposure" x={{ label: "Stops from a normal grey card", range: [-8, 8], ticks: [-8, -6, -4, -2, 0, 2, 4, 6, 8] }} y={{ label: `Density, ${f.characteristic.densitometry}`, range: [0, 3], ticks: [0, 0.5, 1, 1.5, 2, 2.5, 3] }} lines={RGB.map(([k, name]) => ({ name, x: f.characteristic!.stops, y: f.characteristic!.density[k], tone: k }))} />}
+    {f.spectral && <Plot title="What light it sees" x={{ label: "Wavelength, nm", range: [350, 700], ticks: nm(f.spectral.nm) }} y={{ label: "Log sensitivity", range: [0, 3.5], ticks: [0, 1, 2, 3] }} lines={[{ name: "Cyan layer", x: f.spectral.nm, y: f.spectral.cyan_forming, tone: "red", at: 0.55 }, { name: "Magenta layer", x: f.spectral.nm, y: f.spectral.magenta_forming, tone: "green", at: 0.55 }, { name: "Yellow layer", x: f.spectral.nm, y: f.spectral.yellow_forming, tone: "blue", at: 0.4 }]} />}
+    {g && <Plot title="Grain by exposure" x={{ label: "Relative log exposure", range: [0, 5], ticks: [0, 1, 2, 3, 4, 5] }} y={{ label: "RMS granularity, sigma D", range: [0.001, 0.05], ticks: [0.001, 0.002, 0.005, 0.01, 0.02, 0.05], log: true }} lines={RGB.map(([k, name]) => ({ name, x: g.log_exposure, y: g.sigma_d[k], tone: k, at: 0.7 }))} />}
+    {f.mtf && <Plot title="Sharpness" x={{ label: "Cycles per mm", range: [2.5, 100], ticks: [2.5, 5, 10, 20, 50, 100], log: true }} y={{ label: "Response, percent", range: [10, 200], ticks: [10, 20, 50, 100, 200], log: true }} lines={RGB.map(([k, name]) => ({ name, x: f.mtf!.cycles_per_mm, y: f.mtf!.percent[k], tone: k, at: 1 }))} note={f.evidence.mtf?.disputed ? "The red and blue labels may be swapped in Kodak's chart. See the note below." : undefined} />}
+    {f.dye && <Plot title="Dyes" x={{ label: "Wavelength, nm", range: [400, 800], ticks: nm(f.dye.nm) }} y={{ label: "Diffuse density", range: [0, 1.8], ticks: [0, 0.5, 1, 1.5] }} lines={[{ name: "Cyan", x: f.dye.nm, y: f.dye.cyan, tone: "red", at: 0.72 }, { name: "Magenta", x: f.dye.nm, y: f.dye.magenta, tone: "green", at: 0.36 }, { name: "Yellow", x: f.dye.nm, y: f.dye.yellow, tone: "blue", at: 0.12 }, { name: "Neutral", x: f.dye.nm, y: f.dye.neutral, at: 0.12 }, { name: "Base", x: f.dye.nm, y: f.dye.minimum, dash: true, at: 0.55 }]} />}
+  </section>
+  {grain && <div class="block links"><a class="button go" href={`/api/v1/petzval/grain/${f.id.replace("/", "-")}.json`} download>Download grain for Petzval</a></div>}
+  <Evidence record={f} kind="films" />
+</Base>
+<style>
+  .roll { margin-inline: calc(-1 * var(--gutter)); }
+  .roll svg { width: 100%; height: clamp(7.5rem, 15vw, 13rem); }
+  .roll text { font-size: 13px; font-weight: 600; fill: #fff; paint-order: stroke; stroke: rgb(0 0 0 / 0.35); stroke-width: 3px; }
+  .roll rect { shape-rendering: geometricPrecision; }
+  .holes :global(rect) { color: var(--ground); }
+  pattern rect { fill: var(--ground); }
+  .roll figcaption { padding: 0.6rem var(--gutter) 0; color: var(--soft); font-size: 0.875rem; }
+  .split { display: grid; gap: clamp(1.5rem, 4vw, 4rem); grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+  .split :global(.specs) { columns: 1; }
+  .swatch { width: 16rem; }
+  .swatch canvas { width: 100%; aspect-ratio: 1; border: 1px solid var(--ink); image-rendering: pixelated; background: #777; }
+  .swatch figcaption { color: var(--soft); font-size: 0.8125rem; margin-top: 0.5rem; }
+  .charts { display: grid; gap: clamp(2.5rem, 4vw, 4rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+  @media (max-width: 52rem) { .split { grid-template-columns: 1fr; } }
+</style>
+<script>
+  // White noise shaped by the grain's own spectrum. A sum of waves is slow but small, so it is done once.
+  const box = document.querySelector<HTMLElement>("[data-grain]");
+  if (box) {
+    const { strength, cycles, texture } = JSON.parse(box.dataset.grain!) as { strength: number[]; cycles: number[]; texture: number[][] };
+    const N = 256;
+    const canvas = box.querySelector("canvas")!;
+    const picture = new ImageData(N, N);
+    let seed = 7;
+    const random = () => {
+      seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return (((t ^ (t >>> 14)) >>> 0) + 0.5) / 4294967296;
+    };
+    const normal = () => Math.sqrt(-2 * Math.log(random())) * Math.cos(2 * Math.PI * random());
+    const power = (f: number, t: number[]) => {
+      const i = cycles.findIndex((v) => v > f);
+      return i < 1 ? (i ? 0 : t[0]) : t[i - 1] + ((t[i] - t[i - 1]) * (f - cycles[i - 1])) / (cycles[i] - cycles[i - 1]);
+    };
+    const reach = 5;
+    for (let c = 0; c < 3; c++) {
+      // The kernel is the transform of the square root of the power, taken on the pixel grid.
+      const kernel: number[] = [];
+      for (let y = -reach; y <= reach; y++)
+        for (let x = -reach; x <= reach; x++) {
+          let sum = 0;
+          for (let v = -16; v < 16; v++) for (let u = -16; u < 16; u++) sum += Math.sqrt(Math.max(0, power(Math.hypot(u, v) / 32 / 0.006084, texture[c]))) * Math.cos((2 * Math.PI * (u * x + v * y)) / 32);
+          kernel.push(sum);
+        }
+      const size = Math.hypot(...kernel);
+      const noise = Float32Array.from({ length: N * N }, normal);
+      for (let y = 0; y < N; y++)
+        for (let x = 0; x < N; x++) {
+          let sum = 0;
+          let k = 0;
+          for (let j = -reach; j <= reach; j++) for (let i = -reach; i <= reach; i++) sum += kernel[k++] * noise[((y + j + N) % N) * N + ((x + i + N) % N)];
+          const linear = Math.max(0, 0.18 * (1 + (strength[c] * sum) / size));
+          picture.data[4 * (y * N + x) + c] = 255 * (1.055 * linear ** (1 / 2.4) - 0.055);
+        }
+    }
+    for (let i = 3; i < picture.data.length; i += 4) picture.data[i] = 255;
+    canvas.getContext("2d")!.putImageData(picture, 0, 0);
+  }
+</script>

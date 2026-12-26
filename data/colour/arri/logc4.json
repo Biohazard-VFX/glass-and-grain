@@ -1,0 +1,38 @@
+{
+  "name": "ARRI LogC4",
+  "maker": "arri",
+  "gamut": {
+    "name": "ARRI Wide Gamut 4",
+    "red": [0.7347, 0.2653],
+    "green": [0.1424, 0.8576],
+    "blue": [0.0991, -0.0308],
+    "white": [0.3127, 0.329]
+  },
+  "curve": {
+    "name": "LogC4",
+    "cut": -0.01805699611991131,
+    "slope": 0.21524572490263036,
+    "gain": 2231.8263090676883,
+    "offset": 64,
+    "lift": -0.2959083926825862,
+    "linear_slope": 8.803033210331753,
+    "linear_lift": 0.15895633652241087
+  },
+  "sources": {
+    "spec": {
+      "title": "ARRI LogC4 Logarithmic Color Space Specification",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/resource/blob/278790/f3318e8c9c65617d8c5ca3f8b3e32051/2023-05-arri-logc4-specification-data.pdf",
+      "date": "2023-05",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "gamut": { "source": "spec", "grade": "published" },
+    "curve": {
+      "source": "spec",
+      "grade": "published",
+      "note": "Rearranged from the base 2 form ARRI prints. One curve serves every exposure index."
+    }
+  }
+}

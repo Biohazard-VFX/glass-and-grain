@@ -1,0 +1,62 @@
+{
+  "name": "Sonnar 50 mm f/2",
+  "maker": "zeiss",
+  "use": "photo",
+  "year": 1931,
+  "inventors": ["Ludwig Bertele"],
+  "patent": {
+    "number": "US 1,998,704",
+    "example": "Example I",
+    "filed": "31 August 1932, priority Germany 1 September 1931"
+  },
+  "resembles": "ZEISS Sonnar 50 mm f/2",
+  "type": "Sonnar, six elements in three groups",
+  "focal_mm": 50,
+  "f_number": 2,
+  "field_deg": 46,
+  "printed": {
+    "focal": 100
+  },
+  "stop": {
+    "after": 6,
+    "fraction": 0.5
+  },
+  "surfaces": [
+    { "radius": 57.0, "thickness": 8.0, "n": 1.6185, "v": 60.5 },
+    { "radius": 146.3, "thickness": 0.4 },
+    { "radius": 36.2, "thickness": 10.0, "n": 1.6711, "v": 47.3 },
+    { "radius": 110.0, "thickness": 6.0, "n": 1.4645, "v": 65.7 },
+    { "radius": -300.0, "thickness": 6.8, "n": 1.689, "v": 31.2 },
+    { "radius": 23.7, "thickness": 15.0 },
+    { "radius": 200.0, "thickness": 2.0, "n": 1.5647, "v": 55.8 },
+    { "radius": 30.7, "thickness": 12.0, "n": 1.6711, "v": 47.3 },
+    { "radius": -152.64 }
+  ],
+  "gaps": ["Coatings", "Clear radii: worked out from the field and aperture"],
+  "sources": {
+    "patent": {
+      "title": "US 1,998,704: Photographic objective",
+      "publisher": "Zeiss Ikon",
+      "url": "https://patents.google.com/patent/US1998704A/en",
+      "date": "1935-04-23",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": { "source": "patent", "grade": "patent" },
+    "focal_mm": { "grade": "derived", "note": "The size this record is scaled to" },
+    "resembles": {
+      "grade": "estimated",
+      "note": "Judged from the maker, date and shape. The patent does not name a product."
+    },
+    "stop": {
+      "source": "patent",
+      "grade": "estimated",
+      "note": "The patent marks which air space holds the diaphragm but not where in it. The middle is assumed."
+    },
+    "field_deg": {
+      "grade": "estimated",
+      "note": "Not printed. The diagonal of a 36 x 24 mm frame at this focal length."
+    }
+  }
+}

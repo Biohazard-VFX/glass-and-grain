@@ -1,0 +1,184 @@
+{
+  "name": "S8/i FF",
+  "maker": "cooke",
+  "use": "cinema",
+  "image_circle_mm": 46.3,
+  "squeeze": 1,
+  "mounts": ["pl", "lpl"],
+  "lenses": [
+    {
+      "id": "18",
+      "name": "18 mm",
+      "focal_mm": 18.0,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 600.0,
+      "length_mm": 200.0,
+      "front_diameter_mm": 136.0,
+      "weight_kg": 3.4,
+      "angle_of_view": { "format": "Full frame", "diagonal": 99.0 },
+      "image_circle_mm": 43.3
+    },
+    {
+      "id": "21",
+      "name": "21 mm",
+      "focal_mm": 21.0,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 600.0,
+      "length_mm": 195.0,
+      "front_diameter_mm": 125.0,
+      "filter": "M99 x 0.75",
+      "weight_kg": 3.5,
+      "angle_of_view": { "format": "Full frame", "diagonal": 93.0 }
+    },
+    {
+      "id": "25",
+      "name": "25 mm",
+      "focal_mm": 25.0,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 550.0,
+      "length_mm": 162.0,
+      "front_diameter_mm": 104.0,
+      "filter": "M99 x 0.75",
+      "weight_kg": 2.4,
+      "angle_of_view": { "format": "Full frame", "diagonal": 81.0 }
+    },
+    {
+      "id": "27",
+      "name": "27 mm",
+      "focal_mm": 27.0,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 600.0,
+      "length_mm": 162.0,
+      "front_diameter_mm": 104.0,
+      "filter": "M99 x 0.75",
+      "weight_kg": 2.6,
+      "angle_of_view": { "format": "Full frame", "diagonal": 77.0 }
+    },
+    {
+      "id": "32",
+      "name": "32 mm",
+      "focal_mm": 32.0,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 650.0,
+      "length_mm": 157.0,
+      "front_diameter_mm": 104.0,
+      "filter": "M99 x 0.75",
+      "weight_kg": 2.4,
+      "angle_of_view": { "format": "Full frame", "diagonal": 67.0 }
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35.0,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 700.0,
+      "length_mm": 157.0,
+      "front_diameter_mm": 104.0,
+      "filter": "M99 x 0.75",
+      "weight_kg": 2.4,
+      "angle_of_view": { "format": "Full frame", "diagonal": 63.0 }
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40.0,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 650.0,
+      "length_mm": 157.0,
+      "front_diameter_mm": 104.0,
+      "filter": "M99 x 0.75",
+      "weight_kg": 2.3,
+      "angle_of_view": { "format": "Full frame", "diagonal": 56.0 }
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50.0,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 700.0,
+      "length_mm": 157.0,
+      "front_diameter_mm": 104.0,
+      "filter": "M99 x 0.75",
+      "weight_kg": 2.5,
+      "angle_of_view": { "format": "Full frame", "diagonal": 47.0 }
+    },
+    {
+      "id": "65",
+      "name": "65 mm",
+      "focal_mm": 65.0,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 750.0,
+      "length_mm": 157.0,
+      "front_diameter_mm": 104.0,
+      "filter": "M99 x 0.75",
+      "weight_kg": 2.6,
+      "angle_of_view": { "format": "Full frame", "diagonal": 37.0 }
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75.0,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 800.0,
+      "length_mm": 157.0,
+      "front_diameter_mm": 104.0,
+      "filter": "M99 x 0.75",
+      "weight_kg": 2.4,
+      "angle_of_view": { "format": "Full frame", "diagonal": 32.0 }
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100.0,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 850.0,
+      "length_mm": 157.0,
+      "front_diameter_mm": 104.0,
+      "filter": "M99 x 0.75",
+      "weight_kg": 2.6,
+      "angle_of_view": { "format": "Full frame", "diagonal": 25.0 }
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135.0,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 1200.0,
+      "length_mm": 200.0,
+      "front_diameter_mm": 104.0,
+      "filter": "M99 x 0.75",
+      "weight_kg": 3.2,
+      "angle_of_view": { "format": "Full frame", "diagonal": 19.0 }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "S8/i FF T1.4 Primes: basic specification",
+      "publisher": "Cooke",
+      "url": "https://cookeoptics.com/wp-content/uploads/2023/08/COOKE_S8i_Specification_092424.pdf",
+      "date": "2024-09-24",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Cooke prints a minimum marked object distance without saying where it is measured from."
+    }
+  },
+  "notes": "Weights include the PL mount.",
+  "gaps": ["Entrance pupils", "Distortion and shading by focus and stop", "Breathing"]
+}

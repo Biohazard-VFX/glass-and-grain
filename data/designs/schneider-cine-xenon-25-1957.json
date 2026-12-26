@@ -1,0 +1,62 @@
+{
+  "name": "Cine-Xenon 25 mm f/1.4",
+  "maker": "schneider",
+  "use": "cinema",
+  "year": 1957,
+  "inventors": ["Günter Klemt"],
+  "patent": {
+    "number": "US 3,005,379",
+    "example": "Table A",
+    "filed": "15 October 1958, priority Germany 22 October 1957"
+  },
+  "resembles": "Schneider Cine-Xenon 25 mm f/1.4",
+  "type": "Gauss, seven elements",
+  "focal_mm": 25,
+  "f_number": 1.4,
+  "field_deg": 28,
+  "printed": {
+    "focal": 100,
+    "back_focus": 57.99
+  },
+  "stop": {
+    "after": 6,
+    "fraction": 0.5
+  },
+  "surfaces": [
+    { "radius": 73.99, "thickness": 18.24, "n": 1.6779, "v": 55.5 },
+    { "radius": -456.9, "thickness": 3.01, "n": 1.6889, "v": 31.2 },
+    { "radius": 296.75, "thickness": 0.32 },
+    { "radius": 38.38, "thickness": 10.94, "n": 1.67, "v": 47.2 },
+    { "radius": 60.52, "thickness": 4.49, "n": 1.6166, "v": 36.6 },
+    { "radius": 25.33, "thickness": 23.21 },
+    { "radius": -34.69, "thickness": 3.61, "n": 1.6727, "v": 32.2 },
+    { "radius": 126.21, "thickness": 15.43, "n": 1.6583, "v": 57.3 },
+    { "radius": -49.54, "thickness": 0.32 },
+    { "radius": 214.42, "thickness": 9.5, "n": 1.744, "v": 44.9 },
+    { "radius": -85.21 }
+  ],
+  "gaps": ["Coatings", "Clear radii: worked out from the field and aperture"],
+  "sources": {
+    "patent": {
+      "title": "US 3,005,379: High-speed Gaussian dual objective",
+      "publisher": "Jos. Schneider",
+      "url": "https://patents.google.com/patent/US3005379A/en",
+      "date": "1961-10-24",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": { "source": "patent", "grade": "patent" },
+    "focal_mm": { "grade": "derived", "note": "The size this record is scaled to" },
+    "resembles": {
+      "grade": "estimated",
+      "note": "Judged from the maker, date and shape. The patent does not name a product."
+    },
+    "stop": {
+      "source": "patent",
+      "grade": "estimated",
+      "note": "The patent marks which air space holds the diaphragm but not where in it. The middle is assumed."
+    },
+    "field_deg": { "grade": "estimated", "note": "Not printed. A 16 mm frame at this focal length." }
+  }
+}

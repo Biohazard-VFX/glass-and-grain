@@ -1,0 +1,28 @@
+---
+/** Shape says how a value is known, so colour isn't needed to read it. */
+import type { Claim } from "~/lib/schema";
+
+interface Props { claim?: Claim & { path?: string }; label?: boolean }
+const { claim } = Astro.props;
+const words = { published: "Published by the maker", patent: "Printed in a patent", measured: "Measured", derived: "Calculated", estimated: "Estimated" };
+const text = claim && `${words[claim.grade]}${claim.disputed ? ", disputed" : ""}${claim.note ? `. ${claim.note}` : ""}`;
+---
+{claim && (
+  <a class="mark" href="#evidence" title={text} aria-label={text}>
+    <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+      {claim.disputed ? <path d="M6 1 11.5 11H.5z" class="line" />
+        : claim.grade === "published" ? <circle cx="6" cy="6" r="4.5" class="fill" />
+        : claim.grade === "patent" ? <path d="M6 .8 11.2 6 6 11.2.8 6z" class="fill" />
+        : claim.grade === "measured" ? <path d="M1.5 1.5h9v9h-9z" class="fill" />
+        : claim.grade === "derived" ? <circle cx="6" cy="6" r="4" class="line" />
+        : <circle cx="6" cy="6" r="4" class="line dash" />}
+    </svg>
+  </a>
+)}
+<style>
+  .mark { display: grid; place-items: center; width: 1rem; height: 1rem; position: relative; }
+  .mark::after { content: ""; position: absolute; inset: -0.4rem; }
+  .fill { fill: var(--signal); }
+  .line { fill: none; stroke: var(--signal); stroke-width: 1.8; }
+  .dash { stroke-dasharray: 2.2 2; }
+</style>

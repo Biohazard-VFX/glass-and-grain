@@ -1,0 +1,99 @@
+---
+import Evidence from "../../components/Evidence.astro";
+import Plot from "../../components/Plot.astro";
+import Specs from "../../components/Specs.astro";
+import { rays, section } from "~/lib/draw";
+import { field } from "~/lib/optics";
+import { designs, maker } from "../../catalog";
+import Base from "../../layouts/Base.astro";
+
+export const getStaticPaths = () => designs.map((d) => ({ params: { id: d.id }, props: { d } }));
+const { d } = Astro.props;
+const cut = section(d);
+const lead = cut.semi * 0.9;
+const beams = rays(cut.surfaces, d, lead);
+const points = field(cut.surfaces, d);
+const edge = points.at(-1)!;
+const tall = Math.max(cut.semi, edge.height) * 1.12;
+const view = { x: -lead, w: lead + cut.image + cut.semi * 0.35, h: 2 * tall };
+const k = d.focal_mm / d.printed.focal;
+const items = [
+  { label: "Focal length", value: `${d.focal_mm} mm`, path: "focal_mm" },
+  { label: "Speed", value: `f/${d.f_number}`, path: "f_number" },
+  { label: "Field of view", value: `${d.field_deg}°`, path: "field_deg" },
+  { label: "Type", value: d.type, path: "type" },
+  { label: "Believed to be", value: d.resembles, path: "resembles" },
+  { label: "Patent", value: d.patent.number, path: "patent" },
+  { label: "Example", value: d.patent.example, path: "patent" },
+  { label: "Inventor", value: d.inventors.join(", "), path: "inventors" },
+  { label: "Filed", value: d.patent.filed, path: "patent" },
+];
+// A square grid as this lens would draw it. Bends are shown four times too strong, or they'd be invisible.
+const bend = (r: number) => {
+  const i = points.findIndex((p) => p.height >= r);
+  if (i <= 0) return i < 0 ? edge.distortion : 0;
+  const [a, b] = [points[i - 1], points[i]];
+  return a.distortion + ((b.distortion - a.distortion) * (r - a.height)) / (b.height - a.height);
+};
+const half = [0.832 * edge.height, 0.555 * edge.height];
+const at = (x: number, y: number) => { const s = 1 + (4 * bend(Math.hypot(x, y))) / 100; return `${(x * s).toFixed(2)} ${(y * s).toFixed(2)}`; };
+const line = (f: (t: number) => [number, number]) => `M${Array.from({ length: 25 }, (_, i) => at(...f((i / 24) * 2 - 1))).join("L")}`;
+const grid = [...Array.from({ length: 13 }, (_, i) => line((t) => [((i / 12) * 2 - 1) * half[0], t * half[1]])), ...Array.from({ length: 9 }, (_, i) => line((t) => [t * half[0], ((i / 8) * 2 - 1) * half[1]]))];
+---
+<Base title={`${maker(d.maker)} ${d.name}`} description={`The optical prescription of the ${maker(d.maker)} ${d.name} from ${d.patent.number}: every radius, thickness and glass, checked by ray tracing.`} section="/lenses/">
+  <div class="title"><p class="maker">{maker(d.maker)}, {d.year}</p><h1>{d.name}</h1><p>The optical design printed in {d.patent.number}. The lens on sale may differ.</p></div>
+
+  <figure class="lightbox bench">
+    <svg viewBox={`${view.x} ${-view.h / 2} ${view.w} ${view.h}`} role="img" aria-label={`Cross section of ${d.name} with light from three points in the frame`}>
+      <path d={`M${view.x} 0H${view.x + view.w}`} class="axis" />
+      {beams.map((b, i) => <g class={`beam b${i}`}>{b.map((r) => <path d={r} />)}</g>)}
+      {cut.glass.map((g) => <path d={g} class="glass" />)}
+      {[-1, 1].map((side) => <path d={`M${cut.stop.x} ${side * cut.stop.semi}V${side * cut.semi * 1.05}`} class="stop" />)}
+      <path d={`M${cut.image} ${-edge.height}V${edge.height}`} class="film" />
+    </svg>
+  </figure>
+  <p class="note">Traced through the glass as printed, wide open. Orange light comes from the middle of the frame, grey from further out. The heavy bars are the iris.</p>
+
+  <div class="block"><Specs evidence={d.evidence} items={items} /></div>
+
+  <section class="block pair">
+    <figure>
+      <figcaption>Distortion</figcaption>
+      <div class="lightbox"><svg viewBox={`${-half[0] * 1.08} ${-half[1] * 1.1} ${half[0] * 2.16} ${half[1] * 2.2}`} role="img" aria-label={`Distortion reaches ${edge.distortion.toFixed(1)} percent at the corner`} class="grid">{grid.map((g) => <path d={g} />)}</svg></div>
+      <p class="note">{Math.abs(edge.distortion).toFixed(1)} percent {edge.distortion < 0 ? "barrel" : "pincushion"} at the corner, {edge.height.toFixed(1)} mm out. The grid is bent four times too far so you can see it.</p>
+    </figure>
+    <Plot title="Brightness from middle to corner" x={{ label: "Distance from the middle, mm", range: [0, edge.height], ticks: [0, 0.25, 0.5, 0.75, 1].map((t) => Number((t * edge.height).toFixed(1))) }} y={{ label: "Percent of the middle", range: [0, 110], ticks: [0, 25, 50, 75, 100] }}
+      lines={[{ name: `${Math.round(100 * edge.light)}% at the corner`, x: points.map((p) => p.height), y: points.map((p) => 100 * p.light), tone: "signal", at: 1 }]}
+      note="Wide open, focused at infinity. This depends on how wide the glass is, which the patent doesn't print, so treat it as an estimate." />
+  </section>
+
+  <section class="block">
+    <h2>Prescription</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Prescription">
+      <table class="data">
+        <thead><tr><th scope="col">Surface</th><th scope="col" class="n">Radius, printed</th><th scope="col" class="n">Thickness, printed</th><th scope="col" class="n">Radius, mm</th><th scope="col" class="n">Thickness, mm</th><th scope="col" class="n">Index, {d.printed.line} line</th><th scope="col" class="n">Abbe number</th><th scope="col">Aspheric terms</th></tr></thead>
+        <tbody>{d.surfaces.map((s, i) => (
+          <tr><th scope="row">{i + 1}{i + 1 === d.stop.after && <small>, then the iris</small>}</th><td class="n">{s.radius ?? "Flat"}</td><td class="n">{s.thickness}</td><td class="n">{s.radius === null ? "Flat" : (s.radius * k).toFixed(3)}</td><td class="n">{s.thickness !== undefined && (s.thickness * k).toFixed(3)}</td><td class="n">{s.n}</td><td class="n">{s.v}</td><td>{s.even?.map((a, j) => a && `A${4 + 2 * j} ${a}`).filter(Boolean).join(", ")}</td></tr>
+        ))}</tbody>
+      </table>
+    </div>
+    <div class="links files"><a class="button go" href={`/api/v1/petzval/lenses/${d.id}.json`} download={`${d.id}.json`}>Download for Petzval</a></div>
+  </section>
+  <Evidence record={d} kind="designs" />
+</Base>
+<style>
+  .bench { overflow: hidden; }
+  .bench svg { width: 100%; max-height: 34rem; }
+  .axis { stroke: var(--paper-soft); stroke-width: 0.8; vector-effect: non-scaling-stroke; stroke-dasharray: 12 4 2 4; fill: none; }
+  .beam path { fill: none; stroke-width: 0.9; vector-effect: non-scaling-stroke; stroke: #7d776b; }
+  .beam.b0 path { stroke: #e33c06; stroke-width: 1.2; }
+  .beam.b2 path { stroke: #3f3b35; }
+  .glass { fill: rgb(28 38 52 / 0.16); stroke: var(--paper-ink); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+  .stop { stroke: var(--paper-ink); stroke-width: 4; vector-effect: non-scaling-stroke; }
+  .film { stroke: var(--paper-ink); stroke-width: 2.2; vector-effect: non-scaling-stroke; }
+  figcaption { font-weight: 600; margin-bottom: 0.6rem; }
+  .grid { width: 100%; }
+  .grid path { fill: none; stroke: var(--paper-ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  small { color: var(--soft); font-weight: 400; }
+  .files { margin-top: 1.25rem; }
+</style>

@@ -1,0 +1,17 @@
+{
+  "name": "RF",
+  "maker": "canon",
+  "flange_mm": 20,
+  "diameter_mm": 54,
+  "sources": {
+    "page": {
+      "title": "What is the RF mount?",
+      "publisher": "Canon",
+      "url": "https://www.canon-europe.com/pro/infobank/rf-mount/",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": { "source": "page", "grade": "published" }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "REDWideGamutRGB / Log3G10",
+  "maker": "red",
+  "gamut": {
+    "name": "REDWideGamutRGB",
+    "red": [0.780308, 0.304253],
+    "green": [0.121595, 1.493994],
+    "blue": [0.095612, -0.084589],
+    "white": [0.3127, 0.329]
+  },
+  "curve": {
+    "name": "Log3G10",
+    "cut": -0.01,
+    "slope": 0.224282,
+    "gain": 155.975327,
+    "offset": 2.55975327,
+    "lift": 0,
+    "linear_slope": 15.1927,
+    "linear_lift": 0.151927
+  },
+  "sources": {
+    "paper": {
+      "title": "White Paper on REDWideGamutRGB and Log3G10",
+      "publisher": "RED",
+      "url": "https://docs.red.com/955-0187/PDF/915-0187%20Rev-C%20%20%20RED%20OPS%2C%20White%20Paper%20on%20REDWideGamutRGB%20and%20Log3G10.pdf",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": { "source": "paper", "grade": "published" }
+  }
+}
