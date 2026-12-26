@@ -1,0 +1,101 @@
+---
+import { section, rays } from "~/lib/draw";
+import type { Design } from "~/lib/schema";
+interface Props {
+  design: Design;
+  mini?: boolean;
+}
+const { design, mini = false } = Astro.props;
+const cut = section(design),
+  { stop, image, semi } = cut;
+const lead = semi * (mini ? 1.1 : 1.9);
+const beams = rays(cut.surfaces, design, mini ? lead : Math.max(image * 4, semi * 12), mini ? 6 : 13);
+const id = "glass-" + design.id;
+const pad = semi * 0.6;
+const height = 2.65 * semi;
+---
+
+<svg
+  class:list={["optic", { mini }]}
+  viewBox={`${-lead} ${-height / 2} ${image + lead + pad} ${height}`}
+  role="img"
+  aria-label={`${design.name} optical cross section`}
+>
+  <defs>
+    <linearGradient id={id} x1="0" x2="0.94" y1="0.2" y2="0.55">
+      {[0, 0.09, 0.25, 0.45, 0.77, 0.94, 1].map((v, i) => (
+        <stop offset={v} stop-color="currentColor" stop-opacity={[0.82, 0.45, 0.15, 0.04, 0.28, 0.58, 0.91][i]} />
+      ))}
+    </linearGradient>
+    <pattern
+      id={id + "-h"}
+      width={semi / 42}
+      height={semi / 42}
+      patternUnits="userSpaceOnUse"
+      patternTransform="rotate(28)"
+    >
+      <path d={`M0 0V${semi / 42}`} stroke="currentColor" stroke-width=".45" opacity=".52" />
+    </pattern>
+  </defs>
+  <path
+    d={`M${mini ? -lead : -image * 5} 0H${mini ? image + pad : image * 6} M${image} ${-height}V${height}`}
+    stroke="currentColor"
+    opacity=".4"
+  />
+  {cut.glass.map((g) => (
+    <path d={g} fill={`url(#${id})`} stroke="currentColor" stroke-width={mini ? 0.75 : 1.15} />
+  ))}
+  {!mini && cut.glass.map((g) => <path d={g} fill={`url(#${id}-h)`} />)}
+  {beams.map((set, i) => (
+    <g class={"beam beam" + i}>
+      {set.map((p) => (
+        <path d={p} fill="none" />
+      ))}
+    </g>
+  ))}
+  {[-1, 1].map((sign) => (
+    <path
+      d={`M${stop.x} ${sign * stop.semi}V${sign * semi * 1.12}`}
+      stroke="currentColor"
+      stroke-width={mini ? 1.5 : 3}
+    />
+  ))}
+  <circle cx={image} cy="0" r={semi * 0.038} fill="currentColor" />
+</svg>
+<style>
+  .optic {
+    height: 100%;
+    width: 100%;
+    overflow: visible;
+  }
+  .optic path {
+    vector-effect: non-scaling-stroke;
+  }
+  .beam {
+    stroke-width: 0.68;
+    stroke: #323e6b;
+    opacity: 0.62;
+  }
+  .beam0 {
+    stroke: #c84120;
+    opacity: 0.72;
+  }
+  .beam2 {
+    stroke: #52633e;
+  }
+  .mini .beam {
+    stroke: currentColor;
+    opacity: 0.5;
+    stroke-width: 0.5;
+  }
+  .mini {
+    overflow: hidden;
+  }
+  .optic:not(.mini) .beam {
+    stroke-width: 0.6;
+  }
+  .optic:not(.mini) .beam2 {
+    stroke: #285d47;
+    opacity: 0.52;
+  }
+</style>

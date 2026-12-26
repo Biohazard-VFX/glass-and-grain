@@ -1,66 +1,273 @@
 ---
-import Evidence from "../../components/Evidence.astro";
-import Mark from "../../components/Mark.astro";
-import Thumb from "../../components/Thumb.astro";
-import { claimFor } from "~/lib/load";
-import { designs, lenses, maker, mounts, plural } from "../../catalog";
-import Base from "../../layouts/Base.astro";
-
+import Record from "../../components/Record.astro";
+import Frame from "../../components/Frame.astro";
+import { cameras, lenses, maker } from "../../catalog";
 export const getStaticPaths = () => lenses.map((s) => ({ params: { id: s.id }, props: { s } }));
 const { s } = Astro.props;
-type Lens = (typeof s.lenses)[number];
-const columns: [string, keyof Lens, (l: Lens) => string | number | undefined][] = [
-  ["T-stop", "t_stop", (l) => l.t_stop && `T${l.t_stop}${l.t_closed ? ` to T${l.t_closed}` : ""}`],
-  ["Close focus, mm", "close_focus_mm", (l) => l.close_focus_mm],
-  ["Entrance pupil, mm", "entrance_pupil_mm", (l) => l.entrance_pupil_mm],
-  ["Image circle, mm", "image_circle_mm", (l) => l.image_circle_mm],
-  ["Across", "angle_of_view", (l) => l.angle_of_view?.horizontal && `${l.angle_of_view.horizontal}°`],
-  ["High", "angle_of_view", (l) => l.angle_of_view?.vertical && `${l.angle_of_view.vertical}°`],
-  ["Corner to corner", "angle_of_view", (l) => l.angle_of_view?.diagonal && `${l.angle_of_view.diagonal}°`],
-  ["Magnification", "magnification", (l) => l.magnification && `1:${(1 / l.magnification).toFixed(1)}`],
-  ["Length, mm", "length_mm", (l) => l.length_mm],
-  ["Front, mm", "front_diameter_mm", (l) => l.front_diameter_mm],
-  ["Filter", "filter", (l) => l.filter],
-  ["Weight, kg", "weight_kg", (l) => l.weight_kg],
-];
-const used = columns.filter(([, , get]) => s.lenses.some((l) => get(l) !== undefined));
-const angle = s.lenses.find((l) => l.angle_of_view)?.angle_of_view?.format;
-const related = designs.filter((d) => d.maker === s.maker && d.use === "cinema");
-const facts = [plural(s.lenses.length, "lens", "lenses"), s.squeeze > 1 ? `${s.squeeze}x anamorphic` : "spherical", `${s.mounts.map((m) => mounts.find((q) => q.id === m)!.name).join(" or ")} mount`, s.image_circle_mm && `${s.image_circle_mm} mm image circle`].filter(Boolean);
+const first = s.lenses[0];
+const gates = cameras.flatMap((c) =>
+  c.modes.map((m) => ({ id: `${c.id}@${m.id}`, camera: c.name, name: m.name, w: m.width_mm, h: m.height_mm })),
+);
+const start =
+  gates.find((g) => g.id === (s.squeeze > 1 ? "arri/alexa-35@3.3k-6x5" : "arri/alexa-35@4.6k-3x2-open-gate")) ??
+  gates[0];
+const specs = s.lenses.map((l) => {
+  const circle = l.image_circle_mm ?? s.image_circle_mm;
+  const angle = l.angle_of_view;
+  return {
+    id: l.id,
+    f: l.focal_mm,
+    name: l.name,
+    circle,
+    fields: [
+      [
+        "Aperture",
+        l.t_stop ? `T${l.t_stop}${l.t_closed ? " – T" + l.t_closed : ""}` : l.f_stop ? `f/${l.f_stop}` : null,
+      ],
+      ["Mount", s.mounts.join(" / ").toUpperCase()],
+      ["Projection", s.squeeze > 1 ? `Anamorphic ${s.squeeze}×` : "Spherical"],
+      ["Minimum focus", l.close_focus_mm && `${l.close_focus_mm / 1000} m`],
+      ["Entrance pupil¹", l.entrance_pupil_mm != null ? `${l.entrance_pupil_mm} mm` : null],
+      ["Magnification", l.magnification && `1:${(1 / l.magnification).toFixed(1)}`],
+      ["Image circle", circle && `Ø ${circle} mm`],
+      ["Filter thread", l.filter],
+      ["Front diameter", l.front_diameter_mm && `${l.front_diameter_mm} mm`],
+      ["Length", l.length_mm && `${l.length_mm} mm`],
+      ["Weight", l.weight_kg && `${l.weight_kg.toFixed(2)} kg`],
+      ...(angle
+        ? [
+            ["Angle of view", angle.format],
+            ...(["horizontal", "vertical", "diagonal"] as const)
+              .filter((k) => angle[k])
+              .map((k) => [k[0].toUpperCase() + k.slice(1), `${angle[k]}°`]),
+          ]
+        : []),
+    ].filter(([, v]) => v != null),
+  };
+});
 ---
-<Base title={`${maker(s.maker)} ${s.name}`} description={`${maker(s.maker)} ${s.name}: ${facts.join(", ")}. Close focus, size, weight and angles for every focal length, with sources.`} section="/lenses/">
-  <div class="title"><p class="maker">{maker(s.maker)}</p><h1>{s.name}</h1><p>{facts.join(", ")}</p></div>
-  <ol class="barrels" aria-label="Each lens drawn to the same scale">
-    {s.lenses.map((l) => <li><a href={`#${l.id}`}><span><Thumb lens={l} /></span>{l.focal_mm}</a></li>)}
-  </ol>
-  <p class="note">Length and front diameter are to scale. The shape between them is only a sketch.</p>
-  <section class="block">
-    <h2>Every focal length</h2>
-    <div class="scroll" tabindex="0" role="region" aria-label="Lens specifications">
-      <table class="data">
-        <thead><tr><th scope="col">Lens</th>{used.map(([label, key]) => <th scope="col" class="n"><span>{label}<Mark claim={claimFor(s.evidence, `lenses.${s.lenses[0].id}.${key}`)} /></span></th>)}</tr></thead>
-        <tbody>{s.lenses.map((l) => <tr id={l.id}><th scope="row">{l.name}</th>{used.map(([, , get]) => <td class="n">{get(l)}</td>)}</tr>)}</tbody>
-      </table>
+
+<Record record={s} kind="lenses" title={`${maker(s.maker)} ${s.name}`}>
+  <a class="btn" slot="actions" data-compare href="/compare/">
+    Compare ↗
+  </a>
+  <section data-series={JSON.stringify(specs)} data-squeeze={s.squeeze}>
+    <nav class="focals" aria-label="Focal lengths">
+      <span class="label">mm</span>
+      {s.lenses.map((l) => (
+        <a href={`#${l.id}`} data-length={l.id} aria-label={l.name}>
+          {l.focal_mm}
+        </a>
+      ))}
+    </nav>
+    <div class="lens-layout">
+      <section class="panel">
+        <h2 data-lens>{first.name}</h2>
+        <dl class="spec" data-spec>
+          {specs[0].fields.map(([key, v]) => (
+            <div>
+              <dt>{key}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+        {s.lenses.some((l) => l.entrance_pupil_mm != null) && (
+          <p class="note">¹ From the image plane at infinity focus.</p>
+        )}
+      </section>
+      <div>
+        <Frame width={start.w} height={start.h} focal={first.focal_mm} squeeze={s.squeeze} />
+        <label class="field">
+          Camera and recording mode
+          <select data-format>
+            {cameras.map((c) => (
+              <optgroup label={`${maker(c.maker)} ${c.name}`}>
+                {gates
+                  .filter((g) => g.id.startsWith(c.id + "@"))
+                  .map((g) => (
+                    <option value={g.id} selected={g.id === start.id} data-w={g.w} data-h={g.h}>
+                      {g.camera} · {g.name}
+                    </option>
+                  ))}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+        <dl class="spec">
+          <div>
+            <dt>Angle of view (H × V)</dt>
+            <dd data-angle></dd>
+          </div>
+          <div>
+            <dt>Sensor diagonal</dt>
+            <dd data-diag></dd>
+          </div>
+        </dl>
+      </div>
     </div>
-    <p class="note">{angle && `Angles are for ${angle}. `}{s.lenses.some((l) => l.entrance_pupil_mm) && "The entrance pupil is measured forward from the image plane. It is the no-parallax point, and where a CG camera belongs."}</p>
   </section>
-  {related.length > 0 && (
-    <section class="block">
-      <h2>Prescriptions from {maker(s.maker)} patents</h2>
-      <ul class="related">{related.map((d) => <li><a href={`/designs/${d.id}/`}><span><Thumb design={d} /></span>{d.name}<small>{d.year}</small></a></li>)}</ul>
-    </section>
-  )}
-  <Evidence record={s} kind="lenses" />
-</Base>
+  <section class="block panel">
+    <h2>Series specifications</h2>
+    <table class="data stack">
+      <thead>
+        <tr>
+          <th>Focal length</th>
+          <th>Aperture</th>
+          <th>Min. focus</th>
+          <th>Front Ø</th>
+          <th>Length</th>
+          <th>Weight</th>
+        </tr>
+      </thead>
+      <tbody>
+        {s.lenses.map((l) => (
+          <tr data-row={l.id}>
+            <th>
+              <a href={`#${l.id}`}>{l.name}</a>
+            </th>
+            <td data-label="Aperture">{l.t_stop && `T${l.t_stop}`}</td>
+            <td data-label="Min. focus">{l.close_focus_mm && `${l.close_focus_mm / 1000} m`}</td>
+            <td data-label="Front Ø">{l.front_diameter_mm && `${l.front_diameter_mm} mm`}</td>
+            <td data-label="Length">{l.length_mm && `${l.length_mm} mm`}</td>
+            <td data-label="Weight">{l.weight_kg && `${l.weight_kg} kg`}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+</Record>
 <style>
-  .barrels { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: 1rem 0.75rem; }
-  .barrels a { text-decoration: none; display: grid; gap: 0.25rem; font-weight: 600; }
-  .barrels span { height: 4rem; color: var(--soft); }
-  .barrels a:hover span { color: var(--signal); }
-  .data th span { display: inline-flex; gap: 0.4rem; align-items: center; }
-  .related { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1.5rem; }
-  .related a { text-decoration: none; display: grid; gap: 0.35rem; }
-  .related a:hover { color: var(--signal); }
-  .related span { height: 5rem; }
-  .related small { color: var(--soft); }
+  .focals {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 26px;
+  }
+  .focals span {
+    margin-right: 10px;
+    color: var(--soft);
+  }
+  .focals a {
+    display: grid;
+    place-items: center;
+    font: 14px var(--mono);
+    min-width: 46px;
+    min-height: 41px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+  }
+  .focals a[aria-current] {
+    background: var(--signal);
+    color: var(--black);
+    border-color: var(--signal);
+  }
+  .focals a:hover {
+    border-color: var(--active);
+  }
+  .lens-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    gap: var(--gap);
+  }
+  .field {
+    margin: 20px 0 10px;
+  }
+  .data a {
+    display: block;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .lens-layout h2 {
+    text-transform: none;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    margin-bottom: 5px;
+  }
+  .spec {
+    font-size: 13px;
+  }
+  @media (max-width: 760px) {
+    .lens-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .focals {
+      gap: 5px;
+    }
+    .focals a {
+      flex: 1 1 44px;
+      min-width: 42px;
+      min-height: 44px;
+      max-width: 60px;
+    }
+    .focals span {
+      display: none;
+    }
+    .spec :global(div) {
+      padding-block: 7px;
+    }
+  }
 </style>
+<script>
+  import { fieldOfView } from "~/lib/geometry";
+  const root = document.querySelector<HTMLElement>("[data-series]")!;
+  const list = JSON.parse(root.dataset.series!) as {
+    id: string;
+    f: number;
+    name: string;
+    circle?: number;
+    fields: [string, string][];
+  }[];
+  const squeeze = Number(root.dataset.squeeze),
+    gate = root.querySelector<HTMLSelectElement>("select")!,
+    view = root.querySelector<HTMLElement>("[data-view]")!;
+  const url = new URL(location.href);
+  if ([...gate.options].some((o) => o.value === url.searchParams.get("gate")))
+    gate.value = url.searchParams.get("gate")!;
+  function show() {
+    const l = list.find((r) => r.id === location.hash.slice(1)) ?? list[0],
+      o = gate.selectedOptions[0],
+      w = Number(o.dataset.w),
+      h = Number(o.dataset.h),
+      angle = fieldOfView(l.f, w, h, squeeze);
+    for (const a of root.querySelectorAll<HTMLAnchorElement>("[data-length]")) {
+      if (a.dataset.length === l.id) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    }
+    document
+      .querySelectorAll<HTMLTableRowElement>("[data-row]")
+      .forEach((t) => t.classList.toggle("selected", t.dataset.row === l.id));
+    root.querySelector("[data-lens]")!.textContent = l.name;
+    root.querySelector("[data-spec]")!.replaceChildren(
+      ...l.fields.map(([key, val]) => {
+        const d = document.createElement("div"),
+          dt = document.createElement("dt"),
+          dd = document.createElement("dd");
+        dt.textContent = key;
+        dd.textContent = val;
+        d.append(dt, dd);
+        return d;
+      }),
+    );
+    view.style.setProperty("--aspect", String((w * squeeze) / h));
+    view.style.setProperty("--zoom", String((l.f * 2.15) / (w * squeeze)));
+    view.querySelector("[data-frame-caption]")!.textContent = `${l.f} mm · ${w} × ${h} mm`;
+    view.querySelector("figcaption span")!.textContent =
+      l.f * 2.15 < w * squeeze || (l.f * 2.15 * 9) / 16 < h ? "Hatching: beyond test frame" : "Framing simulation";
+    root.querySelector("[data-angle]")!.textContent =
+      `${angle.horizontal.toFixed(1)}° × ${angle.vertical.toFixed(1)}°`;
+    root.querySelector("[data-diag]")!.textContent =
+      `${Math.hypot(w, h).toFixed(2)} mm${l.circle ? (l.circle >= Math.hypot(w, h) ? " · Covered" : " · Outside image circle") : ""}`;
+    document.querySelector<HTMLAnchorElement>("[data-compare]")!.href =
+      `/compare/?camera=${encodeURIComponent(gate.value)}${l.circle ? "&circle=" + l.circle : ""}`;
+  }
+  gate.onchange = () => {
+    const u = new URL(location.href);
+    u.searchParams.set("gate", gate.value);
+    history.replaceState(null, "", u);
+    show();
+  };
+  addEventListener("hashchange", show);
+  show();
+  for (const a of document.querySelectorAll(".data a")) a.addEventListener("click", () => root.scrollIntoView());
+</script>

@@ -2,7 +2,11 @@
 import Index from "../../components/Index.astro";
 import Base from "../../layouts/Base.astro";
 ---
-<Base title="Lenses" description="Cinema lens specifications from their makers, and full optical prescriptions from patents." section="/lenses/">
-  <div class="title"><h1>Lenses</h1><p>Specifications from the makers, and full prescriptions from patents.</p></div>
-  <Index kinds={['lens', 'design']} />
+
+<Base
+  title="Lenses"
+  description="Cinema cameras, lens specifications, optical designs and motion picture film stocks."
+  section="/lenses/"
+>
+  <Index category="lenses" />
 </Base>

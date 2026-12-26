@@ -1,183 +1,728 @@
 ---
-/** Every record as one table, with search and filters. Works without script as a plain table. */
-import { rows } from "~/lib/geometry";
-import { cameras, catalog, designs, films, lenses } from "../catalog";
-import Thumb from "./Thumb.astro";
-
-type Kind = "camera" | "lens" | "design" | "film";
-interface Props { kinds: Kind[]; all?: boolean }
-const { kinds, all = false } = Astro.props;
-const names: Record<Kind, string> = { camera: "Cameras", lens: "Lenses", design: "Prescriptions", film: "Film stocks" };
-const x = (a: number, b: number) => `${a.toFixed(1)} × ${b.toFixed(1)}`;
-
-const list = rows(catalog).filter((r) => kinds.includes(r.kind)).map((r) => {
-  if (r.kind === "camera") {
-    const c = cameras.find((q) => q.id === r.id)!;
-    return { ...r, thumb: { camera: c }, type: "Camera", focal: "", stop: "", picture: x(c.sensor.width_mm, c.sensor.height_mm), circle: Math.hypot(c.sensor.width_mm, c.sensor.height_mm).toFixed(1), weight: c.weight_kg?.toFixed(1), brief: [x(c.sensor.width_mm, c.sensor.height_mm), "mm"] };
-  }
-  if (r.kind === "lens") {
-    const s = lenses.find((q) => r.id.startsWith(`${q.id}/`))!;
-    const l = s.lenses.find((q) => `${s.id}/${q.id}` === r.id)!;
-    return { ...r, thumb: { lens: l }, type: s.squeeze > 1 ? `Anamorphic ${s.squeeze}x` : "Lens", focal: l.focal_mm, stop: l.t_stop && `T${l.t_stop}`, picture: "", circle: (l.image_circle_mm ?? s.image_circle_mm)?.toFixed(1), weight: l.weight_kg?.toFixed(1), brief: [`${l.focal_mm} mm`, `T${l.t_stop}`] };
-  }
-  if (r.kind === "design") {
-    const d = designs.find((q) => q.id === r.id)!;
-    return { ...r, thumb: { design: d }, type: `Prescription, ${d.year}`, focal: Math.round(d.focal_mm), stop: `f/${d.f_number}`, picture: "", circle: "", weight: "", brief: [`${Math.round(d.focal_mm)} mm`, `f/${d.f_number}`] };
-  }
-  const q = films.find((v) => v.id === r.id)!;
-  const speed = Math.max(q.exposure_index?.daylight ?? 0, q.exposure_index?.tungsten ?? 0);
-  return { ...r, thumb: { film: q }, type: `${q.kind[0].toUpperCase()}${q.kind.slice(1)}`, focal: "", stop: `EI ${speed}`, picture: "", circle: "", weight: "", brief: [`EI ${speed}`, q.balance_k ? `${q.balance_k} K` : ""] };
-});
-const count = Object.fromEntries(kinds.map((k) => [k, list.filter((r) => r.kind === k).length]));
+import type { Film } from "~/lib/schema";
+import { groups, type Category } from "../index-data";
+import OpticalBench from "./OpticalBench.astro";
+interface Props {
+  category?: Category;
+}
+const { category } = Astro.props;
+const sections = category
+  ? groups.filter((g) => g.key === category)
+  : ["designs", "cameras", "films", "lenses"].map((k) => groups.find((g) => g.key === k)!);
+const filmPaths = (f: Film) => {
+  const s = f.spectral;
+  if (!s) return [];
+  return [s.yellow_forming, s.magenta_forming, s.cyan_forming].map((channel) =>
+    channel
+      .map((y, i) => (y == null ? null : `${((s.nm[i] - 350) * 0.3).toFixed(1)},${(38 - y * 10).toFixed(1)}`))
+      .filter(Boolean)
+      .join(" "),
+  );
+};
+const items = sections.flatMap((g) => g.entries);
+const unique = (a: string[]) => Array.from(new Set(a)).sort();
+const brands = unique(items.map((r) => r.brand));
+const focals = [...new Set(items.flatMap((i) => (i.focal ? [i.focal] : [])))].sort((a, b) => a - b);
+const mounts = unique(items.flatMap((i) => i.mount ?? []));
 ---
-<div class="finder" data-finder>
-  <form role="search" class="search" action="/" method="get">
-    <label for="q">Search</label>
-    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" /><path d="m13 13 5.5 5.5" /></svg>
-    <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder={all ? "Try 35mm zeiss, anamorphic or 5219" : "Search by maker, focal length or name"} />
+
+<h1 class="sr">{category ? sections[0].label : "Cinematography index"}</h1>
+<div class="finder">
+  <form role="search" class="query">
+    <svg width="21" height="21" viewBox="0 0 21 21" aria-hidden="true">
+      <circle cx="8.5" cy="8.5" r="6.7" />
+      <path d="M13.5 13.5 20 20" />
+    </svg>
+    <input
+      type="search"
+      id="q"
+      placeholder={category ? `Search ${sections[0].label.toLowerCase()}` : "Search the catalog"}
+      aria-label="Search"
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <kbd>/</kbd>
   </form>
-  {kinds.length > 1 && (
-    <fieldset class="chips">
-      <legend>Show</legend>
-      <label><input type="radio" name="kind" value="" checked /><span>Everything <i>{list.length}</i></span></label>
-      {kinds.map((k) => <label><input type="radio" name="kind" value={k} /><span>{names[k]} <i>{count[k]}</i></span></label>)}
-    </fieldset>
-  )}
-  <p class="count" role="status" data-count></p>
-  <div class="frame">
-    <table role="table">
-      <thead role="rowgroup"><tr role="row">
-        <th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Maker</th><th role="columnheader" scope="col">Type</th>
-        <th role="columnheader" scope="col" class="n">Focal, mm</th><th role="columnheader" scope="col" class="n">Speed</th><th role="columnheader" scope="col" class="n">Picture, mm</th>
-        <th role="columnheader" scope="col" class="n">Image circle, mm</th><th role="columnheader" scope="col" class="n">Weight, kg</th>
-      </tr></thead>
-      <tbody role="rowgroup">
-        {list.map((r) => (
-          <tr role="row" data-kind={r.kind} data-text={r.text}>
-            <th role="rowheader" scope="row"><span class="thumb"><Thumb {...r.thumb} /></span><a href={r.href}>{r.name}</a></th>
-            <td role="cell" class="maker">{r.maker}</td><td role="cell" class="type">{r.type}</td>
-            <td role="cell" class="n">{r.focal}</td><td role="cell" class="n">{r.stop}</td><td role="cell" class="n">{r.picture}</td><td role="cell" class="n">{r.circle}</td><td role="cell" class="n">{r.weight}</td>
-            <td class="brief" aria-hidden="true">{r.brief.map((b) => <span>{b}</span>)}</td>
-          </tr>
+  <div class="facets">
+    {category === "lenses" && (
+      <select aria-label="Lens series" id="series">
+        <option value="">All series</option>
+        {unique(items.map((i) => i.name.replace(" Macro", ""))).map((b) => (
+          <option>{b}</option>
         ))}
-      </tbody>
-    </table>
+      </select>
+    )}
+    {brands.length > 1 && category !== "lenses" && (
+      <select aria-label="Manufacturer" id="brand">
+        <option value="">All brands</option>
+        {brands.map((b) => (
+          <option>{b}</option>
+        ))}
+      </select>
+    )}
+    {focals.length > 0 && (
+      <select aria-label="Focal length" id="focal">
+        <option value="">Focal length</option>
+        {focals.map((n) => (
+          <option value={n}>{n} mm</option>
+        ))}
+      </select>
+    )}
+    {mounts.length > 0 && (
+      <select aria-label="Lens mount" id="mount">
+        <option value="">Mount</option>
+        {mounts.map((m) => (
+          <option value={m}>{m.toUpperCase()}</option>
+        ))}
+      </select>
+    )}
+    <button id="reset" hidden>
+      Clear
+    </button>
   </div>
-  <p class="none" data-none hidden>Nothing matches yet. <a href="/contribute/">Add it</a>, or try fewer words.</p>
 </div>
-
+<div id="results">
+  {sections.map((g) => (
+    <section data-group={g.key}>
+      <div class="spread">
+        <h2>
+          <a href={`/${g.key}/`}>{g.label}</a>{" "}
+          <span class="num" data-total>
+            {g.entries.length}
+          </span>
+        </h2>
+        <select class="order" aria-label={`Sort ${g.label.toLowerCase()}`}>
+          <option value="">Sort by</option>
+          {g.columns.map((col, i) => (
+            <>
+              <option value={`${i}:asc`}>{col} ↑</option>
+              <option value={`${i}:desc`}>{col} ↓</option>
+            </>
+          ))}
+        </select>
+        {g.key === "cameras" && (
+          <a class="label" href="/compare/">
+            Compare sensors ↗
+          </a>
+        )}
+      </div>
+      <table class="index" aria-label={g.label}>
+        <thead>
+          <tr>
+            {g.columns.map((col, i) => (
+              <th scope="col">
+                <button data-sort={i}>{col}</button>
+              </th>
+            ))}
+            <th aria-label="Open"></th>
+          </tr>
+        </thead>
+        <tbody>
+          {g.entries.map((r) => (
+            <tr
+              data-search={r.text}
+              data-series={r.name.replace(" Macro", "")}
+              data-brand={r.brand}
+              data-focal={r.focal}
+              data-mount={r.mount?.join(" ")}
+            >
+              <th scope="row">
+                <a href={r.href} aria-label={[r.brand, r.name, ...r.brief].join(" ")}>
+                  {r.design && (
+                    <span class="sample">
+                      <OpticalBench design={r.design} mini />
+                    </span>
+                  )}
+                  {r.camera && (
+                    <span class="sample sensor">
+                      <i
+                        style={`width:${r.camera!.sensor.width_mm * 1.6}%;aspect-ratio:${r.camera!.sensor.width_mm}/${r.camera!.sensor.height_mm}`}
+                      ></i>
+                    </span>
+                  )}
+                  {r.film && (
+                    <span class="sample stock">
+                      {r.film.spectral ? (
+                        <svg viewBox="0 0 105 42" aria-hidden="true">
+                          {filmPaths(r.film).map((points, i) => (
+                            <polyline
+                              points={points}
+                              stroke="currentColor"
+                              stroke-width="1.2"
+                              stroke-dasharray={["", "4 2", "1 1"][i]}
+                              fill="none"
+                            />
+                          ))}
+                        </svg>
+                      ) : (
+                        <span class="num">B&W</span>
+                      )}
+                    </span>
+                  )}
+                  <span class="identity">
+                    <span>{r.brand}</span> <strong>{r.name}</strong>
+                  </span>
+                  <span class="brief">
+                    {r.brief.map((v) => (
+                      <span>{v}</span>
+                    ))}
+                  </span>
+                </a>
+              </th>
+              {r.values.map((v) => (
+                <td>{v}</td>
+              ))}
+              <td class="arrow" aria-hidden="true">
+                ↗
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {!category && (
+        <a class="more label" href={`/${g.key}/`} hidden>
+          View all {g.entries.length} {g.label.toLowerCase()} →
+        </a>
+      )}
+    </section>
+  ))}
+</div>
+<div id="none" hidden>
+  <h2>No matches</h2>
+  <button class="btn" data-clear>
+    Clear filters
+  </button>{" "}
+  <a href="/contribute/" class="btn">
+    Submit a record
+  </a>
+</div>
+<div role="status" class="sr" id="found"></div>
 <style>
-  .search { position: relative; display: flex; align-items: center; border-bottom: 1px solid var(--soft); }
-  .search label, .chips legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .search svg { fill: none; stroke: var(--ink); stroke-width: 1.6; flex: none; }
-  .search input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; padding: 0.9rem 0.9rem; font-size: clamp(1.0625rem, 1.7vw, 1.375rem); }
-  .search input::placeholder { color: var(--soft); opacity: 1; }
-  .search:focus-within { border-color: var(--signal); box-shadow: 0 1px 0 var(--signal); }
-  .chips { border: 0; padding: 0; min-width: 0; display: flex; gap: 0.4rem; margin: 1rem 0 0; overflow-x: auto; scrollbar-width: none; }
-  .chips label { position: relative; flex: none; }
-  .chips input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-  .chips span { display: inline-flex; gap: 0.5rem; align-items: center; min-height: 2.25rem; padding: 0 0.9rem; border: 1px solid var(--line); border-radius: 0.6rem; }
-  .chips i { font-style: normal; color: var(--soft); }
-  .chips label:hover span { border-color: var(--soft); }
-  .chips input:checked + span { background: var(--signal); border-color: var(--signal); color: var(--on-signal); font-weight: 600; }
-  .chips input:checked + span i { color: inherit; }
-  .chips input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
-  .count { color: var(--soft); min-height: 1.5rem; margin: 1.25rem 0 0.5rem; font-size: 0.875rem; }
-  table { width: 100%; font-size: 0.8125rem; line-height: 1.25; }
-  thead th { font-weight: 500; color: var(--soft); text-align: left; padding: 0 1rem 0.6rem 0; vertical-align: bottom; border-bottom: 1px solid var(--ink); }
-  tbody tr { position: relative; }
-  tbody :is(th, td) { text-align: left; font-weight: 400; padding: 0.42rem 1rem 0.42rem 0; border-bottom: 1px dotted var(--line); }
-  tbody th { font-weight: 600; }
-  tbody :is(th, td):first-child, thead th:first-child { padding-left: 0.5rem; }
-  tbody a { text-decoration: none; }
-  tbody a::after { content: ""; position: absolute; inset: 0; }
-  tbody a:focus-visible { outline: 0; }
-  tbody tr:has(a:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; }
-  .n { text-align: right !important; }
-  .maker, .type { color: var(--soft); }
-  .thumb, .brief { display: none; }
-  /* The lit row burns out to the right, like the end of a roll. */
-  @media (min-width: 44.01rem) {
-  tbody tr:is(:hover, .lit, :has(a:focus-visible)) { background: var(--grain), linear-gradient(90deg, #ff8a1c, var(--signal) 28%, rgb(255 77 18 / 0.55) 52%, transparent 82%); background-size: 240px, 100% 100%; background-blend-mode: multiply, normal; }
-  tbody tr:is(:hover, .lit, :has(a:focus-visible)) :is(th, .maker, .type) { color: var(--on-signal); }
+  .more {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: flex-end;
+    color: var(--soft);
   }
-  .none { padding: 2rem 0; }
-
-  @media (max-width: 62rem) { table :is(th, td):nth-child(6), table :is(th, td):nth-child(8) { display: none; } }
-  @media (max-width: 44rem) {
-    .finder { padding-bottom: 5rem; }
-    .chips { margin-inline: calc(-1 * var(--gutter)); padding: 0.25rem var(--gutter); }
-    .chips span { min-height: 2.75rem; border-radius: 0.9rem; padding: 0 1.1rem; }
-    .search { position: fixed; z-index: 5; left: var(--gutter); right: var(--gutter); bottom: max(0.9rem, env(safe-area-inset-bottom)); border: 1px solid var(--soft); border-radius: 1.6rem; background: var(--raised); padding-left: 1.1rem; box-shadow: 0 0 0 1.2rem var(--ground); clip-path: inset(-0.2rem -2rem -3rem -2rem); }
-    .search:focus-within { box-shadow: 0 0 0 1.2rem var(--ground); }
-    table, tbody { display: block; }
-    thead { display: none; }
-    tbody tr { display: grid; grid-template-columns: 6.25rem 1fr auto; column-gap: 1.1rem; align-items: center; min-height: 5.5rem; border-bottom: 1px solid var(--line); }
-    tbody tr[hidden] { display: none; }
-    tbody tr :is(th, td), tbody td { border: 0; padding: 0 !important; display: none; }
-    tbody tr th { display: contents; }
-    tbody tr th a { grid-column: 2; grid-row: 1; align-self: end; font-size: 0.9375rem; font-stretch: 112%; }
-    tbody tr .maker { display: block; grid-column: 2; grid-row: 2; align-self: start; font-size: 0.8125rem; }
-    .thumb { display: block; grid-column: 1; grid-row: 1 / 3; height: 3rem; }
-    tbody tr .brief { display: grid; grid-column: 3; grid-row: 1 / 3; text-align: right; gap: 0.15rem; font-size: 0.875rem; }
-    .brief span + span { color: var(--soft); }
+  .more:hover {
+    color: var(--active);
+  }
+  .finder {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 32px 0 26px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 7px;
+  }
+  .query {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    flex: 1;
+  }
+  .query svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    flex: none;
+  }
+  .query input {
+    font-size: 18px;
+    flex: 1;
+    min-height: 42px;
+    outline: 0;
+  }
+  .query input::placeholder {
+    color: #979692;
+  }
+  .finder:has(input:focus) {
+    border-color: var(--signal);
+  }
+  kbd {
+    font: 13px var(--mono);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: var(--soft);
+    padding: 2px 8px;
+  }
+  .facets {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .facets select {
+    border: none;
+    background-color: transparent;
+    color: var(--soft);
+    font-size: 13px;
+    padding-left: 10px;
+  }
+  .facets select:has(option:checked:not([value=""])) {
+    color: var(--active);
+  }
+  .facets option {
+    background: var(--ground);
+    color: var(--ink);
+  }
+  #reset {
+    color: var(--active);
+    font-size: 13px;
+    min-height: 40px;
+  }
+  section + section {
+    margin-top: 32px;
+  }
+  h2 {
+    letter-spacing: -0.02em;
+    font-size: 20px;
+    font-stretch: 114%;
+    text-transform: none;
+  }
+  h2 span {
+    margin-left: 7px;
+    color: var(--soft);
+    font-weight: 400;
+  }
+  .spread {
+    margin-bottom: 10px;
+  }
+  .index {
+    border-collapse: collapse;
+    text-align: right;
+    width: 100%;
+    font: 13px/1.2 var(--mono);
+  }
+  th {
+    text-align: left;
+    font-weight: 500;
+  }
+  thead th {
+    padding: 0 6px;
+    border-bottom: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+  thead th:not(:first-child) {
+    text-align: right;
+  }
+  thead button {
+    color: var(--soft);
+    font:
+      550 11px/1.2 "Archivo Variable",
+      sans-serif;
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+    min-height: 35px;
+  }
+  thead th[aria-sort] button {
+    color: var(--ink);
+  }
+  [aria-sort="ascending"] button:before {
+    content: "↑ ";
+    color: var(--signal);
+  }
+  [aria-sort="descending"] button:before {
+    content: "↓ ";
+    color: var(--signal);
+  }
+  tbody tr {
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+  tbody td {
+    padding: 0 6px;
+    white-space: nowrap;
+  }
+  tbody th {
+    width: 31%;
+  }
+  tbody a {
+    padding: 0 6px;
+    min-height: 37px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: inherit;
+    font:
+      14px/1.2 "Archivo Variable",
+      sans-serif;
+  }
+  tbody a:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .identity span,
+  .arrow {
+    color: var(--soft);
+  }
+  .identity strong {
+    font-weight: 550;
+  }
+  .arrow {
+    width: 4%;
+    font-size: 15px;
+  }
+  .brief {
+    display: none;
+  }
+  .sample {
+    width: 106px;
+    height: 40px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sample :global(svg) {
+    filter: drop-shadow(0 0 2px #ffffff40);
+  }
+  .sensor i {
+    outline: 1px solid;
+    max-height: 28px;
+    background: repeating-linear-gradient(115deg, #bbbbbb38, #bbbbbb38 1px, transparent 1px, transparent 3px);
+  }
+  .stock {
+    height: 54px;
+  }
+  @media (min-width: 761px) {
+    tbody tr:is(.lit, :focus-within) {
+      background:
+        url("/grain.png"),
+        linear-gradient(98deg, #ff842c, #ff4814 27%, #fb5117 31%, #ae3414 35%, #6b1f0d 38%, #461e1100 49%);
+    }
+    tbody tr:is(.lit, :focus-within) :is(th, .identity span) {
+      color: #100d09;
+    }
+    tbody a:focus-visible {
+      outline: none;
+    }
+    tbody tr:focus-within {
+      outline: 1px solid var(--ink);
+    }
+    .index:has(.sample) th:first-child {
+      width: 35%;
+    }
+    .index:has(.sample) thead th:first-child {
+      padding-left: 130px;
+    }
+    .index:has(.sample) a {
+      min-height: 48px;
+    }
+  }
+  @media (min-width: 761px) and (max-width: 1080px) {
+    .sample {
+      width: 72px;
+    }
+    .index:has(.sample) thead th:first-child {
+      padding-left: 96px;
+    }
+    .index :is(th, td):nth-last-child(2) {
+      display: none;
+    }
+    .index {
+      font-size: 12px;
+    }
+    .index a {
+      font-size: 13px;
+    }
+    .query input {
+      font-size: 16px;
+    }
+    .facets {
+      gap: 0;
+    }
+    .finder {
+      gap: 6px;
+    }
+    .facets select {
+      padding-left: 4px;
+    }
+    kbd {
+      display: none;
+    }
+  }
+  .order {
+    display: none;
+  }
+  @media (max-width: 760px) {
+    .spread .label {
+      display: none;
+    }
+    .order {
+      display: block;
+      min-height: 44px;
+      width: auto;
+      max-width: 46%;
+      font-size: 13px;
+      border: 0;
+      color: var(--soft);
+      text-align: right;
+      padding-left: 0;
+    }
+    .finder {
+      margin: 14px 0 18px;
+      display: block;
+      border: none;
+      padding: 0;
+    }
+    .facets {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .facets select {
+      font-size: 14px;
+      flex: 1 1 auto;
+      padding: 0 24px 0 9px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background-position:
+        calc(100% - 13px) 53%,
+        calc(100% - 8px) 53%;
+      max-width: 42%;
+      color: var(--ink);
+    }
+    .facets select:has(option:checked:not([value=""])) {
+      max-width: 100%;
+      background-color: var(--signal);
+      color: var(--black);
+      --soft: var(--black);
+    }
+    .query {
+      position: fixed;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      left: var(--gutter);
+      right: var(--gutter);
+      z-index: 5;
+      min-height: 52px;
+      gap: 10px;
+      border-radius: 30px;
+      border: 1px solid var(--rule);
+      background: var(--ground);
+      box-shadow:
+        0 12px 0 13px var(--ground),
+        0 0 24px #0009;
+      padding: 0 16px;
+    }
+    .query:focus-within {
+      border-color: var(--signal);
+    }
+    .query input {
+      font-size: 16px;
+      width: 100%;
+    }
+    kbd {
+      display: none;
+    }
+    :global(body:has(.finder)) {
+      padding-bottom: 84px;
+    }
+    .index,
+    .index tbody,
+    .index tr,
+    .index tbody th {
+      display: block;
+      width: 100%;
+    }
+    .index thead,
+    .index td {
+      display: none;
+    }
+    h2 {
+      font-size: 17px;
+    }
+    .spread {
+      margin: 0;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+    tbody a {
+      padding: 10px 0;
+      min-height: 68px;
+      gap: 12px;
+    }
+    .identity,
+    .brief {
+      display: grid;
+      gap: 4px;
+    }
+    .identity span,
+    .brief span + span {
+      font-size: 12px;
+      color: var(--soft);
+    }
+    .brief {
+      margin-left: auto;
+      text-align: right;
+      white-space: nowrap;
+      font: 13px var(--mono);
+    }
+    .sample {
+      width: 26%;
+      height: 50px;
+    }
+    .sensor i {
+      max-height: 32px;
+    }
+    .identity {
+      font-size: 15px;
+    }
+    .identity strong {
+      font-weight: 600;
+    }
+    section + section {
+      margin-top: 30px;
+    }
+    .index a:active {
+      color: var(--active);
+    }
+  }
+  @media (max-width: 390px) {
+    .facets select {
+      font-size: 13px;
+      max-width: 36%;
+      padding-left: 7px;
+    }
+    .facets #mount {
+      max-width: 27%;
+    }
+    .query input {
+      font-size: 16px;
+    }
+    .brief {
+      font-size: 12px;
+    }
+    .identity {
+      font-size: 14px;
+    }
+    .sample {
+      width: 23%;
+    }
+    tbody a {
+      gap: 8px;
+    }
   }
 </style>
-
 <script>
   import { matcher } from "~/lib/geometry";
-  const root = document.querySelector<HTMLElement>("[data-finder]")!;
-  const input = root.querySelector<HTMLInputElement>("input[type=search]")!;
-  const rows = [...root.querySelectorAll<HTMLTableRowElement>("tbody tr")];
-  const count = root.querySelector<HTMLElement>("[data-count]")!;
-  const none = root.querySelector<HTMLElement>("[data-none]")!;
-  let shown = rows;
-  let lit = 0;
-
-  const light = (i: number, scroll = false) => {
-    shown[lit]?.classList.remove("lit");
-    lit = Math.max(0, Math.min(i, shown.length - 1));
-    shown[lit]?.classList.add("lit");
-    if (scroll) shown[lit]?.scrollIntoView({ block: "nearest" });
-  };
-
-  function update() {
-    const matches = matcher(input.value);
-    const kind = root.querySelector<HTMLInputElement>("input[name=kind]:checked")?.value ?? "";
-    shown[lit]?.classList.remove("lit");
-    for (const r of rows) r.hidden = !((!kind || r.dataset.kind === kind) && matches(r.dataset.text!));
-    shown = rows.filter((r) => !r.hidden);
-    count.textContent = `${shown.length} ${shown.length === 1 ? "record" : "records"}`;
-    none.hidden = shown.length > 0;
-    light(0);
-    const url = new URL(location.href);
-    input.value ? url.searchParams.set("q", input.value) : url.searchParams.delete("q");
-    kind ? url.searchParams.set("kind", kind) : url.searchParams.delete("kind");
-    history.replaceState(null, "", url);
+  const q = document.querySelector<HTMLInputElement>("#q")!;
+  const sections = [...document.querySelectorAll<HTMLElement>("[data-group]")];
+  const selects = [...document.querySelectorAll<HTMLSelectElement>(".facets select")];
+  const url = new URL(location.href);
+  const clear = document.querySelector<HTMLButtonElement>("#reset")!;
+  let visible: HTMLTableRowElement[] = [];
+  let current: HTMLTableRowElement | undefined;
+  function light(row?: HTMLTableRowElement) {
+    current?.classList.remove("lit");
+    current = row;
+    row?.classList.add("lit");
   }
-
-  const start = new URL(location.href).searchParams;
-  input.value = start.get("q") ?? "";
-  const chosen = root.querySelector<HTMLInputElement>(`input[name=kind][value="${CSS.escape(start.get("kind") ?? "")}"]`);
-  if (chosen) chosen.checked = true;
-  input.addEventListener("input", update);
-  root.addEventListener("change", update);
-  input.addEventListener("keydown", (e) => {
+  function filter() {
+    const test = matcher(q.value.replace(/(\d)\s+mm\b/gi, "$1mm").replace(/(\d)\s*[×x]\s*(\d)/g, "$1x$2"));
+    visible = [];
+    for (const s of sections) {
+      const active = [...(s.querySelectorAll("tbody tr") as NodeListOf<HTMLTableRowElement>)].filter((r) => {
+        r.hidden =
+          !test(r.dataset.search!) ||
+          selects.some(
+            (f) => f.value && !(r.dataset[f.id] ?? "").split(f.id === "mount" ? " " : "|").includes(f.value),
+          );
+        return !r.hidden;
+      });
+      s.hidden = !active.length;
+      s.querySelector("[data-total]")!.textContent = String(active.length);
+      const more = s.querySelector<HTMLAnchorElement>(".more");
+      const compact = more && !q.value && selects.every((f) => !f.value) && !s.querySelector("[aria-sort]");
+      const cap = s.dataset.group === "designs" ? 6 : 5;
+      if (more) more.hidden = !compact || active.length <= cap;
+      if (compact) active.splice(cap).forEach((row) => (row.hidden = true));
+      visible.push(...active);
+    }
+    document.getElementById("none")!.hidden = visible.length !== 0;
+    document.getElementById("found")!.textContent = `${visible.length} results`;
+    clear.hidden = ![q, ...selects].some((f) => f.value);
+    for (const f of [q, ...selects]) f.value ? url.searchParams.set(f.id, f.value) : url.searchParams.delete(f.id);
+    history.replaceState(history.state, "", url);
+    light(visible[0]);
+  }
+  function sync() {
+    for (const f of [q, ...selects]) f.value = url.searchParams.get(f.id) ?? "";
+    filter();
+  }
+  for (const b of document.querySelectorAll("[data-clear],#reset"))
+    b.addEventListener("click", () => {
+      for (const f of [q, ...selects]) url.searchParams.delete(f.id);
+      sync();
+      q.focus();
+    });
+  for (const f of [q, ...selects])
+    f.addEventListener("input", () => {
+      filter();
+      window.scrollTo(0, 0);
+    });
+  for (const row of document.querySelectorAll<HTMLTableRowElement>(".index tbody tr")) {
+    row.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "mouse" && current !== row) light(row);
+    });
+    row.addEventListener("focusin", () => light(row));
+  }
+  q.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
-      light(lit + (e.key === "ArrowDown" ? 1 : -1), true);
+      const i = visible.indexOf(current!) + (e.key === "ArrowDown" ? 1 : -1);
+      light(visible[Math.min(visible.length - 1, Math.max(i, 0))]);
+      current?.scrollIntoView({ block: "nearest" });
     }
   });
-  root.querySelector("form")!.addEventListener("submit", (e) => {
+  q.form!.onsubmit = (e) => {
     e.preventDefault();
-    const link = shown[lit]?.querySelector("a");
-    if (link && input.value) location.href = link.href;
-  });
-  addEventListener("keydown", (e) => {
-    if (e.key === "/" && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) {
-      e.preventDefault();
-      input.focus();
+    current?.querySelector("a")?.click();
+  };
+  sync();
+  for (const section of sections) {
+    const table = section.querySelector("table")!,
+      body = table.tBodies[0],
+      order = section.querySelector<HTMLSelectElement>(".order")!;
+    const initial = [...body.rows];
+    const sortKey = "sort-" + section.dataset.group;
+    function sort(value: string) {
+      order.value = value;
+      if (!order.value) {
+        table.querySelector("[aria-sort]")?.removeAttribute("aria-sort");
+        body.replaceChildren(...initial);
+        url.searchParams.delete(sortKey);
+        filter();
+        return;
+      }
+      const index = Number(value.split(":")[0]),
+        asc = value.endsWith(":asc"),
+        th = table.tHead!.rows[0].cells[index];
+      url.searchParams.set(sortKey, value);
+      table.querySelectorAll("[aria-sort]").forEach((t) => t.removeAttribute("aria-sort"));
+      th.setAttribute("aria-sort", asc ? "ascending" : "descending");
+      const val = (r: HTMLTableRowElement) => r.cells[index].textContent!.trim();
+      body.append(
+        ...[...body.rows].sort((a, b) => {
+          const x = val(a),
+            y = val(b);
+          if (x === "—" || y === "—") return Number(x === "—") - Number(y === "—");
+          const n = (s: string) => parseFloat(s.replace(/^≈?(T|f\/)/, ""));
+          return (
+            (asc ? 1 : -1) *
+            (index && Number.isFinite(n(x) + n(y)) ? n(x) - n(y) : x.localeCompare(y, undefined, { numeric: true }))
+          );
+        }),
+      );
+      filter();
     }
-  });
-  update();
+    for (const b of section.querySelectorAll<HTMLButtonElement>("[data-sort]"))
+      b.onclick = () =>
+        sort(`${b.dataset.sort}:${b.closest("th")!.getAttribute("aria-sort") === "ascending" ? "desc" : "asc"}`);
+    order.onchange = () => sort(order.value);
+    if (url.searchParams.has(sortKey)) sort(url.searchParams.get(sortKey)!);
+  }
+  if (location.hash === "#q") q.focus();
 </script>

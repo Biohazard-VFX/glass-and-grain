@@ -5,11 +5,9 @@
   </picture>
 </p>
 
-<p align="center">Open data on cameras, lenses and film, with a source for every number.<br><a href="https://glassandgrain.dev">glassandgrain.dev</a></p>
+<p align="center">Camera formats, lens specifications and motion picture film stocks.<br><a href="https://glassandgrain.dev">glassandgrain.dev</a></p>
 
-Glass and Grain is a free catalog for cinematographers and VFX artists. It covers the exact area each camera mode reads, what makers publish about their lenses, full optical prescriptions from patents, and film stocks as curves you can calculate with.
-
-Every value says where it came from and how sure we are of it.
+Glass and Grain is an open reference for cinematographers and VFX artists. Compare sensor coverage, check a recording format or download optical prescriptions and film curves. The JSON includes field-level sources and measurement notes.
 
 ## Use it
 
@@ -37,7 +35,7 @@ const gg_mode *mode = gg_find_mode(gg_find_camera("arri/alexa-35"), "4.6k-3x2-op
 const gg_design *lens = gg_find_design("zeiss-super-speed-35-1975");
 ```
 
-[Download it](https://glassandgrain.dev/sdk/glass-and-grain.zip). Prescriptions and film grain come as files Petzval opens as they are.
+[Download it](https://glassandgrain.dev/sdk/glass-and-grain.zip). Includes native Petzval lens and grain profiles.
 
 ## Add to it
 

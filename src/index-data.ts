@@ -1,0 +1,122 @@
+import { catalog, maker } from "./catalog";
+import { rows } from "../lib/geometry";
+import type { Design, Film, Camera } from "../lib/schema";
+export type Category = "designs" | "lenses" | "cameras" | "films";
+interface Entry {
+  href: string;
+  brand: string;
+  name: string;
+  values: (string | number)[];
+  brief: string[];
+  text: string;
+  design?: Design;
+  camera?: Camera;
+  film?: Film;
+  focal?: number;
+  mount?: string[];
+}
+interface Group {
+  key: Category;
+  label: string;
+  columns: string[];
+  entries: Entry[];
+}
+const keys = new Map(rows(catalog).map((r) => [r.id, r.text]));
+const mm = (n: number) => `${n} mm`;
+const deg = (n: number) => `${n}°`;
+const dash = "—";
+export const groups: Group[] = [
+  {
+    key: "designs",
+    label: "Optical designs",
+    columns: ["Lens", "Focal length", "Aperture", "Elements", "Field angle", "Year"],
+    entries: catalog.designs.map((d) => ({
+      href: `/designs/${d.id}/`,
+      brand: maker(d.maker),
+      name: d.name.replace(/ [0-9.]+ mm.*/, ""),
+      design: d,
+      focal: Math.round(d.focal_mm),
+      text: `${keys.get(d.id)} ${Math.round(d.focal_mm)}mm`,
+      values: [
+        mm(d.focal_mm),
+        `${d.evidence.f_number?.grade === "estimated" ? "≈" : ""}f/${d.f_number}`,
+        d.surfaces.filter((s) => s.n).length,
+        deg(d.field_deg),
+        d.year,
+      ],
+      brief: [mm(Math.round(d.focal_mm)), `${d.evidence.f_number?.grade === "estimated" ? "≈" : ""}f/${d.f_number}`],
+    })),
+  },
+  {
+    key: "lenses",
+    label: "Lenses",
+    columns: ["Series", "Focal length", "T-stop", "Mount", "Close focus", "Front Ø", "Weight"],
+    entries: catalog.lenses.flatMap((s) =>
+      s.lenses.map((l) => ({
+        href: `/lenses/${s.id}/#${l.id}`,
+        brand: maker(s.maker),
+        name: s.name + (l.macro ? " Macro" : ""),
+        focal: l.focal_mm,
+        mount: s.mounts,
+        text: keys.get(`${s.id}/${l.id}`)!,
+        values: [
+          mm(l.focal_mm),
+          l.t_stop ? `T${l.t_stop}` : dash,
+          s.mounts.join(" / ").toUpperCase(),
+          l.close_focus_mm ? `${l.close_focus_mm / 1000} m` : dash,
+          l.front_diameter_mm ? mm(l.front_diameter_mm) : dash,
+          l.weight_kg ? `${l.weight_kg.toFixed(2)} kg` : dash,
+        ],
+        brief: [mm(l.focal_mm), l.t_stop ? `T${l.t_stop}` : ""],
+      })),
+    ),
+  },
+  {
+    key: "cameras",
+    label: "Cameras",
+    columns: ["Camera", "Sensor size", "Resolution", "Pixel pitch", "Mount", "Modes"],
+    entries: catalog.cameras.map((c) => {
+      const s = c.sensor,
+        size = `${s.width_mm.toFixed(2)} × ${s.height_mm.toFixed(2)}`;
+      return {
+        href: `/cameras/${c.id}/`,
+        brand: maker(c.maker),
+        name: c.name,
+        camera: c,
+        mount: c.mounts,
+        text: [
+          keys.get(c.id),
+          ...c.modes.flatMap((m) => [m.photosites, ...(m.recorded ?? [])].map((a) => a.join("x"))),
+        ].join(" "),
+        values: [
+          `${size} mm`,
+          s.photosites.join(" × "),
+          s.pitch_um ? `${s.pitch_um} µm` : dash,
+          c.mounts.join(" / ").toUpperCase(),
+          c.modes.length,
+        ],
+        brief: [size, "mm"],
+      };
+    }),
+  },
+  {
+    key: "films",
+    label: "Film stocks",
+    columns: ["Stock", "Codes", "Balance", "EI daylight", "EI tungsten", "Process"],
+    entries: catalog.films.map((f) => ({
+      href: `/films/${f.id}/`,
+      brand: maker(f.maker),
+      name: f.name.replace(/ \d{4}$/, ""),
+      film: f,
+      text: `${keys.get(f.id)} ${f.process.toLowerCase()} ${f.balance_k === 3200 ? "tungsten" : f.balance_k ? "daylight" : "b&w"}`,
+      values: [
+        f.codes.join(" / "),
+        f.balance_k ? `${f.balance_k} K` : "B&W",
+        f.exposure_index?.daylight ?? dash,
+        f.exposure_index?.tungsten ?? dash,
+        f.process,
+      ],
+      brief: [f.codes[0], f.process],
+    })),
+  },
+];

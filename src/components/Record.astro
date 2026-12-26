@@ -1,0 +1,54 @@
+---
+import Base from "../layouts/Base.astro";
+import Evidence from "./Evidence.astro";
+import type { Source } from "~/lib/schema";
+interface Props {
+  record: { id: string; name: string; sources: Record<string, Source> };
+  kind: "cameras" | "lenses" | "designs" | "films";
+  title: string;
+  file?: string;
+}
+const { record, kind, title, file } = Astro.props;
+const label = { cameras: "Cameras", lenses: "Lenses", designs: "Optical designs", films: "Film stocks" }[kind];
+---
+
+<Base
+  title={title}
+  section={`/${kind}/`}
+  description={`${title} · ${label} · Glass and Grain`}
+  paper={kind === "films"}
+>
+  <div class="head">
+    <div>
+      <a class="crumb" data-return href={`/${kind}/`}>
+        ← {label}
+      </a>
+      <h1>{title}</h1>
+    </div>
+    <div class="links">
+      <slot name="actions" />
+      <a class="btn" href={`/api/v1/${kind}/${record.id}.json`}>
+        JSON ↗
+      </a>
+      {file && (
+        <a class="btn primary" href={`/api/v1/petzval/${file}.json`} download>
+          ↓ Petzval
+        </a>
+      )}
+    </div>
+  </div>
+  <slot />
+  <Evidence record={record} kind={kind} />
+</Base>
+<script>
+  const back = document.querySelector<HTMLAnchorElement>("[data-return]")!;
+  const ref = document.referrer && new URL(document.referrer);
+  if (
+    ref &&
+    ref.origin === location.origin &&
+    ["/", "/cameras/", "/films/", "/lenses/", "/designs/"].includes(ref.pathname)
+  ) {
+    back.href = ref.href;
+    back.textContent = ref.search ? "← Results" : ref.pathname === "/" ? "← Index" : back.textContent;
+  }
+</script>

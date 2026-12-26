@@ -2,14 +2,26 @@
 import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/archivo/wdth-italic.css";
 import "../styles/base.css";
-import wordmark from "../components/wordmark.svg?raw";
+import wordmark from "../../design/wordmark.svg?raw";
 import { REPO } from "../catalog";
 
-interface Props { title?: string; description: string; paper?: boolean; section?: string }
+interface Props {
+  title?: string;
+  description: string;
+  paper?: boolean;
+  section?: string;
+}
 const { title, description, paper = false, section } = Astro.props;
-const full = title ? `${title} | Glass and Grain` : "Glass and Grain: open data on cameras, lenses and film";
-const nav = [["Cameras", "/cameras/"], ["Lenses", "/lenses/"], ["Film stocks", "/films/"], ["Compare", "/compare/"], ["API", "/use/"]];
+const full = title ? `${title} · Glass and Grain` : "Glass and Grain · Cinematography index";
+const nav = [
+  ["Index", "/"],
+  ["Cameras", "/cameras/"],
+  ["Lenses", "/lenses/"],
+  ["Optics", "/designs/"],
+  ["Film", "/films/"],
+];
 ---
+
 <!doctype html>
 <html lang="en" class:list={{ paper }}>
   <head>
@@ -27,21 +39,88 @@ const nav = [["Cameras", "/cameras/"], ["Lenses", "/lenses/"], ["Film stocks", "
     <slot name="head" />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="top">
-      <a class="mark" href="/" aria-label="Glass and Grain, home"><Fragment set:html={wordmark} /></a>
-      <nav aria-label="Main">
-        {nav.map(([label, href]) => <a href={href} aria-current={section === href ? "page" : undefined}>{label}</a>)}
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header class="mast">
+      <a class="logo" href="/" aria-label="Glass and Grain">
+        <Fragment set:html={wordmark} />
+      </a>
+      <nav class="tabs" aria-label="Catalog">
+        {nav.map(([label, href]) => (
+          <a href={href} aria-current={section === href ? "page" : undefined}>
+            {label}
+          </a>
+        ))}
       </nav>
+      <div class="utilities">
+        <a href="/compare/" aria-current={section === "/compare/" ? "page" : undefined}>
+          <svg width="19" height="16" viewBox="0 0 19 16" aria-hidden="true">
+            <path d="M1 1h12v10H1zM6 5h12v10H6z" stroke="currentColor" fill="none" />
+          </svg>
+          Compare
+        </a>
+        <details class="menu">
+          <summary aria-label="Menu">
+            <svg width="21" height="16" aria-hidden="true">
+              <path d="M0 4h21M0 11h21" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+          </summary>
+          <nav aria-label="Resources">
+            <a href="/contribute/">Submit equipment</a>
+            <a href="/use/">API & SDK</a>
+            <a href="/use/#mcp">MCP server</a>
+            <a href={REPO}>GitHub ↗</a>
+          </nav>
+        </details>
+      </div>
     </header>
-    <main id="main"><slot /></main>
+    <main id="main">
+      <slot />
+    </main>
     <footer>
-      <p>Open data, MIT licensed. By <a href="https://biohazardvfx.com">Biohazard VFX</a>.</p>
+      <a href="https://biohazardvfx.com">Biohazard VFX ↗</a>
       <nav aria-label="Project">
-        <a href="/contribute/">Add a lens</a>
-        <a href="/use/">API, MCP and SDK</a>
-        <a href={REPO}>GitHub</a>
+        <a href="/contribute/">Submit</a>
+        <a href="/use/">API & SDK</a>
+        <a href={REPO}>GitHub ↗</a>
       </nav>
     </footer>
+    <script>
+      const menu = document.querySelector<HTMLDetailsElement>(".menu")!;
+      document.addEventListener("click", (e) => {
+        if (!menu.contains(e.target as Node) || (e.target as Element).closest("a")) menu.open = false;
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && menu.open) {
+          menu.open = false;
+          menu.querySelector("summary")!.focus();
+        }
+        if (
+          e.key === "/" &&
+          !e.metaKey &&
+          !e.ctrlKey &&
+          !(e.target as Element).closest("input,select,textarea,pre")
+        ) {
+          e.preventDefault();
+          const search = document.querySelector<HTMLInputElement>("#q");
+          if (search) search.focus();
+          else location.assign("/#q");
+        }
+      });
+      for (const b of document.querySelectorAll<HTMLButtonElement>("[data-copy]"))
+        b.onclick = async () => {
+          const label = b.textContent;
+          const node = document.getElementById(b.dataset.copy!)!;
+          try {
+            await navigator.clipboard.writeText(node.innerText);
+            b.textContent = "Copied";
+          } catch {
+            getSelection()?.selectAllChildren(node);
+            b.textContent = "Text selected";
+          }
+          setTimeout(() => (b.textContent = label), 1600);
+        };
+    </script>
   </body>
 </html>

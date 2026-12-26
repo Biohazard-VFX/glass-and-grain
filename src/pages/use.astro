@@ -1,8 +1,18 @@
 ---
-import { GRADES } from "~/lib/schema";
-import Mark from "../components/Mark.astro";
-import { cameras, designs, films, lenses, REPO } from "../catalog";
 import Base from "../layouts/Base.astro";
+import { REPO } from "../catalog";
+const resources = [
+  ["index", "API index"],
+  ["catalog", "Full catalog"],
+  ["cameras", "Cameras"],
+  ["lenses", "Lens series"],
+  ["designs", "Optical designs"],
+  ["films", "Film stocks"],
+  ["formats", "Film gates"],
+  ["mounts", "Lens mounts"],
+  ["colour", "Log curves and gamuts"],
+];
+const request = "curl https://glassandgrain.dev/api/v1/cameras/arri/alexa-35.json";
 const mcp = `{
   "mcpServers": {
     "glass-and-grain": { "type": "http", "url": "https://glassandgrain.dev/mcp" }
@@ -17,57 +27,96 @@ const gg_design *lens = gg_find_design("zeiss-super-speed-35-1975");
 
 /* mode->width_mm and mode->height_mm are the sensor area.
    lens->petzval is a whole petzval.lens/1 document. */`;
-const files = [
-  ["/api/v1/index.json", "What there is, and where"],
-  ["/api/v1/catalog.json", "Everything in one file"],
-  ["/api/v1/cameras.json", `${cameras.length} cameras with every recording mode`],
-  ["/api/v1/lenses.json", `${lenses.reduce((n, s) => n + s.lenses.length, 0)} lenses in ${lenses.length} sets`],
-  ["/api/v1/designs.json", `${designs.length} optical prescriptions`],
-  ["/api/v1/films.json", `${films.length} film stocks`],
-  ["/api/v1/formats.json", "Film gates"],
-  ["/api/v1/mounts.json", "Lens mounts"],
-  ["/api/v1/colour.json", "Log curves and gamuts"],
-  ["/api/v1/cameras/arri/alexa-35.json", "One record, by its id"],
-  ["/api/v1/schema/cameras.json", "JSON Schema for each kind"],
-];
 ---
-<Base title="API, MCP and SDK" description="Use Glass and Grain data in your own tools: a free JSON API, a public MCP server, and a C SDK that Petzval can load directly." section="/use/">
-  <div class="title"><h1>Use the data</h1><p>No key and no sign-up. It's MIT licensed, so commercial tools are fine too.</p></div>
 
-  <section class="block" id="api">
-    <h2>API</h2>
-    <p>Plain JSON files. Any website can read them. Keep a copy rather than fetching on every launch, and pin the version you used if a shot depends on it.</p>
-    <pre tabindex="0">curl https://glassandgrain.dev/api/v1/cameras/arri/alexa-35.json</pre>
-    <div class="scroll" tabindex="0" role="region" aria-label="API files"><table class="data"><tbody>{files.map(([path, what]) => <tr><th scope="row"><a href={path}><code>{path}</code></a></th><td>{what}</td></tr>)}</tbody></table></div>
+<Base title="Developer resources" description="JSON API, C/C++ SDK and MCP server for Glass and Grain.">
+  <div class="head">
+    <h1>Developer resources</h1>
+    <nav class="links">
+      <a class="btn" href="#api">
+        JSON API
+      </a>
+      <a class="btn" href="#sdk">
+        SDK
+      </a>
+      <a class="btn" href="#mcp">
+        MCP
+      </a>
+    </nav>
+  </div>
+  <section class="pair panel" id="api">
+    <div>
+      <div class="spread">
+        <h2>JSON API</h2>
+        <button class="btn" data-copy="curl">
+          Copy
+        </button>
+      </div>
+      <p>Static JSON. No API key required.</p>
+      <pre id="curl">{request}</pre>
+    </div>
+    <div>
+      {resources.map(([id, name]) => (
+        <div class="endpoint">
+          <a href={`/api/v1/${id}.json`}>{name} ↗</a>
+          {id !== "index" && id !== "catalog" && (
+            <a class="soft" href={`/api/v1/schema/${id}.json`}>
+              Schema ↗
+            </a>
+          )}
+        </div>
+      ))}
+    </div>
   </section>
-
-  <section class="block" id="mcp">
-    <h2>MCP server</h2>
-    <p>Lets an AI assistant look things up while you work. It can search, read full records, work out field of view and coverage, and tell you which cameras record a given plate size.</p>
-    <pre tabindex="0">{mcp}</pre>
-    <p class="note">In Claude Code: <code>claude mcp add --transport http glass-and-grain https://glassandgrain.dev/mcp</code></p>
+  <section class="pair block panel" id="sdk">
+    <div>
+      <h2>C / C++ SDK</h2>
+      <p>The ZIP includes the single-header library, catalog JSON and Petzval lens and grain profiles.</p>
+      <div class="links">
+        <a class="btn primary" href="/sdk/glass-and-grain.zip">
+          ↓ SDK
+        </a>
+        <a class="btn" href="/sdk/glass_and_grain.h" download>
+          ↓ Header
+        </a>
+      </div>
+    </div>
+    <pre>{c}</pre>
   </section>
-
-  <section class="block" id="sdk">
-    <h2>SDK</h2>
-    <p>One C header with the whole catalog inside, for C and C++. It needs no network, files or JSON parser. The archive adds lens and grain files that Petzval opens as they are.</p>
-    <pre tabindex="0">{c}</pre>
-    <div class="links"><a class="button go" href="/sdk/glass-and-grain.zip">Download the SDK</a><a class="button" href="/sdk/glass_and_grain.h" download>Header only</a></div>
+  <section class="pair block panel" id="mcp">
+    <div>
+      <div class="spread">
+        <h2>MCP server</h2>
+        <button class="btn" data-copy="mcp-config">
+          Copy config
+        </button>
+      </div>
+      <p>Streamable HTTP · Read only</p>
+      <code>https://glassandgrain.dev/mcp</code>
+    </div>
+    <pre id="mcp-config">{mcp}</pre>
   </section>
-
-  <section class="block" id="grades">
-    <h2>How sure we are</h2>
-    <p>Every value carries a mark that says how it is known. Follow it to the source.</p>
-    <ul class="grades">{Object.entries(GRADES).map(([k, text]) => <li><Mark claim={{ grade: k as keyof typeof GRADES }} /><b>{k[0].toUpperCase() + k.slice(1)}</b><span>{text}</span></li>)}<li><Mark claim={{ grade: "published", disputed: true }} /><b>Disputed</b><span>Sources disagree, or the number doesn't add up. The note says why.</span></li></ul>
-  </section>
-  <p class="block note">Names of makers and products belong to their owners, and only identify what the data describes. Found a mistake? <a href={`${REPO}/issues`}>Tell us</a>.</p>
+  <div class="source">
+    <a href={`${REPO}/blob/main/LICENSE`}>MIT License ↗</a>
+    <a href={`${REPO}/blob/main/CONTRIBUTING.md`}>Contributing ↗</a>
+  </div>
 </Base>
 <style>
-  pre { margin: 1.1rem 0; padding: 1rem 1.1rem; background: var(--raised); overflow-x: auto; line-height: 1.6; }
-  .data { max-width: 56rem; }
-  .data th code { font-weight: 400; }
-  .grades { list-style: none; padding: 0; margin-top: 1rem; max-width: 46rem; }
-  .grades li { display: grid; grid-template-columns: 1rem 7rem 1fr; gap: 0.9rem; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
-  .grades span { color: var(--soft); }
-  @media (max-width: 40rem) { .grades li { grid-template-columns: 1rem 1fr; } .grades span { grid-column: 2; } }
+  .endpoint {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 45px;
+    border-bottom: 1px solid var(--line);
+  }
+  .endpoint a {
+    padding-block: 10px;
+  }
+  p {
+    max-width: 50ch;
+    margin: 14px 0;
+  }
+  section {
+    align-items: start;
+  }
 </style>
