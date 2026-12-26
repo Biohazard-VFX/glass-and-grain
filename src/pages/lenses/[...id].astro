@@ -210,64 +210,72 @@ const specs = s.lenses.map((l) => {
 </style>
 <script>
   import { fieldOfView } from "~/lib/geometry";
-  const root = document.querySelector<HTMLElement>("[data-series]")!;
-  const list = JSON.parse(root.dataset.series!) as {
-    id: string;
-    f: number;
-    name: string;
-    circle?: number;
-    fields: [string, string][];
-  }[];
-  const squeeze = Number(root.dataset.squeeze),
-    gate = root.querySelector<HTMLSelectElement>("select")!,
-    view = root.querySelector<HTMLElement>("[data-view]")!;
-  const url = new URL(location.href);
-  if ([...gate.options].some((o) => o.value === url.searchParams.get("gate")))
-    gate.value = url.searchParams.get("gate")!;
-  function show() {
-    const l = list.find((r) => r.id === location.hash.slice(1)) ?? list[0],
-      o = gate.selectedOptions[0],
-      w = Number(o.dataset.w),
-      h = Number(o.dataset.h),
-      angle = fieldOfView(l.f, w, h, squeeze);
-    for (const a of root.querySelectorAll<HTMLAnchorElement>("[data-length]")) {
-      if (a.dataset.length === l.id) a.setAttribute("aria-current", "true");
-      else a.removeAttribute("aria-current");
+  import { onPage } from "~/src/on-page";
+
+  onPage("section[data-series]", (root) => {
+    const list = JSON.parse(root.dataset.series!) as {
+      id: string;
+      f: number;
+      name: string;
+      circle?: number;
+      fields: [string, string][];
+    }[];
+    const squeeze = Number(root.dataset.squeeze),
+      gate = root.querySelector<HTMLSelectElement>("select")!,
+      view = root.querySelector<HTMLElement>("[data-view]")!;
+    const url = new URL(location.href);
+    if ([...gate.options].some((o) => o.value === url.searchParams.get("gate")))
+      gate.value = url.searchParams.get("gate")!;
+    function show() {
+      const l = list.find((r) => r.id === location.hash.slice(1)) ?? list[0],
+        o = gate.selectedOptions[0],
+        w = Number(o.dataset.w),
+        h = Number(o.dataset.h),
+        angle = fieldOfView(l.f, w, h, squeeze);
+      for (const a of root.querySelectorAll<HTMLAnchorElement>("[data-length]")) {
+        if (a.dataset.length === l.id) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      }
+      document
+        .querySelectorAll<HTMLTableRowElement>("[data-row]")
+        .forEach((t) => t.classList.toggle("selected", t.dataset.row === l.id));
+      root.querySelector("[data-lens]")!.textContent = l.name;
+      root.querySelector("[data-spec]")!.replaceChildren(
+        ...l.fields.map(([key, val]) => {
+          const d = document.createElement("div"),
+            dt = document.createElement("dt"),
+            dd = document.createElement("dd");
+          dt.textContent = key;
+          dd.textContent = val;
+          d.append(dt, dd);
+          return d;
+        }),
+      );
+      view.style.setProperty("--aspect", String((w * squeeze) / h));
+      view.style.setProperty("--zoom", String((l.f * 2.15) / (w * squeeze)));
+      view.querySelector("[data-frame-caption]")!.textContent = `${l.f} mm · ${w} × ${h} mm`;
+      view.querySelector("figcaption span")!.textContent =
+        l.f * 2.15 < w * squeeze || (l.f * 2.15 * 9) / 16 < h ? "Hatching: beyond test frame" : "Framing simulation";
+      root.querySelector("[data-angle]")!.textContent =
+        `${angle.horizontal.toFixed(1)}° × ${angle.vertical.toFixed(1)}°`;
+      root.querySelector("[data-diag]")!.textContent =
+        `${Math.hypot(w, h).toFixed(2)} mm${l.circle ? (l.circle >= Math.hypot(w, h) ? " · Covered" : " · Outside image circle") : ""}`;
+      document.querySelector<HTMLAnchorElement>("[data-compare]")!.href =
+        `/compare/?camera=${encodeURIComponent(gate.value)}${l.circle ? "&circle=" + l.circle : ""}`;
     }
-    document
-      .querySelectorAll<HTMLTableRowElement>("[data-row]")
-      .forEach((t) => t.classList.toggle("selected", t.dataset.row === l.id));
-    root.querySelector("[data-lens]")!.textContent = l.name;
-    root.querySelector("[data-spec]")!.replaceChildren(
-      ...l.fields.map(([key, val]) => {
-        const d = document.createElement("div"),
-          dt = document.createElement("dt"),
-          dd = document.createElement("dd");
-        dt.textContent = key;
-        dd.textContent = val;
-        d.append(dt, dd);
-        return d;
-      }),
-    );
-    view.style.setProperty("--aspect", String((w * squeeze) / h));
-    view.style.setProperty("--zoom", String((l.f * 2.15) / (w * squeeze)));
-    view.querySelector("[data-frame-caption]")!.textContent = `${l.f} mm · ${w} × ${h} mm`;
-    view.querySelector("figcaption span")!.textContent =
-      l.f * 2.15 < w * squeeze || (l.f * 2.15 * 9) / 16 < h ? "Hatching: beyond test frame" : "Framing simulation";
-    root.querySelector("[data-angle]")!.textContent =
-      `${angle.horizontal.toFixed(1)}° × ${angle.vertical.toFixed(1)}°`;
-    root.querySelector("[data-diag]")!.textContent =
-      `${Math.hypot(w, h).toFixed(2)} mm${l.circle ? (l.circle >= Math.hypot(w, h) ? " · Covered" : " · Outside image circle") : ""}`;
-    document.querySelector<HTMLAnchorElement>("[data-compare]")!.href =
-      `/compare/?camera=${encodeURIComponent(gate.value)}${l.circle ? "&circle=" + l.circle : ""}`;
-  }
-  gate.onchange = () => {
-    const u = new URL(location.href);
-    u.searchParams.set("gate", gate.value);
-    history.replaceState(null, "", u);
+    gate.onchange = () => {
+      const u = new URL(location.href);
+      u.searchParams.set("gate", gate.value);
+      history.replaceState(history.state, "", u);
+      show();
+    };
+    // Astro dispatches popstate for same-page fragments, even when hashchange does not fire.
+    const selection = () => {
+      if (location.pathname === url.pathname) show();
+    };
+    addEventListener("popstate", selection);
+    document.addEventListener("astro:before-swap", () => removeEventListener("popstate", selection), { once: true });
     show();
-  };
-  addEventListener("hashchange", show);
-  show();
-  for (const a of document.querySelectorAll(".data a")) a.addEventListener("click", () => root.scrollIntoView());
+    for (const a of document.querySelectorAll(".data a")) a.addEventListener("click", () => root.scrollIntoView());
+  });
 </script>

@@ -7,7 +7,7 @@ import Base from "../layouts/Base.astro";
   <div class="head">
     <h1>Submit a record</h1>
   </div>
-  <form data-send class="panel">
+  <form data-send class="panel" data-astro-reload>
     <label class="field">
       Category
       <select name="kind">
@@ -65,7 +65,7 @@ import Base from "../layouts/Base.astro";
     margin: 0;
   }
 </style>
-<script define:vars={{ REPO }}>
+<script define:vars={{ REPO }} data-astro-rerun>
   document.querySelector("[data-send]").addEventListener("submit", (e) => {
     e.preventDefault();
     const f = new FormData(e.target);

@@ -58,9 +58,9 @@ const gg_design *lens = gg_find_design("zeiss-super-speed-35-1975");
     <div>
       {resources.map(([id, name]) => (
         <div class="endpoint">
-          <a href={`/api/v1/${id}.json`}>{name} ↗</a>
+          <a data-astro-reload href={`/api/v1/${id}.json`}>{name} ↗</a>
           {id !== "index" && id !== "catalog" && (
-            <a class="soft" href={`/api/v1/schema/${id}.json`}>
+            <a class="soft" data-astro-reload href={`/api/v1/schema/${id}.json`}>
               Schema ↗
             </a>
           )}
@@ -73,7 +73,7 @@ const gg_design *lens = gg_find_design("zeiss-super-speed-35-1975");
       <h2>C / C++ SDK</h2>
       <p>The ZIP includes the single-header library, catalog JSON and Petzval lens and grain profiles.</p>
       <div class="links">
-        <a class="btn primary" href="/sdk/glass-and-grain.zip">
+        <a class="btn primary" href="/sdk/glass-and-grain.zip" download>
           ↓ SDK
         </a>
         <a class="btn" href="/sdk/glass_and_grain.h" download>

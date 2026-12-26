@@ -144,7 +144,7 @@ const name = `${maker(c.maker)} ${c.name}`;
           {logs.map((k) => (
             <tr>
               <th>
-                <a href={`/api/v1/colour/${k.id}.json`}>{k.name} ↗</a>
+                <a data-astro-reload href={`/api/v1/colour/${k.id}.json`}>{k.name} ↗</a>
               </th>
               {(["red", "green", "blue"] as const).map((ch) => (
                 <td data-label={ch + " (xy)"}>{k.gamut[ch].join(", ")}</td>
@@ -252,62 +252,65 @@ const name = `${maker(c.maker)} ${c.name}`;
 </style>
 <script>
   import { fieldOfView } from "~/lib/geometry";
-  const root = document.querySelector<HTMLElement>("[data-use]")!;
-  const modes: {
-    id: string;
-    name: string;
-    width_mm: number;
-    height_mm: number;
-    photosites: [number, number];
-    squeeze?: number;
-  }[] = JSON.parse(root.dataset.use!);
-  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
-  const pick = $<HTMLSelectElement>("[data-pick]");
-  const focal = $<HTMLInputElement>("[data-focal]");
-  const app = $<HTMLSelectElement>("[data-app]");
-  const code = $("[data-code]");
+  import { onPage } from "~/src/on-page";
 
-  function write() {
-    const m = modes.find((q) => q.id === pick.value)!;
-    const valid = focal.value && focal.validity.valid;
-    $<HTMLButtonElement>("[data-copy]").disabled = !valid;
-    const f = Number(focal.value);
-    const [w, h] = [m.width_mm, m.height_mm];
-    const label = `${root.dataset.name}, ${m.name}`;
-    const text: Record<string, string> = {
-      nuke: `Camera2 {\n name Camera1\n label "${label}"\n focal ${f}\n haperture ${w}\n vaperture ${h}\n}`,
-      blender: `# ${label}\nimport bpy\ncam = bpy.context.scene.camera.data\ncam.sensor_fit = "HORIZONTAL"\ncam.sensor_width = ${w}\ncam.sensor_height = ${h}\ncam.lens = ${f}`,
-      houdini: `# ${label}\nimport hou\ncam = hou.node("/obj/cam1")\ncam.parmTuple("res").set((${m.photosites.join(", ")}))\ncam.parm("aperture").set(${w})\ncam.parm("focal").set(${f})`,
-      maya: `# ${label}. Maya stores film backs in inches.\nimport maya.cmds as cmds\ncmds.setAttr("cameraShape1.horizontalFilmAperture", ${(w / 25.4).toFixed(5)})\ncmds.setAttr("cameraShape1.verticalFilmAperture", ${(h / 25.4).toFixed(5)})\ncmds.setAttr("cameraShape1.focalLength", ${f})`,
-    };
-    code.textContent = valid ? text[app.value] : "Enter a focal length from 1 to 2000 mm.";
-    const v = fieldOfView(f, w, h, m.squeeze ?? 1);
-    const rect = $("[data-rect]");
-    rect.style.width = `${(100 * w) / Number(root.dataset.width)}%`;
-    rect.style.height = `${(100 * h) / Number(root.dataset.height)}%`;
-    $("[data-size]").textContent = `${w} × ${h} mm`;
-    $("[data-resolution]").textContent = m.photosites.join(" × ");
-    $("[data-circle]").textContent = `Diagonal ${Math.hypot(w, h).toFixed(2)} mm`;
-    $("[data-angle]").textContent = !valid
-      ? ""
-      : `${m.name} · ${v.horizontal.toFixed(1)}° H × ${v.vertical.toFixed(1)}° V${m.squeeze ? ` · ${m.squeeze}× desqueeze` : ""}`;
-    document.querySelector<HTMLAnchorElement>("[data-compare]")!.href =
-      `/compare/?camera=${root.dataset.camera}@${m.id}`;
-    root.querySelectorAll<HTMLTableRowElement>("[data-mode]").forEach((r) => {
-      r.classList.toggle("selected", r.dataset.mode === m.id);
-      r.querySelector("button")!.setAttribute("aria-pressed", String(r.dataset.mode === m.id));
-    });
-    const u = new URL(location.href);
-    u.searchParams.set("mode", m.id);
-    history.replaceState(null, "", u);
-  }
-  for (const r of root.querySelectorAll<HTMLTableRowElement>("[data-mode]"))
-    r.onclick = () => {
-      pick.value = r.dataset.mode!;
-      write();
-      pick.scrollIntoView({ block: "center" });
-    };
-  pick.value = modes.find((m) => m.id === new URL(location.href).searchParams.get("mode"))?.id ?? modes[0].id;
-  root.addEventListener("input", write);
-  write();
+  onPage("[data-use]", (root) => {
+    const modes: {
+      id: string;
+      name: string;
+      width_mm: number;
+      height_mm: number;
+      photosites: [number, number];
+      squeeze?: number;
+    }[] = JSON.parse(root.dataset.use!);
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const pick = $<HTMLSelectElement>("[data-pick]");
+    const focal = $<HTMLInputElement>("[data-focal]");
+    const app = $<HTMLSelectElement>("[data-app]");
+    const code = $("[data-code]");
+
+    function write() {
+      const m = modes.find((q) => q.id === pick.value)!;
+      const valid = focal.value && focal.validity.valid;
+      $<HTMLButtonElement>("[data-copy]").disabled = !valid;
+      const f = Number(focal.value);
+      const [w, h] = [m.width_mm, m.height_mm];
+      const label = `${root.dataset.name}, ${m.name}`;
+      const text: Record<string, string> = {
+        nuke: `Camera2 {\n name Camera1\n label "${label}"\n focal ${f}\n haperture ${w}\n vaperture ${h}\n}`,
+        blender: `# ${label}\nimport bpy\ncam = bpy.context.scene.camera.data\ncam.sensor_fit = "HORIZONTAL"\ncam.sensor_width = ${w}\ncam.sensor_height = ${h}\ncam.lens = ${f}`,
+        houdini: `# ${label}\nimport hou\ncam = hou.node("/obj/cam1")\ncam.parmTuple("res").set((${m.photosites.join(", ")}))\ncam.parm("aperture").set(${w})\ncam.parm("focal").set(${f})`,
+        maya: `# ${label}. Maya stores film backs in inches.\nimport maya.cmds as cmds\ncmds.setAttr("cameraShape1.horizontalFilmAperture", ${(w / 25.4).toFixed(5)})\ncmds.setAttr("cameraShape1.verticalFilmAperture", ${(h / 25.4).toFixed(5)})\ncmds.setAttr("cameraShape1.focalLength", ${f})`,
+      };
+      code.textContent = valid ? text[app.value] : "Enter a focal length from 1 to 2000 mm.";
+      const v = fieldOfView(f, w, h, m.squeeze ?? 1);
+      const rect = $("[data-rect]");
+      rect.style.width = `${(100 * w) / Number(root.dataset.width)}%`;
+      rect.style.height = `${(100 * h) / Number(root.dataset.height)}%`;
+      $("[data-size]").textContent = `${w} × ${h} mm`;
+      $("[data-resolution]").textContent = m.photosites.join(" × ");
+      $("[data-circle]").textContent = `Diagonal ${Math.hypot(w, h).toFixed(2)} mm`;
+      $("[data-angle]").textContent = !valid
+        ? ""
+        : `${m.name} · ${v.horizontal.toFixed(1)}° H × ${v.vertical.toFixed(1)}° V${m.squeeze ? ` · ${m.squeeze}× desqueeze` : ""}`;
+      document.querySelector<HTMLAnchorElement>("[data-compare]")!.href =
+        `/compare/?camera=${root.dataset.camera}@${m.id}`;
+      root.querySelectorAll<HTMLTableRowElement>("[data-mode]").forEach((r) => {
+        r.classList.toggle("selected", r.dataset.mode === m.id);
+        r.querySelector("button")!.setAttribute("aria-pressed", String(r.dataset.mode === m.id));
+      });
+      const u = new URL(location.href);
+      u.searchParams.set("mode", m.id);
+      history.replaceState(history.state, "", u);
+    }
+    for (const r of root.querySelectorAll<HTMLTableRowElement>("[data-mode]"))
+      r.onclick = () => {
+        pick.value = r.dataset.mode!;
+        write();
+        pick.scrollIntoView({ block: "center" });
+      };
+    pick.value = modes.find((m) => m.id === new URL(location.href).searchParams.get("mode"))?.id ?? modes[0].id;
+    root.addEventListener("input", write);
+    write();
+  });
 </script>

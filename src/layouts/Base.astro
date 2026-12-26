@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/archivo/wdth-italic.css";
 import "../styles/base.css";
@@ -30,7 +31,10 @@ const nav = [
     <title>{full}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <ClientRouter fallback="swap" />
     <meta name="theme-color" content={paper ? "#e9e6de" : "#0d0d0d"} />
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
@@ -87,11 +91,47 @@ const nav = [
       </nav>
     </footer>
     <script>
-      const menu = document.querySelector<HTMLDetailsElement>(".menu")!;
-      document.addEventListener("click", (e) => {
+      import { navigate } from "astro:transitions/client";
+
+      // document.referrer only changes on full loads. Preserve the filtered URL on each record's history entry.
+      let from = document.referrer;
+      document.addEventListener("astro:before-preparation", (event) => {
+        from = event.navigationType === "traverse" ? "" : location.href;
+      });
+      document.addEventListener("astro:page-load", () => {
+        const back = document.querySelector<HTMLAnchorElement>("[data-return]");
+        if (!back) return;
+        const url = history.state?.catalogFrom || from;
+        if (!url) return;
+        const ref = new URL(url);
+        if (
+          ref.origin !== location.origin ||
+          !["/", "/cameras/", "/films/", "/lenses/", "/designs/"].includes(ref.pathname)
+        )
+          return;
+        back.href = ref.href;
+        if (ref.search || ref.pathname === "/") back.textContent = ref.search ? "← Results" : "← Index";
+        history.replaceState({ ...history.state, catalogFrom: ref.href }, "");
+      });
+
+      document.addEventListener("click", async (e) => {
+        const menu = document.querySelector<HTMLDetailsElement>(".menu")!;
         if (!menu.contains(e.target as Node) || (e.target as Element).closest("a")) menu.open = false;
+        const b = (e.target as Element).closest<HTMLButtonElement>("[data-copy]");
+        if (!b) return;
+        const label = b.textContent;
+        const node = document.getElementById(b.dataset.copy!)!;
+        try {
+          await navigator.clipboard.writeText(node.innerText);
+          b.textContent = "Copied";
+        } catch {
+          getSelection()?.selectAllChildren(node);
+          b.textContent = "Text selected";
+        }
+        setTimeout(() => (b.textContent = label), 1600);
       });
       document.addEventListener("keydown", (e) => {
+        const menu = document.querySelector<HTMLDetailsElement>(".menu")!;
         if (e.key === "Escape" && menu.open) {
           menu.open = false;
           menu.querySelector("summary")!.focus();
@@ -105,22 +145,9 @@ const nav = [
           e.preventDefault();
           const search = document.querySelector<HTMLInputElement>("#q");
           if (search) search.focus();
-          else location.assign("/#q");
+          else void navigate("/#q");
         }
       });
-      for (const b of document.querySelectorAll<HTMLButtonElement>("[data-copy]"))
-        b.onclick = async () => {
-          const label = b.textContent;
-          const node = document.getElementById(b.dataset.copy!)!;
-          try {
-            await navigator.clipboard.writeText(node.innerText);
-            b.textContent = "Copied";
-          } catch {
-            getSelection()?.selectAllChildren(node);
-            b.textContent = "Text selected";
-          }
-          setTimeout(() => (b.textContent = label), 1600);
-        };
     </script>
   </body>
 </html>

@@ -27,7 +27,7 @@ const label = { cameras: "Cameras", lenses: "Lenses", designs: "Optical designs"
     </div>
     <div class="links">
       <slot name="actions" />
-      <a class="btn" href={`/api/v1/${kind}/${record.id}.json`}>
+      <a class="btn" data-astro-reload href={`/api/v1/${kind}/${record.id}.json`}>
         JSON ↗
       </a>
       {file && (
@@ -40,15 +40,3 @@ const label = { cameras: "Cameras", lenses: "Lenses", designs: "Optical designs"
   <slot />
   <Evidence record={record} kind={kind} />
 </Base>
-<script>
-  const back = document.querySelector<HTMLAnchorElement>("[data-return]")!;
-  const ref = document.referrer && new URL(document.referrer);
-  if (
-    ref &&
-    ref.origin === location.origin &&
-    ["/", "/cameras/", "/films/", "/lenses/", "/designs/"].includes(ref.pathname)
-  ) {
-    back.href = ref.href;
-    back.textContent = ref.search ? "← Results" : ref.pathname === "/" ? "← Index" : back.textContent;
-  }
-</script>

@@ -608,121 +608,124 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
 </style>
 <script>
   import { matcher } from "~/lib/geometry";
-  const q = document.querySelector<HTMLInputElement>("#q")!;
-  const sections = [...document.querySelectorAll<HTMLElement>("[data-group]")];
-  const selects = [...document.querySelectorAll<HTMLSelectElement>(".facets select")];
-  const url = new URL(location.href);
-  const clear = document.querySelector<HTMLButtonElement>("#reset")!;
-  let visible: HTMLTableRowElement[] = [];
-  let current: HTMLTableRowElement | undefined;
-  function light(row?: HTMLTableRowElement) {
-    current?.classList.remove("lit");
-    current = row;
-    row?.classList.add("lit");
-  }
-  function filter() {
-    const test = matcher(q.value.replace(/(\d)\s+mm\b/gi, "$1mm").replace(/(\d)\s*[×x]\s*(\d)/g, "$1x$2"));
-    visible = [];
-    for (const s of sections) {
-      const active = [...(s.querySelectorAll("tbody tr") as NodeListOf<HTMLTableRowElement>)].filter((r) => {
-        r.hidden =
-          !test(r.dataset.search!) ||
-          selects.some(
-            (f) => f.value && !(r.dataset[f.id] ?? "").split(f.id === "mount" ? " " : "|").includes(f.value),
-          );
-        return !r.hidden;
-      });
-      s.hidden = !active.length;
-      s.querySelector("[data-total]")!.textContent = String(active.length);
-      const more = s.querySelector<HTMLAnchorElement>(".more");
-      const compact = more && !q.value && selects.every((f) => !f.value) && !s.querySelector("[aria-sort]");
-      const cap = s.dataset.group === "designs" ? 6 : 5;
-      if (more) more.hidden = !compact || active.length <= cap;
-      if (compact) active.splice(cap).forEach((row) => (row.hidden = true));
-      visible.push(...active);
+  import { onPage } from "~/src/on-page";
+
+  onPage<HTMLInputElement>("#q", (q) => {
+    const sections = [...document.querySelectorAll<HTMLElement>("[data-group]")];
+    const selects = [...document.querySelectorAll<HTMLSelectElement>(".facets select")];
+    const url = new URL(location.href);
+    const clear = document.querySelector<HTMLButtonElement>("#reset")!;
+    let visible: HTMLTableRowElement[] = [];
+    let current: HTMLTableRowElement | undefined;
+    function light(row?: HTMLTableRowElement) {
+      current?.classList.remove("lit");
+      current = row;
+      row?.classList.add("lit");
     }
-    document.getElementById("none")!.hidden = visible.length !== 0;
-    document.getElementById("found")!.textContent = `${visible.length} results`;
-    clear.hidden = ![q, ...selects].some((f) => f.value);
-    for (const f of [q, ...selects]) f.value ? url.searchParams.set(f.id, f.value) : url.searchParams.delete(f.id);
-    history.replaceState(history.state, "", url);
-    light(visible[0]);
-  }
-  function sync() {
-    for (const f of [q, ...selects]) f.value = url.searchParams.get(f.id) ?? "";
-    filter();
-  }
-  for (const b of document.querySelectorAll("[data-clear],#reset"))
-    b.addEventListener("click", () => {
-      for (const f of [q, ...selects]) url.searchParams.delete(f.id);
-      sync();
-      q.focus();
-    });
-  for (const f of [q, ...selects])
-    f.addEventListener("input", () => {
-      filter();
-      window.scrollTo(0, 0);
-    });
-  for (const row of document.querySelectorAll<HTMLTableRowElement>(".index tbody tr")) {
-    row.addEventListener("pointermove", (e) => {
-      if (e.pointerType === "mouse" && current !== row) light(row);
-    });
-    row.addEventListener("focusin", () => light(row));
-  }
-  q.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-      e.preventDefault();
-      const i = visible.indexOf(current!) + (e.key === "ArrowDown" ? 1 : -1);
-      light(visible[Math.min(visible.length - 1, Math.max(i, 0))]);
-      current?.scrollIntoView({ block: "nearest" });
-    }
-  });
-  q.form!.onsubmit = (e) => {
-    e.preventDefault();
-    current?.querySelector("a")?.click();
-  };
-  sync();
-  for (const section of sections) {
-    const table = section.querySelector("table")!,
-      body = table.tBodies[0],
-      order = section.querySelector<HTMLSelectElement>(".order")!;
-    const initial = [...body.rows];
-    const sortKey = "sort-" + section.dataset.group;
-    function sort(value: string) {
-      order.value = value;
-      if (!order.value) {
-        table.querySelector("[aria-sort]")?.removeAttribute("aria-sort");
-        body.replaceChildren(...initial);
-        url.searchParams.delete(sortKey);
-        filter();
-        return;
+    function filter() {
+      const test = matcher(q.value.replace(/(\d)\s+mm\b/gi, "$1mm").replace(/(\d)\s*[×x]\s*(\d)/g, "$1x$2"));
+      visible = [];
+      for (const s of sections) {
+        const active = [...(s.querySelectorAll("tbody tr") as NodeListOf<HTMLTableRowElement>)].filter((r) => {
+          r.hidden =
+            !test(r.dataset.search!) ||
+            selects.some(
+              (f) => f.value && !(r.dataset[f.id] ?? "").split(f.id === "mount" ? " " : "|").includes(f.value),
+            );
+          return !r.hidden;
+        });
+        s.hidden = !active.length;
+        s.querySelector("[data-total]")!.textContent = String(active.length);
+        const more = s.querySelector<HTMLAnchorElement>(".more");
+        const compact = more && !q.value && selects.every((f) => !f.value) && !s.querySelector("[aria-sort]");
+        const cap = s.dataset.group === "designs" ? 6 : 5;
+        if (more) more.hidden = !compact || active.length <= cap;
+        if (compact) active.splice(cap).forEach((row) => (row.hidden = true));
+        visible.push(...active);
       }
-      const index = Number(value.split(":")[0]),
-        asc = value.endsWith(":asc"),
-        th = table.tHead!.rows[0].cells[index];
-      url.searchParams.set(sortKey, value);
-      table.querySelectorAll("[aria-sort]").forEach((t) => t.removeAttribute("aria-sort"));
-      th.setAttribute("aria-sort", asc ? "ascending" : "descending");
-      const val = (r: HTMLTableRowElement) => r.cells[index].textContent!.trim();
-      body.append(
-        ...[...body.rows].sort((a, b) => {
-          const x = val(a),
-            y = val(b);
-          if (x === "—" || y === "—") return Number(x === "—") - Number(y === "—");
-          const n = (s: string) => parseFloat(s.replace(/^≈?(T|f\/)/, ""));
-          return (
-            (asc ? 1 : -1) *
-            (index && Number.isFinite(n(x) + n(y)) ? n(x) - n(y) : x.localeCompare(y, undefined, { numeric: true }))
-          );
-        }),
-      );
+      document.getElementById("none")!.hidden = visible.length !== 0;
+      document.getElementById("found")!.textContent = `${visible.length} results`;
+      clear.hidden = ![q, ...selects].some((f) => f.value);
+      for (const f of [q, ...selects]) f.value ? url.searchParams.set(f.id, f.value) : url.searchParams.delete(f.id);
+      history.replaceState(history.state, "", url);
+      light(visible[0]);
+    }
+    function sync() {
+      for (const f of [q, ...selects]) f.value = url.searchParams.get(f.id) ?? "";
       filter();
     }
-    for (const b of section.querySelectorAll<HTMLButtonElement>("[data-sort]"))
-      b.onclick = () =>
-        sort(`${b.dataset.sort}:${b.closest("th")!.getAttribute("aria-sort") === "ascending" ? "desc" : "asc"}`);
-    order.onchange = () => sort(order.value);
-    if (url.searchParams.has(sortKey)) sort(url.searchParams.get(sortKey)!);
-  }
-  if (location.hash === "#q") q.focus();
+    for (const b of document.querySelectorAll("[data-clear],#reset"))
+      b.addEventListener("click", () => {
+        for (const f of [q, ...selects]) url.searchParams.delete(f.id);
+        sync();
+        q.focus();
+      });
+    for (const f of [q, ...selects])
+      f.addEventListener("input", () => {
+        filter();
+        window.scrollTo(0, 0);
+      });
+    for (const row of document.querySelectorAll<HTMLTableRowElement>(".index tbody tr")) {
+      row.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "mouse" && current !== row) light(row);
+      });
+      row.addEventListener("focusin", () => light(row));
+    }
+    q.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const i = visible.indexOf(current!) + (e.key === "ArrowDown" ? 1 : -1);
+        light(visible[Math.min(visible.length - 1, Math.max(i, 0))]);
+        current?.scrollIntoView({ block: "nearest" });
+      }
+    });
+    q.form!.onsubmit = (e) => {
+      e.preventDefault();
+      current?.querySelector("a")?.click();
+    };
+    sync();
+    for (const section of sections) {
+      const table = section.querySelector("table")!,
+        body = table.tBodies[0],
+        order = section.querySelector<HTMLSelectElement>(".order")!;
+      const initial = [...body.rows];
+      const sortKey = "sort-" + section.dataset.group;
+      function sort(value: string) {
+        order.value = value;
+        if (!order.value) {
+          table.querySelector("[aria-sort]")?.removeAttribute("aria-sort");
+          body.replaceChildren(...initial);
+          url.searchParams.delete(sortKey);
+          filter();
+          return;
+        }
+        const index = Number(value.split(":")[0]),
+          asc = value.endsWith(":asc"),
+          th = table.tHead!.rows[0].cells[index];
+        url.searchParams.set(sortKey, value);
+        table.querySelectorAll("[aria-sort]").forEach((t) => t.removeAttribute("aria-sort"));
+        th.setAttribute("aria-sort", asc ? "ascending" : "descending");
+        const val = (r: HTMLTableRowElement) => r.cells[index].textContent!.trim();
+        body.append(
+          ...[...body.rows].sort((a, b) => {
+            const x = val(a),
+              y = val(b);
+            if (x === "—" || y === "—") return Number(x === "—") - Number(y === "—");
+            const n = (s: string) => parseFloat(s.replace(/^≈?(T|f\/)/, ""));
+            return (
+              (asc ? 1 : -1) *
+              (index && Number.isFinite(n(x) + n(y)) ? n(x) - n(y) : x.localeCompare(y, undefined, { numeric: true }))
+            );
+          }),
+        );
+        filter();
+      }
+      for (const b of section.querySelectorAll<HTMLButtonElement>("[data-sort]"))
+        b.onclick = () =>
+          sort(`${b.dataset.sort}:${b.closest("th")!.getAttribute("aria-sort") === "ascending" ? "desc" : "asc"}`);
+      order.onchange = () => sort(order.value);
+      if (url.searchParams.has(sortKey)) sort(url.searchParams.get(sortKey)!);
+    }
+    if (location.hash === "#q") q.focus();
+  });
 </script>

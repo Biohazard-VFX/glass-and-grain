@@ -226,188 +226,194 @@ const circles = lenses
 </style>
 <script>
   import { coverage } from "~/lib/geometry";
-  type Mode = { id: string; name: string; w: number; h: number };
-  type Gate = { id: string; maker: string; name: string; modes: Mode[] };
-  const gates = JSON.parse(document.querySelector<HTMLElement>("[data-gates]")!.dataset.gates!) as Gate[];
-  const preset = document.querySelector<HTMLSelectElement>("[data-circle]")!,
-    custom = document.querySelector<HTMLElement>("[data-custom]")!,
-    input = custom.querySelector("input")!;
-  const table = document.querySelector("tbody")!,
-    stage = document.querySelector<SVGSVGElement>("[data-stage]")!,
-    drawing = stage.querySelector("g")!;
-  const add = document.querySelector<HTMLButtonElement>("[data-add]")!,
-    controls = document.querySelector<HTMLElement>("[data-controls]")!;
-  const params = new URLSearchParams(location.search),
-    incoming = params.getAll("camera");
-  const chosen: { g: Gate; m: Mode }[] = [];
-  for (const pair of incoming.slice(0, 4)) {
-    const [id, mode] = pair.split("@"),
-      g = gates.find((x) => x.id === id);
-    if (g) chosen.push({ g, m: g.modes.find((m) => m.id === mode) ?? g.modes[0] });
-  }
-  if (!chosen.length)
-    for (const id of ["arri/alexa-35", "arri/alexa-mini-lf"]) {
-      const g = gates.find((x) => x.id === id)!;
-      chosen.push({ g, m: g.modes[0] });
+  import { onPage } from "~/src/on-page";
+
+  onPage("[data-gates]", (root) => {
+    type Mode = { id: string; name: string; w: number; h: number };
+    type Gate = { id: string; maker: string; name: string; modes: Mode[] };
+    const gates = JSON.parse(root.dataset.gates!) as Gate[];
+    const preset = document.querySelector<HTMLSelectElement>("[data-circle]")!,
+      custom = document.querySelector<HTMLElement>("[data-custom]")!,
+      input = custom.querySelector("input")!;
+    const table = document.querySelector("tbody")!,
+      stage = document.querySelector<SVGSVGElement>("[data-stage]")!,
+      drawing = stage.querySelector("g")!;
+    const add = document.querySelector<HTMLButtonElement>("[data-add]")!,
+      controls = document.querySelector<HTMLElement>("[data-controls]")!;
+    const params = new URLSearchParams(location.search),
+      incoming = params.getAll("camera");
+    const chosen: { g: Gate; m: Mode }[] = [];
+    for (const pair of incoming.slice(0, 4)) {
+      const [id, mode] = pair.split("@"),
+        g = gates.find((x) => x.id === id);
+      if (g) chosen.push({ g, m: g.modes.find((m) => m.id === mode) ?? g.modes[0] });
     }
-  const diameter = params.get("circle") ?? (incoming.length ? "" : "43.3");
-  if (Number(diameter) > 0 && Number(diameter) <= 300 && ![...preset.options].some((o) => o.value === diameter)) {
-    preset.value = "custom";
-    input.value = diameter;
-  } else preset.value = diameter;
-  const letters = "ABCD";
-  function selectors() {
-    controls.replaceChildren(
-      ...chosen.map(({ g, m }, i) => {
-        const div = document.createElement("div");
-        div.className = "unit";
-        const label = document.createElement("span");
-        label.className = "label";
-        label.textContent = "Format " + letters[i];
-        const remove = document.createElement("button");
-        remove.textContent = "×";
-        remove.setAttribute("aria-label", `Remove format ${letters[i]}`);
-        remove.disabled = chosen.length === 1;
-        remove.style.visibility = remove.disabled ? "hidden" : "visible";
-        remove.onclick = () => {
-          chosen.splice(i, 1);
-          selectors();
-          add.focus();
-        };
-        const camera = document.createElement("select");
-        camera.setAttribute("aria-label", `Camera or film ${letters[i]}`);
-        camera.append(
-          ...gates.map((q) => new Option(q.maker === "Film" ? q.name : `${q.maker} ${q.name}`, q.id, false, q === g)),
-        );
-        camera.onchange = () => {
-          const next = gates.find((q) => q.id === camera.value)!;
-          chosen[i] = { g: next, m: next.modes[0] };
-          selectors();
-          controls.querySelectorAll<HTMLElement>(".unit")[i].querySelector("select")!.focus({ preventScroll: true });
-        };
-        div.append(label, remove, camera);
-        if (g.modes.length > 1) {
-          const mode = document.createElement("select");
-          mode.setAttribute("aria-label", `Recording mode ${letters[i]}`);
-          mode.append(...g.modes.map((q) => new Option(q.name, q.id, false, q === m)));
-          mode.onchange = () => {
-            chosen[i].m = g.modes[mode.selectedIndex];
-            draw();
+    if (!chosen.length)
+      for (const id of ["arri/alexa-35", "arri/alexa-mini-lf"]) {
+        const g = gates.find((x) => x.id === id)!;
+        chosen.push({ g, m: g.modes[0] });
+      }
+    const diameter = params.get("circle") ?? (incoming.length ? "" : "43.3");
+    if (Number(diameter) > 0 && Number(diameter) <= 300 && ![...preset.options].some((o) => o.value === diameter)) {
+      preset.value = "custom";
+      input.value = diameter;
+    } else preset.value = diameter;
+    const letters = "ABCD";
+    function selectors() {
+      controls.replaceChildren(
+        ...chosen.map(({ g, m }, i) => {
+          const div = document.createElement("div");
+          div.className = "unit";
+          const label = document.createElement("span");
+          label.className = "label";
+          label.textContent = "Format " + letters[i];
+          const remove = document.createElement("button");
+          remove.textContent = "×";
+          remove.setAttribute("aria-label", `Remove format ${letters[i]}`);
+          remove.disabled = chosen.length === 1;
+          remove.style.visibility = remove.disabled ? "hidden" : "visible";
+          remove.onclick = () => {
+            chosen.splice(i, 1);
+            selectors();
+            add.focus();
           };
-          div.append(mode);
-        }
-        return div;
-      }),
-    );
-    add.hidden = chosen.length >= 4;
-    draw();
-  }
-  function draw() {
-    custom.hidden = preset.value !== "custom";
-    const diameter = custom.hidden ? Number(preset.value) : input.validity.valid ? Number(input.value) : 0;
-    const W = stage.clientWidth,
-      H = stage.clientHeight;
-    const scale = Math.min(
-      (W - 56) / Math.max(diameter, ...chosen.map((x) => x.m.w)),
-      (H - 36) / Math.max(diameter, ...chosen.map((x) => x.m.h)),
-    );
-    const radius = (diameter * scale) / 2;
-    stage.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    drawing.setAttribute("transform", `translate(${W / 2} ${H / 2})`);
-    const mask = stage.querySelector("mask circle")!;
-    mask.setAttribute("r", String(radius));
-    const patterns = ["", "9 5", "2 3", "14 3 3 3"];
-    const cross = `<path d="M${-W / 2} 0H${W / 2}M0 ${-H / 2}V${H / 2}" stroke="#85847b" opacity=".6" stroke-dasharray="12 4 2 4"/><path d="M-8 0H8M0 -8V8" stroke="currentColor"/>`;
-    const ring = radius
-      ? `<circle r="${radius}" stroke="#dfddd6" fill="none"/>` +
-        Array.from(
-          { length: 72 },
-          (_, i) =>
-            `<path transform="rotate(${5 * i})" d="M0 ${radius}v${i % 9 ? 4 : 10}" stroke="#ccc8bd" opacity="${i % 9 ? 0.43 : 1}"/>`,
-        ).join("")
-      : "";
-    const fills: string[] = [],
-      markers: string[] = [];
-    const gates = chosen
-      .map(({ m }, i) => {
-        const x = (m.w * scale) / 2,
-          y = (m.h * scale) / 2;
-        const rect = `<rect x="${-x}" y="${-y}" width="${2 * x}" height="${2 * y}"`;
-        if (radius) fills.push(`${rect} fill="url(#hatch)" mask="url(#outside)"/>`);
-        markers.push(
-          `<g transform="translate(${i % 2 ? x : -x} ${i < 2 ? -y : y})"><rect x="-9" y="-9" width="18" height="18" fill="#eeece3"/><text y="4" font-size="12" font-weight="700" text-anchor="middle">${letters[i]}</text></g>`,
-        );
-        return `${rect} stroke="currentColor" stroke-dasharray="${patterns[i]}" fill="none"/>`;
-      })
-      .join("");
-    drawing.innerHTML = cross + fills.join("") + ring + gates + markers.join("");
-    document.querySelector("[data-scale]")!.textContent = diameter ? `Ø ${diameter} mm` : "Active area";
-    const summary = document.querySelector<HTMLElement>("[data-dark]")!;
-    const missed = chosen.flatMap(({ m }, i) => (coverage(diameter, m.w, m.h).covers ? [] : [letters[i]]));
-    summary.textContent =
-      !custom.hidden && !input.validity.valid
-        ? "Enter 1–300 mm"
-        : !diameter
-          ? ""
-          : missed.length
-            ? `Outside circle: ${missed.join(", ")}`
-            : "Full coverage";
-    const link = new URL(location.pathname, location.origin);
-    if (diameter) link.searchParams.set("circle", String(diameter));
-    table.replaceChildren(
-      ...chosen.map(({ g, m }, i) => {
-        link.searchParams.append("camera", `${g.id}@${m.id}`);
-        const tr = document.createElement("tr"),
-          th = document.createElement("th");
-        th.scope = "row";
-        const name = `${letters[i]} · ${g.name}`;
-        if (g.maker === "Film") th.textContent = name;
-        else {
-          const a = document.createElement("a");
-          a.href = `/cameras/${g.id}/?mode=${m.id}`;
-          a.textContent = name;
-          th.append(a);
-        }
-        tr.append(th);
-        const v = coverage(diameter, m.w, m.h);
-        for (const [label, value] of Object.entries({
-          Mode: m.name,
-          Width: m.w + " mm",
-          Height: m.h + " mm",
-          Area: (m.w * m.h).toFixed(1) + " mm²",
-          Diagonal: v.diagonal.toFixed(2) + " mm",
-          Coverage: diameter ? (v.covers ? "Covers" : "Short by " + (-v.spare).toFixed(2) + " mm") : "–",
-        })) {
-          const td = document.createElement("td");
-          td.dataset.label = label;
-          td.textContent = value;
-          if (label === "Mode" || label === "Coverage") td.classList.add("wide");
-          if (label === "Coverage" && diameter && !v.covers) td.classList.add("short");
-          tr.append(td);
-        }
-        return tr;
-      }),
-    );
-    history.replaceState(null, "", link);
-  }
-  add.onclick = () => {
-    const next = gates.find((g) => !chosen.some((c) => c.g === g))!;
-    chosen.push({ g: next, m: next.modes[0] });
-    selectors();
-    controls.lastElementChild!.querySelector("select")!.focus();
-  };
-  preset.onchange = draw;
-  input.oninput = draw;
-  selectors();
-  new ResizeObserver(draw).observe(stage);
-  const share = document.querySelector<HTMLButtonElement>("[data-share]")!;
-  share.onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(location.href);
-      share.textContent = "Copied";
-      setTimeout(() => (share.textContent = "Copy link"), 1500);
-    } catch {
-      window.prompt("Copy comparison URL", location.href);
+          const camera = document.createElement("select");
+          camera.setAttribute("aria-label", `Camera or film ${letters[i]}`);
+          camera.append(
+            ...gates.map((q) => new Option(q.maker === "Film" ? q.name : `${q.maker} ${q.name}`, q.id, false, q === g)),
+          );
+          camera.onchange = () => {
+            const next = gates.find((q) => q.id === camera.value)!;
+            chosen[i] = { g: next, m: next.modes[0] };
+            selectors();
+            controls.querySelectorAll<HTMLElement>(".unit")[i].querySelector("select")!.focus({ preventScroll: true });
+          };
+          div.append(label, remove, camera);
+          if (g.modes.length > 1) {
+            const mode = document.createElement("select");
+            mode.setAttribute("aria-label", `Recording mode ${letters[i]}`);
+            mode.append(...g.modes.map((q) => new Option(q.name, q.id, false, q === m)));
+            mode.onchange = () => {
+              chosen[i].m = g.modes[mode.selectedIndex];
+              draw();
+            };
+            div.append(mode);
+          }
+          return div;
+        }),
+      );
+      add.hidden = chosen.length >= 4;
+      draw();
     }
-  };
+    function draw() {
+      custom.hidden = preset.value !== "custom";
+      const diameter = custom.hidden ? Number(preset.value) : input.validity.valid ? Number(input.value) : 0;
+      const W = stage.clientWidth,
+        H = stage.clientHeight;
+      const scale = Math.min(
+        (W - 56) / Math.max(diameter, ...chosen.map((x) => x.m.w)),
+        (H - 36) / Math.max(diameter, ...chosen.map((x) => x.m.h)),
+      );
+      const radius = (diameter * scale) / 2;
+      stage.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      drawing.setAttribute("transform", `translate(${W / 2} ${H / 2})`);
+      const mask = stage.querySelector("mask circle")!;
+      mask.setAttribute("r", String(radius));
+      const patterns = ["", "9 5", "2 3", "14 3 3 3"];
+      const cross = `<path d="M${-W / 2} 0H${W / 2}M0 ${-H / 2}V${H / 2}" stroke="#85847b" opacity=".6" stroke-dasharray="12 4 2 4"/><path d="M-8 0H8M0 -8V8" stroke="currentColor"/>`;
+      const ring = radius
+        ? `<circle r="${radius}" stroke="#dfddd6" fill="none"/>` +
+          Array.from(
+            { length: 72 },
+            (_, i) =>
+              `<path transform="rotate(${5 * i})" d="M0 ${radius}v${i % 9 ? 4 : 10}" stroke="#ccc8bd" opacity="${i % 9 ? 0.43 : 1}"/>`,
+          ).join("")
+        : "";
+      const fills: string[] = [],
+        markers: string[] = [];
+      const gates = chosen
+        .map(({ m }, i) => {
+          const x = (m.w * scale) / 2,
+            y = (m.h * scale) / 2;
+          const rect = `<rect x="${-x}" y="${-y}" width="${2 * x}" height="${2 * y}"`;
+          if (radius) fills.push(`${rect} fill="url(#hatch)" mask="url(#outside)"/>`);
+          markers.push(
+            `<g transform="translate(${i % 2 ? x : -x} ${i < 2 ? -y : y})"><rect x="-9" y="-9" width="18" height="18" fill="#eeece3"/><text y="4" font-size="12" font-weight="700" text-anchor="middle">${letters[i]}</text></g>`,
+          );
+          return `${rect} stroke="currentColor" stroke-dasharray="${patterns[i]}" fill="none"/>`;
+        })
+        .join("");
+      drawing.innerHTML = cross + fills.join("") + ring + gates + markers.join("");
+      document.querySelector("[data-scale]")!.textContent = diameter ? `Ø ${diameter} mm` : "Active area";
+      const summary = document.querySelector<HTMLElement>("[data-dark]")!;
+      const missed = chosen.flatMap(({ m }, i) => (coverage(diameter, m.w, m.h).covers ? [] : [letters[i]]));
+      summary.textContent =
+        !custom.hidden && !input.validity.valid
+          ? "Enter 1–300 mm"
+          : !diameter
+            ? ""
+            : missed.length
+              ? `Outside circle: ${missed.join(", ")}`
+              : "Full coverage";
+      const link = new URL(location.pathname, location.origin);
+      if (diameter) link.searchParams.set("circle", String(diameter));
+      table.replaceChildren(
+        ...chosen.map(({ g, m }, i) => {
+          link.searchParams.append("camera", `${g.id}@${m.id}`);
+          const tr = document.createElement("tr"),
+            th = document.createElement("th");
+          th.scope = "row";
+          const name = `${letters[i]} · ${g.name}`;
+          if (g.maker === "Film") th.textContent = name;
+          else {
+            const a = document.createElement("a");
+            a.href = `/cameras/${g.id}/?mode=${m.id}`;
+            a.textContent = name;
+            th.append(a);
+          }
+          tr.append(th);
+          const v = coverage(diameter, m.w, m.h);
+          for (const [label, value] of Object.entries({
+            Mode: m.name,
+            Width: m.w + " mm",
+            Height: m.h + " mm",
+            Area: (m.w * m.h).toFixed(1) + " mm²",
+            Diagonal: v.diagonal.toFixed(2) + " mm",
+            Coverage: diameter ? (v.covers ? "Covers" : "Short by " + (-v.spare).toFixed(2) + " mm") : "–",
+          })) {
+            const td = document.createElement("td");
+            td.dataset.label = label;
+            td.textContent = value;
+            if (label === "Mode" || label === "Coverage") td.classList.add("wide");
+            if (label === "Coverage" && diameter && !v.covers) td.classList.add("short");
+            tr.append(td);
+          }
+          return tr;
+        }),
+      );
+      history.replaceState(history.state, "", link);
+    }
+    add.onclick = () => {
+      const next = gates.find((g) => !chosen.some((c) => c.g === g))!;
+      chosen.push({ g: next, m: next.modes[0] });
+      selectors();
+      controls.lastElementChild!.querySelector("select")!.focus();
+    };
+    preset.onchange = draw;
+    input.oninput = draw;
+    selectors();
+    const observer = new ResizeObserver(draw);
+    observer.observe(stage);
+    document.addEventListener("astro:before-swap", () => observer.disconnect(), { once: true });
+    const share = document.querySelector<HTMLButtonElement>("[data-share]")!;
+    share.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        share.textContent = "Copied";
+        setTimeout(() => (share.textContent = "Copy link"), 1500);
+      } catch {
+        window.prompt("Copy comparison URL", location.href);
+      }
+    };
+  });
 </script>

@@ -183,40 +183,42 @@ const samples = lines[0].x.map((v, i) => [X(v), v, ...lines.map((l) => l.y[i])])
   }
 </style>
 <script>
-  for (const fig of document.querySelectorAll<HTMLElement>("[data-samples]")) {
-    const samples = JSON.parse(fig.dataset.samples!) as number[][];
-    const svg = fig.querySelector("svg")!,
-      cursor = svg.querySelector(".cursor")!,
-      values = fig.querySelectorAll("b");
-    let index = 0;
-    function indicate(nearest: number[]) {
-      index = samples.indexOf(nearest);
-      cursor.setAttribute("transform", `translate(${nearest[0]},0)`);
-      cursor.setAttribute("opacity", ".6");
-      fig.querySelector("output")!.textContent = String(+nearest[1].toFixed(2));
-      values.forEach((b, i) => (b.textContent = nearest[i + 2] == null ? "–" : String(+nearest[i + 2].toFixed(5))));
-    }
-    function point(e: PointerEvent) {
-      const x = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM()!.inverse()).x;
-      indicate(samples.reduce((a, b) => (Math.abs(x - a[0]) < Math.abs(x - b[0]) ? a : b)));
-    }
-    function clear() {
-      cursor.setAttribute("opacity", "0");
-      values.forEach((b) => (b.textContent = ""));
-      fig.querySelector("output")!.textContent = "";
-    }
-    svg.setAttribute("tabindex", "0");
-    svg.addEventListener("pointerdown", point);
-    svg.addEventListener("pointermove", point);
-    svg.addEventListener("pointerleave", (e) => {
-      if (e.pointerType === "mouse") clear();
-    });
-    svg.addEventListener("blur", clear);
-    svg.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-        e.preventDefault();
-        indicate(samples[Math.min(samples.length - 1, Math.max(0, index + (e.key === "ArrowRight" ? 1 : -1)))]);
+  document.addEventListener("astro:page-load", () => {
+    for (const fig of document.querySelectorAll<HTMLElement>("[data-samples]")) {
+      const samples = JSON.parse(fig.dataset.samples!) as number[][];
+      const svg = fig.querySelector("svg")!,
+        cursor = svg.querySelector(".cursor")!,
+        values = fig.querySelectorAll("b");
+      let index = 0;
+      function indicate(nearest: number[]) {
+        index = samples.indexOf(nearest);
+        cursor.setAttribute("transform", `translate(${nearest[0]},0)`);
+        cursor.setAttribute("opacity", ".6");
+        fig.querySelector("output")!.textContent = String(+nearest[1].toFixed(2));
+        values.forEach((b, i) => (b.textContent = nearest[i + 2] == null ? "–" : String(+nearest[i + 2].toFixed(5))));
       }
-    });
-  }
+      function point(e: PointerEvent) {
+        const x = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM()!.inverse()).x;
+        indicate(samples.reduce((a, b) => (Math.abs(x - a[0]) < Math.abs(x - b[0]) ? a : b)));
+      }
+      function clear() {
+        cursor.setAttribute("opacity", "0");
+        values.forEach((b) => (b.textContent = ""));
+        fig.querySelector("output")!.textContent = "";
+      }
+      svg.setAttribute("tabindex", "0");
+      svg.addEventListener("pointerdown", point);
+      svg.addEventListener("pointermove", point);
+      svg.addEventListener("pointerleave", (e) => {
+        if (e.pointerType === "mouse") clear();
+      });
+      svg.addEventListener("blur", clear);
+      svg.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          indicate(samples[Math.min(samples.length - 1, Math.max(0, index + (e.key === "ArrowRight" ? 1 : -1)))]);
+        }
+      });
+    }
+  });
 </script>
