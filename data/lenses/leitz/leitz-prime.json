@@ -1,0 +1,238 @@
+{
+  "name": "Leitz Prime",
+  "maker": "leitz",
+  "use": "cinema",
+  "image_circle_mm": 46.5,
+  "squeeze": 1,
+  "mounts": [
+    "pl",
+    "lpl"
+  ],
+  "lenses": [
+    {
+      "id": "18",
+      "name": "18 mm",
+      "focal_mm": 18,
+      "t_stop": 1.8,
+      "close_focus_mm": 350,
+      "length_mm": 201.5,
+      "front_diameter_mm": 114,
+      "filter": "M112 x 1.5",
+      "weight_kg": 3.2,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 90
+      }
+    },
+    {
+      "id": "21",
+      "name": "21 mm",
+      "focal_mm": 21,
+      "t_stop": 1.8,
+      "close_focus_mm": 550,
+      "length_mm": 183.7,
+      "front_diameter_mm": 114,
+      "filter": "M112 x 1.5",
+      "weight_kg": 2.76,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 81.2
+      }
+    },
+    {
+      "id": "25",
+      "name": "25 mm",
+      "focal_mm": 25,
+      "t_stop": 1.8,
+      "close_focus_mm": 550,
+      "length_mm": 183.7,
+      "front_diameter_mm": 114,
+      "filter": "M112 x 1.5",
+      "weight_kg": 2.8,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 71.5
+      }
+    },
+    {
+      "id": "29",
+      "name": "29 mm",
+      "focal_mm": 29,
+      "t_stop": 1.8,
+      "close_focus_mm": 350,
+      "length_mm": 183.7,
+      "front_diameter_mm": 114,
+      "filter": "M112 x 1.5",
+      "weight_kg": 2.67,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 63.7
+      }
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 1.8,
+      "close_focus_mm": 450,
+      "length_mm": 183.7,
+      "front_diameter_mm": 114,
+      "filter": "M112 x 1.5",
+      "weight_kg": 2.87,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 54.4
+      }
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 1.8,
+      "close_focus_mm": 350,
+      "length_mm": 183.7,
+      "front_diameter_mm": 114,
+      "filter": "M112 x 1.5",
+      "weight_kg": 2.71,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 48.5
+      }
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 1.8,
+      "close_focus_mm": 470,
+      "length_mm": 183.7,
+      "front_diameter_mm": 114,
+      "filter": "M112 x 1.5",
+      "weight_kg": 2.7,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 39.6
+      }
+    },
+    {
+      "id": "65",
+      "name": "65 mm",
+      "focal_mm": 65,
+      "t_stop": 1.8,
+      "close_focus_mm": 650,
+      "length_mm": 183.7,
+      "front_diameter_mm": 114,
+      "filter": "M112 x 1.5",
+      "weight_kg": 2.78,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 31
+      }
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 1.8,
+      "close_focus_mm": 750,
+      "length_mm": 183.7,
+      "front_diameter_mm": 114,
+      "filter": "M112 x 1.5",
+      "weight_kg": 2.83,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 27
+      }
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 1.8,
+      "close_focus_mm": 1200,
+      "length_mm": 183.7,
+      "front_diameter_mm": 114,
+      "filter": "M112 x 1.5",
+      "weight_kg": 2.77,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 20.4
+      }
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135,
+      "t_stop": 1.8,
+      "close_focus_mm": 1200,
+      "length_mm": 183.7,
+      "front_diameter_mm": 114,
+      "filter": "M112 x 1.5",
+      "weight_kg": 2.89,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 15.2
+      }
+    },
+    {
+      "id": "180",
+      "name": "180 mm",
+      "focal_mm": 180,
+      "t_stop": 2,
+      "close_focus_mm": 1500,
+      "length_mm": 201.5,
+      "front_diameter_mm": 114,
+      "filter": "M112 x 1.5",
+      "weight_kg": 3.1,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 11.4
+      }
+    },
+    {
+      "id": "350",
+      "name": "350 mm",
+      "focal_mm": 350,
+      "t_stop": 3.6,
+      "close_focus_mm": 3000,
+      "length_mm": 317,
+      "front_diameter_mm": 114,
+      "filter": "M112 x 1.5",
+      "weight_kg": 4.4,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 5.9
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Leitz Prime technical specifications",
+      "publisher": "Leitz Cine",
+      "url": "https://www.leitz-cine.com/product/leitz-prime",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The maker doesn't say where close focus is measured from."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.75.close_focus_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "disputed": true,
+      "note": "Printed as 0.75 m and 2’2”, which is 0.66 m."
+    }
+  },
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

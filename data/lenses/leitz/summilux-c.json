@@ -1,0 +1,228 @@
+{
+  "name": "Summilux-C",
+  "maker": "leitz",
+  "use": "cinema",
+  "image_circle_mm": 33,
+  "squeeze": 1,
+  "mounts": [
+    "pl"
+  ],
+  "lenses": [
+    {
+      "id": "16",
+      "name": "16 mm",
+      "focal_mm": 16,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 450,
+      "length_mm": 142,
+      "front_diameter_mm": 95,
+      "filter": "M92 x 1",
+      "weight_kg": 1.7,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 75.8
+      }
+    },
+    {
+      "id": "18",
+      "name": "18 mm",
+      "focal_mm": 18,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 450,
+      "length_mm": 142,
+      "front_diameter_mm": 95,
+      "filter": "M92 x 1",
+      "weight_kg": 1.6,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 69.3
+      }
+    },
+    {
+      "id": "21",
+      "name": "21 mm",
+      "focal_mm": 21,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 380,
+      "length_mm": 142,
+      "front_diameter_mm": 95,
+      "filter": "M92 x 1",
+      "weight_kg": 1.6,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 61.3
+      }
+    },
+    {
+      "id": "25",
+      "name": "25 mm",
+      "focal_mm": 25,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 380,
+      "length_mm": 142,
+      "front_diameter_mm": 95,
+      "filter": "M92 x 1",
+      "weight_kg": 1.8,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 52.9
+      }
+    },
+    {
+      "id": "29",
+      "name": "29 mm",
+      "focal_mm": 29,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 450,
+      "length_mm": 142,
+      "front_diameter_mm": 95,
+      "filter": "M92 x 1",
+      "weight_kg": 1.7,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 46.5
+      }
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 450,
+      "length_mm": 142,
+      "front_diameter_mm": 95,
+      "filter": "M92 x 1",
+      "weight_kg": 1.6,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 39.2
+      }
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 450,
+      "length_mm": 142,
+      "front_diameter_mm": 95,
+      "filter": "M92 x 1",
+      "weight_kg": 1.6,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 34.6
+      }
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 600,
+      "length_mm": 142,
+      "front_diameter_mm": 95,
+      "filter": "M92 x 1",
+      "weight_kg": 1.8,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 28
+      }
+    },
+    {
+      "id": "65",
+      "name": "65 mm",
+      "focal_mm": 65,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 450,
+      "length_mm": 142,
+      "front_diameter_mm": 95,
+      "filter": "M92 x 1",
+      "weight_kg": 1.7,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 21.7
+      }
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 790,
+      "length_mm": 142,
+      "front_diameter_mm": 95,
+      "filter": "M92 x 1",
+      "weight_kg": 1.6,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 18.9
+      }
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 990,
+      "length_mm": 142,
+      "front_diameter_mm": 95,
+      "filter": "M92 x 1",
+      "weight_kg": 1.6,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 14.2
+      }
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135,
+      "t_stop": 1.4,
+      "t_closed": 16,
+      "close_focus_mm": 1250,
+      "length_mm": 142,
+      "front_diameter_mm": 114,
+      "filter": "M112 x 1",
+      "weight_kg": 3.4,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 10.5
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Summilux-C technical specifications",
+      "publisher": "Leitz Cine",
+      "url": "https://www.leitz-cine.com/product/summilux-c",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The maker doesn't say where close focus is measured from."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
