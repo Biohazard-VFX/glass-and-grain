@@ -1,0 +1,107 @@
+{
+  "name": "Kaizen Series",
+  "maker": "atlas",
+  "use": "cinema",
+  "squeeze": 1.5,
+  "mounts": [
+    "lpl"
+  ],
+  "lenses": [
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 2.6,
+      "t_closed": 16,
+      "close_focus_mm": 450,
+      "length_mm": 165,
+      "front_diameter_mm": 104,
+      "weight_kg": 1.91
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 2.6,
+      "t_closed": 16,
+      "close_focus_mm": 450,
+      "length_mm": 152,
+      "front_diameter_mm": 104,
+      "weight_kg": 1.66
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 2.6,
+      "t_closed": 16,
+      "close_focus_mm": 610,
+      "length_mm": 140,
+      "front_diameter_mm": 104,
+      "weight_kg": 1.47
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 2.6,
+      "t_closed": 16,
+      "close_focus_mm": 760,
+      "length_mm": 155,
+      "front_diameter_mm": 104,
+      "weight_kg": 1.7
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 2.6,
+      "t_closed": 16,
+      "close_focus_mm": 910,
+      "length_mm": 191,
+      "front_diameter_mm": 104,
+      "weight_kg": 2.2
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Kaizen Series: technical specifications",
+      "publisher": "Atlas Lens Co.",
+      "url": "https://cdn.shopify.com/s/files/1/0690/9221/2994/files/Kaizen_Spec_Sheet_Final.pdf",
+      "accessed": "2026-12-27",
+      "note": "The file is dated 2026-05-22. No date is printed."
+    },
+    "page": {
+      "title": "Kaizen Series anamorphic lenses",
+      "publisher": "Atlas Lens Co.",
+      "url": "https://atlaslensco.com/products/kaizen-series-anamorphic-5-lens-set",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Atlas doesn't say where close focus or length is measured from."
+    },
+    "mounts": {
+      "source": "page",
+      "grade": "published"
+    },
+    "lenses.50.close_focus_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "disputed": true,
+      "note": "Printed as 2 ft and 0.56 m, which disagree. The focus scale starts at 2 ft, so this is 2 ft converted."
+    }
+  },
+  "notes": "Atlas calls the image circle \"65mm Format Capable\". It tested coverage on the GFX ETERNA 55, ALEXA 265, URSA Cine 17K and RIALTO 65 for 2.40:1 delivery. Sold only as a set of five.",
+  "gaps": [
+    "Image circle in millimetres. Atlas names 65 mm formats, and an April 2026 page gave sensor coverage of 44 x 33 mm.",
+    "Angles of view",
+    "Entrance pupils on both axes",
+    "Squeeze by focus distance",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
