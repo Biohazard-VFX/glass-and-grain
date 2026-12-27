@@ -126,7 +126,7 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
               data-mount={r.mount?.join(" ")}
             >
               <th scope="row">
-                <a href={r.href} aria-label={[r.brand, r.name, ...r.brief].join(" ")}>
+                <a href={r.href} aria-label={[r.brand, r.name, ...r.brief, r.petzval ? "Petzval compatible" : ""].join(" ").trim()}>
                   {r.design && (
                     <span class="sample">
                       <OpticalBench design={r.design} mini />
@@ -160,7 +160,7 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
                   )}
                   <span class="identity">
                     <span>{r.brand}</span> <strong>{r.name}</strong>
-                    {r.petzval && <span class="flag">Petzval compatible</span>}
+                    {r.petzval && <span class="compatible">Petzval compatible</span>}
                   </span>
                   <span class="brief">
                     {r.brief.map((v) => (
@@ -395,6 +395,11 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
   .identity strong {
     font-weight: 550;
   }
+  .compatible {
+    display: block;
+    font-size: 12px;
+    line-height: 16px;
+  }
   .arrow :global(svg) {
     margin-left: auto;
   }
@@ -441,6 +446,11 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
     }
     tbody tr:focus-within {
       outline: 1px solid var(--ink);
+    }
+    /* Rows without a drawing are one line tall. */
+    .index:not(:has(.sample)) .compatible {
+      display: inline;
+      margin-left: 12px;
     }
     .index:has(.sample) th:first-child {
       width: 35%;
