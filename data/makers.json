@@ -51,6 +51,10 @@
     "name": "Nikon",
     "url": "https://www.nikon.com"
   },
+  "sigma": {
+    "name": "SIGMA",
+    "url": "https://www.sigma-global.com/en/cine-lenses/"
+  },
   "schneider": {
     "name": "Schneider-Kreuznach",
     "url": "https://schneiderkreuznach.com"

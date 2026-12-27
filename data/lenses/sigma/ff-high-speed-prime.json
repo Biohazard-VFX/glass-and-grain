@@ -1,0 +1,228 @@
+{
+  "name": "FF High Speed Prime",
+  "maker": "sigma",
+  "use": "cinema",
+  "image_circle_mm": 43.3,
+  "squeeze": 1,
+  "mounts": [
+    "pl",
+    "ef"
+  ],
+  "lenses": [
+    {
+      "id": "14",
+      "name": "14 mm",
+      "focal_mm": 14,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 270,
+      "magnification": 0.102,
+      "length_mm": 111.5,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.4,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 104.3
+      }
+    },
+    {
+      "id": "20",
+      "name": "20 mm",
+      "focal_mm": 20,
+      "t_stop": 1.5,
+      "t_closed": 16,
+      "close_focus_mm": 280,
+      "magnification": 0.1408,
+      "length_mm": 110,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.3,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 84
+      }
+    },
+    {
+      "id": "24",
+      "name": "24 mm",
+      "focal_mm": 24,
+      "t_stop": 1.5,
+      "t_closed": 16,
+      "close_focus_mm": 250,
+      "magnification": 0.1887,
+      "length_mm": 87,
+      "front_diameter_mm": 95,
+      "filter": "M82 x 0.75",
+      "weight_kg": 1.1,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 73.7
+      }
+    },
+    {
+      "id": "28",
+      "name": "28 mm",
+      "focal_mm": 28,
+      "t_stop": 1.5,
+      "t_closed": 16,
+      "close_focus_mm": 280,
+      "magnification": 0.1852,
+      "length_mm": 99.7,
+      "front_diameter_mm": 95,
+      "filter": "M82 x 0.75",
+      "weight_kg": 1.3,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 65.5
+      }
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 1.5,
+      "t_closed": 16,
+      "close_focus_mm": 300,
+      "magnification": 0.1923,
+      "length_mm": 87,
+      "front_diameter_mm": 95,
+      "filter": "M82 x 0.75",
+      "weight_kg": 1.1,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 54.4
+      }
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 1.5,
+      "t_closed": 16,
+      "close_focus_mm": 400,
+      "magnification": 0.1538,
+      "length_mm": 123,
+      "front_diameter_mm": 95,
+      "filter": "M82 x 0.75",
+      "weight_kg": 1.5,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 48.5
+      }
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 1.5,
+      "t_closed": 16,
+      "close_focus_mm": 400,
+      "magnification": 0.1786,
+      "length_mm": 94,
+      "front_diameter_mm": 95,
+      "filter": "M82 x 0.75",
+      "weight_kg": 1.2,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 39.6
+      }
+    },
+    {
+      "id": "65",
+      "name": "65 mm",
+      "focal_mm": 65,
+      "t_stop": 1.5,
+      "t_closed": 16,
+      "close_focus_mm": 650,
+      "magnification": 0.1266,
+      "length_mm": 120.6,
+      "front_diameter_mm": 95,
+      "filter": "M86 x 1.0",
+      "weight_kg": 1.5,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 31
+      }
+    },
+    {
+      "id": "85",
+      "name": "85 mm",
+      "focal_mm": 85,
+      "t_stop": 1.5,
+      "t_closed": 16,
+      "close_focus_mm": 850,
+      "magnification": 0.1176,
+      "length_mm": 118.9,
+      "front_diameter_mm": 95,
+      "filter": "M86 x 1.0",
+      "weight_kg": 1.4,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 23.9
+      }
+    },
+    {
+      "id": "105",
+      "name": "105 mm",
+      "focal_mm": 105,
+      "t_stop": 1.5,
+      "t_closed": 16,
+      "close_focus_mm": 1000,
+      "magnification": 0.1205,
+      "length_mm": 126.2,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.7,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 19.5
+      }
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 880,
+      "magnification": 0.2,
+      "length_mm": 106.9,
+      "front_diameter_mm": 95,
+      "filter": "M82 x 0.75",
+      "weight_kg": 1.5,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 15.2
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "SIGMA CINE LENS spec sheet 2023, p. 2",
+      "publisher": "SIGMA",
+      "url": "https://www.sigma-global.com/en/cine-lenses/download/SIGMA%20CINE%20spec%20sheet_EN_2023.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Close focus is from the image plane. Length is from the front of the lens to the mount. Magnification is printed as 1 to a number."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.24.close_focus_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "disputed": true,
+      "note": "Printed as 0.25 m and 11″, which is 0.28 m."
+    }
+  },
+  "notes": "Lengths and weights are for the PL mount, without the support foot. An E mount is also made.",
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
