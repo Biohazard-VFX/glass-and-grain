@@ -4,13 +4,14 @@ import type { Design } from "~/lib/schema";
 interface Props {
   design: Design;
   mini?: boolean;
+  id?: string;
 }
-const { design, mini = false } = Astro.props;
+const { design, mini = false, id: name = design.id } = Astro.props;
 const cut = section(design),
   { stop, image, semi } = cut;
 const lead = semi * (mini ? 1.1 : 1.9);
 const beams = rays(cut.surfaces, design, mini ? lead : Math.max(image * 4, semi * 12), mini ? 6 : 13);
-const id = "glass-" + design.id;
+const id = "glass-" + name;
 const pad = semi * 0.6;
 const height = 2.65 * semi;
 ---

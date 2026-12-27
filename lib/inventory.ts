@@ -46,14 +46,15 @@ export function inventory(c: Catalog) {
       t: l.t_stop ?? 0,
       stop: l.f_stop ?? 0,
       mount: s.mounts.join("/").toUpperCase(),
-      prescription: l.petzval_design,
+      // The desk turns a zoom to any length. The design only covers the printed ones.
+      prescription: l.focal_tele_mm ? undefined : l.petzval_design,
       design: false,
       focusReview: false,
     })),
   );
   const designs = c.designs.map((d) => ({
     id: d.id,
-    name: maker(d.maker) + " " + d.name.replace(/ [0-9.]+ mm.*/, ""),
+    name: maker(d.maker) + " " + d.name.replace(/ [0-9.-]+ mm.*/, "") + (d.zoom ? ` at ${Math.round(d.focal_mm)} mm` : ""),
     mm: d.focal_mm,
     tele: 0,
     area: undefined,

@@ -2,8 +2,8 @@ import { describe, expect, test } from "bun:test";
 import { check } from "../lib/check";
 import { coverage, fieldOfView, fitsArea, rows, search } from "../lib/geometry";
 import { claimFor, load } from "../lib/load";
-import { atD, build, elements, field, firstOrder } from "../lib/optics";
-import { petzvalCompatible, petzvalGrain, petzvalLens, STOPS } from "../lib/petzval";
+import { atD, build, elements, field, firstOrder, length, positions } from "../lib/optics";
+import { petzvalCompatible, petzvalFiles, petzvalGrain, petzvalLens, STOPS } from "../lib/petzval";
 
 const { catalog, problems } = load();
 const design = (id: string) => structuredClone(catalog.designs.find((d) => d.id === id)!);
@@ -13,12 +13,13 @@ test("every record is valid", () => {
   expect(check(catalog)).toEqual([]);
 });
 
+const broken = (change: (c: typeof catalog) => void) => {
+  const c = structuredClone(catalog);
+  change(c);
+  return check(c).join("\n");
+};
+
 describe("the checks catch", () => {
-  const broken = (change: (c: typeof catalog) => void) => {
-    const c = structuredClone(catalog);
-    change(c);
-    return check(c).join("\n");
-  };
   test("a wrong digit in a prescription", () => expect(broken((c) => (c.designs.find((d) => d.id === "zeiss-sonnar-50-1931")!.surfaces[2].radius = 63.2))).toContain("traces to"));
   test("a lost minus sign", () => expect(broken((c) => (c.designs.find((d) => d.id === "nikon-nikkor-s-50-1964")!.surfaces[5].radius = 0.2892))).toContain("traces to"));
   test("a value without evidence", () => expect(broken((c) => delete c.cameras[0].evidence["*"])).toContain("has no evidence"));
@@ -54,6 +55,8 @@ describe("optics", () => {
       expect(points[1].light).toBeLessThan(1.05);
       expect(Math.abs(points[1].distortion)).toBeLessThan(0.05);
       for (const p of points) expect(p.light).toBeGreaterThan(0);
+      // Too few rays make the falloff jump up and down.
+      for (const [i, p] of points.slice(1).entries()) expect(p.light - points[i].light).toBeLessThan(0.01);
     });
   }
 });
@@ -129,4 +132,38 @@ test("film charted against log exposure keeps out of the exposure bracket and th
   expect(print.characteristic).toBeUndefined();
   expect(Math.max(...(print.sensitometry!.density.red as number[]))).toBeGreaterThan(4);
   expect(petzvalGrain(print)).toBeUndefined();
+});
+
+describe("Zooms", () => {
+  const zoom = () => design("fujinon-mk-18-55-2017");
+  test("every printed position traces to its focal length and comes to a focus", () => {
+    const all = positions(zoom());
+    expect(all.map((p) => Math.round(p.focal_mm))).toEqual([19, 37, 55]);
+    for (const p of all) {
+      expect(firstOrder(build(p)).focal).toBeCloseTo(p.focal_mm, 2);
+      expect(petzvalCompatible(p)).toBe(true);
+    }
+  });
+  test("the glass behind the last moving group stays put, so focus holds", () => {
+    const backs = positions(zoom()).map((p) => firstOrder(build(p)).back);
+    for (const b of backs) expect(b).toBeCloseTo(24.783, 1);
+  });
+  test("the barrel doesn't change length", () => {
+    const [a, b, c] = positions(zoom()).map((p) => length(build(p)));
+    expect(b).toBeCloseTo(a, 2);
+    expect(c).toBeCloseTo(a, 2);
+  });
+  test("every position has the same glass", () => {
+    const [a, ...rest] = positions(zoom()).map((p) => build(p).filter((f) => !f.stop).map((f) => f.semi));
+    for (const b of rest) expect(b).toEqual(a);
+    expect(build(zoom()).filter((f) => !f.stop).map((f) => f.semi)).toEqual(a);
+  });
+  test("a wrong gap at one position is caught", () => {
+    expect(broken((c) => (c.designs.find((d) => d.id === "fujinon-mk-18-55-2017")!.zoom![2].gaps[0].thickness = 2.0857))).toContain("traces to");
+  });
+  test("Petzval gets a file for each position", () => {
+    const files = petzvalFiles(zoom());
+    expect(files.map((f) => f.key)).toEqual(["fujinon-mk-18-55-2017", "fujinon-mk-18-55-2017.37mm", "fujinon-mk-18-55-2017.55mm"]);
+    expect(files[2].doc.focal_mm).toBe(55.217);
+  });
 });

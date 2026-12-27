@@ -2,7 +2,7 @@
 import type { APIRoute } from "astro";
 import { z } from "zod";
 import { rows } from "~/lib/geometry";
-import { petzvalGrain, petzvalLens } from "~/lib/petzval";
+import { petzvalFiles, petzvalGrain } from "~/lib/petzval";
 import { KINDS, type Kind } from "~/lib/schema";
 import { catalog, designs, films } from "../../../catalog";
 import { version } from "../../../../package.json";
@@ -31,7 +31,7 @@ for (const k of kinds) {
   files[`schema/${k}`] = z.toJSONSchema(KINDS[k]);
   for (const r of catalog[k]) files[`${k}/${r.id}`] = r;
 }
-for (const d of designs) if (d.petzval_compatible) files[`petzval/lenses/${d.id}`] = petzvalLens(d);
+for (const d of designs) if (d.petzval_compatible) for (const f of petzvalFiles(d)) files[`petzval/lenses/${f.key}`] = f.doc;
 for (const f of films) {
   const grain = petzvalGrain(f);
   if (grain) files[`petzval/grain/${f.id.replace("/", "-")}`] = grain;

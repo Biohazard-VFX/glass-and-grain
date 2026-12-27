@@ -91,8 +91,51 @@ const extent = (f: Surface) => (f.radius && (f.conic ?? 0) > -1 ? Math.abs(f.rad
 /** How steeply a surface leans at a height. */
 const lean = (f: Surface, h: number) => (sag(f, h + 1e-5) - sag(f, h - 1e-5)) / 2e-5;
 
+/** One position of a zoom. It remembers the others, since they share its glass. */
+type Position = Design & { whole?: Design };
+
+/** A zoom at one of its printed positions, as a design of its own. */
+export function zoomed(d: Design, position: number): Position {
+  const p = d.zoom![position];
+  return {
+    ...d,
+    focal_mm: Number(((p.focal * d.focal_mm) / d.printed.focal).toPrecision(8)),
+    f_number: p.f_number,
+    field_deg: p.field_deg,
+    printed: { ...d.printed, focal: p.focal },
+    stop: { ...d.stop, fraction: p.stop_fraction ?? d.stop.fraction },
+    surfaces: d.surfaces.map((s, i) => ({ ...s, thickness: p.gaps.find((g) => g.after === i + 1)?.thickness ?? s.thickness })),
+    zoom: undefined,
+    whole: d,
+  };
+}
+
+/** One design for a prime, or one for each printed position of a zoom. */
+export const positions = (d: Design): Position[] => d.zoom?.map((_, i) => zoomed(d, i)) ?? [d];
+
 /** The printed table in millimetres, with its stop in place and clear radii worked out. */
-export function build(d: Design): Surface[] {
+export function build(d: Position): Surface[] {
+  const s = place(d);
+  const zoom = d.zoom ? d : d.whole;
+  if (!zoom) {
+    apertures(s, d);
+    return s;
+  }
+  // The same glass serves every position, so it has to be big enough for all of them and still fit between its neighbours.
+  const all = positions(zoom).map((p) => ({ p, s: place(p) }));
+  for (const q of all) apertures(q.s, q.p);
+  const stop = s.findIndex((f) => f.stop);
+  const share = (pick: (...a: number[]) => number) =>
+    all[0].s.map((_, i) => pick(...all.map((q) => q.s[i].semi))).forEach((semi, i) => i !== stop && all.forEach((q) => (q.s[i].semi = semi)));
+  share(Math.max);
+  for (const q of all) fit(q.s, q.p);
+  share(Math.min);
+  apertures(s, d);
+  s.forEach((f, i) => i !== stop && (f.semi = all[0].s[i].semi));
+  return s;
+}
+
+function place(d: Design): Surface[] {
   const k = d.focal_mm / d.printed.focal;
   const s: Surface[] = [];
   d.surfaces.forEach((p, i) => {
@@ -109,7 +152,6 @@ export function build(d: Design): Surface[] {
     if (here) s.push({ radius: null, thickness: t * (1 - d.stop.fraction), semi: 0, stop: true });
   });
   s.at(-1)!.thickness = firstOrder(s).back;
-  apertures(s, d);
   return s;
 }
 
@@ -126,7 +168,12 @@ function apertures(s: Surface[], d: Design) {
     f.semi = i === stop ? marginal[i] : Math.max(axis, edge[i] + 0.6 * marginal[i]);
     if (f.radius) f.semi = Math.min(f.semi, Math.max(extent(f) * 0.98, axis));
   });
-  // Glass can't have a negative edge, and the two sides of an air space can't cross.
+  fit(s, d);
+}
+
+/** Glass can't have a negative edge, and the two sides of an air space can't cross. */
+function fit(s: Surface[], d: Design) {
+  const marginal = paraxial(s, { y: d.focal_mm / d.f_number / 2, u: 0 }).heights.map(Math.abs);
   s.forEach((f, i) => {
     const g = s[i + 1];
     if (!g) return;
@@ -216,23 +263,28 @@ export interface FieldPoint { angle: number; height: number; distortion: number;
 export function field(s: Surface[], d: Pick<Design, "focal_mm" | "f_number" | "field_deg">, steps = 24): FieldPoint[] {
   const focal = firstOrder(s).focal;
   const plane = length(s) + s.at(-1)!.thickness;
-  const passed = (angle: number) => {
-    // Tilted light meets the rim of a curved front before or after its middle, so aim wider.
-    const reach = s[0].semi * 1.02 + Math.abs(sag(s[0], s[0].semi)) * Math.tan(angle);
-    const n = 48;
-    let count = 0;
-    for (let i = 0; i < n; i++)
-      for (let j = 0; j < n; j++) {
-        const [u, v] = [((i + 0.5) / n) * 2 - 1, ((j + 0.5) / n) * 2 - 1];
-        if (trace(s, [u * reach, v * reach, 0], [0, Math.sin(angle), Math.cos(angle)])) count++;
-      }
-    return count * reach * reach;
+  const pupil = d.focal_mm / d.f_number / 2;
+  const passed = (angle: number, y: number) => {
+    // Aim at the beam. On a zoom it can be a tenth as wide as the front glass. Off axis it can also grow.
+    const n = 96;
+    for (let reach = 1.5 * pupil; ; reach *= 1.5) {
+      let count = 0;
+      let rim = false;
+      for (let i = 0; i < n; i++)
+        for (let j = 0; j < n; j++) {
+          const [u, v] = [((i + 0.5) / n) * 2 - 1, ((j + 0.5) / n) * 2 - 1];
+          if (!trace(s, [u * reach, y + v * reach, 0], [0, Math.sin(angle), Math.cos(angle)])) continue;
+          count++;
+          rim ||= i === 0 || j === 0 || i === n - 1 || j === n - 1;
+        }
+      if (!rim) return count * reach * reach;
+    }
   };
   const height = (r: NonNullable<ReturnType<typeof chief>>) => {
     const [, y, z] = r.ray.path.at(-1)!;
     return Math.abs(y + ((plane - z) * r.ray.along[1]) / r.ray.along[2]);
   };
-  const middle = passed(0);
+  const middle = passed(0, 0);
   return sweep(s, (d.field_deg / 2) * (Math.PI / 180), steps).flatMap((r) => {
     if (r.angle === 0) return [{ angle: 0, height: 0, distortion: 0, light: 1 }];
     const e = 1e-3;
@@ -244,7 +296,7 @@ export function field(s: Surface[], d: Pick<Design, "focal_mm" | "f_number" | "f
       angle: (r.angle * 180) / Math.PI,
       height: height(r),
       distortion: 100 * (height(r) / (focal * Math.tan(r.angle)) - 1),
-      light: (passed(r.angle) / middle) * Math.cos(r.angle) * sky * focal * focal,
+      light: (passed(r.angle, r.y) / middle) * Math.cos(r.angle) * sky * focal * focal,
     }];
   });
 }

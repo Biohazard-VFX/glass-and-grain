@@ -1,5 +1,6 @@
 /** Documents Petzval opens as they are: petzval.lens/1 and petzval.grain/1. */
-import { axialBlur, build } from "./optics";
+import { axialBlur, build, positions } from "./optics";
+import type { CatalogDesign } from "./load";
 import type { Design, Film } from "./schema";
 
 const round = (v: number, digits = 7) => Number(v.toPrecision(digits));
@@ -13,10 +14,18 @@ export function coating(year: number) {
 
 /** Real designs in the catalog blur by less than 0.8 thousandths of their focal length. Misprinted ones reach 8. */
 const SHARP = 0.002;
-/** Whether the printed table comes to a focus, so that Petzval can simulate the lens. */
-export const petzvalCompatible = (d: Design) => axialBlur(build(d), d) < SHARP;
+/** Whether the printed table comes to a focus, at every zoom position, so that Petzval can simulate the lens. */
+export const petzvalCompatible = (d: Design) => positions(d).every((p) => axialBlur(build(p), p) < SHARP);
 
-export function petzvalLens(d: Design) {
+/** Petzval holds a lens still, so a zoom gets a file for each printed position. The first has the plain name. */
+export const petzvalFiles = (d: CatalogDesign) =>
+  positions(d).map((p, i) => ({
+    key: i ? `${d.id}.${Math.round(p.focal_mm)}mm` : d.id,
+    focal: p.focal_mm,
+    doc: petzvalLens(d.zoom ? { ...p, name: `${d.name} at ${Math.round(p.focal_mm)} mm` } : p),
+  }));
+
+export function petzvalLens(d: Design & { id?: string }) {
   const surfaces = build(d);
   const film = coating(d.year);
   return {
