@@ -7,10 +7,10 @@
   "perforations": 1,
   "sources": {
     "arri": {
-      "title": "16SR3 Fiber Optic Viewing Screens, p. 2: standard 16 full silent aperture",
+      "title": "ARRIFLEX 16SR 3 instruction manual, December 1992: Adjustment Normal 16 / Super 16",
       "publisher": "ARRI",
-      "url": "https://www.arri.com/resource/blob/319220/b4a78e3b58bf01c6843f3d8ad3607705/16sr3-fiber-optic-viewing-screens-data.pdf",
-      "accessed": "2026-12-26"
+      "url": "https://www.arri.com/resource/blob/411888/ddb3e9b181ed0d1fc844069712d81168/sr-3-download-instruction-manual-data.pdf",
+      "accessed": "2026-12-27"
     }
   },
   "evidence": {
@@ -20,8 +20,8 @@
     },
     "perforations": {
       "grade": "estimated",
-      "note": "One perforation per frame is conventional; the drawing specifies aperture only."
+      "note": "One perforation per frame is conventional. The manual gives only the image size."
     }
   },
-  "notes": "ARRI 16SR3 full silent camera aperture, not the 1.33 projection area."
+  "notes": "The full camera aperture, not the projected 1.33 area. ARRI calls the format Normal 16."
 }
