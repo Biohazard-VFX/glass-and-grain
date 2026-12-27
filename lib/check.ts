@@ -1,7 +1,7 @@
 /** Checks that a schema can't make. */
 import type { Catalog } from "./load";
 import { claimFor } from "./load";
-import { build, firstOrder } from "./optics";
+import { build, firstOrder, positions, zoomed } from "./optics";
 import { KINDS, type Kind } from "./schema";
 
 const off = (a: number, b: number) => Math.abs(a / b - 1);
@@ -67,6 +67,14 @@ export function check(c: Catalog): string[] {
     if (r.surfaces.at(-1)!.n) say("the last surface leads into glass");
     if (r.surfaces.some((f) => f.n && !f.v)) say("a glass has no Abbe number");
     if (r.surfaces.slice(0, -1).some((f) => f.thickness === undefined)) say("a thickness is missing");
+    if (r.zoom?.some((p) => p.gaps.some((g) => g.after >= r.surfaces.length || r.surfaces[g.after - 1].n))) say("a zoom gap is not an air space");
+    const first = r.zoom && zoomed(r, 0);
+    if (first && (first.focal_mm !== r.focal_mm || first.f_number !== r.f_number || first.field_deg !== r.field_deg || first.stop.fraction !== r.stop.fraction || first.surfaces.some((f, i) => f.thickness !== r.surfaces[i].thickness)))
+      say("the record doesn't match its first zoom position");
+    for (const p of positions(r).slice(1)) {
+      const traced = firstOrder(build(p));
+      if (off(traced.focal, p.focal_mm) > 0.01) say(`traces to ${traced.focal.toFixed(2)} mm, not ${p.focal_mm} mm`);
+    }
     const { focal, back } = firstOrder(build(r));
     // Some patents don't add up. That is allowed only when the record says so.
     const slack = r.evidence.focal_mm?.disputed ? 2 : 1;

@@ -3,13 +3,16 @@ import Record from "../../components/Record.astro";
 import Specs from "../../components/Specs.astro";
 import OpticalBench from "../../components/OpticalBench.astro";
 import Illumination from "../../components/Illumination.astro";
-import { build, elements, field, firstOrder } from "~/lib/optics";
+import { build, elements, field, firstOrder, positions } from "~/lib/optics";
+import { petzvalFiles } from "~/lib/petzval";
 import { designs, maker } from "../../catalog";
 export const getStaticPaths = () => designs.map((d) => ({ params: { id: d.id }, props: { d } }));
 const { d } = Astro.props;
 const s = build(d),
   points = field(s, d),
   edge = points.at(-1)!;
+const zooms = d.zoom ? positions(d) : [];
+const files = d.zoom && d.petzval_compatible ? petzvalFiles(d) : [];
 const k = d.focal_mm / d.printed.focal;
 const trace = firstOrder(s);
 
@@ -35,10 +38,12 @@ const grid = [
 
 <Record record={d} kind="designs" title={`${maker(d.maker)} ${d.name}`} file={d.petzval_compatible ? `lenses/${d.id}` : undefined}>
   <figure>
-    <div class="bench lightbox">
-      <OpticalBench design={d} />
-      <span>∞</span>
-    </div>
+    {(d.zoom ? zooms : [d]).map((p) => (
+      <div class="bench lightbox">
+        <OpticalBench design={p} id={`${d.id}-${Math.round(p.focal_mm)}`} />
+        <span>{d.zoom ? `${p.focal_mm} mm` : "∞"}</span>
+      </div>
+    ))}
     <figcaption class="spread meta">
       <span>
         {d.year} · Patent design{d.petzval_compatible && " · Petzval compatible"}
@@ -48,7 +53,7 @@ const grid = [
       </span>
     </figcaption>
   </figure>
-  {d.petzval_compatible && <section class="block"><Illumination design={d.id} width={+edge.height.toFixed(6)*1.6} height={+edge.height.toFixed(6)*1.2} title="Vignetting · full design field" /></section>}
+  {d.petzval_compatible && <section class="block"><Illumination design={d.id} width={+edge.height.toFixed(6)*1.6} height={+edge.height.toFixed(6)*1.2} title={d.zoom ? `Vignetting · full design field at ${d.focal_mm} mm` : "Vignetting · full design field"} /></section>}
   <div class="measure block">
     <section>
       <h2>Optical design</h2>
@@ -68,7 +73,7 @@ const grid = [
       {d.evidence.focal_mm.disputed && <p class="note">Nominal and traced focal lengths differ by more than 1%.</p>}
     </section>
     <figure>
-      <h2>Distortion</h2>
+      <h2>Distortion{d.zoom && ` at ${d.focal_mm} mm`}</h2>
       <svg
         viewBox={`${-half[0] * 1.12} ${-half[1] * 1.12} ${half[0] * 2.24} ${half[1] * 2.24}`}
         class="grid lightbox"
@@ -84,6 +89,43 @@ const grid = [
       </p>
     </figure>
   </div>
+  {d.zoom && (
+    <section class="block panel">
+      <h2>Zoom positions</h2>
+      <table class="data stack">
+        <thead>
+          <tr>
+            <th>Focal length</th>
+            <th>Aperture</th>
+            <th>Field angle</th>
+            {d.zoom[0].gaps.map((g) => (
+              <th>Gap after {g.after} (mm)</th>
+            ))}
+            {files.length > 0 && <th>Petzval file</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {d.zoom.map((p, i) => (
+            <tr>
+              <th scope="row">{zooms[i].focal_mm} mm</th>
+              <td data-label="Aperture">f/{p.f_number}</td>
+              <td data-label="Field angle">{p.field_deg}°</td>
+              {p.gaps.map((g) => (
+                <td data-label={`Gap after ${g.after} (mm)`}>{(g.thickness * k).toFixed(3)}</td>
+              ))}
+              {files.length > 0 && (
+                <td data-label="Petzval file">
+                  <a href={`/api/v1/petzval/lenses/${files[i].key}.json`} download>
+                    {Math.round(zooms[i].focal_mm)} mm
+                  </a>
+                </td>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  )}
   <section class="block panel">
     <div class="spread">
       <h2>Lens prescription</h2>

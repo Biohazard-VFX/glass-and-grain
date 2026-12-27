@@ -1,6 +1,6 @@
 /** Writes the catalog as one C header, for tools that want no parser, files or network. */
 import type { Catalog } from "./load";
-import { petzvalGrain, petzvalLens } from "./petzval";
+import { petzvalFiles, petzvalGrain } from "./petzval";
 
 const text = (s: string | undefined) => (s === undefined ? "0" : `"${s.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/[^\x20-\x7e]/g, (c) => [...new TextEncoder().encode(c)].map((b) => `\\${b.toString(8).padStart(3, "0")}`).join(""))}"`);
 /** Compilers limit the length of one literal, so long text is split into pieces the compiler joins. */
@@ -17,7 +17,7 @@ export function header(c: Catalog, version: string) {
   });
   const lenses = c.lenses.flatMap((s) => s.lenses.map((l) => `  {${text(`${s.id}/${l.id}`)}, ${text(c.makers[s.maker].name)}, ${text(`${s.name} ${l.name}`)}, ${l.focal_mm}, ${num(l.focal_tele_mm)}, ${num(l.t_stop)}, ${num(l.close_focus_mm)}, ${num(l.entrance_pupil_mm)}, ${num(l.image_circle_mm ?? s.image_circle_mm)}, ${s.squeeze}, ${num(s.covered_area_mm?.[0])}, ${num(s.covered_area_mm?.[1])}, ${text(l.petzval_design)}}`));
   const designs = c.designs.map((r) => {
-    const doc = r.petzval_compatible && JSON.stringify(petzvalLens(r));
+    const doc = r.petzval_compatible && JSON.stringify(petzvalFiles(r)[0].doc);
     return `  {${text(r.id)}, ${text(c.makers[r.maker].name)}, ${text(r.name)}, ${text(r.resembles)}, ${r.focal_mm}, ${r.f_number}, ${r.year},${doc ? long(doc) : " 0"}, ${doc ? new TextEncoder().encode(doc).length : 0}}`;
   });
   const films = c.films.map((r) => {
@@ -43,6 +43,7 @@ const ${type} *gg_find_${name}(const char *id) { int n, i; const ${type} *t = gg
 
    Lengths are in millimetres. A number that isn't known is 0 and text that isn't known is null.
    gg_design.petzval and gg_film.petzval are whole petzval.lens/1 and petzval.grain/1 documents.
+   A zoom has its shortest focal length here. Files for its other positions are on the page of its record.
    Where each value came from is on the page of its record: https://glassandgrain.dev */
 #ifndef GLASS_AND_GRAIN_H
 #define GLASS_AND_GRAIN_H

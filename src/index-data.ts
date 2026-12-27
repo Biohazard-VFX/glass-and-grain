@@ -1,6 +1,6 @@
 import { catalog, maker } from "./catalog";
 import { rows } from "../lib/geometry";
-import { elements } from "../lib/optics";
+import { elements, positions } from "../lib/optics";
 import type { Design, Film, Camera } from "../lib/schema";
 export type Category = "designs" | "lenses" | "cameras" | "films";
 interface Entry {
@@ -47,19 +47,20 @@ export const groups: Group[] = [
     entries: catalog.designs.map((d) => ({
       href: `/designs/${d.id}/`,
       brand: maker(d.maker),
-      name: d.name.replace(/ [0-9.]+ mm.*/, ""),
+      name: d.name.replace(/ [0-9.-]+ mm.*/, ""),
       design: d,
       focal: Math.round(d.focal_mm),
+      ...(d.zoom && { tele: Math.round(positions(d).at(-1)!.focal_mm) }),
       petzval: d.petzval_compatible,
       text: `${keys.get(d.id)} ${Math.round(d.focal_mm)}mm`,
       values: [
-        mm(d.focal_mm),
+        d.zoom ? `${d.focal_mm}–${mm(positions(d).at(-1)!.focal_mm)}` : mm(d.focal_mm),
         `${d.evidence.f_number?.grade === "estimated" ? "≈" : ""}f/${d.f_number}`,
         elements(d),
         deg(d.field_deg),
         d.year,
       ],
-      brief: [mm(Math.round(d.focal_mm)), `${d.evidence.f_number?.grade === "estimated" ? "≈" : ""}f/${d.f_number}`],
+      brief: [d.zoom ? `${Math.round(d.focal_mm)}–${mm(Math.round(positions(d).at(-1)!.focal_mm))}` : mm(Math.round(d.focal_mm)), `${d.evidence.f_number?.grade === "estimated" ? "≈" : ""}f/${d.f_number}`],
     })),
   },
   {

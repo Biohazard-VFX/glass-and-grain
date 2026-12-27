@@ -130,6 +130,15 @@ export const design = z.strictObject({
       conic: z.number().optional(),
     }),
   ).min(2).describe("As printed, front first. Multiply lengths by focal_mm / printed.focal."),
+  zoom: z.array(
+    z.strictObject({
+      focal: z.number().positive(),
+      f_number: mm,
+      field_deg: z.number().positive(),
+      gaps: z.array(z.strictObject({ after: z.number().int().positive().describe("The surface in front of the gap, counted from 1"), thickness: z.number().min(0) })).min(1),
+      stop_fraction: z.number().min(0).max(1).optional().describe("Replaces stop.fraction, when the gap holding the stop changes"),
+    }),
+  ).min(2).optional().describe("Every zoom position the patent prints, shortest first, in printed units. The rest of the record is the first one."),
 });
 
 const rgb = <T extends z.ZodType>(t: T) => z.strictObject({ red: t, green: t, blue: t });
