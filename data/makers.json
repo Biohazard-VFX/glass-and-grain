@@ -35,6 +35,10 @@
     "name": "Leica",
     "url": "https://leica-camera.com"
   },
+  "leitz": {
+    "name": "Leitz Cine",
+    "url": "https://www.leitz-cine.com"
+  },
   "nikon": {
     "name": "Nikon",
     "url": "https://www.nikon.com"
