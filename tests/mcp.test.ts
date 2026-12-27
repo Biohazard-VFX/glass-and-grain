@@ -48,6 +48,11 @@ test("a covered area answers yes or unknown, never no", async () => {
   expect(await ask("red/v-raptor-x-8k-vv", "8k-17x9")).toStartWith("Unknown");
 });
 
+test("offers a Petzval file only for a lens with a working design", async () => {
+  expect((await call("petzval_document", { id: "arri/master-prime/50" })).isError).toBeFalsy();
+  for (const id of ["leitz/hugo/35", "arri/master-prime/75", "zeiss-master-prime-75-2004"]) expect((await call("petzval_document", { id })).content[0].text).toContain("isn't Petzval compatible");
+});
+
 test("explains mistakes instead of failing", async () => {
   for (const [name, args] of [["get_record", { id: "none" }], ["field_of_view", { camera: "arri/alexa-35", mode: "none", focal_mm: 35 }], ["search", {}]] as const) {
     const r = await call(name, args);

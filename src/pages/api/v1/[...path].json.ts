@@ -31,7 +31,7 @@ for (const k of kinds) {
   files[`schema/${k}`] = z.toJSONSchema(KINDS[k]);
   for (const r of catalog[k]) files[`${k}/${r.id}`] = r;
 }
-for (const d of designs) files[`petzval/lenses/${d.id}`] = petzvalLens(d);
+for (const d of designs) if (d.petzval_compatible) files[`petzval/lenses/${d.id}`] = petzvalLens(d);
 for (const f of films) {
   const grain = petzvalGrain(f);
   if (grain) files[`petzval/grain/${f.id.replace("/", "-")}`] = grain;

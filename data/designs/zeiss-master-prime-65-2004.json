@@ -3,12 +3,17 @@
   "maker": "zeiss",
   "use": "cinema",
   "year": 2004,
-  "inventors": ["Jürgen Klein", "Jürgen Noffke", "Dietmar Gängler"],
+  "inventors": [
+    "Jürgen Klein",
+    "Jürgen Noffke",
+    "Dietmar Gängler"
+  ],
   "patent": {
     "number": "US 2007/0236805",
     "example": "Second embodiment, Fig. 2"
   },
   "resembles": "ARRI/ZEISS Master Prime 65 mm T1.3",
+  "lens": "arri/master-prime/65",
   "type": "Spherical cine prime, one asphere",
   "focal_mm": 65,
   "f_number": 1.3,
@@ -22,33 +27,142 @@
     "fraction": 0.502307
   },
   "surfaces": [
-    { "radius": 554.31, "thickness": 4.31, "n": 1.69901, "v": 30.13 },
-    { "radius": 82.937, "thickness": 7.67 },
-    { "radius": 1539.9, "thickness": 8.05, "n": 1.80527, "v": 25.42 },
-    { "radius": -185.67, "thickness": 4.67, "n": 1.81605, "v": 46.62 },
-    { "radius": -188.36, "thickness": 7.281 },
-    { "radius": 52.33, "thickness": 16.11, "n": 1.61803, "v": 63.33 },
-    { "radius": 11548.0, "thickness": 0.11 },
-    { "radius": 70.795, "thickness": 4.2, "n": 1.71743, "v": 29.62 },
-    { "radius": 55.033, "thickness": 2.534 },
-    { "radius": 42.474, "thickness": 4.27, "n": 1.80527, "v": 25.42 },
-    { "radius": 35.481, "thickness": 7.82, "n": 1.81605, "v": 46.62 },
-    { "radius": 46.639, "thickness": 4.79 },
-    { "radius": 183.02, "thickness": 4.2, "n": 1.55839, "v": 54.01 },
-    { "radius": 25.119, "thickness": 19.51 },
-    { "radius": -23.041, "thickness": 4.2, "n": 1.65416, "v": 39.63 },
-    { "radius": 39.525, "thickness": 16.23, "n": 1.61803, "v": 63.33 },
-    { "radius": -44.668, "thickness": 0.35 },
-    { "radius": 66.473, "thickness": 10.02, "n": 1.60303, "v": 65.44 },
-    { "radius": -240.57, "thickness": 0.21 },
-    { "radius": 466.39, "thickness": 7.51, "n": 1.60303, "v": 65.44 },
-    { "radius": -88.45271, "thickness": 0.1, "even": [2.316e-06, 1.036e-09, -7.878e-13, 1.079e-15] },
-    { "radius": 91.728, "thickness": 4.2, "n": 1.81605, "v": 46.62 },
-    { "radius": 27.982, "thickness": 16.46, "n": 1.61803, "v": 63.33 },
-    { "radius": -128.64 }
+    {
+      "radius": 554.31,
+      "thickness": 4.31,
+      "n": 1.69901,
+      "v": 30.13
+    },
+    {
+      "radius": 82.937,
+      "thickness": 7.67
+    },
+    {
+      "radius": 1539.9,
+      "thickness": 8.05,
+      "n": 1.80527,
+      "v": 25.42
+    },
+    {
+      "radius": -185.67,
+      "thickness": 4.67,
+      "n": 1.81605,
+      "v": 46.62
+    },
+    {
+      "radius": -188.36,
+      "thickness": 7.281
+    },
+    {
+      "radius": 52.33,
+      "thickness": 16.11,
+      "n": 1.61803,
+      "v": 63.33
+    },
+    {
+      "radius": 11548.0,
+      "thickness": 0.11
+    },
+    {
+      "radius": 70.795,
+      "thickness": 4.2,
+      "n": 1.71743,
+      "v": 29.62
+    },
+    {
+      "radius": 55.033,
+      "thickness": 2.534
+    },
+    {
+      "radius": 42.474,
+      "thickness": 4.27,
+      "n": 1.80527,
+      "v": 25.42
+    },
+    {
+      "radius": 35.481,
+      "thickness": 7.82,
+      "n": 1.81605,
+      "v": 46.62
+    },
+    {
+      "radius": 46.639,
+      "thickness": 4.79
+    },
+    {
+      "radius": 183.02,
+      "thickness": 4.2,
+      "n": 1.55839,
+      "v": 54.01
+    },
+    {
+      "radius": 25.119,
+      "thickness": 19.51
+    },
+    {
+      "radius": -23.041,
+      "thickness": 4.2,
+      "n": 1.65416,
+      "v": 39.63
+    },
+    {
+      "radius": 39.525,
+      "thickness": 16.23,
+      "n": 1.61803,
+      "v": 63.33
+    },
+    {
+      "radius": -44.668,
+      "thickness": 0.35
+    },
+    {
+      "radius": 66.473,
+      "thickness": 10.02,
+      "n": 1.60303,
+      "v": 65.44
+    },
+    {
+      "radius": -240.57,
+      "thickness": 0.21
+    },
+    {
+      "radius": 466.39,
+      "thickness": 7.51,
+      "n": 1.60303,
+      "v": 65.44
+    },
+    {
+      "radius": -88.45271,
+      "thickness": 0.1,
+      "even": [
+        2.316e-06,
+        1.036e-09,
+        -7.878e-13,
+        1.079e-15
+      ]
+    },
+    {
+      "radius": 91.728,
+      "thickness": 4.2,
+      "n": 1.81605,
+      "v": 46.62
+    },
+    {
+      "radius": 27.982,
+      "thickness": 16.46,
+      "n": 1.61803,
+      "v": 63.33
+    },
+    {
+      "radius": -128.64
+    }
   ],
   "notes": "The flat first row of the table is left out. Rows 15 and 16 are joined, with the stop between them.",
-  "gaps": ["Coatings", "Clear radii: worked out from the field and aperture"],
+  "gaps": [
+    "A table that comes to a focus. Every published version of the patent prints the same numbers, and they give neither the printed focal length nor a sharp image.",
+    "Coatings",
+    "Clear radii: worked out from the field and aperture"
+  ],
   "sources": {
     "patent": {
       "title": "US 2007/0236805 A1: Objective lens",
@@ -59,14 +173,34 @@
     }
   },
   "evidence": {
-    "*": { "source": "patent", "grade": "patent" },
-    "focal_mm": { "grade": "derived", "note": "The patent prints 65.00 mm, but its own table traces to 65.8 mm. The table reads the same in the description and in the claims.", "disputed": true },
+    "*": {
+      "source": "patent",
+      "grade": "patent"
+    },
+    "focal_mm": {
+      "grade": "derived",
+      "note": "The patent prints 65.00 mm, but its own table traces to 65.8 mm. The table reads the same in the description and in the claims.",
+      "disputed": true
+    },
     "resembles": {
       "grade": "estimated",
       "note": "Judged from the maker, date and shape. The patent does not name a product."
     },
-    "stop": { "source": "patent", "grade": "patent" },
-    "field_deg": { "grade": "estimated", "note": "Not printed. A 31.1 mm image circle at this focal length." },
-    "f_number": { "grade": "estimated", "note": "Not printed. From the T1.3 of the lens on sale." }
+    "stop": {
+      "source": "patent",
+      "grade": "patent"
+    },
+    "field_deg": {
+      "grade": "estimated",
+      "note": "Not printed. A 31.1 mm image circle at this focal length."
+    },
+    "f_number": {
+      "grade": "estimated",
+      "note": "Not printed. From the T1.3 of the lens on sale."
+    },
+    "lens": {
+      "grade": "estimated",
+      "note": "Judged from the maker, date and shape. The patent does not name a product."
+    }
   }
 }

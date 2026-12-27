@@ -3,7 +3,7 @@ import { check } from "../lib/check";
 import { coverage, fieldOfView, fitsArea, rows, search } from "../lib/geometry";
 import { claimFor, load } from "../lib/load";
 import { atD, build, field, firstOrder } from "../lib/optics";
-import { petzvalGrain, petzvalLens, STOPS } from "../lib/petzval";
+import { petzvalCompatible, petzvalGrain, petzvalLens, STOPS } from "../lib/petzval";
 
 const { catalog, problems } = load();
 const design = (id: string) => structuredClone(catalog.designs.find((d) => d.id === id)!);
@@ -55,6 +55,22 @@ describe("optics", () => {
       expect(Math.abs(points[1].distortion)).toBeLessThan(0.05);
       for (const p of points) expect(p.light).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("Petzval compatibility", () => {
+  const lens = (id: string) => catalog.lenses.find((s) => id.startsWith(`${s.id}/`))!.lenses.find((l) => id.endsWith(`/${l.id}`))!;
+  test("a lens needs a patent design that comes to a focus", () => {
+    expect(lens("arri/master-prime/100").petzval_design).toBe("zeiss-master-prime-100-2004");
+    expect(design("zeiss-master-prime-75-2004").petzval_compatible).toBe(false);
+    expect(lens("arri/master-prime/75").petzval_design).toBeUndefined();
+    expect(lens("leitz/hugo/35").petzval_design).toBeUndefined();
+  });
+  test("a lost minus sign in an asphere takes the flag away", () => {
+    const d = design("zeiss-master-prime-50-2004");
+    expect(petzvalCompatible(d)).toBe(true);
+    d.surfaces.find((f) => f.even)!.even![0] *= -1;
+    expect(petzvalCompatible(d)).toBe(false);
   });
 });
 

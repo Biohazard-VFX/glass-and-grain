@@ -160,6 +160,7 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
                   )}
                   <span class="identity">
                     <span>{r.brand}</span> <strong>{r.name}</strong>
+                    {r.petzval && <span class="flag">Petzval compatible</span>}
                   </span>
                   <span class="brief">
                     {r.brief.map((v) => (

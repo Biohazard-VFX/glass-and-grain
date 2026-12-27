@@ -18,6 +18,7 @@ const specs = s.lenses.map((l) => {
   return {
     id: l.id,
     f: l.focal_mm,
+    petzval: l.petzval_design,
     name: l.name,
     circle,
     area: circle ? undefined : s.covered_area_mm,
@@ -66,6 +67,10 @@ const specs = s.lenses.map((l) => {
     <div class="lens-layout">
       <section class="panel">
         <h2 data-lens>{first.name}</h2>
+        <p class="simulate" data-simulate hidden>
+          <span class="flag">Petzval compatible</span>
+          <a>Patent design believed to be this lens</a>
+        </p>
         <dl class="spec" data-spec>
           {specs[0].fields.map(([key, v]) => (
             <div>
@@ -187,6 +192,21 @@ const specs = s.lenses.map((l) => {
     letter-spacing: -0.02em;
     margin-bottom: 5px;
   }
+  .simulate {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin: 10px 0;
+    font-size: 13px;
+  }
+  .simulate[hidden] {
+    display: none;
+  }
+  .simulate a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
   .spec {
     font-size: 13px;
   }
@@ -221,6 +241,7 @@ const specs = s.lenses.map((l) => {
       f: number;
       name: string;
       circle?: number;
+      petzval?: string;
       area?: [number, number];
       fields: [string, string][];
     }[];
@@ -244,6 +265,9 @@ const specs = s.lenses.map((l) => {
         .querySelectorAll<HTMLTableRowElement>("[data-row]")
         .forEach((t) => t.classList.toggle("selected", t.dataset.row === l.id));
       root.querySelector("[data-lens]")!.textContent = l.name;
+      const simulate = root.querySelector<HTMLElement>("[data-simulate]")!;
+      simulate.hidden = !l.petzval;
+      if (l.petzval) simulate.querySelector("a")!.href = `/designs/${l.petzval}/`;
       root.querySelector("[data-spec]")!.replaceChildren(
         ...l.fields.map(([key, val]) => {
           const d = document.createElement("div"),

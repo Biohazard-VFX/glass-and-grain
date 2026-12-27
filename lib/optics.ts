@@ -57,6 +57,27 @@ export function firstOrder(s: Surface[]) {
   return { focal: -1 / ray.u, back: -ray.y / ray.u };
 }
 
+/**
+ * How sharply a point on the axis comes to a focus at full aperture: the rms radius of the spot at its
+ * best focus, over the focal length. A misprinted table can pass every first-order check and still fail here.
+ */
+export function axialBlur(s: Surface[], d: Pick<Design, "focal_mm" | "f_number">) {
+  const open = s.map((f) => ({ ...f, semi: Infinity }));
+  const rays = Array.from({ length: 19 }, (_, i) => {
+    const h = ((i + 1) / 20) * (d.focal_mm / d.f_number / 2);
+    const r = trace(open, [0, h, 0], [0, 0, 1]);
+    if (!r) return undefined;
+    const [, y, z] = r.path.at(-1)!;
+    const slope = r.along[1] / r.along[2];
+    // Each ring of the aperture carries light in proportion to its height.
+    return { weight: h, y: y - slope * z, slope };
+  });
+  if (rays.some((r) => !r)) return Infinity;
+  const sum = (f: (r: { weight: number; y: number; slope: number }) => number) => rays.reduce((a, r) => a + r!.weight * f(r!), 0);
+  const [yy, ys, ss] = [sum((r) => r.y ** 2), sum((r) => r.y * r.slope), sum((r) => r.slope ** 2)];
+  return Math.sqrt(Math.max(0, yy - ys ** 2 / ss) / sum(() => 1)) / d.focal_mm;
+}
+
 const sag = (f: Surface, h: number) => {
   let z = 0;
   if (f.radius) z = (h * h) / f.radius / (1 + Math.sqrt(Math.max(0, 1 - ((1 + (f.conic ?? 0)) * h * h) / f.radius ** 2)));
