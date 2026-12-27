@@ -1,0 +1,195 @@
+{
+  "name": "Master Anamorphic",
+  "maker": "arri",
+  "use": "cinema",
+  "image_circle_mm": 29.26,
+  "squeeze": 2,
+  "mounts": [
+    "pl"
+  ],
+  "lenses": [
+    {
+      "id": "28",
+      "name": "28 mm",
+      "focal_mm": 28,
+      "t_stop": 1.9,
+      "t_closed": 22,
+      "close_focus_mm": 650,
+      "entrance_pupil_mm": 188,
+      "length_mm": 183,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.5,
+      "angle_of_view": {
+        "format": "Super 35 Cinemascope, 22.5 x 18.7 mm",
+        "horizontal": 78,
+        "vertical": 36
+      }
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 1.9,
+      "t_closed": 22,
+      "close_focus_mm": 750,
+      "entrance_pupil_mm": 179,
+      "length_mm": 183,
+      "front_diameter_mm": 95,
+      "weight_kg": 2.6,
+      "angle_of_view": {
+        "format": "Super 35 Cinemascope, 22.5 x 18.7 mm",
+        "horizontal": 65,
+        "vertical": 30
+      }
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 1.9,
+      "t_closed": 22,
+      "close_focus_mm": 700,
+      "entrance_pupil_mm": 177,
+      "length_mm": 183,
+      "front_diameter_mm": 95,
+      "weight_kg": 2.7,
+      "angle_of_view": {
+        "format": "Super 35 Cinemascope, 22.5 x 18.7 mm",
+        "horizontal": 59,
+        "vertical": 26
+      }
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 1.9,
+      "t_closed": 22,
+      "close_focus_mm": 750,
+      "entrance_pupil_mm": 171,
+      "length_mm": 183,
+      "front_diameter_mm": 95,
+      "weight_kg": 2.6,
+      "angle_of_view": {
+        "format": "Super 35 Cinemascope, 22.5 x 18.7 mm",
+        "horizontal": 48,
+        "vertical": 21
+      }
+    },
+    {
+      "id": "60",
+      "name": "60 mm",
+      "focal_mm": 60,
+      "t_stop": 1.9,
+      "t_closed": 22,
+      "close_focus_mm": 900,
+      "entrance_pupil_mm": 152,
+      "length_mm": 183,
+      "front_diameter_mm": 95,
+      "weight_kg": 2.7,
+      "angle_of_view": {
+        "format": "Super 35 Cinemascope, 22.5 x 18.7 mm",
+        "horizontal": 41,
+        "vertical": 18
+      }
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 1.9,
+      "t_closed": 22,
+      "close_focus_mm": 900,
+      "entrance_pupil_mm": 137,
+      "length_mm": 183,
+      "front_diameter_mm": 95,
+      "weight_kg": 2.6,
+      "angle_of_view": {
+        "format": "Super 35 Cinemascope, 22.5 x 18.7 mm",
+        "horizontal": 33,
+        "vertical": 14
+      }
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 1.9,
+      "t_closed": 22,
+      "close_focus_mm": 950,
+      "entrance_pupil_mm": 146,
+      "length_mm": 210,
+      "front_diameter_mm": 95,
+      "weight_kg": 3.1,
+      "angle_of_view": {
+        "format": "Super 35 Cinemascope, 22.5 x 18.7 mm",
+        "horizontal": 25,
+        "vertical": 11
+      }
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135,
+      "t_stop": 1.9,
+      "t_closed": 22,
+      "close_focus_mm": 1200,
+      "entrance_pupil_mm": 129,
+      "length_mm": 226,
+      "front_diameter_mm": 95,
+      "weight_kg": 3.7,
+      "angle_of_view": {
+        "format": "Super 35 Cinemascope, 22.5 x 18.7 mm",
+        "horizontal": 19,
+        "vertical": 8
+      }
+    },
+    {
+      "id": "180",
+      "name": "180 mm",
+      "focal_mm": 180,
+      "t_stop": 2.8,
+      "t_closed": 22,
+      "close_focus_mm": 1500,
+      "entrance_pupil_mm": 98,
+      "length_mm": 226,
+      "front_diameter_mm": 95,
+      "weight_kg": 3.2,
+      "angle_of_view": {
+        "format": "Super 35 Cinemascope, 22.5 x 18.7 mm",
+        "horizontal": 14,
+        "vertical": 6
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "ARRI/ZEISS Master Anamorphic data sheets, April 16, 2016",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/resource/blob/178216/d6fa949dec02494bd9f7e3ee46069aa8/master-anamorhic-data-sheets-data.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Close focus is from the image plane. Length is from the front of the lens to the mount. ARRI prints entrance pupils in front of the image plane as negative numbers. They are positive here."
+    },
+    "image_circle_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Printed as the largest image diameter the lenses are designed for"
+    },
+    "squeeze": {
+      "source": "sheet",
+      "grade": "published"
+    }
+  },
+  "notes": "Made by ZEISS for ARRI. Lengths don't include the 52 mm flange distance.",
+  "gaps": [
+    "Squeeze by focus distance",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

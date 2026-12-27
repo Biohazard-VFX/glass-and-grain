@@ -1,0 +1,350 @@
+{
+  "name": "Master Prime",
+  "maker": "arri",
+  "use": "cinema",
+  "image_circle_mm": 31.14,
+  "squeeze": 1,
+  "mounts": [
+    "pl"
+  ],
+  "lenses": [
+    {
+      "id": "12",
+      "name": "12 mm",
+      "focal_mm": 12,
+      "t_stop": 1.3,
+      "t_closed": 22,
+      "close_focus_mm": 400,
+      "magnification": 0.0606,
+      "length_mm": 197,
+      "front_diameter_mm": 156,
+      "weight_kg": 2.9,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 90.98,
+        "vertical": 74.78,
+        "diagonal": 104.26
+      }
+    },
+    {
+      "id": "14",
+      "name": "14 mm",
+      "focal_mm": 14,
+      "t_stop": 1.3,
+      "t_closed": 22,
+      "close_focus_mm": 350,
+      "entrance_pupil_mm": 241.3,
+      "magnification": 0.0855,
+      "length_mm": 172,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.4,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 83.44,
+        "vertical": 67.49,
+        "diagonal": 96.33
+      }
+    },
+    {
+      "id": "16",
+      "name": "16 mm",
+      "focal_mm": 16,
+      "t_stop": 1.3,
+      "t_closed": 22,
+      "close_focus_mm": 350,
+      "entrance_pupil_mm": 210.8,
+      "magnification": 0.0847,
+      "length_mm": 153,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.2,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 76.87,
+        "vertical": 61.5,
+        "diagonal": 89.33
+      }
+    },
+    {
+      "id": "18",
+      "name": "18 mm",
+      "focal_mm": 18,
+      "t_stop": 1.3,
+      "t_closed": 22,
+      "close_focus_mm": 350,
+      "entrance_pupil_mm": 207,
+      "magnification": 0.0909,
+      "length_mm": 153,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.2,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 70.53,
+        "vertical": 55.8,
+        "diagonal": 82.48
+      }
+    },
+    {
+      "id": "21",
+      "name": "21 mm",
+      "focal_mm": 21,
+      "t_stop": 1.3,
+      "t_closed": 22,
+      "close_focus_mm": 350,
+      "entrance_pupil_mm": 201.3,
+      "magnification": 0.1053,
+      "length_mm": 153,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.4,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 62.07,
+        "vertical": 48.5,
+        "diagonal": 73.66
+      }
+    },
+    {
+      "id": "25",
+      "name": "25 mm",
+      "focal_mm": 25,
+      "t_stop": 1.3,
+      "t_closed": 22,
+      "close_focus_mm": 350,
+      "entrance_pupil_mm": 188,
+      "magnification": 0.1163,
+      "length_mm": 153,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.6,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 53.72,
+        "vertical": 41.45,
+        "diagonal": 64.81
+      }
+    },
+    {
+      "id": "27",
+      "name": "27 mm",
+      "focal_mm": 27,
+      "t_stop": 1.3,
+      "t_closed": 22,
+      "close_focus_mm": 350,
+      "entrance_pupil_mm": 188.7,
+      "magnification": 0.1282,
+      "length_mm": 153,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.2,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 49.06,
+        "vertical": 37.64,
+        "diagonal": 59.66
+      }
+    },
+    {
+      "id": "32",
+      "name": "32 mm",
+      "focal_mm": 32,
+      "t_stop": 1.3,
+      "t_closed": 22,
+      "close_focus_mm": 350,
+      "entrance_pupil_mm": 180.5,
+      "magnification": 0.1408,
+      "length_mm": 153,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.3,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 43.51,
+        "vertical": 33.35,
+        "diagonal": 52.98
+      }
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 1.3,
+      "t_closed": 22,
+      "close_focus_mm": 350,
+      "entrance_pupil_mm": 178.9,
+      "magnification": 0.1562,
+      "length_mm": 153,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.2,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 39.33,
+        "vertical": 30.02,
+        "diagonal": 48.04
+      }
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 1.3,
+      "t_closed": 22,
+      "close_focus_mm": 400,
+      "entrance_pupil_mm": 171.6,
+      "magnification": 0.1429,
+      "length_mm": 153,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.3,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 34.73,
+        "vertical": 26.46,
+        "diagonal": 42.52
+      }
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 1.3,
+      "t_closed": 22,
+      "close_focus_mm": 500,
+      "entrance_pupil_mm": 188.2,
+      "magnification": 0.1429,
+      "length_mm": 153,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.7,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 28.26,
+        "vertical": 21.32,
+        "diagonal": 35.13
+      }
+    },
+    {
+      "id": "65",
+      "name": "65 mm",
+      "focal_mm": 65,
+      "t_stop": 1.3,
+      "t_closed": 22,
+      "close_focus_mm": 650,
+      "entrance_pupil_mm": 159.4,
+      "magnification": 0.122,
+      "length_mm": 153,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.6,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 21.59,
+        "vertical": 16.58,
+        "diagonal": 27
+      }
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 1.3,
+      "t_closed": 22,
+      "close_focus_mm": 800,
+      "entrance_pupil_mm": 154.6,
+      "magnification": 0.1124,
+      "length_mm": 153,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.8,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 18.82,
+        "vertical": 14.2,
+        "diagonal": 23.39
+      }
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 1.3,
+      "t_closed": 22,
+      "close_focus_mm": 1000,
+      "entrance_pupil_mm": 109.3,
+      "magnification": 0.1124,
+      "length_mm": 153,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.9,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 14.25,
+        "vertical": 10.72,
+        "diagonal": 17.79
+      }
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135,
+      "t_stop": 1.3,
+      "t_closed": 23,
+      "close_focus_mm": 950,
+      "entrance_pupil_mm": 29.9,
+      "magnification": 0.1515,
+      "length_mm": 172,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.8,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 10.73,
+        "vertical": 8.07,
+        "diagonal": 13.4
+      }
+    },
+    {
+      "id": "150",
+      "name": "150 mm",
+      "focal_mm": 150,
+      "t_stop": 1.3,
+      "t_closed": 22,
+      "close_focus_mm": 1500,
+      "entrance_pupil_mm": -37.1,
+      "magnification": 0.0971,
+      "length_mm": 210,
+      "front_diameter_mm": 134,
+      "weight_kg": 4.0,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm",
+        "horizontal": 9.65,
+        "vertical": 7.26,
+        "diagonal": 12.03
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "ARRI Master Primes brochure, pp. 10-11",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/resource/blob/178208/eb2ae4f712451ce1e0036a646057c888/master-prime-lenses-brochure-data.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Close focus is from the image plane. Length is from the front of the lens to the mount. Magnification is printed as 1 to a number."
+    },
+    "image_circle_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Printed as the largest image diameter the lenses are designed for"
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.135.t_closed": {
+      "source": "sheet",
+      "grade": "published",
+      "disputed": true,
+      "note": "Printed as T23. The rest of the set closes to T22."
+    }
+  },
+  "notes": "Made by ZEISS for ARRI. ARRI prints an entrance pupil of -208.3 mm for the 12 mm, which would put it behind the image plane. That doesn't fit the rest of the set, so it is left out.",
+  "gaps": [
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

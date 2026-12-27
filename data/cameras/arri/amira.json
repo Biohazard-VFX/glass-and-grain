@@ -1,0 +1,141 @@
+{
+  "name": "AMIRA",
+  "maker": "arri",
+  "sensor": {
+    "technology": "ALEV III CMOS",
+    "filter": "Bayer",
+    "photosites": [
+      3200,
+      1800
+    ],
+    "width_mm": 26.4,
+    "height_mm": 14.85,
+    "pitch_um": 8.25
+  },
+  "exposure_index": {
+    "min": 160,
+    "max": 3200
+  },
+  "dynamic_range_stops": 14,
+  "mounts": [
+    "pl",
+    "ef",
+    "lpl"
+  ],
+  "weight_kg": 4.1,
+  "modes": [
+    {
+      "id": "3.2k",
+      "name": "3.2K",
+      "photosites": [
+        3200,
+        1800
+      ],
+      "width_mm": 26.4,
+      "height_mm": 14.85,
+      "max_fps": 60,
+      "recorded": [
+        [
+          3200,
+          1800
+        ],
+        [
+          3840,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "2.8k-hd",
+      "name": "2.8K HD",
+      "photosites": [
+        2880,
+        1620
+      ],
+      "width_mm": 23.76,
+      "height_mm": 13.37,
+      "max_fps": 200,
+      "recorded": [
+        [
+          2880,
+          1620
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "2k",
+      "name": "2K",
+      "photosites": [
+        2868,
+        1612
+      ],
+      "width_mm": 23.66,
+      "height_mm": 13.3,
+      "max_fps": 200,
+      "recorded": [
+        [
+          2048,
+          1152
+        ]
+      ]
+    },
+    {
+      "id": "s16-hd",
+      "name": "S16 HD",
+      "photosites": [
+        1600,
+        900
+      ],
+      "width_mm": 13.2,
+      "height_mm": 7.43,
+      "max_fps": 200,
+      "recorded": [
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "page": {
+      "title": "AMIRA technical data",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/en/cine-systems/cine-cameras/amira",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "page",
+      "grade": "published"
+    },
+    "dynamic_range_stops": {
+      "source": "page",
+      "grade": "published",
+      "note": "ARRI prints 14+."
+    },
+    "modes.2.8k-hd.max_fps": {
+      "source": "page",
+      "grade": "published",
+      "note": "In ProRes HD. ARRIRAW 2.8K stops at 48."
+    },
+    "modes.s16-hd.photosites": {
+      "source": "page",
+      "grade": "published",
+      "disputed": true,
+      "note": "ARRI's AMIRA quick guide prints a different count, 1760 x 980."
+    }
+  },
+  "notes": "The width and height are the largest area it records. B4 and Leica M mounts are also made.",
+  "gaps": [
+    "Log curve",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ]
+}

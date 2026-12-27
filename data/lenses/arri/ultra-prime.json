@@ -1,0 +1,334 @@
+{
+  "name": "Ultra Prime",
+  "maker": "arri",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [
+    "pl"
+  ],
+  "lenses": [
+    {
+      "id": "10",
+      "name": "10 mm",
+      "focal_mm": 10,
+      "t_stop": 2,
+      "close_focus_mm": 350,
+      "length_mm": 195,
+      "front_diameter_mm": 156,
+      "weight_kg": 2.9,
+      "angle_of_view": {
+        "format": "Super 35, 24 x 18 mm",
+        "horizontal": 100.2
+      }
+    },
+    {
+      "id": "12",
+      "name": "12 mm",
+      "focal_mm": 12,
+      "t_stop": 1.9,
+      "close_focus_mm": 300,
+      "length_mm": 192,
+      "front_diameter_mm": 156,
+      "weight_kg": 2.0,
+      "angle_of_view": {
+        "format": "Super 35, 24 x 18 mm",
+        "horizontal": 90.2
+      }
+    },
+    {
+      "id": "14",
+      "name": "14 mm",
+      "focal_mm": 14,
+      "t_stop": 1.7,
+      "close_focus_mm": 220,
+      "length_mm": 164,
+      "front_diameter_mm": 114,
+      "weight_kg": 1.81,
+      "angle_of_view": {
+        "format": "Super 35, 24 x 18 mm",
+        "horizontal": 80.6
+      }
+    },
+    {
+      "id": "16",
+      "name": "16 mm",
+      "focal_mm": 16,
+      "t_stop": 1.7,
+      "close_focus_mm": 240,
+      "length_mm": 143,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.41,
+      "angle_of_view": {
+        "format": "Super 35, 24 x 18 mm",
+        "horizontal": 75.6
+      }
+    },
+    {
+      "id": "20",
+      "name": "20 mm",
+      "focal_mm": 20,
+      "t_stop": 1.7,
+      "close_focus_mm": 280,
+      "length_mm": 143,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.22,
+      "angle_of_view": {
+        "format": "Super 35, 24 x 18 mm",
+        "horizontal": 62.8
+      }
+    },
+    {
+      "id": "24",
+      "name": "24 mm",
+      "focal_mm": 24,
+      "t_stop": 1.7,
+      "close_focus_mm": 300,
+      "length_mm": 143,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.0,
+      "angle_of_view": {
+        "format": "Super 35, 24 x 18 mm",
+        "horizontal": 54.2
+      }
+    },
+    {
+      "id": "28",
+      "name": "28 mm",
+      "focal_mm": 28,
+      "t_stop": 1.7,
+      "close_focus_mm": 300,
+      "length_mm": 143,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.0,
+      "angle_of_view": {
+        "format": "Super 35, 24 x 18 mm",
+        "horizontal": 46.8
+      }
+    },
+    {
+      "id": "32",
+      "name": "32 mm",
+      "focal_mm": 32,
+      "t_stop": 1.7,
+      "close_focus_mm": 350,
+      "length_mm": 143,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.09,
+      "angle_of_view": {
+        "format": "Super 35, 24 x 18 mm",
+        "horizontal": 41.6
+      }
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 1.7,
+      "close_focus_mm": 400,
+      "length_mm": 143,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.0,
+      "angle_of_view": {
+        "format": "Super 35, 24 x 18 mm",
+        "horizontal": 33.2
+      }
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 1.7,
+      "close_focus_mm": 600,
+      "length_mm": 143,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.0,
+      "angle_of_view": {
+        "format": "Super 35, 24 x 18 mm",
+        "horizontal": 26.2
+      }
+    },
+    {
+      "id": "65",
+      "name": "65 mm",
+      "focal_mm": 65,
+      "t_stop": 1.7,
+      "close_focus_mm": 650,
+      "length_mm": 143,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.0,
+      "angle_of_view": {
+        "format": "Super 35, 24 x 18 mm",
+        "horizontal": 21
+      }
+    },
+    {
+      "id": "85",
+      "name": "85 mm",
+      "focal_mm": 85,
+      "t_stop": 1.7,
+      "close_focus_mm": 900,
+      "length_mm": 143,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.0,
+      "angle_of_view": {
+        "format": "Super 35, 24 x 18 mm",
+        "horizontal": 16.5
+      }
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 1.7,
+      "close_focus_mm": 1000,
+      "length_mm": 143,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.22,
+      "angle_of_view": {
+        "format": "Super 35, 24 x 18 mm",
+        "horizontal": 13.7
+      }
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135,
+      "t_stop": 1.7,
+      "close_focus_mm": 1500,
+      "length_mm": 170,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.59,
+      "angle_of_view": {
+        "format": "Super 35, 24 x 18 mm",
+        "horizontal": 10.2
+      }
+    },
+    {
+      "id": "180",
+      "name": "180 mm",
+      "focal_mm": 180,
+      "t_stop": 1.8,
+      "close_focus_mm": 2600,
+      "length_mm": 218,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.59,
+      "angle_of_view": {
+        "format": "Super 35, 24 x 18 mm",
+        "horizontal": 7.6
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "ARRI Ultra Primes brochure, p. 10",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/resource/blob/178230/5cee2460c55e40b198b4ddc7eaec6aff/ultra-prime-lenses-brochure-english--data.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The maker doesn't say where close focus is measured from."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.10.close_focus_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "disputed": true,
+      "note": "Printed as 0.35 m and 1 ft, which is 0.30 m."
+    },
+    "lenses.10.weight_kg": {
+      "source": "sheet",
+      "grade": "derived",
+      "note": "From 6.4 lb"
+    },
+    "lenses.12.weight_kg": {
+      "source": "sheet",
+      "grade": "derived",
+      "note": "From 4.4 lb"
+    },
+    "lenses.14.weight_kg": {
+      "source": "sheet",
+      "grade": "derived",
+      "note": "From 4.0 lb"
+    },
+    "lenses.16.weight_kg": {
+      "source": "sheet",
+      "grade": "derived",
+      "note": "From 3.1 lb"
+    },
+    "lenses.20.weight_kg": {
+      "source": "sheet",
+      "grade": "derived",
+      "note": "From 2.7 lb"
+    },
+    "lenses.24.weight_kg": {
+      "source": "sheet",
+      "grade": "derived",
+      "note": "From 2.2 lb"
+    },
+    "lenses.28.weight_kg": {
+      "source": "sheet",
+      "grade": "derived",
+      "note": "From 2.2 lb"
+    },
+    "lenses.32.weight_kg": {
+      "source": "sheet",
+      "grade": "derived",
+      "note": "From 2.4 lb"
+    },
+    "lenses.40.close_focus_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "disputed": true,
+      "note": "Printed as 0.4 m and 1 1/2 ft, which is 0.46 m."
+    },
+    "lenses.40.weight_kg": {
+      "source": "sheet",
+      "grade": "derived",
+      "note": "From 2.2 lb"
+    },
+    "lenses.50.weight_kg": {
+      "source": "sheet",
+      "grade": "derived",
+      "note": "From 2.2 lb"
+    },
+    "lenses.65.weight_kg": {
+      "source": "sheet",
+      "grade": "derived",
+      "note": "From 2.2 lb"
+    },
+    "lenses.85.weight_kg": {
+      "source": "sheet",
+      "grade": "derived",
+      "note": "From 2.2 lb"
+    },
+    "lenses.100.weight_kg": {
+      "source": "sheet",
+      "grade": "derived",
+      "note": "From 2.7 lb"
+    },
+    "lenses.135.weight_kg": {
+      "source": "sheet",
+      "grade": "derived",
+      "note": "From 3.5 lb"
+    },
+    "lenses.180.weight_kg": {
+      "source": "sheet",
+      "grade": "derived",
+      "note": "From 5.7 lb"
+    }
+  },
+  "notes": "Made by ZEISS for ARRI. ARRI says the set covers full Super 35.",
+  "gaps": [
+    "Image circle in millimetres",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "name": "ALEXA LF",
+  "maker": "arri",
+  "sensor": {
+    "technology": "ALEV III A2X CMOS",
+    "filter": "Bayer",
+    "photosites": [
+      4448,
+      3096
+    ],
+    "width_mm": 36.7,
+    "height_mm": 25.54,
+    "pitch_um": 8.25
+  },
+  "exposure_index": {
+    "min": 160,
+    "max": 3200
+  },
+  "dynamic_range_stops": 14,
+  "mounts": [
+    "lpl"
+  ],
+  "weight_kg": 7.8,
+  "colour": [
+    "arri/logc3-ei800"
+  ],
+  "modes": [
+    {
+      "id": "lf-open-gate",
+      "name": "LF Open Gate",
+      "photosites": [
+        4448,
+        3096
+      ],
+      "width_mm": 36.7,
+      "height_mm": 25.54,
+      "max_fps": 90,
+      "recorded": [
+        [
+          4448,
+          3096
+        ]
+      ]
+    },
+    {
+      "id": "lf-2.39x1",
+      "name": "LF 2.39:1",
+      "photosites": [
+        4448,
+        1856
+      ],
+      "width_mm": 36.7,
+      "height_mm": 15.31,
+      "max_fps": 150,
+      "recorded": [
+        [
+          4448,
+          1856
+        ]
+      ]
+    },
+    {
+      "id": "lf-16x9",
+      "name": "LF 16:9",
+      "photosites": [
+        3840,
+        2160
+      ],
+      "width_mm": 31.68,
+      "height_mm": 17.82,
+      "max_fps": 90,
+      "recorded": [
+        [
+          3840,
+          2160
+        ],
+        [
+          2048,
+          1152
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "page": {
+      "title": "ALEXA LF technical data",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/en/cine-systems/cine-cameras/alexa-lf",
+      "accessed": "2026-12-27"
+    },
+    "logc": {
+      "title": "ALEXA Log C Curve: Usage in VFX",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/resource/blob/31918/66f56e6abb6e5b6553929edf9aa7483e/2017-03-alexa-logc-curve-in-vfx-data.pdf",
+      "accessed": "2026-12-27",
+      "date": "2017-03-09"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "page",
+      "grade": "published"
+    },
+    "colour": {
+      "source": "logc",
+      "grade": "published"
+    },
+    "modes.lf-16x9.photosites": {
+      "source": "page",
+      "grade": "published",
+      "disputed": true,
+      "note": "The manual prints 4448 x 2502, which includes surround view. 31.68 mm at the 8.25 um pitch is 3840."
+    },
+    "modes.lf-open-gate.max_fps": {
+      "source": "page",
+      "grade": "published",
+      "note": "In ARRIRAW. ProRes stops at 60."
+    },
+    "dynamic_range_stops": {
+      "source": "page",
+      "grade": "published",
+      "note": "ARRI prints 14+."
+    }
+  },
+  "gaps": [
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ]
+}
