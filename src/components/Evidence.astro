@@ -1,4 +1,5 @@
 ---
+import Icon from "~/src/components/Icon.astro";
 import type { Source } from "~/lib/schema";
 import { REPO } from "../catalog";
 interface Props {
@@ -30,8 +31,10 @@ const links = [
 <div class="source">
   {links.map((s) => (
     <a href={s.url} title={s.title}>
-      {s.label} ↗
+      {s.label} <Icon name="external" />
     </a>
   ))}
-  <a href={`${REPO}/edit/main/data/${kind}/${record.id}.json`}>Suggest an edit ↗</a>
+  <a href={`${REPO}/edit/main/data/${kind}/${record.id}.json`}>
+    Suggest an edit <Icon name="external" />
+  </a>
 </div>

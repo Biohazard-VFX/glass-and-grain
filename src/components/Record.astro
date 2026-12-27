@@ -1,4 +1,5 @@
 ---
+import Icon from "~/src/components/Icon.astro";
 import Base from "../layouts/Base.astro";
 import Evidence from "./Evidence.astro";
 import type { Source } from "~/lib/schema";
@@ -21,18 +22,19 @@ const label = { cameras: "Cameras", lenses: "Lenses", designs: "Optical designs"
   <div class="head">
     <div>
       <a class="crumb" data-return href={`/${kind}/`}>
-        ← {label}
+        <Icon name="back" />
+        <span>{label}</span>
       </a>
       <h1>{title}</h1>
     </div>
     <div class="links">
       <slot name="actions" />
       <a class="btn" data-astro-reload href={`/api/v1/${kind}/${record.id}.json`}>
-        JSON ↗
+        JSON <Icon name="external" />
       </a>
       {file && (
         <a class="btn primary" href={`/api/v1/petzval/${file}.json`} download>
-          ↓ Petzval
+          <Icon name="download" /> Petzval
         </a>
       )}
     </div>

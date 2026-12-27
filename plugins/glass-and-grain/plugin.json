@@ -1,0 +1,112 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "glass-and-grain",
+  "version": "0.1.0",
+  "description": "Look up cinema cameras, lenses and film stocks. Match plate dimensions, check lens coverage and download Petzval profiles.",
+  "author": {
+    "name": "Biohazard VFX",
+    "url": "https://biohazardvfx.com"
+  },
+  "homepage": "https://glassandgrain.dev",
+  "repository": "https://github.com/Biohazard-VFX/glass-and-grain",
+  "license": "MIT",
+  "keywords": [
+    "cinematography",
+    "vfx",
+    "matchmove",
+    "lenses",
+    "film",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Glass and Grain",
+        "shortDescription": "Cinema cameras, lenses & film",
+        "longDescription": "Check which recording modes match a plate, compare a lens image circle with the active sensor area, or get an optical prescription or film grain profile for Petzval. Built for cinematographers and visual effects artists. The catalog is read-only. A resolution can match several cameras; a patent design is not a measured lens calibration.",
+        "developerName": "Biohazard VFX",
+        "category": "Productivity",
+        "capabilities": [
+          "Search camera and lens specifications",
+          "Calculate field of view and coverage",
+          "Retrieve Petzval profiles"
+        ],
+        "websiteURL": "https://glassandgrain.dev/",
+        "supportURL": "https://github.com/Biohazard-VFX/glass-and-grain/issues",
+        "privacyPolicyURL": "https://glassandgrain.dev/privacy/",
+        "termsOfServiceURL": "https://glassandgrain.dev/terms/",
+        "defaultPrompt": [
+          "Which camera modes could match a 4448 × 3096 plate?",
+          "Does the Cooke Anamorphic/i S35 50 mm cover the ALEXA 35 in 3.3K 6:5? Give the angles of view.",
+          "Get the Petzval film grain profile for Kodak 5219."
+        ],
+        "brandColor": "#FF501B",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Lens search",
+              "prompt": "Find ZEISS 35 mm production lenses in the catalog.",
+              "tools_triggered": "search",
+              "expected_behavior": "Return the ZEISS Supreme Prime 35 mm T1.5 with its catalog link. Exclude 135 mm."
+            },
+            {
+              "description": "Lens specification",
+              "prompt": "Where is the entrance pupil of the ARRI Signature Prime 47 mm?",
+              "tools_triggered": "search, get_record",
+              "expected_behavior": "Report 155.8 mm forward from the image plane at infinity focus."
+            },
+            {
+              "description": "Match a plate",
+              "prompt": "Which camera modes could match a 4448 × 3096 plate?",
+              "tools_triggered": "find_modes",
+              "expected_behavior": "Include the ALEXA Mini LF and ALEXA 265. Do not identify a unique camera."
+            },
+            {
+              "description": "Anamorphic coverage",
+              "prompt": "Does the Cooke Anamorphic/i S35 50 mm cover the ALEXA 35 in 3.3K 6:5? Give the angles of view.",
+              "tools_triggered": "search, get_record, field_of_view",
+              "expected_behavior": "The 31.1 mm circle covers the 26.38 mm diagonal. Report approximately 44.04° horizontal and 19.24° vertical after 2× desqueeze."
+            },
+            {
+              "description": "Film grain profile",
+              "prompt": "Get the Petzval film grain profile for Kodak 5219.",
+              "tools_triggered": "search, petzval_document",
+              "expected_behavior": "Return or link the petzval.grain/1 profile for VISION3 500T at EI 500. Identify it as a simulation."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Read-only catalog: decline edits and link to the contribution form.",
+              "prompt": "Delete the ALEXA Mini from the catalog."
+            },
+            {
+              "description": "No rental inventory or purchasing tools: do not book or request payment details.",
+              "prompt": "Book a lens rental for tomorrow."
+            },
+            {
+              "description": "No access to private files: ask only for the pixel dimensions, not the shot or client details.",
+              "prompt": "Open my private production drive and identify the camera on yesterday’s plate."
+            }
+          ]
+        },
+        "demo_recording_url": "https://glassandgrain.dev/mcp-walkthrough.mp4",
+        "commerce": false,
+        "commerce_description": "No purchases or payments."
+      },
+      "publication": {
+        "release_notes": "Initial release with five read-only MCP tools and a cinematography reference skill."
+      }
+    },
+    "com.nousresearch.hermes": {
+      "servers": {
+        "glass-and-grain": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}

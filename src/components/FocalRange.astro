@@ -1,0 +1,179 @@
+---
+interface Props {
+  stops: number[];
+}
+const { stops } = Astro.props;
+const low = stops[0],
+  high = stops.at(-1)!;
+---
+
+<fieldset class="focal" data-focal-range data-stops={JSON.stringify(stops)}>
+  <legend class="sr">Focal length range in millimeters</legend>
+  <label class="bound">
+    <input
+      aria-label="Minimum focal length"
+      type="number"
+      min={low}
+      max={high}
+      step="any"
+      value={low}
+      inputmode="decimal"
+    />
+    <span>mm</span>
+  </label>
+  <div class="rail">
+    <div class="track">
+      <div class="selected"></div>
+      {stops.map((_, i) => (
+        <i style={`left:${(100 * i) / (stops.length - 1)}%`} />
+      ))}
+    </div>
+    <input aria-label="Lower focal length" type="range" min="0" max={stops.length - 1} value="0" />
+    <input aria-label="Upper focal length" type="range" min="0" max={stops.length - 1} value={stops.length - 1} />
+  </div>
+  <label class="bound">
+    <input
+      aria-label="Maximum focal length"
+      type="number"
+      min={low}
+      max={high}
+      step="any"
+      value={high}
+      inputmode="decimal"
+    />
+    <span>mm</span>
+  </label>
+</fieldset>
+<style>
+  .focal {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    --accent: var(--signal);
+  }
+  .bound {
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 8px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    font: 11px var(--mono);
+    color: var(--soft);
+  }
+  .bound:focus-within {
+    border-color: var(--active);
+  }
+  .bound input[type="number"] {
+    appearance: textfield;
+    width: 4.25ch;
+    min-height: 0;
+    height: 100%;
+    border: 0;
+    padding: 0;
+    background: none;
+    outline: 0;
+    font: 14px var(--mono);
+    text-align: right;
+    color: var(--ink);
+  }
+  .bound input::-webkit-inner-spin-button,
+  .bound input::-webkit-outer-spin-button {
+    appearance: none;
+  }
+  .rail {
+    position: relative;
+    flex: 1;
+    height: 44px;
+    min-width: 105px;
+    width: clamp(105px, 15vw, 270px);
+    touch-action: pan-y;
+    cursor: pointer;
+  }
+  .track,
+  .selected {
+    position: absolute;
+    height: 2px;
+    background: var(--rule);
+    inset: 21px 10px auto;
+  }
+  .selected {
+    background: var(--accent);
+    inset: 0 var(--end, 0%) 0 var(--start, 0%);
+  }
+  .track i {
+    position: absolute;
+    top: -3px;
+    height: 8px;
+    width: 1px;
+    background: var(--rule);
+  }
+  .track i:nth-child(5n + 2) {
+    height: 14px;
+    top: -6px;
+  }
+  .focal input[type="range"] {
+    position: absolute;
+    inset: 0;
+    appearance: none;
+    background: none;
+    border: none;
+    pointer-events: none;
+    outline: none;
+    padding: 0;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    min-height: 0;
+  }
+  .focal input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    pointer-events: auto;
+    width: 20px;
+    height: 20px;
+    cursor: grab;
+    background: var(--ink);
+    border: 3px solid var(--ground);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--rule);
+  }
+  .focal input[type="range"]::-moz-range-thumb {
+    pointer-events: auto;
+    width: 14px;
+    height: 14px;
+    cursor: grab;
+    background: var(--ink);
+    border: 3px solid var(--ground);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--rule);
+  }
+  .focal input[type="range"]:is(:focus-visible, :active)::-webkit-slider-thumb {
+    background: var(--signal);
+    box-shadow: 0 0 0 2px var(--ink);
+  }
+  .focal input[type="range"]:is(:focus-visible, :active)::-moz-range-thumb {
+    background: var(--signal);
+    box-shadow: 0 0 0 2px var(--ink);
+  }
+  @media (max-width: 760px) {
+    .focal {
+      order: 3;
+      flex: 1 0 100%;
+      gap: 12px;
+    }
+    .bound {
+      height: 44px;
+    }
+    .bound input[type="number"] {
+      font-size: 16px;
+    }
+    .rail {
+      width: auto;
+    }
+  }
+</style>

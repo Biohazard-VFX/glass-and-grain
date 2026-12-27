@@ -1,8 +1,10 @@
 ---
+import Icon from "~/src/components/Icon.astro";
 import { ClientRouter } from "astro:transitions";
 import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/archivo/wdth-italic.css";
 import "../styles/base.css";
+import "../styles/controls.css";
 import wordmark from "../../design/wordmark.svg?raw";
 import { REPO } from "../catalog";
 
@@ -73,8 +75,11 @@ const nav = [
           <nav aria-label="Resources">
             <a href="/contribute/">Submit equipment</a>
             <a href="/use/">API & SDK</a>
+            <a href="/use/#agents">Agent plugins</a>
             <a href="/use/#mcp">MCP server</a>
-            <a href={REPO}>GitHub ↗</a>
+            <a href={REPO}>
+              GitHub <Icon name="external" />
+            </a>
           </nav>
         </details>
       </div>
@@ -83,15 +88,23 @@ const nav = [
       <slot />
     </main>
     <footer>
-      <a href="https://biohazardvfx.com">Biohazard VFX ↗</a>
+      <a href="https://biohazardvfx.com">
+        Biohazard VFX <Icon name="external" />
+      </a>
       <nav aria-label="Project">
         <a href="/contribute/">Submit</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
         <a href="/use/">API & SDK</a>
-        <a href={REPO}>GitHub ↗</a>
+        <a href={REPO}>
+          GitHub <Icon name="external" />
+        </a>
       </nav>
     </footer>
     <script>
       import { navigate } from "astro:transitions/client";
+      import { mountPickers } from "../picker";
+      document.addEventListener("astro:page-load", () => queueMicrotask(() => mountPickers()));
 
       // document.referrer only changes on full loads. Preserve the filtered URL on each record's history entry.
       let from = document.referrer;
@@ -110,7 +123,8 @@ const nav = [
         )
           return;
         back.href = ref.href;
-        if (ref.search || ref.pathname === "/") back.textContent = ref.search ? "← Results" : "← Index";
+        if (ref.search || ref.pathname === "/")
+          back.querySelector("span")!.textContent = ref.search ? "Results" : "Index";
         history.replaceState({ ...history.state, catalogFrom: ref.href }, "");
       });
 

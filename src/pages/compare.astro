@@ -1,4 +1,5 @@
 ---
+import Icon from "~/src/components/Icon.astro";
 import { cameras, formats, lenses, maker } from "../catalog";
 import Base from "../layouts/Base.astro";
 
@@ -62,9 +63,12 @@ const circles = lenses
         Diameter (mm)
         <input type="number" required min="1" max="300" step="any" value="40" />
       </label>
+      <template id="remove-icon">
+        <Icon name="close" size={17} />
+      </template>
       <div data-controls></div>
       <button class="btn" data-add>
-        + Add format
+        <Icon name="plus" /> Add format
       </button>
     </aside>
     <figure class="stage">
@@ -129,8 +133,9 @@ const circles = lenses
   aside :global(.unit .label) {
     align-self: center;
   }
-  aside :global(.unit button) {
-    font: 23px var(--mono);
+  aside :global(.unit button:not(.picker-trigger)) {
+    display: grid;
+    place-items: center;
     height: 34px;
   }
   aside :global(.unit .label:before) {
@@ -175,8 +180,10 @@ const circles = lenses
     text-decoration: underline;
     text-underline-offset: 4px;
   }
-  .data :global(td) {
-    font: 13px var(--mono);
+  @media (min-width: 761px) {
+    .data :global(:is(td, th):nth-child(2)) {
+      text-align: left;
+    }
   }
   @media (max-width: 760px) {
     .head h1 {
@@ -216,7 +223,7 @@ const circles = lenses
       margin: 10px 0;
       padding-top: 4px;
     }
-    aside :global(.unit button) {
+    aside :global(.unit button:not(.picker-trigger)) {
       height: 40px;
     }
     aside :global(.unit select) {
@@ -225,6 +232,7 @@ const circles = lenses
   }
 </style>
 <script>
+  import { mountPickers } from "../picker";
   import { coverage } from "~/lib/geometry";
   import { onPage } from "~/src/on-page";
 
@@ -268,7 +276,7 @@ const circles = lenses
           label.className = "label";
           label.textContent = "Format " + letters[i];
           const remove = document.createElement("button");
-          remove.textContent = "×";
+          remove.append(document.querySelector<HTMLTemplateElement>("#remove-icon")!.content.cloneNode(true));
           remove.setAttribute("aria-label", `Remove format ${letters[i]}`);
           remove.disabled = chosen.length === 1;
           remove.style.visibility = remove.disabled ? "hidden" : "visible";
@@ -280,13 +288,18 @@ const circles = lenses
           const camera = document.createElement("select");
           camera.setAttribute("aria-label", `Camera or film ${letters[i]}`);
           camera.append(
-            ...gates.map((q) => new Option(q.maker === "Film" ? q.name : `${q.maker} ${q.name}`, q.id, false, q === g)),
+            ...gates.map(
+              (q) => new Option(q.maker === "Film" ? q.name : `${q.maker} ${q.name}`, q.id, false, q === g),
+            ),
           );
           camera.onchange = () => {
             const next = gates.find((q) => q.id === camera.value)!;
             chosen[i] = { g: next, m: next.modes[0] };
             selectors();
-            controls.querySelectorAll<HTMLElement>(".unit")[i].querySelector("select")!.focus({ preventScroll: true });
+            controls
+              .querySelectorAll<HTMLElement>(".unit")
+              [i].querySelector<HTMLElement>(".picker-trigger,select:not([hidden])")!
+              .focus({ preventScroll: true });
           };
           div.append(label, remove, camera);
           if (g.modes.length > 1) {
@@ -302,6 +315,7 @@ const circles = lenses
           return div;
         }),
       );
+      mountPickers(controls);
       add.hidden = chosen.length >= 4;
       draw();
     }
@@ -375,8 +389,8 @@ const circles = lenses
           const v = coverage(diameter, m.w, m.h);
           for (const [label, value] of Object.entries({
             Mode: m.name,
-            Width: m.w + " mm",
-            Height: m.h + " mm",
+            Width: m.w.toFixed(2) + " mm",
+            Height: m.h.toFixed(2) + " mm",
             Area: (m.w * m.h).toFixed(1) + " mm²",
             Diagonal: v.diagonal.toFixed(2) + " mm",
             Coverage: diameter ? (v.covers ? "Covers" : "Short by " + (-v.spare).toFixed(2) + " mm") : "–",
@@ -397,7 +411,7 @@ const circles = lenses
       const next = gates.find((g) => !chosen.some((c) => c.g === g))!;
       chosen.push({ g: next, m: next.modes[0] });
       selectors();
-      controls.lastElementChild!.querySelector("select")!.focus();
+      controls.lastElementChild!.querySelector<HTMLElement>(".picker-trigger,select:not([hidden])")!.focus();
     };
     preset.onchange = draw;
     input.oninput = draw;

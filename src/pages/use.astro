@@ -1,4 +1,5 @@
 ---
+import Icon from "~/src/components/Icon.astro";
 import Base from "../layouts/Base.astro";
 import { REPO } from "../catalog";
 const resources = [
@@ -11,6 +12,11 @@ const resources = [
   ["formats", "Film gates"],
   ["mounts", "Lens mounts"],
   ["colour", "Log curves and gamuts"],
+];
+const install = [
+  ["Agent skill", "npx skills add Biohazard-VFX/glass-and-grain --skill glass-and-grain"],
+  ["Claude Code", "/plugin install glass-and-grain --marketplace Biohazard-VFX/glass-and-grain"],
+  ["Hermes Agent", "hermes mcp add glass-and-grain --url https://glassandgrain.dev/mcp"],
 ];
 const request = "curl https://glassandgrain.dev/api/v1/cameras/arri/alexa-35.json";
 const mcp = `{
@@ -39,6 +45,9 @@ const gg_design *lens = gg_find_design("zeiss-super-speed-35-1975");
       <a class="btn" href="#sdk">
         SDK
       </a>
+      <a class="btn" href="#agents">
+        Agents
+      </a>
       <a class="btn" href="#mcp">
         MCP
       </a>
@@ -58,10 +67,12 @@ const gg_design *lens = gg_find_design("zeiss-super-speed-35-1975");
     <div>
       {resources.map(([id, name]) => (
         <div class="endpoint">
-          <a data-astro-reload href={`/api/v1/${id}.json`}>{name} ↗</a>
+          <a data-astro-reload href={`/api/v1/${id}.json`}>
+            {name} <Icon name="external" />
+          </a>
           {id !== "index" && id !== "catalog" && (
             <a class="soft" data-astro-reload href={`/api/v1/schema/${id}.json`}>
-              Schema ↗
+              Schema <Icon name="external" />
             </a>
           )}
         </div>
@@ -74,14 +85,44 @@ const gg_design *lens = gg_find_design("zeiss-super-speed-35-1975");
       <p>The ZIP includes the single-header library, catalog JSON and Petzval lens and grain profiles.</p>
       <div class="links">
         <a class="btn primary" href="/sdk/glass-and-grain.zip" download>
-          ↓ SDK
+          <Icon name="download" /> SDK
         </a>
         <a class="btn" href="/sdk/glass_and_grain.h" download>
-          ↓ Header
+          <Icon name="download" /> Header
         </a>
       </div>
     </div>
     <pre>{c}</pre>
+  </section>
+  <section class="pair block panel" id="agents">
+    <div>
+      <h2>Agent plugins</h2>
+      <p>Install the skill on its own or connect to the read-only MCP server. No API key required.</p>
+      <div class="links">
+        <a class="btn" download href="/downloads/glass-and-grain.zip">
+          <Icon name="download" /> ChatGPT ZIP
+        </a>
+        <a href={`${REPO}/tree/main/plugins/glass-and-grain`}>
+          Plugin source <Icon name="external" />
+        </a>
+        <a href="/mcp-walkthrough.mp4" data-astro-reload>
+          Watch demo <Icon name="external" />
+        </a>
+      </div>
+    </div>
+    <div>
+      {install.map(([name, cmd], i) => (
+        <div class="setup">
+          <div class="spread">
+            <h3>{name}</h3>
+            <button class="btn" data-copy={`setup-${i}`}>
+              Copy
+            </button>
+          </div>
+          <pre id={`setup-${i}`}>{cmd}</pre>
+        </div>
+      ))}
+    </div>
   </section>
   <section class="pair block panel" id="mcp">
     <div>
@@ -97,11 +138,24 @@ const gg_design *lens = gg_find_design("zeiss-super-speed-35-1975");
     <pre id="mcp-config">{mcp}</pre>
   </section>
   <div class="source">
-    <a href={`${REPO}/blob/main/LICENSE`}>MIT License ↗</a>
-    <a href={`${REPO}/blob/main/CONTRIBUTING.md`}>Contributing ↗</a>
+    <a href={`${REPO}/blob/main/LICENSE`}>
+      MIT License <Icon name="external" />
+    </a>
+    <a href={`${REPO}/blob/main/CONTRIBUTING.md`}>
+      Contributing <Icon name="external" />
+    </a>
   </div>
 </Base>
 <style>
+  .setup + .setup {
+    margin-top: 20px;
+  }
+  .setup pre {
+    margin-top: 8px;
+  }
+  .setup .btn {
+    min-height: 34px;
+  }
   .endpoint {
     display: flex;
     justify-content: space-between;

@@ -1,4 +1,5 @@
 ---
+import Icon from "~/src/components/Icon.astro";
 import Record from "../../components/Record.astro";
 import Specs from "../../components/Specs.astro";
 import Plot from "../../components/Plot.astro";
@@ -151,7 +152,10 @@ const mono = f.kind === "black and white negative";
         <h2>Film stocks</h2>
         {films.map((stock) => (
           <a href={`/films/${stock.id}/`} aria-current={f.id === stock.id ? "page" : undefined}>
-            {stock.name} <span>↗</span>
+            {stock.name}{" "}
+            <span>
+              <Icon name="external" />
+            </span>
           </a>
         ))}
       </nav>

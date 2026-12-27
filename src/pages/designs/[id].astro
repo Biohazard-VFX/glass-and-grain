@@ -119,8 +119,8 @@ const grid = [
             </th>
             <td data-label="Radius (mm)">{v.radius === null ? "∞" : (v.radius * k).toFixed(4)}</td>
             <td data-label="Thickness (mm)">{v.thickness != null ? (v.thickness * k).toFixed(4) : "–"}</td>
-            <td data-label="Index">{v.n ?? "Air"}</td>
-            <td data-label="Abbe">{v.v ?? "–"}</td>
+            <td data-label="Index">{v.n?.toFixed(5) ?? "Air"}</td>
+            <td data-label="Abbe">{v.v?.toFixed(2) ?? "–"}</td>
             {d.surfaces.some((x) => x.even) && (
               <td class="wide" data-label="Asphere">
                 {v.even?.map((a, j) => `A${4 + 2 * j} ${(a / k ** (3 + 2 * j)).toExponential(4)}`).join(" · ")}

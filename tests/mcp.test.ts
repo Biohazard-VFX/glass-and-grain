@@ -21,6 +21,14 @@ test("refuses what it can't read", async () => {
   expect((await (await send({ jsonrpc: "2.0", id: 1, method: "nope" })).json()).error.code).toBe(-32601);
 });
 
+test("rejects malformed calls and invalid dimensions", async () => {
+  expect((await (await send(null)).json()).error.code).toBe(-32600);
+  const bad = { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "search", arguments: [] } };
+  expect((await (await send(bad)).json()).error.code).toBe(-32602);
+  expect((await call("find_modes", { width: 4448.5, height: 3096 })).isError).toBe(true);
+  expect((await call("field_of_view", { camera: "arri/alexa-35", focal_mm: 35, squeeze: 0.5 })).isError).toBe(true);
+});
+
 test("finds the cameras behind a plate", async () => {
   const { modes } = (await call("find_modes", { width: 4608, height: 3164 })).structuredContent;
   expect(modes.map((m: { camera: string }) => m.camera)).toEqual(["arri/alexa-35"]);

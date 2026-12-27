@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+import { REPO } from "../catalog";
+import license from "../../LICENSE?raw";
+---
+
+<Base title="Terms of use" description="Glass and Grain usage terms and MIT license.">
+  <div class="head">
+    <h1>Terms of use</h1>
+  </div>
+  <article class="policy">
+    <p>
+      Biohazard VFX publishes the Glass and Grain software and catalog under the MIT License. The website, API and MCP
+      server provide access to this reference. Patent examples and simulations do not certify a particular lens,
+      camera or film batch.
+    </p>
+    <p>
+      Manufacturer documents, trademarks and other third-party materials remain with their respective owners. The
+      license below covers our work, not those materials or third-party patent rights.
+    </p>
+    <h2>MIT License</h2>
+    {license
+      .trim()
+      .split(/\n\n/)
+      .slice(1)
+      .map((p) => (
+        <p>{p}</p>
+      ))}
+    <p>
+      <a href={`${REPO}/issues`}>Support and corrections</a>
+    </p>
+  </article>
+</Base>

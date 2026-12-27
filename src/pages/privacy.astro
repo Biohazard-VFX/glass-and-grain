@@ -1,0 +1,31 @@
+---
+import Base from "../layouts/Base.astro";
+import { REPO } from "../catalog";
+---
+
+<Base title="Privacy" description="How Glass and Grain handles traffic, tool requests and public contributions.">
+  <div class="head">
+    <h1>Privacy</h1>
+  </div>
+  <article class="policy">
+    <p>Biohazard VFX operates Glass and Grain. No account is required for the website, API or MCP server.</p>
+    <h2>Catalog and tools</h2>
+    <p>
+      Browser filters run locally and appear in shareable URLs. The MCP server processes search terms, equipment IDs,
+      focal lengths, recording modes and pixel dimensions to return results. The application does not store tool
+      requests in a database or use them for advertising. It does not need your footage or production files.
+    </p>
+    <h2>Hosting and clients</h2>
+    <p>
+      Cloudflare serves the site and processes request metadata such as IP address, requested URL and user agent to
+      deliver and protect the service. Its <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>{" "}
+      describes its practices. Your agent provider may retain conversations and tool results under its own policy.
+    </p>
+    <h2>Contributions and support</h2>
+    <p>
+      The contribution form opens a prefilled issue on GitHub. Submitted issues and comments are public. Do not
+      include credentials, personal data or confidential project information. For questions or corrections, use{" "}
+      <a href={`${REPO}/issues`}>GitHub Issues</a>.
+    </p>
+  </article>
+</Base>

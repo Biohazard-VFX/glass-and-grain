@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "glass-and-grain": {
+      "type": "http",
+      "url": "https://glassandgrain.dev/mcp"
+    }
+  }
+}
