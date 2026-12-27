@@ -1,0 +1,238 @@
+{
+  "name": "FF High Speed Prime 105 mm",
+  "maker": "sigma",
+  "use": "cinema",
+  "year": 2018,
+  "inventors": [
+    "Yasumoto Oginome"
+  ],
+  "patent": {
+    "number": "JP 2019-144477 A",
+    "example": "Example 1",
+    "filed": "22 February 2018"
+  },
+  "resembles": "SIGMA FF High Speed Prime 105 mm T1.5",
+  "lens": "sigma/ff-high-speed-prime/105",
+  "type": "Fast telephoto, seventeen elements, one aspherical element",
+  "focal_mm": 101.85,
+  "f_number": 1.46,
+  "field_deg": 23.85,
+  "printed": {
+    "focal": 101.85,
+    "back_focus": 1.0
+  },
+  "stop": {
+    "after": 21,
+    "fraction": 0.582647
+  },
+  "surfaces": [
+    {
+      "radius": 115.7436,
+      "thickness": 5.4407,
+      "n": 1.65844,
+      "v": 50.85
+    },
+    {
+      "radius": 180.1804,
+      "thickness": 0.3
+    },
+    {
+      "radius": 74.5,
+      "thickness": 6.0183,
+      "n": 1.437,
+      "v": 95.1
+    },
+    {
+      "radius": 100.3863,
+      "thickness": 0.3
+    },
+    {
+      "radius": 63.431,
+      "thickness": 12.3856,
+      "n": 1.437,
+      "v": 95.1
+    },
+    {
+      "radius": 249.4535,
+      "thickness": 2.9002
+    },
+    {
+      "radius": 216.1665,
+      "thickness": 2.2,
+      "n": 1.6131,
+      "v": 44.36
+    },
+    {
+      "radius": 49.5173,
+      "thickness": 15.8891
+    },
+    {
+      "radius": -248.4001,
+      "thickness": 4.613,
+      "n": 1.437,
+      "v": 95.1
+    },
+    {
+      "radius": -95.8446,
+      "thickness": 1.8,
+      "n": 1.6134,
+      "v": 44.27
+    },
+    {
+      "radius": -500.0,
+      "thickness": 1.0
+    },
+    {
+      "radius": 67.9843,
+      "thickness": 10.4346,
+      "n": 1.83481,
+      "v": 42.72
+    },
+    {
+      "radius": -211.9683,
+      "thickness": 1.8,
+      "n": 1.6134,
+      "v": 44.27
+    },
+    {
+      "radius": 67.2983,
+      "thickness": 15.8705
+    },
+    {
+      "radius": 53.7906,
+      "thickness": 4.5962,
+      "n": 1.92286,
+      "v": 20.88
+    },
+    {
+      "radius": 94.6373,
+      "thickness": 0.3
+    },
+    {
+      "radius": 46.5373,
+      "thickness": 4.1734,
+      "n": 1.61997,
+      "v": 63.88
+    },
+    {
+      "radius": 66.7867,
+      "thickness": 0.3
+    },
+    {
+      "radius": 40.7185,
+      "thickness": 6.9541,
+      "n": 1.59282,
+      "v": 68.63
+    },
+    {
+      "radius": 275.0,
+      "thickness": 1.3,
+      "n": 1.85478,
+      "v": 24.8
+    },
+    {
+      "radius": 28.4253,
+      "thickness": 12.9485
+    },
+    {
+      "radius": -50.8188,
+      "thickness": 0.9,
+      "n": 1.65412,
+      "v": 39.68
+    },
+    {
+      "radius": 29.516,
+      "thickness": 7.5115,
+      "n": 1.87071,
+      "v": 40.73
+    },
+    {
+      "radius": -196.5287,
+      "thickness": 2.267
+    },
+    {
+      "radius": -76.2095,
+      "thickness": 3.5767,
+      "n": 1.91082,
+      "v": 35.25
+    },
+    {
+      "radius": -35.1809,
+      "thickness": 0.9,
+      "n": 1.64769,
+      "v": 33.84
+    },
+    {
+      "radius": 124.7179,
+      "thickness": 0.3
+    },
+    {
+      "radius": 68.8532,
+      "thickness": 4.9326,
+      "n": 1.84915,
+      "v": 40.0,
+      "even": [
+        -1.27386e-06,
+        -1.15209e-10
+      ]
+    },
+    {
+      "radius": -92.2688,
+      "thickness": 37.5626,
+      "even": [
+        1.98113e-06,
+        1.20129e-10,
+        1.65076e-12
+      ]
+    },
+    {
+      "radius": null,
+      "thickness": 1.45,
+      "n": 1.52301,
+      "v": 58.59
+    },
+    {
+      "radius": null
+    }
+  ],
+  "notes": "Spacings are for focus at infinity. The last two surfaces are a flat filter in front of the sensor, which the patent counts in the design.",
+  "gaps": [
+    "Coatings",
+    "Clear radii: worked out from the field and aperture"
+  ],
+  "sources": {
+    "patent": {
+      "title": "JP 2019-144477 A: Large-aperture lens",
+      "publisher": "Sigma",
+      "url": "https://patents.google.com/patent/JP2019144477A/en",
+      "date": "2019-08-29",
+      "accessed": "2026-12-27"
+    },
+    "sheet": {
+      "title": "SIGMA 105mm T1.5 FF Technical Specifications",
+      "publisher": "Sigma",
+      "url": "https://www.sigma-global.com/en/support/download/105_15_FF_Technical_Specifications_ver1.0.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "patent",
+      "grade": "patent"
+    },
+    "focal_mm": {
+      "source": "patent",
+      "grade": "patent"
+    },
+    "resembles": {
+      "source": "sheet",
+      "grade": "estimated",
+      "note": "The patent does not name a product. The element and group counts, special glasses and aspheres match Sigma's drawing of this lens, and every surface lies within 0.5 mm of it. No other example in the patent fits."
+    },
+    "lens": {
+      "source": "sheet",
+      "grade": "estimated",
+      "note": "The patent does not name a product. The element and group counts, special glasses and aspheres match Sigma's drawing of this lens, and every surface lies within 0.5 mm of it. No other example in the patent fits."
+    }
+  }
+}

@@ -3,7 +3,7 @@ import Record from "../../components/Record.astro";
 import Specs from "../../components/Specs.astro";
 import OpticalBench from "../../components/OpticalBench.astro";
 import Plot from "../../components/Plot.astro";
-import { build, field, firstOrder } from "~/lib/optics";
+import { build, elements, field, firstOrder } from "~/lib/optics";
 import { designs, maker } from "../../catalog";
 export const getStaticPaths = () => designs.map((d) => ({ params: { id: d.id }, props: { d } }));
 const { d } = Astro.props;
@@ -57,7 +57,7 @@ const grid = [
           ["Effective focal length", `${trace.focal.toFixed(2)} mm`],
           ["Back focal length", `${trace.back.toFixed(2)} mm`],
           ["Field angle", `${d.field_deg}°`],
-          ["Elements", d.surfaces.filter((x) => x.n).length],
+          ["Elements", elements(d)],
           ["Aperture stop", `After surface ${d.stop.after}`],
         ]}
       />
