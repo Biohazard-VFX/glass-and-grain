@@ -1,0 +1,335 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "./Icon.astro";
+import OpticalBench from "./OpticalBench.astro";
+import { catalog, designs } from "../catalog";
+import { inventory } from "../../lib/inventory";
+import "../styles/desk.css";
+const lib = inventory(catalog);
+const title = "Coverage";
+---
+
+<Base title={title} description="Compare camera gates, lens coverage and delivery framelines." section="/compare/">
+  <div id="desk" class="coverage" data-inventory={JSON.stringify(lib)}>
+    <header class="deskHead">
+      <h1>{title}</h1>
+      <div class="links">
+        <button class="btn" id="undo" title="Reset workspace">
+          Reset
+        </button>
+        <button class="btn" id="save-card" title="Save coverage sheet as PNG" aria-label="Save coverage sheet as PNG">
+          PNG
+        </button>
+        <button class="btn" id="export" aria-label="Download camera package" title="Download camera package">
+          <Icon name="download" /> <span>JSON</span>
+        </button>
+        <button class="btn" data-share>
+          Copy link
+        </button>
+      </div>
+    </header>
+    <p id="notice" role="alert" hidden></p>
+    <section class="desk-grid">
+      <nav class="mobilePanes views" aria-label="Coverage tools">
+        <button data-pane="setup" aria-pressed="true">
+          Camera & lens
+        </button>
+        <button data-pane="lines" aria-pressed="false">
+          Framelines
+        </button>
+        <button data-pane="results" aria-pressed="false">
+          Formats
+        </button>
+      </nav>
+      <div class="rack">
+        <div class="slotbar">
+          <div id="slots"></div>
+          <button data-add title="Duplicate format" aria-label="Add format">
+            <Icon name="plus" size={18} />
+          </button>
+          <button data-remove title="Remove format">
+            <Icon name="close" size={17} />
+          </button>
+        </div>
+        <div class="unit">
+          <label class="field">
+            Camera or film<select id="gate"></select>
+          </label>
+          <label class="field">
+            Recording mode<select id="mode"></select>
+          </label>
+          <label class="field forRaster">
+            Recording size<select id="resolution"></select>
+          </label>
+          <label class="field lensField">
+            <span id="lensLabel">Lens</span>
+            <button id="choose" class="picker-trigger">
+              <span>Choose lens</span>
+            </button>
+          </label>
+        </div>
+        <div id="custom" hidden>
+          <div class="numbers">
+            {[
+              ["w", "Width · mm"],
+              ["h", "Height · mm"],
+              ["px", "Width · px"],
+              ["py", "Height · px"],
+            ].map(([id, label], i) => (
+              <label class="field">
+                {label}
+                <input
+                  type="number"
+                  data-num={id}
+                  min={i < 2 ? 0.1 : 1}
+                  max={i < 2 ? 500 : 100000}
+                  step={i < 2 ? "any" : "1"}
+                  required
+                />
+              </label>
+            ))}
+          </div>
+        </div>
+        <div class="extras">
+          <div class="numbers">
+            <label class="field">
+              Focal length · mm
+              <input type="number" data-num="mm" min="0.1" max="5000" step="any" required />
+            </label>
+            <label class="field">
+              Squeeze · ×
+              <input type="number" data-num="squeeze" min="0.1" max="10" step="any" list="ratios" required />
+            </label>
+            <datalist id="ratios">
+              {[1, 1.25, 1.33, 1.5, 1.8, 2].map((n) => (
+                <option value={n} />
+              ))}
+            </datalist>
+            <label class="field">
+              Image circle · mm
+              <input type="number" data-num="circle" min="0.1" max="1000" step="any" placeholder="Unknown" />
+            </label>
+            <label class="field">
+              Adapter
+              <select id="adapter" aria-label="Optical adapter">
+                {[
+                  [1, "None"],
+                  [1.4, "1.4× extender"],
+                  [1.2, "1.2× expander"],
+                  [1.25, "1.25× expander"],
+                  [1.3, "1.3× expander"],
+                  [2, "2× extender"],
+                  [1.6, "1.6× expander"],
+                  [0.71, "0.71× reducer"],
+                  [0.64, "0.64× reducer"],
+                  [0, "Custom"],
+                ].map(([k, v]) => (
+                  <option value={k}>{v}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <label class="zoom field" hidden>
+            Zoom <span id="zoom-label"></span>
+            <input id="zoom" type="range" step="0.1" aria-label="Zoom focal length" />
+          </label>
+          <details id="light">
+            <summary>
+              Light loss <span id="loss"></span>
+            </summary>
+            <div class="numbers">
+              <label class="field">
+                Magnification · ×<input data-num="factor" type="number" min="0.1" max="10" step="any" required />
+              </label>
+              <label class="field">
+                Filter loss · stops
+                <input type="number" data-num="filter" min="0" max="24" step="any" required />
+              </label>
+            </div>
+            <p class="note" id="estimate"></p>
+          </details>
+        </div>
+        <button class="find" id="find">
+          Find lenses that cover <Icon name="next" size={18} />
+        </button>
+      </div>
+      <figure class="coverageStage">
+        <div class="stageBar">
+          <span id="dia"></span>
+          <div class="views">
+            <button id="photo" class="tool" aria-pressed="true">
+              Picture
+            </button>
+            <button id="overlay" class="tool" aria-pressed="false">
+              Overlay gates
+            </button>
+          </div>
+        </div>
+        <svg id="diagram" data-stage role="img" aria-label="Lens image circle, active gates and draggable framelines">
+          <defs>
+            <pattern id="outside" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+              <rect width="2" height="5" fill="var(--signal)" />
+            </pattern>
+            <pattern id="uncertain" width="6" height="6" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="3" r="1" fill="#ddd8c8" />
+            </pattern>
+            <mask id="spill">
+              <rect width="100%" height="100%" fill="white" />
+              <circle fill="black" />
+              <rect id="areaMask" width="0" height="0" fill="black" />
+            </mask>
+          </defs>
+          <g id="plot"></g>
+        </svg>
+        <div class="plotLegend">
+          <span class="keyFull">Gate</span>
+          <span class="keyCrop">Frameline</span>
+          <span class="keyArea" hidden>
+            Rated area
+          </span>
+          <span class="keyUnknown" hidden>
+            Unknown
+          </span>
+          <span class="keyClip">Outside circle</span>
+        </div>
+        <figcaption>
+          <div>
+            <span class="gateKey">Full gate</span>
+            <strong id="gateStatus"></strong>
+          </div>
+          <div id="extraction">
+            <span id="frameLabel">Frameline</span>
+            <strong id="frameStatus"></strong>
+          </div>
+        </figcaption>
+      </figure>
+      <section class="guidePanel">
+        <div class="spread">
+          <h2>Framelines</h2>
+          <button id="addLine" aria-label="Add frameline">
+            <Icon name="plus" size={19} />
+          </button>
+        </div>
+        <div id="lines"></div>
+        <div id="adjust">
+          <label class="field">
+            Preset
+            <select id="aspect" aria-label="Frameline preset">
+              {[
+                [16 / 9, "16:9"],
+                [2.39, "2.39:1"],
+                [1.85, "1.85:1"],
+                [2, "2:1"],
+                [4 / 3, "4:3"],
+                [1, "1:1"],
+                [9 / 16, "9:16"],
+                [0, "Custom"],
+              ].map(([v, n]) => (
+                <option value={v}>{n}</option>
+              ))}
+            </select>
+          </label>
+          <div class="numbers">
+            <label class="field">
+              Aspect ratio
+              <input data-line="ratio" type="number" min="0.1" max="10" step="any" required />
+            </label>
+            <label class="field">
+              Scale · %<input data-line="scale" type="number" min="5" max="100" step="any" required />
+            </label>
+            <label class="field">
+              Horizontal · px
+              <input data-line="x" type="number" step="any" required />
+            </label>
+            <label class="field">
+              Vertical · px
+              <input data-line="y" type="number" step="any" required />
+            </label>
+          </div>
+          <input type="range" id="frame-scale" min="5" max="100" step="1" aria-label="Frameline scale in percent" />
+          <div class="guideFoot">
+            <button id="full-frame">Fit gate</button>
+            <button id="center">Center</button>
+            <button id="removeLine">Remove</button>
+          </div>
+        </div>
+        <dl class="spec" id="figures"></dl>
+      </section>
+    </section>
+    <section class="result">
+      <div class="spread">
+        <h2>Formats</h2>
+        <span id="basis"></span>
+      </div>
+      <table class="data stack">
+        <thead>
+          <tr>
+            {["Format", "Recording mode", "Gate (mm)", "Area", "Diagonal", "Full gate", "Frameline"].map((v) => (
+              <th>{v}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody data-table></tbody>
+      </table>
+    </section>
+    <dialog id="catalogue" aria-label="Choose a lens">
+      <header>
+        <input type="search" placeholder="Search lenses" aria-label="Search lenses" />
+        <button aria-label="Close" data-close>
+          <Icon name="close" size={18} />
+        </button>
+      </header>
+      <nav class="views">
+        {[
+          ["all", "All"],
+          ["lens", "Lenses"],
+          ["design", "Optical models"],
+          ["fit", "Covers"],
+        ].map(([id, name]) => (
+          <button data-kind={id}>{name}</button>
+        ))}
+      </nav>
+      <div id="lensRows">
+        <button data-id="" class="manual">
+          Custom focal length
+        </button>
+        {lib.lenses.map((l) => (
+          <button data-id={l.id} class:list={{ prime: !l.design }}>
+            {l.design && (
+              <span class="drawing">
+                <OpticalBench design={designs.find((d) => d.id === l.id)!} mini />
+              </span>
+            )}
+            <span class="itemName">
+              {l.name}
+              <small>
+                {l.design
+                  ? `Patent · f/${l.stop}`
+                  : [
+                      l.mount,
+                      l.t && "T" + l.t,
+                      l.squeeze !== 1 && l.squeeze + "×",
+                      l.circle ? "Ø " + l.circle + " mm" : l.area ? l.area.join(" × ") + " mm" : "Coverage unknown",
+                      l.frontFocus && l.frontFocus / 1000 + " m from front",
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+              </small>
+            </span>
+            <span class="length">
+              {l.mm}
+              {l.tele ? `–${l.tele}` : ""} mm
+            </span>
+            <Icon name="check" />
+          </button>
+        ))}
+      </div>
+      <p id="listTip"></p>
+    </dialog>
+  </div>
+</Base>
+<script>
+  import { onPage } from "../on-page";
+  import { desk } from "../desk";
+  onPage("#desk", desk);
+</script>

@@ -13,7 +13,7 @@ const name = `${maker(c.maker)} ${c.name}`;
 
 <Record record={c} kind="cameras" title={name}>
   <a class="btn primary" slot="actions" href={`/compare/?camera=${c.id}`} data-compare>
-    Compare <Icon name="external" />
+    Coverage <Icon name="external" />
   </a>
   <div
     data-use={JSON.stringify(c.modes)}
@@ -298,7 +298,7 @@ const name = `${maker(c.maker)} ${c.name}`;
         ? ""
         : `${m.name} · ${v.horizontal.toFixed(1)}° H × ${v.vertical.toFixed(1)}° V${m.squeeze ? ` · ${m.squeeze}× desqueeze` : ""}`;
       document.querySelector<HTMLAnchorElement>("[data-compare]")!.href =
-        `/compare/?camera=${root.dataset.camera}@${m.id}`;
+        `/compare/?camera=${root.dataset.camera}@${m.id}${valid ? `&mm=${f}` : ""}`;
       root.querySelectorAll<HTMLTableRowElement>("[data-mode]").forEach((r) => {
         r.classList.toggle("selected", r.dataset.mode === m.id);
         r.querySelector("button")!.setAttribute("aria-pressed", String(r.dataset.mode === m.id));

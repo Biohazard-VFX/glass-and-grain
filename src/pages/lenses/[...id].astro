@@ -53,9 +53,9 @@ const specs = s.lenses.map((l) => {
 
 <Record record={s} kind="lenses" title={`${maker(s.maker)} ${s.name}`}>
   <a class="btn" slot="actions" data-compare href="/compare/">
-    Compare <Icon name="external" />
+    Coverage <Icon name="external" />
   </a>
-  <section data-series={JSON.stringify(specs)} data-squeeze={s.squeeze}>
+  <section data-id={s.id} data-series={JSON.stringify(specs)} data-squeeze={s.squeeze}>
     <nav class="focals" aria-label="Focal lengths">
       <span class="label">mm</span>
       {s.lenses.map((l) => (
@@ -289,7 +289,7 @@ const specs = s.lenses.map((l) => {
       root.querySelector("[data-diag]")!.textContent =
         `${Math.hypot(w, h).toFixed(2)} mm${l.circle ? (coverage(l.circle, w, h).covers ? " · Covered" : " · Outside image circle") : l.area ? (fitsArea(l.area, w, h) ? " · Covered" : " · Coverage unknown") : ""}`;
       document.querySelector<HTMLAnchorElement>("[data-compare]")!.href =
-        `/compare/?camera=${encodeURIComponent(gate.value)}${l.circle ? "&circle=" + l.circle : l.area ? "&area=" + l.area.join("x") : ""}`;
+        `/compare/?camera=${encodeURIComponent(gate.value)}&lens=${root.dataset.id}/${l.id}`;
     }
     gate.onchange = () => {
       const u = new URL(location.href);
