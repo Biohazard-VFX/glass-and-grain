@@ -85,6 +85,9 @@ const sag = (f: Surface, h: number) => {
   return z;
 };
 
+/** How far from the axis a surface extends. A sphere ends at its radius. A conic can go further, or never end. */
+const extent = (f: Surface) => (f.radius && (f.conic ?? 0) > -1 ? Math.abs(f.radius) / Math.sqrt(1 + (f.conic ?? 0)) : Infinity);
+
 /** How steeply a surface leans at a height. */
 const lean = (f: Surface, h: number) => (sag(f, h + 1e-5) - sag(f, h - 1e-5)) / 2e-5;
 
@@ -121,7 +124,7 @@ function apertures(s: Surface[], d: Design) {
   s.forEach((f, i) => {
     const axis = marginal[i] * 1.02;
     f.semi = i === stop ? marginal[i] : Math.max(axis, edge[i] + 0.6 * marginal[i]);
-    if (f.radius) f.semi = Math.min(f.semi, Math.max(Math.abs(f.radius) * 0.98, axis));
+    if (f.radius) f.semi = Math.min(f.semi, Math.max(extent(f) * 0.98, axis));
   });
   // Glass can't have a negative edge, and the two sides of an air space can't cross.
   s.forEach((f, i) => {
@@ -175,12 +178,15 @@ export function trace(s: Surface[], from: Vector, along: Vector, nm = LINE.d): {
   return { path, along: [dx, dy, dz] };
 }
 
+/** Pieces of glass that bend light. A flat filter in front of the sensor isn't one. */
+export const elements = (d: Design) => d.surfaces.filter((f, i) => f.n && (f.radius !== null || d.surfaces[i + 1].radius !== null)).length;
+
 export const length = (s: Surface[]) => s.slice(0, -1).reduce((a, f) => a + f.thickness, 0);
 
 /** The ray from far away at this angle that passes the middle of the stop, ignoring the rims. */
 function chief(s: Surface[], angle: number, guess: number) {
   const stop = s.findIndex((f) => f.stop);
-  const open = s.map((f) => ({ ...f, semi: f.radius ? Math.abs(f.radius) * 0.9999 : 1e4 }));
+  const open = s.map((f) => ({ ...f, semi: Math.min(extent(f) * 0.9999, 1e4) }));
   const go = (y: number) => trace(open, [0, y, 0], [0, Math.sin(angle), Math.cos(angle)]);
   let y = guess;
   for (let k = 0; k < 40; k++) {

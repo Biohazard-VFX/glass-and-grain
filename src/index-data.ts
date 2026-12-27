@@ -1,5 +1,6 @@
 import { catalog, maker } from "./catalog";
 import { rows } from "../lib/geometry";
+import { elements } from "../lib/optics";
 import type { Design, Film, Camera } from "../lib/schema";
 export type Category = "designs" | "lenses" | "cameras" | "films";
 interface Entry {
@@ -48,7 +49,7 @@ export const groups: Group[] = [
       values: [
         mm(d.focal_mm),
         `${d.evidence.f_number?.grade === "estimated" ? "≈" : ""}f/${d.f_number}`,
-        d.surfaces.filter((s) => s.n).length,
+        elements(d),
         deg(d.field_deg),
         d.year,
       ],

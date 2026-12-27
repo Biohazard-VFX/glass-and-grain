@@ -1,0 +1,240 @@
+{
+  "name": "FF High Speed Prime 20 mm",
+  "maker": "sigma",
+  "use": "cinema",
+  "year": 2015,
+  "inventors": [
+    "Kenta Fujita"
+  ],
+  "patent": {
+    "number": "JP 2019-117419 A",
+    "example": "Example 1",
+    "filed": "25 April 2019, divided from JP 2015-132854 of 1 July 2015"
+  },
+  "resembles": "SIGMA FF High Speed Prime 20 mm T1.5",
+  "lens": "sigma/ff-high-speed-prime/20",
+  "type": "Retrofocus, fifteen elements, two aspherical elements",
+  "focal_mm": 20.69,
+  "f_number": 1.46,
+  "field_deg": 93.69,
+  "printed": {
+    "focal": 20.69
+  },
+  "stop": {
+    "after": 16,
+    "fraction": 0.621593
+  },
+  "surfaces": [
+    {
+      "radius": 55.8667,
+      "thickness": 2.0,
+      "n": 1.92286,
+      "v": 20.88
+    },
+    {
+      "radius": 32.188,
+      "thickness": 11.1453
+    },
+    {
+      "radius": 39.6726,
+      "thickness": 3.0,
+      "n": 1.6935,
+      "v": 53.2,
+      "conic": -2.4116,
+      "even": [
+        6.6683e-07,
+        -8.6532e-09,
+        1.5787e-11,
+        -1.446e-14,
+        5.7555e-18
+      ]
+    },
+    {
+      "radius": 20.4304,
+      "thickness": 19.693,
+      "conic": -0.9479,
+      "even": [
+        -1.1248e-07,
+        -1.995e-08,
+        3.17347e-11,
+        -3.4771e-14,
+        1.7899e-17
+      ]
+    },
+    {
+      "radius": 518.9274,
+      "thickness": 1.9,
+      "n": 1.497,
+      "v": 81.61
+    },
+    {
+      "radius": 46.5995,
+      "thickness": 7.4808
+    },
+    {
+      "radius": 88.5605,
+      "thickness": 8.0408,
+      "n": 1.883,
+      "v": 40.8
+    },
+    {
+      "radius": -88.5605,
+      "thickness": 2.8258
+    },
+    {
+      "radius": -48.6468,
+      "thickness": 1.9,
+      "n": 1.437,
+      "v": 95.1
+    },
+    {
+      "radius": 63.2408,
+      "thickness": 6.9907,
+      "n": 2.001,
+      "v": 29.13
+    },
+    {
+      "radius": -165.6233,
+      "thickness": 7.5732
+    },
+    {
+      "radius": 48.77,
+      "thickness": 5.3297,
+      "n": 1.59282,
+      "v": 68.63
+    },
+    {
+      "radius": -173.3714,
+      "thickness": 0.2
+    },
+    {
+      "radius": 55.4982,
+      "thickness": 5.8716,
+      "n": 1.59282,
+      "v": 68.63
+    },
+    {
+      "radius": -55.4982,
+      "thickness": 0.9,
+      "n": 1.8061,
+      "v": 33.27
+    },
+    {
+      "radius": 26.2988,
+      "thickness": 8.4454
+    },
+    {
+      "radius": -149.925,
+      "thickness": 8.4815,
+      "n": 1.437,
+      "v": 95.1
+    },
+    {
+      "radius": -17.7149,
+      "thickness": 0.9,
+      "n": 1.8061,
+      "v": 33.27
+    },
+    {
+      "radius": 112.16,
+      "thickness": 3.2223,
+      "n": 1.59282,
+      "v": 68.63
+    },
+    {
+      "radius": -112.16,
+      "thickness": 0.15
+    },
+    {
+      "radius": 61.3754,
+      "thickness": 7.6624,
+      "n": 1.59282,
+      "v": 68.63
+    },
+    {
+      "radius": -36.1032,
+      "thickness": 0.15
+    },
+    {
+      "radius": -205.2853,
+      "thickness": 0.9,
+      "n": 1.70154,
+      "v": 41.15
+    },
+    {
+      "radius": 51.6317,
+      "thickness": 0.3905
+    },
+    {
+      "radius": 54.8683,
+      "thickness": 7.1599,
+      "n": 1.7645,
+      "v": 49.1,
+      "even": [
+        -3.0887e-06,
+        -3.8195e-09,
+        1.5976e-11,
+        -2.5938e-14
+      ]
+    },
+    {
+      "radius": -39.1917,
+      "thickness": 36.5001,
+      "even": [
+        4.5465e-06,
+        -3.8413e-09,
+        1.6837e-11,
+        -1.1342e-14
+      ]
+    },
+    {
+      "radius": null,
+      "thickness": 1.45,
+      "n": 1.52301,
+      "v": 58.59
+    },
+    {
+      "radius": null
+    }
+  ],
+  "notes": "Spacings are for focus at infinity. The last two surfaces are a flat filter in front of the sensor, which the patent counts in the design.",
+  "gaps": [
+    "Coatings",
+    "Clear radii: worked out from the field and aperture"
+  ],
+  "sources": {
+    "patent": {
+      "title": "JP 2019-117419 A: Large-aperture wide-angle lens",
+      "publisher": "Sigma",
+      "url": "https://patents.google.com/patent/JP2019117419A/en",
+      "date": "2019-07-18",
+      "accessed": "2026-12-27"
+    },
+    "sheet": {
+      "title": "SIGMA 20mm T1.5 FF Technical Specifications",
+      "publisher": "Sigma",
+      "url": "https://www.sigma-global.com/en/support/download/A077_20_15_FF_Technical_Specifications_ver2.2.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "patent",
+      "grade": "patent"
+    },
+    "focal_mm": {
+      "source": "patent",
+      "grade": "patent"
+    },
+    "resembles": {
+      "source": "sheet",
+      "grade": "estimated",
+      "note": "The patent does not name a product. The element and group counts, special glasses and aspheres match Sigma's drawing of this lens, and every surface lies within 0.3 mm of it. No other example in the patent fits."
+    },
+    "lens": {
+      "source": "sheet",
+      "grade": "estimated",
+      "note": "The patent does not name a product. The element and group counts, special glasses and aspheres match Sigma's drawing of this lens, and every surface lies within 0.3 mm of it. No other example in the patent fits."
+    }
+  }
+}

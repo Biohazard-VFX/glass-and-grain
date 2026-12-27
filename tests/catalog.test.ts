@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { check } from "../lib/check";
 import { coverage, fieldOfView, fitsArea, rows, search } from "../lib/geometry";
 import { claimFor, load } from "../lib/load";
-import { atD, build, field, firstOrder } from "../lib/optics";
+import { atD, build, elements, field, firstOrder } from "../lib/optics";
 import { petzvalCompatible, petzvalGrain, petzvalLens, STOPS } from "../lib/petzval";
 
 const { catalog, problems } = load();
@@ -117,4 +117,9 @@ describe("geometry", () => {
     expect(search(all, "angenieux 1950").map((r) => r.id)).toEqual(["angenieux-retrofocus-35-1950"]);
     expect(search(all, "angenieux")).toEqual(search(all, "Angénieux"));
   });
+});
+
+test("a sensor filter isn't counted as an element", () => {
+  expect(elements(design("sigma-ff-high-speed-20-2015"))).toBe(15);
+  expect(elements(design("zeiss-tessar-1902"))).toBe(4);
 });
