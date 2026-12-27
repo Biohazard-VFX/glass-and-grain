@@ -7,6 +7,7 @@
   "mounts": [
     "pl"
   ],
+  "close_focus_from": "front",
   "lenses": [
     {
       "id": "28-100",

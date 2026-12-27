@@ -5,6 +5,7 @@
   "image_circle_mm": 28.5,
   "squeeze": 1,
   "mounts": [],
+  "close_focus_from": "front",
   "lenses": [
     {
       "id": "14-100",
