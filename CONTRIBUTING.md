@@ -47,6 +47,16 @@ The fields are in [`lib/schema.ts`](lib/schema.ts). The API serves them as [JSON
 
    Add `"disputed": true` when sources disagree or a number doesn't add up, and explain it in the note.
 
+## Where to look
+
+1. **The maker.** Data sheets, manuals, brochures and product pages.
+2. **Patents.** For prescriptions.
+3. **The [Internet Archive](https://web.archive.org).** For makers' pages and PDFs that have gone offline. Link to the archived copy.
+4. **A copy of the maker's document on another site.** Only if 1 to 3 fail, and only if it is the maker's own document, unchanged. Say so in the source's `note`.
+5. **Your own measurements.**
+
+Shops, rental houses, wikis and lens databases are fine for learning that something exists. Then find the maker's document. Don't copy their values or script their sites: many forbid reuse, and their mistakes become ours.
+
 ## Prescriptions
 
 Copy the table exactly as the patent prints it, for the focal length it prints. `printed.focal` and `focal_mm` do the scaling, so anyone can hold the record against the patent.
@@ -62,7 +72,7 @@ A design is Petzval compatible when its table comes to a sharp focus at full ape
 
 ## Film curves
 
-`tools/trace_kodak.py` reads curves from the vector drawings inside Kodak's PDFs, calibrated on their own tick labels. Add a stock to its table of charts. Don't trace a screenshot if a vector version exists.
+`tools/trace_kodak.py` reads curves from the vector drawings inside Kodak's PDFs, calibrated on their own tick labels. Add a stock to its table of charts, or try `tools/read_kodak.py`, which finds the charts by itself. Don't trace a screenshot if a vector version exists.
 
 ## Measurements
 
