@@ -1,0 +1,213 @@
+{
+  "name": "ALEXA 35 Xtreme",
+  "maker": "arri",
+  "sensor": {
+    "technology": "ALEV 4 CMOS",
+    "filter": "Bayer",
+    "photosites": [
+      4608,
+      3164
+    ],
+    "width_mm": 27.99,
+    "height_mm": 19.22,
+    "pitch_um": 6.075
+  },
+  "exposure_index": {
+    "min": 160,
+    "max": 6400
+  },
+  "dynamic_range_stops": 17,
+  "mounts": [
+    "lpl"
+  ],
+  "weight_kg": 2.9,
+  "colour": [
+    "arri/logc4"
+  ],
+  "modes": [
+    {
+      "id": "4.6k-3x2-open-gate",
+      "name": "4.6K 3:2 Open Gate",
+      "photosites": [
+        4608,
+        3164
+      ],
+      "width_mm": 27.99,
+      "height_mm": 19.22,
+      "max_fps": 165,
+      "recorded": [
+        [
+          4608,
+          3164
+        ]
+      ]
+    },
+    {
+      "id": "4.6k-16x9",
+      "name": "4.6K 16:9",
+      "photosites": [
+        4608,
+        2592
+      ],
+      "width_mm": 27.99,
+      "height_mm": 15.75,
+      "max_fps": 200,
+      "recorded": [
+        [
+          4608,
+          2592
+        ]
+      ]
+    },
+    {
+      "id": "4k-16x9",
+      "name": "4K 16:9",
+      "photosites": [
+        4096,
+        2304
+      ],
+      "width_mm": 24.88,
+      "height_mm": 14.0,
+      "max_fps": 210,
+      "recorded": [
+        [
+          4096,
+          2304
+        ],
+        [
+          3840,
+          2160
+        ],
+        [
+          2048,
+          1152
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "3.8k-16x9",
+      "name": "3.8K 16:9",
+      "photosites": [
+        3840,
+        2160
+      ],
+      "width_mm": 23.33,
+      "height_mm": 13.12,
+      "max_fps": 240,
+      "recorded": [
+        [
+          3840,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "3.8k-2.39x1",
+      "name": "3.8K 2.39:1",
+      "photosites": [
+        3840,
+        1608
+      ],
+      "width_mm": 23.33,
+      "height_mm": 9.77,
+      "max_fps": 240,
+      "recorded": [
+        [
+          3840,
+          1608
+        ]
+      ]
+    },
+    {
+      "id": "3.3k-6x5",
+      "name": "3.3K 6:5",
+      "photosites": [
+        3328,
+        2790
+      ],
+      "width_mm": 20.22,
+      "height_mm": 16.95,
+      "max_fps": 210,
+      "recorded": [
+        [
+          3328,
+          2790
+        ],
+        [
+          3840,
+          1608
+        ]
+      ],
+      "squeeze": 2
+    },
+    {
+      "id": "2k-16x9-s16",
+      "name": "2K 16:9 S16",
+      "photosites": [
+        2048,
+        1152
+      ],
+      "width_mm": 12.44,
+      "height_mm": 7.0,
+      "max_fps": 660,
+      "recorded": [
+        [
+          2048,
+          1152
+        ]
+      ]
+    },
+    {
+      "id": "hd-16x9-s16",
+      "name": "HD 16:9 S16",
+      "photosites": [
+        1920,
+        1080
+      ],
+      "width_mm": 11.66,
+      "height_mm": 6.56,
+      "max_fps": 660,
+      "recorded": [
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "page": {
+      "title": "ALEXA 35 Xtreme technical data",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/en/camera-systems/cameras/alexa-35-xtreme",
+      "accessed": "2026-12-27"
+    },
+    "poster": {
+      "title": "ALEXA 35 Xtreme recording formats",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/resource/blob/400322/91698588d8ea090c4477ba599e5126b6/recording-formats-poster-data.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "page",
+      "grade": "published"
+    },
+    "modes": {
+      "source": "poster",
+      "grade": "published",
+      "note": "The fastest rates use Sensor Overdrive, which cuts dynamic range to 11 stops."
+    }
+  },
+  "notes": "Weight is the body with antennas and the LPL mount.",
+  "gaps": [
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ]
+}
