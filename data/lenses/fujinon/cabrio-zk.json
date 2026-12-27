@@ -1,0 +1,98 @@
+{
+  "name": "ZK Cabrio",
+  "maker": "fujinon",
+  "use": "cinema",
+  "image_circle_mm": 31.5,
+  "squeeze": 1,
+  "mounts": [
+    "pl"
+  ],
+  "lenses": [
+    {
+      "id": "14-35",
+      "name": "14-35 mm",
+      "focal_mm": 14,
+      "focal_tele_mm": 35,
+      "t_stop": 2.9,
+      "t_closed": 22,
+      "close_focus_mm": 600,
+      "length_mm": 231,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.9,
+      "angle_of_view": {
+        "format": "27.45 x 15.44 mm, wide end",
+        "horizontal": 88.9,
+        "vertical": 57.8
+      }
+    },
+    {
+      "id": "19-90",
+      "name": "19-90 mm",
+      "focal_mm": 19,
+      "focal_tele_mm": 90,
+      "t_stop": 2.9,
+      "t_closed": 22,
+      "close_focus_mm": 850,
+      "length_mm": 226,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.8,
+      "angle_of_view": {
+        "format": "27.45 x 15.44 mm, wide end",
+        "horizontal": 71.7,
+        "vertical": 44.2
+      }
+    },
+    {
+      "id": "85-300",
+      "name": "85-300 mm",
+      "focal_mm": 85,
+      "focal_tele_mm": 300,
+      "t_stop": 2.9,
+      "t_closed": 22,
+      "close_focus_mm": 1200,
+      "length_mm": 249,
+      "front_diameter_mm": 114,
+      "weight_kg": 3.1,
+      "angle_of_view": {
+        "format": "27.45 x 15.44 mm, wide end",
+        "horizontal": 18.7,
+        "vertical": 10.4
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "ZK Cabrio series operation manual, p. 66",
+      "publisher": "Fujifilm",
+      "url": "https://asset.fujifilm.com/master/americas/files/2020-06/a4f5649aade6ed3b086634cbdb9d1b0b/ZK_Cabrio_Series.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Close focus is from the image plane, without macro."
+    },
+    "image_circle_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Printed with the 27.45 x 15.44 mm image format"
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.85-300.t_stop": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "T4 at the long end"
+    }
+  },
+  "notes": "Weights include the drive unit.",
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

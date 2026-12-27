@@ -19,6 +19,10 @@
     "name": "Canon",
     "url": "https://www.canon.com"
   },
+  "fujinon": {
+    "name": "Fujinon",
+    "url": "https://www.fujifilm.com/us/en/business/cine-and-broadcast/cinelens"
+  },
   "cooke": {
     "name": "Cooke",
     "url": "https://cookeoptics.com"

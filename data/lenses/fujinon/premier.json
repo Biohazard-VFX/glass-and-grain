@@ -1,0 +1,114 @@
+{
+  "name": "Premier",
+  "maker": "fujinon",
+  "use": "cinema",
+  "image_circle_mm": 27.5,
+  "squeeze": 1,
+  "mounts": [
+    "pl"
+  ],
+  "lenses": [
+    {
+      "id": "14.5-45",
+      "name": "14.5-45 mm",
+      "focal_mm": 14.5,
+      "focal_tele_mm": 45,
+      "t_stop": 2,
+      "t_closed": 22,
+      "close_focus_mm": 710,
+      "length_mm": 310,
+      "front_diameter_mm": 136,
+      "weight_kg": 6.5,
+      "angle_of_view": {
+        "format": "24.0 x 13.5 mm, wide end",
+        "horizontal": 79.2,
+        "vertical": 49.9
+      }
+    },
+    {
+      "id": "18-85",
+      "name": "18-85 mm",
+      "focal_mm": 18,
+      "focal_tele_mm": 85,
+      "t_stop": 2,
+      "t_closed": 22,
+      "close_focus_mm": 820,
+      "length_mm": 352,
+      "front_diameter_mm": 136,
+      "weight_kg": 6.9,
+      "angle_of_view": {
+        "format": "24.0 x 13.5 mm, wide end",
+        "horizontal": 67.4,
+        "vertical": 41.1
+      }
+    },
+    {
+      "id": "24-180",
+      "name": "24-180 mm",
+      "focal_mm": 24,
+      "focal_tele_mm": 180,
+      "t_stop": 2.6,
+      "t_closed": 22,
+      "close_focus_mm": 1240,
+      "length_mm": 405,
+      "front_diameter_mm": 136,
+      "weight_kg": 8.9,
+      "angle_of_view": {
+        "format": "24.0 x 13.5 mm, wide end",
+        "horizontal": 53.1,
+        "vertical": 31.4
+      }
+    },
+    {
+      "id": "75-400",
+      "name": "75-400 mm",
+      "focal_mm": 75,
+      "focal_tele_mm": 400,
+      "t_stop": 2.8,
+      "t_closed": 22,
+      "close_focus_mm": 2000,
+      "length_mm": 444,
+      "front_diameter_mm": 136,
+      "weight_kg": 9.1,
+      "angle_of_view": {
+        "format": "24.0 x 13.5 mm, wide end",
+        "horizontal": 18.2,
+        "vertical": 10.3
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "HK Premier PL series operation manual, specifications",
+      "publisher": "Fujifilm",
+      "url": "https://asset.fujifilm.com/www/th/files/2020-10/98beae2cd41d5a2e79dee6990b1b3050/HK_Premier_Series.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Close focus is from the image plane."
+    },
+    "image_circle_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Printed with the 24.0 x 13.5 mm image format"
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.75-400.t_stop": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "T3.8 at the long end"
+    }
+  },
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
