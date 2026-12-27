@@ -11,6 +11,10 @@
     "name": "RED",
     "url": "https://www.red.com"
   },
+  "tokina": {
+    "name": "Tokina",
+    "url": "https://www.tokinacinemausa.com"
+  },
   "blackmagic": {
     "name": "Blackmagic Design",
     "url": "https://www.blackmagicdesign.com"
