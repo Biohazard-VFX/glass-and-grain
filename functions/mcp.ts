@@ -9,7 +9,7 @@ type Arguments = Record<string, unknown>;
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
 const SITE = "https://glassandgrain.dev";
 const id = { type: "string", description: "A record id from search, such as arri/alexa-35, arri/signature-prime/47, zeiss-super-speed-35-1975 or kodak/5219" };
-const readOnly = { readOnlyHint: true, openWorldHint: false };
+const readOnly = { readOnlyHint: true, openWorldHint: false, destructiveHint: false, idempotentHint: true };
 
 const tools = [
   {
@@ -22,22 +22,22 @@ const tools = [
   {
     name: "get_record",
     title: "Get a full record",
-    description: "Everything known about one record, with a source and a grade for every value. Grades: published by the maker, patent, measured, derived, estimated. Tell the user when a value is estimated or disputed.",
+    description: "Read camera modes, lens specifications, optical prescriptions or film curves by catalog ID. Includes source links and flags for estimated or disputed values.",
     inputSchema: { type: "object", properties: { id }, required: ["id"] },
     annotations: readOnly,
   },
   {
     name: "find_modes",
-    title: "Which cameras record this size",
+    title: "Match a plate to recording modes",
     description: "Find camera modes that record a picture of this size in pixels. Useful when a plate arrives without camera notes.",
-    inputSchema: { type: "object", properties: { width: { type: "integer" }, height: { type: "integer" } }, required: ["width", "height"] },
+    inputSchema: { type: "object", properties: { width: { type: "integer", minimum: 1 }, height: { type: "integer", minimum: 1 } }, required: ["width", "height"] },
     annotations: readOnly,
   },
   {
     name: "field_of_view",
     title: "Field of view and coverage",
     description: "Angles for a focal length on a camera mode, in degrees, and whether a lens covers it. Give a lens id, or a focal length.",
-    inputSchema: { type: "object", properties: { camera: { type: "string" }, mode: { type: "string", description: "Mode id. The first mode if left out." }, lens: { type: "string", description: "Lens id from search" }, focal_mm: { type: "number" }, squeeze: { type: "number", description: "Anamorphic squeeze, if no lens id is given" } }, required: ["camera"] },
+    inputSchema: { type: "object", properties: { camera: { type: "string" }, mode: { type: "string", description: "Mode id. The first mode if left out." }, lens: { type: "string", description: "Lens id from search" }, focal_mm: { type: "number", exclusiveMinimum: 0 }, squeeze: { type: "number", minimum: 1, description: "Anamorphic squeeze, if no lens id is given" } }, required: ["camera"] },
     annotations: readOnly,
   },
   {
@@ -76,8 +76,8 @@ async function run(name: string, a: Arguments, c: Catalog, env: Env): Promise<un
     throw new Mistake(`No record called ${key}. Use search to find its id.`);
   }
   if (name === "find_modes") {
-    const [w, h] = [Number(a.width), Number(a.height)];
-    if (!(w > 0 && h > 0)) throw new Mistake("width and height must be more than zero");
+    const [w, h] = [a.width, a.height];
+    if (!(typeof w === "number" && typeof h === "number" && Number.isSafeInteger(w) && Number.isSafeInteger(h) && w > 0 && h > 0)) throw new Mistake("width and height must be more than zero");
     return { modes: c.cameras.flatMap((r) => r.modes.filter((m) => [m.photosites, ...(m.recorded ?? [])].some(([x, y]) => x === w && y === h)).map((m) => ({ camera: r.id, mode: m.id, name: `${c.makers[r.maker].name} ${r.name}, ${m.name}`, width_mm: m.width_mm, height_mm: m.height_mm, squeeze: m.squeeze ?? 1 }))) };
   }
   if (name === "field_of_view") {
@@ -88,10 +88,12 @@ async function run(name: string, a: Arguments, c: Catalog, env: Env): Promise<un
     const series = a.lens ? c.lenses.find((s) => String(a.lens).startsWith(`${s.id}/`)) : undefined;
     const lens = series?.lenses.find((l) => `${series.id}/${l.id}` === a.lens);
     if (a.lens && !lens) throw new Mistake(`No lens called ${a.lens}. Use search to find its id.`);
-    const focal = lens?.focal_mm ?? Number(a.focal_mm);
-    if (!(focal > 0)) throw new Mistake("Give a lens id or focal_mm");
+    const focal = lens?.focal_mm ?? a.focal_mm;
+    if (typeof focal !== "number" || !Number.isFinite(focal) || focal <= 0) throw new Mistake("Give a lens id or a positive focal_mm");
+    const squeeze = series?.squeeze ?? a.squeeze ?? 1;
+    if (typeof squeeze !== "number" || !Number.isFinite(squeeze) || squeeze < 1) throw new Mistake("Squeeze must be at least 1");
     const circle = lens?.image_circle_mm ?? series?.image_circle_mm;
-    return { camera: camera.id, mode: mode.id, width_mm: mode.width_mm, height_mm: mode.height_mm, focal_mm: focal, degrees: fieldOfView(focal, mode.width_mm, mode.height_mm, series?.squeeze ?? (Number(a.squeeze) || 1)), coverage: circle ? coverage(circle, mode.width_mm, mode.height_mm) : "The maker's image circle is not on record", note: "Focused at infinity, without distortion" };
+    return { camera: camera.id, mode: mode.id, width_mm: mode.width_mm, height_mm: mode.height_mm, focal_mm: focal, degrees: fieldOfView(focal, mode.width_mm, mode.height_mm, squeeze), coverage: circle ? coverage(circle, mode.width_mm, mode.height_mm) : "The maker's image circle is not on record", note: "Focused at infinity, without distortion" };
   }
   if (name === "petzval_document") {
     const key = wanted(a, "id");
@@ -111,7 +113,7 @@ const reply = (body: unknown, status = 200) => Response.json(body, { status, hea
 
 async function answer(call: Call, env: Env) {
   const ok = (result: unknown) => ({ jsonrpc: "2.0", id: call.id, result });
-  const fail = (code: number, message: string) => ({ jsonrpc: "2.0", id: call.id ?? null, error: { code, message } });
+  const fail = (code: number, message: string) => ({ jsonrpc: "2.0", id: call?.id ?? null, error: { code, message } });
   if (!call || call.jsonrpc !== "2.0" || typeof call.method !== "string") return fail(-32600, "Not a JSON-RPC 2.0 request");
   if (call.id === undefined) return undefined;
   if (call.method === "initialize") {
@@ -129,6 +131,7 @@ async function answer(call: Call, env: Env) {
     const name = String(call.params?.name);
     if (!tools.some((t) => t.name === name)) return fail(-32602, `Unknown tool: ${name}`);
     try {
+      if (call.params?.arguments != null && (typeof call.params.arguments !== "object" || Array.isArray(call.params.arguments))) return fail(-32602, "Tool arguments must be an object");
       const catalog = (await (await env.ASSETS.fetch(`${SITE}/api/v1/catalog.json`)).json()) as Catalog;
       const result = await run(name, (call.params?.arguments ?? {}) as Arguments, catalog, env);
       return ok({ content: [{ type: "text", text: JSON.stringify(result) }], structuredContent: result });

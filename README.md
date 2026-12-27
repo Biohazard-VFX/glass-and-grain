@@ -19,7 +19,15 @@ curl https://glassandgrain.dev/api/v1/cameras/arri/alexa-35.json
 
 Start at [`/api/v1/index.json`](https://glassandgrain.dev/api/v1/index.json), or get everything in [`catalog.json`](https://glassandgrain.dev/api/v1/catalog.json).
 
-**MCP server.** Let an AI assistant look things up:
+**Agent skill.** Install the [cinematography skill](plugins/glass-and-grain/skills/glass-and-grain/SKILL.md) with skills.sh:
+
+```sh
+npx skills add Biohazard-VFX/glass-and-grain --skill glass-and-grain
+```
+
+**Plugins.** [Setup and downloads](https://glassandgrain.dev/use/#agents) for Claude Code, ChatGPT and Hermes Agent. The [portable plugin](plugins/glass-and-grain) pairs the skill with the read-only MCP server.
+
+**MCP server.** Connect directly:
 
 ```sh
 claude mcp add --transport http glass-and-grain https://glassandgrain.dev/mcp

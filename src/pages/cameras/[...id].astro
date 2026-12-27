@@ -1,4 +1,5 @@
 ---
+import Icon from "~/src/components/Icon.astro";
 import Record from "../../components/Record.astro";
 import Specs from "../../components/Specs.astro";
 import { cameras, colour, maker } from "../../catalog";
@@ -12,7 +13,7 @@ const name = `${maker(c.maker)} ${c.name}`;
 
 <Record record={c} kind="cameras" title={name}>
   <a class="btn primary" slot="actions" href={`/compare/?camera=${c.id}`} data-compare>
-    Compare ↗
+    Compare <Icon name="external" />
   </a>
   <div
     data-use={JSON.stringify(c.modes)}
@@ -89,7 +90,7 @@ const name = `${maker(c.maker)} ${c.name}`;
                 </button>
               </th>
               <td data-label="Gate (mm)">
-                {m.width_mm} × {m.height_mm}
+                {m.width_mm.toFixed(2)} × {m.height_mm.toFixed(2)}
               </td>
               <td data-label="Diagonal">{Math.hypot(m.width_mm, m.height_mm).toFixed(2)} mm</td>
               <td data-label="Photosites">{m.photosites.join(" × ")}</td>
@@ -144,7 +145,9 @@ const name = `${maker(c.maker)} ${c.name}`;
           {logs.map((k) => (
             <tr>
               <th>
-                <a data-astro-reload href={`/api/v1/colour/${k.id}.json`}>{k.name} ↗</a>
+                <a data-astro-reload href={`/api/v1/colour/${k.id}.json`}>
+                  {k.name} <Icon name="external" />
+                </a>
               </th>
               {(["red", "green", "blue"] as const).map((ch) => (
                 <td data-label={ch + " (xy)"}>{k.gamut[ch].join(", ")}</td>
@@ -216,9 +219,9 @@ const name = `${maker(c.maker)} ${c.name}`;
     text-underline-offset: 3px;
     text-decoration-color: var(--rule);
   }
-  .data tr.selected button:before {
-    content: "● ";
-    font-size: 10px;
+  .data tr.selected button {
+    font-weight: 650;
+    text-decoration-color: currentColor;
   }
   .data td:not(.wide) {
     white-space: nowrap;
@@ -251,6 +254,7 @@ const name = `${maker(c.maker)} ${c.name}`;
   }
 </style>
 <script>
+  import { syncPicker } from "../../picker";
   import { fieldOfView } from "~/lib/geometry";
   import { onPage } from "~/src/on-page";
 
@@ -307,7 +311,8 @@ const name = `${maker(c.maker)} ${c.name}`;
       r.onclick = () => {
         pick.value = r.dataset.mode!;
         write();
-        pick.scrollIntoView({ block: "center" });
+        syncPicker(pick);
+        pick.parentElement!.scrollIntoView({ block: "center" });
       };
     pick.value = modes.find((m) => m.id === new URL(location.href).searchParams.get("mode"))?.id ?? modes[0].id;
     root.addEventListener("input", write);

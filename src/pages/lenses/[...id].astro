@@ -1,4 +1,5 @@
 ---
+import Icon from "~/src/components/Icon.astro";
 import Record from "../../components/Record.astro";
 import Frame from "../../components/Frame.astro";
 import { cameras, lenses, maker } from "../../catalog";
@@ -26,7 +27,7 @@ const specs = s.lenses.map((l) => {
       ],
       ["Mount", s.mounts.join(" / ").toUpperCase()],
       ["Projection", s.squeeze > 1 ? `Anamorphic ${s.squeeze}×` : "Spherical"],
-      ["Minimum focus", l.close_focus_mm && `${l.close_focus_mm / 1000} m`],
+      ["Minimum focus", l.close_focus_mm && `${(l.close_focus_mm / 1000).toFixed(3)} m`],
       ["Entrance pupil¹", l.entrance_pupil_mm != null ? `${l.entrance_pupil_mm} mm` : null],
       ["Magnification", l.magnification && `1:${(1 / l.magnification).toFixed(1)}`],
       ["Image circle", circle && `Ø ${circle} mm`],
@@ -49,7 +50,7 @@ const specs = s.lenses.map((l) => {
 
 <Record record={s} kind="lenses" title={`${maker(s.maker)} ${s.name}`}>
   <a class="btn" slot="actions" data-compare href="/compare/">
-    Compare ↗
+    Compare <Icon name="external" />
   </a>
   <section data-series={JSON.stringify(specs)} data-squeeze={s.squeeze}>
     <nav class="focals" aria-label="Focal lengths">
@@ -125,11 +126,11 @@ const specs = s.lenses.map((l) => {
             <th>
               <a href={`#${l.id}`}>{l.name}</a>
             </th>
-            <td data-label="Aperture">{l.t_stop && `T${l.t_stop}`}</td>
-            <td data-label="Min. focus">{l.close_focus_mm && `${l.close_focus_mm / 1000} m`}</td>
+            <td data-label="Aperture">{l.t_stop && `T${l.t_stop.toFixed(1)}`}</td>
+            <td data-label="Min. focus">{l.close_focus_mm && `${(l.close_focus_mm / 1000).toFixed(3)} m`}</td>
             <td data-label="Front Ø">{l.front_diameter_mm && `${l.front_diameter_mm} mm`}</td>
             <td data-label="Length">{l.length_mm && `${l.length_mm} mm`}</td>
-            <td data-label="Weight">{l.weight_kg && `${l.weight_kg} kg`}</td>
+            <td data-label="Weight">{l.weight_kg && `${l.weight_kg.toFixed(2)} kg`}</td>
           </tr>
         ))}
       </tbody>

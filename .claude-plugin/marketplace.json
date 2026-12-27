@@ -1,0 +1,18 @@
+{
+  "name": "biohazard-vfx",
+  "owner": {
+    "name": "Biohazard VFX",
+    "url": "https://biohazardvfx.com"
+  },
+  "metadata": {
+    "description": "Cinematography and VFX tools from Biohazard VFX."
+  },
+  "plugins": [
+    {
+      "name": "glass-and-grain",
+      "source": "./plugins/glass-and-grain",
+      "description": "Look up cinema cameras, lenses and film stocks. Match plate dimensions, check lens coverage and download Petzval profiles.",
+      "category": "productivity"
+    }
+  ]
+}

@@ -12,7 +12,8 @@
     "check": "bun tools/check.ts",
     "test": "bun test",
     "sdk": "bun tools/sdk.ts",
-    "build": "bun tools/check.ts && bun tools/sdk.ts && astro build",
+    "plugin": "bun tools/plugin.ts",
+    "build": "bun tools/check.ts && bun tools/sdk.ts && bun tools/plugin.ts && astro build",
     "preview": "wrangler pages dev dist"
   },
   "dependencies": {

@@ -1,0 +1,20 @@
+{
+  "name": "biohazard-vfx",
+  "interface": {
+    "displayName": "Biohazard VFX"
+  },
+  "plugins": [
+    {
+      "name": "glass-and-grain",
+      "source": {
+        "source": "local",
+        "path": "./plugins/glass-and-grain"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

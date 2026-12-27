@@ -1,0 +1,39 @@
+---
+const paths = {
+  external: "M4 16 16 4M5 4h11v11",
+  back: "M17 10H3m6-6-6 6 6 6",
+  next: "M3 10h14m-6-6 6 6-6 6",
+  download: "M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3",
+  sort: "M10 17V3M4 9l6-6 6 6",
+  close: "M4 4l12 12M4 16 16 4",
+  plus: "M10 3v14M3 10h14",
+  check: "M3 10l5 5 9-10",
+  chevron: "M4 7l6 6 6-6",
+  lens: "M10 2a8 8 0 1 0 .01 0M10 6a4 4 0 1 0 .01 0",
+  film: "M2 3h16v14H2zM2 7h16M2 13h16M6 3v4m4-4v4m4-4v4M6 13v4m4-4v4m4-4v4",
+  camera: "M2 5h11v10H2zM13 9l5-3v8l-5-3",
+  edit: "m3 13 10-10 4 4L7 17H3zM11 5l4 4",
+  set: "M4 4h3v12H4zM9 2h3v16H9zM14 5h3v10h-3z",
+  optics: "M1 10h18M6 2Q0 10 6 18Q12 10 6 2ZM13 3q3 7 0 14h4q-3-7 0-14z",
+};
+interface Props {
+  name: keyof typeof paths;
+  size?: number;
+}
+const { name, size = 15 } = Astro.props;
+---
+
+<svg
+  class="icon"
+  width={size}
+  height={size}
+  viewBox="0 0 20 20"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <path d={paths[name]} />
+</svg>
