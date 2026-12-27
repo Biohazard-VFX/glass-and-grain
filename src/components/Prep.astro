@@ -1,0 +1,369 @@
+---
+import {readFileSync} from "node:fs";
+import Icon from "./Icon.astro";
+---
+
+<dialog data-license={readFileSync("LICENSE","utf8")} id="prep-dialog" aria-labelledby="prep-heading">
+  <header>
+    <h2 id="prep-heading">Camera prep</h2>
+    <button aria-label="Close camera prep" id="kit-close">
+      <Icon name="close" size={20} />
+    </button>
+  </header>
+  <div class="kit-body">
+    <form id="kit-form">
+      <input id="kit-name" aria-label="Package name" placeholder="Package name" maxlength="64" required />
+      <button class="btn primary" id="kit-save">
+        Save
+      </button>
+    </form>
+    <div id="saved"></div>
+    <div class="file-actions">
+      <button class="btn" id="open-kit">
+        Open JSON
+      </button>
+      <input type="file" id="kit-file" hidden accept=".json,application/json" />
+      <button class="btn" id="print-kit">
+        Print test sheet
+      </button>
+      <button class="btn" id="native-shot">
+        Petzval ZIP
+      </button>
+      <slot />
+    </div>
+    <p role="status" id="kit-status"></p>
+    <article id="sheet">
+      <div class="sheet-heading">
+        <span>Glass and Grain / Lens test</span>
+        <strong id="kit-title"></strong>
+      </div>
+      <div id="kit-list"></div>
+      <h3>
+        Corner falloff <small>Stops relative to center</small>
+      </h3>
+      <p id="test-gate"></p>
+      <label class="add-design">
+        Compare lens<select id="test-lens" aria-label="Add a lens to the test"></select>
+      </label>
+      <div class="kit-scroll">
+        <table id="falloff-grid"></table>
+      </div>
+      <p id="sheet-note">Patent estimates at infinity. A dash means the stop or field is unavailable.</p>
+      <section class="paper-only">
+        <h3>Camera notes</h3>
+        <div></div>
+        <div></div>
+        <div></div>
+      </section>
+    </article>
+  </div>
+</dialog>
+<style is:global>
+  #prep-dialog {
+    margin: auto;
+    color: var(--ink);
+    background: var(--ground);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: 0;
+    width: min(820px, 96vw);
+    max-height: 92dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  #prep-dialog::backdrop {
+    background: #000b;
+  }
+  #prep-dialog header,
+  #kit-form,
+  #saved > div,
+  .file-actions,
+  .sheet-heading,
+  .add-design,
+  #sheet h3 {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #prep-dialog header {
+    position: relative;
+    z-index: 1;
+    background: var(--ground);
+    padding: 8px 22px;
+    border-bottom: 1px solid var(--line);
+  }
+  #prep-dialog h2 {
+    font:
+      600 21px/1.3 "Archivo Variable",
+      sans-serif;
+    text-transform: none;
+    letter-spacing: -0.03em;
+  }
+  #kit-close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+  }
+  .kit-body {
+    padding: 18px 22px 22px;
+  }
+  #kit-name {
+    width: 100%;
+    font:
+      16px "Archivo Variable",
+      sans-serif;
+    border-bottom: 1px solid var(--rule);
+    padding: 10px 9px;
+  }
+  #kit-form button,
+  .file-actions button {
+    min-height: 44px;
+    padding-inline: 14px;
+    font-size: 11px;
+  }
+  #saved > div {
+    border-bottom: 1px solid var(--line);
+  }
+  #saved button {
+    min-height: 44px;
+    text-align: left;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  #saved button:first-child {
+    flex: 1;
+  }
+  #saved button:last-child {
+    color: var(--soft);
+    font-size: 12px;
+  }
+  .file-actions {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 14px 0;
+  }
+  #kit-status,
+  #sheet-note,
+  #test-gate,
+  .add-design {
+    font-size: 13px;
+    color: var(--soft);
+  }
+  #kit-status {
+    margin-bottom: 16px;
+  }
+  .sheet-heading,
+  #sheet h3 {
+    border-top: 1px solid var(--rule);
+    padding: 14px 0 6px;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .sheet-heading span,
+  #sheet h3 {
+    font:
+      600 14px "Archivo Variable",
+      sans-serif;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .sheet-heading strong {
+    overflow-wrap: anywhere;
+    color: var(--active);
+  }
+  #sheet h3 small {
+    font: 12px var(--mono);
+    color: var(--soft);
+  }
+  #kit-list section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 20px;
+    padding: 11px 0;
+    border-top: 1px solid var(--line);
+    break-inside: avoid;
+  }
+  #kit-list section:first-child {
+    border-top: none;
+  }
+  #kit-list section span,
+  #kit-list section strong {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  #kit-list section small {
+    display: block;
+    margin-top: 3px;
+    font: 12px/1.45 var(--mono);
+    color: var(--soft);
+  }
+  .add-design {
+    margin: 12px 0;
+    justify-content: flex-start;
+  }
+  .add-design :is(select, .picker-trigger) {
+    max-width: 70%;
+    flex: 1;
+  }
+  .kit-scroll {
+    overflow: auto;
+  }
+  #falloff-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font: 12px var(--mono);
+    white-space: nowrap;
+  }
+  #falloff-grid :is(th, td) {
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+    padding: 10px 6px;
+    font-weight: 400;
+  }
+  #falloff-grid th:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--ground);
+    text-align: left;
+    font:
+      13px "Archivo Variable",
+      sans-serif;
+    white-space: normal;
+    min-width: 126px;
+    max-width: 185px;
+  }
+  #falloff-grid thead {
+    color: var(--soft);
+  }
+  #falloff-grid td[data-heavy] {
+    color: var(--active);
+  }
+  #falloff-grid button {
+    margin-right: 6px;
+    color: var(--active);
+    font: 16px var(--mono);
+    min-width: 22px;
+  }
+  #sheet-note {
+    margin-top: 12px;
+  }
+  .paper-only {
+    display: none;
+  }
+  @media (max-width: 760px) {
+    #desk.coverage .deskHead {
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 0;
+    }
+    #desk.coverage .deskHead .links {
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-left: 0;
+    }
+    #desk .deskHead .links #prep {
+      min-height: 44px;
+    }
+    #desk.play .deskHead .links {
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    #prep-dialog {
+      width: 100%;
+      margin: auto 0 0;
+      max-width: 100vw;
+      border-radius: 0;
+    }
+    .kit-body,
+    #prep-dialog header {
+      padding-inline: 14px;
+    }
+    #kit-list section {
+      grid-template-columns: 1fr;
+    }
+    .file-actions button {
+      padding-inline: 9px;
+    }
+    #falloff-grid button {
+      min-height: 44px;
+      min-width: 36px;
+    }
+  }
+  @media print {
+    @page {
+      margin: 12mm;
+      size: A4 landscape;
+    }
+    html:has(#prep-dialog[open]) {background:white;color-scheme:light}
+    body:has(#prep-dialog[open]) {
+      background: white;
+      padding: 0;
+      display: block;
+    }
+    body:has(#prep-dialog[open])
+      :is(
+        .mast,
+        footer,
+        .skip,
+        #desk > :not(#prep-dialog),
+        #prep-dialog header,
+        .kit-body > :not(#sheet),
+        .add-design,
+        #sheet button
+      ) {
+      display: none !important;
+    }
+    #prep-dialog[open] {
+      position: static !important;
+      display: block;
+      width: 100%;
+      max-width: none;
+      max-height: none;
+      height: auto;
+      overflow: visible;
+      background: white;
+      color: black;
+      border: none;
+      margin: 0;
+      --ink: #111;
+      --ground: white;
+      --soft: #424242;
+      --rule: #444;
+      --line: #bbb;
+      --active: #222;
+    }
+    #prep-dialog::backdrop {
+      background: white;
+    }
+    .kit-body {
+      padding: 0;
+    }
+    .paper-only {
+      display: block;
+      margin-top: 22px;
+    }
+    .paper-only div {
+      height: 26px;
+      border-bottom: 1px solid #bbb;
+    }
+    .kit-scroll {
+      overflow: visible;
+    }
+    #falloff-grid {
+      font-size: 9pt;
+    }
+    #falloff-grid th:first-child {
+      position: static;
+    }
+    #falloff-grid :is(th, td) {
+      padding: 6px 4px;
+    }
+    #sheet tr {
+      break-inside: avoid;
+    }
+  }
+</style>

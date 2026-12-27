@@ -15,6 +15,7 @@ import {
   type Workspace,
   type Guide,
 } from "../lib/package";
+import { prep } from "./prep";
 import { mountPickers, syncPicker } from "./picker";
 import { dollyAllowed, railInfo, dollyPose } from "../lib/dolly";
 import { saveCard } from "./coverage-card";
@@ -49,7 +50,7 @@ export function desk(root: HTMLElement) {
     $("#notice").textContent = (e as Error).message + " Reset to start a new comparison.";
     $("#notice").hidden = false;
     $(".desk-grid").hidden = true;
-    for (const el of all(".result,#export,#save-card,[data-share]")) el.hidden = true;
+    for (const el of all(".result,#prep,#export,#save-card,[data-share]")) el.hidden = true;
     $("#undo").onclick = () => location.assign(location.pathname);
     return;
   }
@@ -467,6 +468,7 @@ export function desk(root: HTMLElement) {
     persist();
     paint();
   }
+  prep(root, lib, q, signal);
   const api = {
     root,
     lib,

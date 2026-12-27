@@ -1,4 +1,5 @@
 ---
+import Prep from "./Prep.astro";
 import Illumination from "./Illumination.astro";
 import Base from "../layouts/Base.astro";
 import Icon from "./Icon.astro";
@@ -15,6 +16,7 @@ const title = "Coverage";
     <header class="deskHead">
       <h1>{title}</h1>
       <div class="links">
+        <button class="btn" id="prep" aria-haspopup="dialog">Camera prep</button>
         <button class="btn" id="undo" title="Reset workspace">
           Reset
         </button>
@@ -274,6 +276,7 @@ const title = "Coverage";
         <tbody data-table></tbody>
       </table>
     </section>
+    <Prep />
     <dialog id="catalogue" aria-label="Choose a lens">
       <header>
         <input type="search" placeholder="Search lenses" aria-label="Search lenses" />
