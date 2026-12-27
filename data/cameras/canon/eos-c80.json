@@ -1,0 +1,137 @@
+{
+  "name": "EOS C80",
+  "maker": "canon",
+  "sensor": {
+    "technology": "CMOS",
+    "filter": "Bayer",
+    "photosites": [
+      6008,
+      3170
+    ],
+    "width_mm": 36.0,
+    "height_mm": 19.0,
+    "pitch_um": 6.0
+  },
+  "dynamic_range_stops": 16,
+  "mounts": [
+    "rf"
+  ],
+  "modes": [
+    {
+      "id": "full-frame-17x9",
+      "name": "Full frame 17:9",
+      "photosites": [
+        6008,
+        3170
+      ],
+      "width_mm": 36.0,
+      "height_mm": 19.0,
+      "recorded": [
+        [
+          6000,
+          3164
+        ],
+        [
+          4096,
+          2160
+        ],
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "full-frame-16x9",
+      "name": "Full frame 16:9",
+      "photosites": [
+        5634,
+        3170
+      ],
+      "width_mm": 33.8,
+      "height_mm": 19.0,
+      "recorded": [
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "super-35-crop-17x9",
+      "name": "Super 35 crop 17:9",
+      "photosites": [
+        4376,
+        2310
+      ],
+      "width_mm": 26.2,
+      "height_mm": 13.8,
+      "recorded": [
+        [
+          4368,
+          2304
+        ],
+        [
+          4096,
+          2160
+        ],
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "super-35-crop-16x9",
+      "name": "Super 35 crop 16:9",
+      "photosites": [
+        4104,
+        2310
+      ],
+      "width_mm": 24.6,
+      "height_mm": 13.8,
+      "recorded": [
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "specs": {
+      "title": "EOS C80 specifications, pp. 1-2",
+      "publisher": "Canon",
+      "url": "https://www.canon.ca/dam/products/BUSINESS-UNIT/ITCG/Video-Cameras/Cinema-EOS-Cameras/EOS-C80/EOS-C80-Specifications.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "dynamic_range_stops": {
+      "source": "specs",
+      "grade": "published",
+      "note": "In Canon Log 2 at ISO 800"
+    }
+  },
+  "notes": "The sensor size is the largest video area.",
+  "gaps": [
+    "Frame rates",
+    "Super 16 crop area",
+    "Canon Log 2, Log 3 and Cinema Gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ]
+}

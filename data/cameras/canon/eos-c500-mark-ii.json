@@ -1,0 +1,222 @@
+{
+  "name": "EOS C500 Mark II",
+  "maker": "canon",
+  "sensor": {
+    "technology": "CMOS",
+    "photosites": [
+      5952,
+      3140
+    ],
+    "width_mm": 38.1,
+    "height_mm": 20.1,
+    "pitch_um": 6.4
+  },
+  "dynamic_range_stops": 15,
+  "mounts": [
+    "ef",
+    "pl"
+  ],
+  "weight_kg": 1.75,
+  "modes": [
+    {
+      "id": "full-frame-17x9",
+      "name": "Full frame 17:9",
+      "photosites": [
+        5952,
+        3140
+      ],
+      "width_mm": 38.1,
+      "height_mm": 20.1,
+      "max_fps": 60,
+      "recorded": [
+        [
+          5952,
+          3140
+        ],
+        [
+          4096,
+          2160
+        ],
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "full-frame-16x9",
+      "name": "Full frame 16:9",
+      "photosites": [
+        5580,
+        3140
+      ],
+      "width_mm": 35.7,
+      "height_mm": 20.1,
+      "max_fps": 60,
+      "recorded": [
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "full-frame-4x3",
+      "name": "Full frame 4:3",
+      "photosites": [
+        4192,
+        3140
+      ],
+      "width_mm": 26.83,
+      "height_mm": 20.1,
+      "recorded": [
+        [
+          4192,
+          3140
+        ]
+      ]
+    },
+    {
+      "id": "full-frame-6x5",
+      "name": "Full frame 6:5",
+      "photosites": [
+        3768,
+        3140
+      ],
+      "width_mm": 24.12,
+      "height_mm": 20.1,
+      "recorded": [
+        [
+          3768,
+          3140
+        ]
+      ]
+    },
+    {
+      "id": "super-35-crop",
+      "name": "Super 35 crop",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 26.21,
+      "height_mm": 13.82,
+      "max_fps": 60,
+      "recorded": [
+        [
+          4096,
+          2160
+        ],
+        [
+          3840,
+          2160
+        ],
+        [
+          2048,
+          1080
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "super-16-crop",
+      "name": "Super 16 crop",
+      "photosites": [
+        2048,
+        1080
+      ],
+      "width_mm": 13.11,
+      "height_mm": 6.91,
+      "max_fps": 120,
+      "recorded": [
+        [
+          2048,
+          1080
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "specs": {
+      "title": "EOS C500 Mark II specifications",
+      "publisher": "Canon",
+      "url": "https://www.canon-europe.com/video-cameras/eos-c500-mark-ii/specifications/",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "dynamic_range_stops": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Canon prints 15+ in Canon Log 2."
+    },
+    "mounts": {
+      "source": "specs",
+      "grade": "published",
+      "note": "EF, or PL with Canon's PM-V1 kit"
+    },
+    "weight_kg": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Printed as approximately 1750 g"
+    },
+    "modes.full-frame-4x3.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch. Canon prints no size for this mode."
+    },
+    "modes.full-frame-4x3.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch. Canon prints no size for this mode."
+    },
+    "modes.full-frame-6x5.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch. Canon prints no size for this mode."
+    },
+    "modes.full-frame-6x5.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch. Canon prints no size for this mode."
+    },
+    "modes.super-35-crop.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch. Canon prints no size for this mode."
+    },
+    "modes.super-35-crop.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch. Canon prints no size for this mode."
+    },
+    "modes.super-16-crop.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch. Canon prints no size for this mode."
+    },
+    "modes.super-16-crop.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch. Canon prints no size for this mode."
+    }
+  },
+  "gaps": [
+    "Printed sizes for the 4:3, 6:5, Super 35 and Super 16 modes",
+    "Canon Log 2, Log 3 and Cinema Gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ]
+}
