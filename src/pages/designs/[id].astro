@@ -41,8 +41,7 @@ const grid = [
     </div>
     <figcaption class="spread meta">
       <span>
-        {d.year} · Patent design{" "}
-        {d.petzval_compatible && <span class="flag">Petzval compatible</span>}
+        {d.year} · Patent design{d.petzval_compatible && " · Petzval compatible"}
       </span>
       <span>
         Infinity focus · {d.evidence.f_number?.grade === "estimated" ? "≈" : ""}f/{d.f_number}
