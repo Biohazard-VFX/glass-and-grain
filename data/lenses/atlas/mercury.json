@@ -2,6 +2,10 @@
   "name": "Mercury Series",
   "maker": "atlas",
   "use": "cinema",
+  "covered_area_mm": [
+    36.7,
+    25.54
+  ],
   "squeeze": 1.5,
   "mounts": [
     "pl"
@@ -162,6 +166,12 @@
       "publisher": "Atlas Lens Co.",
       "url": "https://atlaslensco.com/products/mercury-series-anamorphic-lenses",
       "accessed": "2026-12-27"
+    },
+    "area": {
+      "title": "Mercury Series anamorphic lenses, as of August 4, 2025",
+      "publisher": "Atlas Lens Co.",
+      "url": "https://web.archive.org/web/20250804034706id_/https://atlaslensco.com/products/mercury-series-anamorphic-lenses",
+      "accessed": "2026-12-27"
     }
   },
   "evidence": {
@@ -169,6 +179,11 @@
       "source": "sheet",
       "grade": "published",
       "note": "Atlas doesn't say where close focus or length is measured from."
+    },
+    "covered_area_mm": {
+      "source": "area",
+      "grade": "published",
+      "note": "Printed under Image Circle for all nine lenses. The current page only names formats, including 65 mm cameras."
     },
     "squeeze": {
       "source": "page",
@@ -236,7 +251,7 @@
   },
   "notes": "Atlas states full-frame coverage at 16:9, 3:2 and 4:3. The 24, 27 and 32 mm have no filter thread.",
   "gaps": [
-    "Image circle in millimetres. Atlas gave an imaging area of 36.7 x 25.54 mm in 2022, and its page now also lists 65 mm cameras.",
+    "Image circle in millimetres",
     "Entrance pupils on both axes",
     "Squeeze by focus distance",
     "Distortion and shading by focus and stop",

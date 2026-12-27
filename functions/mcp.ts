@@ -1,6 +1,6 @@
 /** The public MCP server: streamable HTTP, no sessions, no sign-in, read only. */
 import type { Catalog } from "../lib/load";
-import { coverage, fieldOfView, rows, search } from "../lib/geometry";
+import { coverage, fieldOfView, fitsArea, rows, search } from "../lib/geometry";
 
 interface Env { ASSETS: { fetch(url: URL | string): Promise<Response> } }
 interface Call { jsonrpc?: string; id?: string | number | null; method?: string; params?: Record<string, unknown> }
@@ -93,7 +93,8 @@ async function run(name: string, a: Arguments, c: Catalog, env: Env): Promise<un
     const squeeze = series?.squeeze ?? a.squeeze ?? 1;
     if (typeof squeeze !== "number" || !Number.isFinite(squeeze) || squeeze < 1) throw new Mistake("Squeeze must be at least 1");
     const circle = lens?.image_circle_mm ?? series?.image_circle_mm;
-    return { camera: camera.id, mode: mode.id, width_mm: mode.width_mm, height_mm: mode.height_mm, focal_mm: focal, degrees: fieldOfView(focal, mode.width_mm, mode.height_mm, squeeze), coverage: circle ? coverage(circle, mode.width_mm, mode.height_mm) : "The maker's image circle is not on record", note: "Focused at infinity, without distortion" };
+    const area = series?.covered_area_mm;
+    return { camera: camera.id, mode: mode.id, width_mm: mode.width_mm, height_mm: mode.height_mm, focal_mm: focal, degrees: fieldOfView(focal, mode.width_mm, mode.height_mm, squeeze), coverage: circle ? coverage(circle, mode.width_mm, mode.height_mm) : area ? (fitsArea(area, mode.width_mm, mode.height_mm) ? { covers: true, covered_area_mm: area } : `Unknown. The maker only says it covers ${area.join(" x ")} mm`) : "The maker's image circle is not on record", note: "Focused at infinity, without distortion" };
   }
   if (name === "petzval_document") {
     const key = wanted(a, "id");

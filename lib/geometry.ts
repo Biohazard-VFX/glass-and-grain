@@ -16,6 +16,9 @@ export function coverage(circle: number, width: number, height: number) {
   return { diagonal, spare: circle - diagonal, covers: circle >= diagonal };
 }
 
+/** Whether a picture fits the area a maker says it covers. A larger picture may still be covered, so false means unknown. */
+export const fitsArea = ([w, h]: readonly number[], width: number, height: number) => width <= w && height <= h;
+
 export interface Row {
   kind: "camera" | "lens" | "design" | "film";
   id: string;

@@ -2,6 +2,7 @@
   "name": "Signature Prime",
   "maker": "arri",
   "use": "cinema",
+  "image_circle_mm": 46.3,
   "squeeze": 1,
   "mounts": ["lpl"],
   "lenses": [
@@ -236,12 +237,19 @@
       "publisher": "ARRI",
       "url": "https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-primes/technical-data-signature-prime",
       "accessed": "2026-12-26"
+    },
+    "brochure": {
+      "title": "ARRI Signature Primes & Zooms brochure, p. 13",
+      "publisher": "ARRI",
+      "url": "https://arri.com/resource/blob/225644/c83fcb0e41b5a241e75cdc399ade586e/signature-brochure-data.pdf",
+      "accessed": "2026-12-27"
     }
   },
   "evidence": {
     "*": { "source": "page", "grade": "published" },
+    "image_circle_mm": { "source": "brochure", "grade": "published", "note": "Printed for the whole Signature range" },
     "lenses.12.magnification": { "source": "page", "grade": "published", "note": "ARRI prints the ratio, 1 to a number" }
   },
   "notes": "The 12 mm turns the image 180 degrees against a normal lens.",
-  "gaps": ["Image circle in millimetres", "Distortion and shading by focus and stop", "Breathing"]
+  "gaps": ["Distortion and shading by focus and stop", "Breathing"]
 }

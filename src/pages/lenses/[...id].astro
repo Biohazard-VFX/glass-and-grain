@@ -20,6 +20,7 @@ const specs = s.lenses.map((l) => {
     f: l.focal_mm,
     name: l.name,
     circle,
+    area: circle ? undefined : s.covered_area_mm,
     fields: [
       [
         "Aperture",
@@ -31,6 +32,7 @@ const specs = s.lenses.map((l) => {
       ["Entrance pupil¹", l.entrance_pupil_mm != null ? `${l.entrance_pupil_mm} mm` : null],
       ["Magnification", l.magnification && `1:${(1 / l.magnification).toFixed(1)}`],
       ["Image circle", circle && `Ø ${circle} mm`],
+      ["Covered area", !circle && s.covered_area_mm && `${s.covered_area_mm.join(" × ")} mm`],
       ["Filter thread", l.filter],
       ["Front diameter", l.front_diameter_mm && `${l.front_diameter_mm} mm`],
       ["Length", l.length_mm && `${l.length_mm} mm`],
@@ -43,7 +45,7 @@ const specs = s.lenses.map((l) => {
               .map((k) => [k[0].toUpperCase() + k.slice(1), `${angle[k]}°`]),
           ]
         : []),
-    ].filter(([, v]) => v != null),
+    ].filter(([, v]) => v),
   };
 });
 ---
@@ -210,7 +212,7 @@ const specs = s.lenses.map((l) => {
   }
 </style>
 <script>
-  import { fieldOfView } from "~/lib/geometry";
+  import { coverage, fieldOfView, fitsArea } from "~/lib/geometry";
   import { onPage } from "~/src/on-page";
 
   onPage("section[data-series]", (root) => {
@@ -219,6 +221,7 @@ const specs = s.lenses.map((l) => {
       f: number;
       name: string;
       circle?: number;
+      area?: [number, number];
       fields: [string, string][];
     }[];
     const squeeze = Number(root.dataset.squeeze),
@@ -260,9 +263,9 @@ const specs = s.lenses.map((l) => {
       root.querySelector("[data-angle]")!.textContent =
         `${angle.horizontal.toFixed(1)}° × ${angle.vertical.toFixed(1)}°`;
       root.querySelector("[data-diag]")!.textContent =
-        `${Math.hypot(w, h).toFixed(2)} mm${l.circle ? (l.circle >= Math.hypot(w, h) ? " · Covered" : " · Outside image circle") : ""}`;
+        `${Math.hypot(w, h).toFixed(2)} mm${l.circle ? (coverage(l.circle, w, h).covers ? " · Covered" : " · Outside image circle") : l.area ? (fitsArea(l.area, w, h) ? " · Covered" : " · Coverage unknown") : ""}`;
       document.querySelector<HTMLAnchorElement>("[data-compare]")!.href =
-        `/compare/?camera=${encodeURIComponent(gate.value)}${l.circle ? "&circle=" + l.circle : ""}`;
+        `/compare/?camera=${encodeURIComponent(gate.value)}${l.circle ? "&circle=" + l.circle : l.area ? "&area=" + l.area.join("x") : ""}`;
     }
     gate.onchange = () => {
       const u = new URL(location.href);
