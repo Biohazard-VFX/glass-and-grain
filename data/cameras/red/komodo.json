@@ -1,0 +1,288 @@
+{
+  "name": "KOMODO 6K",
+  "maker": "red",
+  "sensor": {
+    "shutter": "global",
+    "photosites": [
+      6144,
+      3240
+    ],
+    "width_mm": 27.03,
+    "height_mm": 14.26,
+    "pitch_um": 4.4
+  },
+  "mounts": [
+    "rf"
+  ],
+  "modes": [
+    {
+      "id": "6k-17x9",
+      "name": "6K 17:9",
+      "photosites": [
+        6144,
+        3240
+      ],
+      "width_mm": 27.03,
+      "height_mm": 14.26,
+      "max_fps": 40
+    },
+    {
+      "id": "6k-2x1",
+      "name": "6K 2:1",
+      "photosites": [
+        6144,
+        3072
+      ],
+      "width_mm": 27.03,
+      "height_mm": 13.52
+    },
+    {
+      "id": "6k-2.4x1",
+      "name": "6K 2.4:1",
+      "photosites": [
+        6144,
+        2592
+      ],
+      "width_mm": 27.03,
+      "height_mm": 11.4,
+      "max_fps": 50
+    },
+    {
+      "id": "6k-16x9",
+      "name": "6K 16:9",
+      "photosites": [
+        5760,
+        3240
+      ],
+      "width_mm": 25.34,
+      "height_mm": 14.26
+    },
+    {
+      "id": "6k-1x1",
+      "name": "6K 1:1",
+      "photosites": [
+        3240,
+        3240
+      ],
+      "width_mm": 14.26,
+      "height_mm": 14.26
+    },
+    {
+      "id": "6k-4x3-2x",
+      "name": "6K 4:3 2x",
+      "photosites": [
+        4320,
+        3240
+      ],
+      "width_mm": 19.01,
+      "height_mm": 14.26,
+      "squeeze": 2
+    },
+    {
+      "id": "6k-6x5-2x",
+      "name": "6K 6:5 2x",
+      "photosites": [
+        3888,
+        3240
+      ],
+      "width_mm": 17.11,
+      "height_mm": 14.26,
+      "squeeze": 2
+    },
+    {
+      "id": "6k-3x2-1.8x",
+      "name": "6K 3:2 1.8x",
+      "photosites": [
+        4860,
+        3240
+      ],
+      "width_mm": 21.38,
+      "height_mm": 14.26,
+      "squeeze": 1.8
+    },
+    {
+      "id": "6k-3x2-1.6x",
+      "name": "6K 3:2 1.6x",
+      "photosites": [
+        4860,
+        3240
+      ],
+      "width_mm": 21.38,
+      "height_mm": 14.26,
+      "squeeze": 1.6
+    },
+    {
+      "id": "6k-16x9-1.5x",
+      "name": "6K 16:9 1.5x",
+      "photosites": [
+        5760,
+        3240
+      ],
+      "width_mm": 25.34,
+      "height_mm": 14.26,
+      "squeeze": 1.5
+    },
+    {
+      "id": "6k-17x9-1.3x",
+      "name": "6K 17:9 1.3x",
+      "photosites": [
+        6144,
+        3240
+      ],
+      "width_mm": 27.03,
+      "height_mm": 14.26,
+      "squeeze": 1.3
+    },
+    {
+      "id": "5k-17x9",
+      "name": "5K 17:9",
+      "photosites": [
+        5120,
+        2700
+      ],
+      "width_mm": 22.53,
+      "height_mm": 11.88,
+      "max_fps": 48
+    },
+    {
+      "id": "4k-17x9",
+      "name": "4K 17:9",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 18.02,
+      "height_mm": 9.5,
+      "max_fps": 60
+    },
+    {
+      "id": "4k-16x9",
+      "name": "4K 16:9",
+      "photosites": [
+        3840,
+        2160
+      ],
+      "width_mm": 16.9,
+      "height_mm": 9.5
+    },
+    {
+      "id": "2k-17x9",
+      "name": "2K 17:9",
+      "photosites": [
+        2048,
+        1080
+      ],
+      "width_mm": 9.01,
+      "height_mm": 4.75,
+      "max_fps": 120
+    }
+  ],
+  "sources": {
+    "spec": {
+      "title": "KOMODO operation guide V1.7 Rev-B: Technical specifications",
+      "publisher": "RED",
+      "url": "https://docs.red.com/955-0196/955-0196_V1.7%20Rev-B%20RED%20PS%2C%20KOMODO%20Operation%20Guide%20HTML/Content/A_TechSpecs/Specs_KOMODO_6K.htm",
+      "accessed": "2026-12-27"
+    },
+    "super35": {
+      "title": "KOMODO operation guide V1.7 Rev-B: Super 35 (6K)",
+      "publisher": "RED",
+      "url": "https://docs.red.com/955-0196/955-0196_V1.7%20Rev-B%20RED%20PS%2C%20KOMODO%20Operation%20Guide%20HTML/Content/4_Menus/02_ProjSet/Format/Super35.htm",
+      "accessed": "2026-12-27"
+    },
+    "anamorphic": {
+      "title": "KOMODO operation guide V1.7 Rev-B: Super 35 Anamorphic (6K)",
+      "publisher": "RED",
+      "url": "https://docs.red.com/955-0196/955-0196_V1.7%20Rev-B%20RED%20PS%2C%20KOMODO%20Operation%20Guide%20HTML/Content/4_Menus/02_ProjSet/Format/Super35_Ana.htm",
+      "accessed": "2026-12-27"
+    },
+    "formats": {
+      "title": "KOMODO operation guide V1.7 Rev-B: All Formats",
+      "publisher": "RED",
+      "url": "https://docs.red.com/955-0196/955-0196_V1.7%20Rev-B%20RED%20PS%2C%20KOMODO%20Operation%20Guide%20HTML/Content/4_Menus/02_ProjSet/Format/All_Formats.htm",
+      "accessed": "2026-12-27"
+    },
+    "paper": {
+      "title": "White Paper on REDWideGamutRGB and Log3G10",
+      "publisher": "RED",
+      "url": "https://docs.red.com/955-0187/PDF/915-0187%20Rev-C%20%20%20RED%20OPS%2C%20White%20Paper%20on%20REDWideGamutRGB%20and%20Log3G10.pdf",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "spec",
+      "grade": "published"
+    },
+    "modes": {
+      "source": "formats",
+      "grade": "published"
+    },
+    "modes.6k-1x1": {
+      "source": "super35",
+      "grade": "published"
+    },
+    "modes.6k-2.4x1": {
+      "source": "super35",
+      "grade": "published",
+      "disputed": true,
+      "note": "The All Formats page prints 6144 x 2574 and 11.32 mm. The specifications also say 2592."
+    },
+    "modes.6k-4x3-2x": {
+      "source": "anamorphic",
+      "grade": "published",
+      "disputed": true,
+      "note": "The All Formats page prints 18.61 mm wide, which does not fit 4320 photosites."
+    },
+    "colour": {
+      "source": "paper",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "weight_kg": {
+      "source": "spec",
+      "grade": "derived",
+      "note": "From 2.10 lb, without body cap or media"
+    },
+    "dynamic_range_stops": {
+      "source": "spec",
+      "grade": "published",
+      "note": "RED prints 16+."
+    },
+    "modes.6k-17x9.max_fps": {
+      "source": "spec",
+      "grade": "published"
+    },
+    "modes.6k-2.4x1.max_fps": {
+      "source": "spec",
+      "grade": "published"
+    },
+    "modes.5k-17x9.max_fps": {
+      "source": "spec",
+      "grade": "published"
+    },
+    "modes.4k-17x9.max_fps": {
+      "source": "spec",
+      "grade": "published"
+    },
+    "modes.2k-17x9.max_fps": {
+      "source": "spec",
+      "grade": "published"
+    }
+  },
+  "gaps": [
+    "Spectral sensitivity",
+    "Readout time",
+    "Metadata names",
+    "Frame rates for the other formats"
+  ],
+  "weight_kg": 0.95,
+  "dynamic_range_stops": 16,
+  "colour": [
+    "red/log3g10"
+  ],
+  "notes": "Frame rates are for REDCODE at HQ, MQ or LQ."
+}
