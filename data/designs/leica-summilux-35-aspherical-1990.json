@@ -1,0 +1,170 @@
+{
+  "name": "Summilux 35 mm f/1.4 Aspherical",
+  "maker": "leica",
+  "use": "photo",
+  "year": 1990,
+  "inventors": [
+    "Walter Watz"
+  ],
+  "patent": {
+    "number": "US 5,161,060",
+    "example": "Fig. 1",
+    "filed": "15 February 1991, priority Germany 20 February 1990"
+  },
+  "resembles": "Leica Summilux-M 35 mm f/1.4 Aspherical, 1990",
+  "type": "Modified Gauss, nine elements in five groups, two aspherical surfaces",
+  "focal_mm": 35,
+  "f_number": 1.4,
+  "field_deg": 64,
+  "printed": {
+    "focal": 35,
+    "back_focus": 19.595,
+    "line": "e"
+  },
+  "stop": {
+    "after": 6,
+    "fraction": 0.723333
+  },
+  "surfaces": [
+    {
+      "radius": -110.114,
+      "thickness": 2.01,
+      "n": 1.503,
+      "v": 56.1
+    },
+    {
+      "radius": 24.92,
+      "thickness": 7.4,
+      "n": 1.82,
+      "v": 45.1
+    },
+    {
+      "radius": -305,
+      "thickness": 0.1
+    },
+    {
+      "radius": 28.346,
+      "thickness": 6.07,
+      "n": 1.82,
+      "v": 45.1,
+      "even": [
+        -9.75866e-06,
+        -5.14037e-08,
+        2.53886e-10,
+        -1.50616e-12,
+        5.18365e-16,
+        6.14376e-18,
+        4.48579e-20,
+        -1.77464e-22,
+        4.24812e-25,
+        1.67907e-28,
+        -3.05376e-30,
+        -2.39557e-32,
+        1.28548e-34,
+        -6.18298e-38,
+        -8.98187e-40,
+        2.83839e-42
+      ]
+    },
+    {
+      "radius": -57.56,
+      "thickness": 1.61,
+      "n": 1.694,
+      "v": 31.0
+    },
+    {
+      "radius": 16.624,
+      "thickness": 6.0
+    },
+    {
+      "radius": -197.204,
+      "thickness": 6.07,
+      "n": 1.792,
+      "v": 47.2
+    },
+    {
+      "radius": -38.628,
+      "thickness": 1.5
+    },
+    {
+      "radius": -21.142,
+      "thickness": 1.72,
+      "n": 1.652,
+      "v": 33.6
+    },
+    {
+      "radius": 101.985,
+      "thickness": 5.86,
+      "n": 1.82,
+      "v": 45.1
+    },
+    {
+      "radius": -21.905,
+      "thickness": 0.11
+    },
+    {
+      "radius": 60.026,
+      "thickness": 5.94,
+      "n": 1.82,
+      "v": 45.1,
+      "even": [
+        -5.8588e-06,
+        2.38143e-09,
+        1.52467e-11,
+        -1.70452e-13,
+        2.79169e-16,
+        3.1748e-19,
+        -2.90402e-22
+      ]
+    },
+    {
+      "radius": -31.325,
+      "thickness": 2.05,
+      "n": 1.624,
+      "v": 36.1
+    },
+    {
+      "radius": 31.325
+    }
+  ],
+  "notes": "The patent gives the aspheres as a series in the straight distance from the vertex. They are rewritten here as powers of the height, term by term.",
+  "gaps": [
+    "Coatings",
+    "Clear radii: worked out from the field and aperture"
+  ],
+  "sources": {
+    "patent": {
+      "title": "US 5,161,060: Camera lens",
+      "publisher": "Leica Camera",
+      "url": "https://patents.google.com/patent/US5161060A/en",
+      "date": "1992-11-03",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "patent",
+      "grade": "patent"
+    },
+    "focal_mm": {
+      "source": "patent",
+      "grade": "patent",
+      "disputed": true,
+      "note": "The patent prints 35 mm. The table traces to 35.43 mm."
+    },
+    "resembles": {
+      "grade": "estimated",
+      "note": "Judged from the maker, date, two aspheres and nine elements in five groups. The patent does not name a product. Later 35 mm Summilux ASPH lenses have one asphere and are not this design."
+    },
+    "surfaces.3.even": {
+      "source": "patent",
+      "grade": "derived",
+      "note": "Rewritten from the printed series in chord length"
+    },
+    "surfaces.11.even": {
+      "source": "patent",
+      "grade": "derived",
+      "note": "Rewritten from the printed series in chord length"
+    }
+  }
+}
