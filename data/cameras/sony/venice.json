@@ -1,0 +1,266 @@
+{
+  "name": "VENICE",
+  "maker": "sony",
+  "sensor": {
+    "technology": "CMOS",
+    "photosites": [
+      6054,
+      4032
+    ],
+    "width_mm": 36.2,
+    "height_mm": 24.1,
+    "pitch_um": 5.94
+  },
+  "exposure_index": {
+    "base": [
+      500,
+      2500
+    ]
+  },
+  "dynamic_range_stops": 15,
+  "mounts": [
+    "pl"
+  ],
+  "weight_kg": 3.9,
+  "colour": [
+    "sony/s-gamut3-s-log3",
+    "sony/s-gamut3cine-s-log3"
+  ],
+  "modes": [
+    {
+      "id": "6k-3x2",
+      "name": "6K 3:2",
+      "photosites": [
+        6048,
+        4032
+      ],
+      "width_mm": 35.9,
+      "height_mm": 24.0,
+      "max_fps": 60,
+      "recorded": [
+        [
+          6048,
+          4032
+        ]
+      ]
+    },
+    {
+      "id": "6k-1.85x1",
+      "name": "6K 1.85:1",
+      "photosites": [
+        6054,
+        3272
+      ],
+      "width_mm": 36.0,
+      "height_mm": 19.4,
+      "max_fps": 72,
+      "recorded": [
+        [
+          6054,
+          3272
+        ]
+      ]
+    },
+    {
+      "id": "6k-17x9",
+      "name": "6K 17:9",
+      "photosites": [
+        6054,
+        3192
+      ],
+      "width_mm": 36.0,
+      "height_mm": 19.0,
+      "max_fps": 72,
+      "recorded": [
+        [
+          6054,
+          3192
+        ]
+      ]
+    },
+    {
+      "id": "6k-2.39x1",
+      "name": "6K 2.39:1",
+      "photosites": [
+        6048,
+        2534
+      ],
+      "width_mm": 35.9,
+      "height_mm": 15.0,
+      "max_fps": 90,
+      "recorded": [
+        [
+          6048,
+          2534
+        ]
+      ]
+    },
+    {
+      "id": "5.7k-16x9",
+      "name": "5.7K 16:9",
+      "photosites": [
+        5674,
+        3192
+      ],
+      "width_mm": 33.7,
+      "height_mm": 19.0,
+      "max_fps": 72,
+      "recorded": [
+        [
+          5674,
+          3192
+        ]
+      ]
+    },
+    {
+      "id": "4k-6x5",
+      "name": "4K 6:5",
+      "photosites": [
+        4096,
+        3432
+      ],
+      "width_mm": 24.3,
+      "height_mm": 20.4,
+      "max_fps": 72,
+      "recorded": [
+        [
+          4096,
+          3432
+        ]
+      ]
+    },
+    {
+      "id": "4k-4x3",
+      "name": "4K 4:3",
+      "photosites": [
+        4096,
+        3024
+      ],
+      "width_mm": 24.3,
+      "height_mm": 18.0,
+      "max_fps": 75,
+      "recorded": [
+        [
+          4096,
+          3024
+        ]
+      ]
+    },
+    {
+      "id": "4k-17x9",
+      "name": "4K 17:9",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 24.3,
+      "height_mm": 12.8,
+      "max_fps": 110,
+      "recorded": [
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "4k-2.39x1",
+      "name": "4K 2.39:1",
+      "photosites": [
+        4096,
+        1716
+      ],
+      "width_mm": 24.3,
+      "height_mm": 10.3,
+      "max_fps": 120,
+      "recorded": [
+        [
+          4096,
+          1716
+        ]
+      ]
+    },
+    {
+      "id": "3.8k-16x9",
+      "name": "3.8K 16:9",
+      "photosites": [
+        3840,
+        2160
+      ],
+      "width_mm": 22.8,
+      "height_mm": 12.8,
+      "max_fps": 110,
+      "recorded": [
+        [
+          3840,
+          2160
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "page": {
+      "title": "VENICE product page: sensor modes and specifications",
+      "publisher": "Sony",
+      "url": "https://pro.sony/ue_US/products/digital-cinema-cameras/venice",
+      "accessed": "2026-12-27"
+    },
+    "manual": {
+      "title": "VENICE operating instructions, firmware 4.0",
+      "publisher": "Sony",
+      "url": "https://pro.sony/s3/2018/06/27094815/4735109141-1.pdf",
+      "accessed": "2026-12-27"
+    },
+    "summary": {
+      "title": "Technical Summary for S-Gamut3.Cine/S-Log3 and S-Gamut3/S-Log3",
+      "publisher": "Sony",
+      "url": "https://pro.sony/s3/cms-static-content/uploadfile/06/1237494271406.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "page",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "grade": "derived",
+      "note": "The largest width and height of any mode"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Mode width over photosites"
+    },
+    "colour": {
+      "source": "summary",
+      "grade": "published"
+    },
+    "dynamic_range_stops": {
+      "source": "page",
+      "grade": "published",
+      "note": "Sony prints 15+."
+    },
+    "modes": {
+      "source": "page",
+      "grade": "published",
+      "note": "The fastest rates need the High Frame Rate license."
+    },
+    "modes.5.7k-16x9.height_mm": {
+      "source": "page",
+      "grade": "published",
+      "disputed": true,
+      "note": "The operating instructions print 18.9 mm."
+    },
+    "weight_kg": {
+      "source": "manual",
+      "grade": "published",
+      "note": "Without handle, viewfinder attachment and bottom cover"
+    }
+  },
+  "notes": "The PL mount comes off to show a lever-lock E mount. Surround view modes read a larger area than they record and are left out.",
+  "gaps": [
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ]
+}
