@@ -145,6 +145,16 @@
       "max_fps": 48
     },
     {
+      "id": "5k-16x9",
+      "name": "5K 16:9",
+      "photosites": [
+        4800,
+        2700
+      ],
+      "width_mm": 21.12,
+      "height_mm": 11.88
+    },
+    {
       "id": "4k-17x9",
       "name": "4K 17:9",
       "photosites": [
@@ -184,22 +194,10 @@
       "url": "https://docs.red.com/955-0196/955-0196_V1.7%20Rev-B%20RED%20PS%2C%20KOMODO%20Operation%20Guide%20HTML/Content/A_TechSpecs/Specs_KOMODO_6K.htm",
       "accessed": "2026-12-27"
     },
-    "super35": {
-      "title": "KOMODO operation guide V1.7 Rev-B: Super 35 (6K)",
-      "publisher": "RED",
-      "url": "https://docs.red.com/955-0196/955-0196_V1.7%20Rev-B%20RED%20PS%2C%20KOMODO%20Operation%20Guide%20HTML/Content/4_Menus/02_ProjSet/Format/Super35.htm",
-      "accessed": "2026-12-27"
-    },
-    "anamorphic": {
-      "title": "KOMODO operation guide V1.7 Rev-B: Super 35 Anamorphic (6K)",
-      "publisher": "RED",
-      "url": "https://docs.red.com/955-0196/955-0196_V1.7%20Rev-B%20RED%20PS%2C%20KOMODO%20Operation%20Guide%20HTML/Content/4_Menus/02_ProjSet/Format/Super35_Ana.htm",
-      "accessed": "2026-12-27"
-    },
     "formats": {
-      "title": "KOMODO operation guide V1.7 Rev-B: All Formats",
+      "title": "KOMODO operation guide V2.1 Rev-A: All Formats",
       "publisher": "RED",
-      "url": "https://docs.red.com/955-0196/955-0196_V1.7%20Rev-B%20RED%20PS%2C%20KOMODO%20Operation%20Guide%20HTML/Content/4_Menus/02_ProjSet/Format/All_Formats.htm",
+      "url": "https://docs.red.com/955-0196/955-0196_V2.1%20Rev-A%20RED%20PS%2C%20KOMODO%20Operation%20Guide%20HTML/Content/4_Menus/02_ProjSet/Format/All_Formats.htm",
       "accessed": "2026-12-27"
     },
     "paper": {
@@ -217,22 +215,6 @@
     "modes": {
       "source": "formats",
       "grade": "published"
-    },
-    "modes.6k-1x1": {
-      "source": "super35",
-      "grade": "published"
-    },
-    "modes.6k-2.4x1": {
-      "source": "super35",
-      "grade": "published",
-      "disputed": true,
-      "note": "The All Formats page prints 6144 x 2574 and 11.32 mm. The specifications also say 2592."
-    },
-    "modes.6k-4x3-2x": {
-      "source": "anamorphic",
-      "grade": "published",
-      "disputed": true,
-      "note": "The All Formats page prints 18.61 mm wide, which does not fit 4320 photosites."
     },
     "colour": {
       "source": "paper",
