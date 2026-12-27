@@ -1,0 +1,290 @@
+{
+  "name": "URSA Cine 17K 65",
+  "maker": "blackmagic",
+  "sensor": {
+    "filter": "RGBW",
+    "photosites": [
+      17520,
+      8040
+    ],
+    "width_mm": 50.81,
+    "height_mm": 23.32,
+    "pitch_um": 2.9
+  },
+  "dynamic_range_stops": 16,
+  "mounts": [
+    "pl",
+    "lpl",
+    "ef"
+  ],
+  "modes": [
+    {
+      "id": "open-gate-2.2x1",
+      "name": "Open gate 2.2:1",
+      "photosites": [
+        17520,
+        8040
+      ],
+      "width_mm": 50.81,
+      "height_mm": 23.32,
+      "max_fps": 100,
+      "recorded": [
+        [
+          17520,
+          8040
+        ],
+        [
+          11680,
+          5360
+        ],
+        [
+          5840,
+          2680
+        ]
+      ]
+    },
+    {
+      "id": "2.4x1",
+      "name": "2.4:1",
+      "photosites": [
+        17520,
+        7296
+      ],
+      "width_mm": 50.81,
+      "height_mm": 21.16,
+      "max_fps": 60,
+      "recorded": [
+        [
+          17520,
+          7296
+        ]
+      ]
+    },
+    {
+      "id": "2x1",
+      "name": "2:1",
+      "photosites": [
+        16128,
+        8040
+      ],
+      "width_mm": 46.77,
+      "height_mm": 23.32,
+      "max_fps": 100,
+      "recorded": [
+        [
+          16128,
+          8040
+        ],
+        [
+          10752,
+          5360
+        ],
+        [
+          5376,
+          2680
+        ]
+      ]
+    },
+    {
+      "id": "17x9",
+      "name": "17:9",
+      "photosites": [
+        15360,
+        8040
+      ],
+      "width_mm": 44.54,
+      "height_mm": 23.32,
+      "max_fps": 60,
+      "recorded": [
+        [
+          15360,
+          8040
+        ]
+      ]
+    },
+    {
+      "id": "16x9",
+      "name": "16:9",
+      "photosites": [
+        14304,
+        8040
+      ],
+      "width_mm": 41.48,
+      "height_mm": 23.32,
+      "max_fps": 60,
+      "recorded": [
+        [
+          14304,
+          8040
+        ]
+      ]
+    },
+    {
+      "id": "full-frame-3x2",
+      "name": "Full frame 3:2",
+      "photosites": [
+        12288,
+        8040
+      ],
+      "width_mm": 35.64,
+      "height_mm": 23.32,
+      "max_fps": 100,
+      "recorded": [
+        [
+          12288,
+          8040
+        ],
+        [
+          8192,
+          5360
+        ],
+        [
+          4096,
+          2680
+        ]
+      ]
+    },
+    {
+      "id": "full-frame-16x9",
+      "name": "Full frame 16:9",
+      "photosites": [
+        12288,
+        6912
+      ],
+      "width_mm": 35.64,
+      "height_mm": 20.04,
+      "max_fps": 120,
+      "recorded": [
+        [
+          12288,
+          6912
+        ],
+        [
+          8192,
+          4608
+        ],
+        [
+          4096,
+          2304
+        ]
+      ]
+    },
+    {
+      "id": "full-frame-17x9",
+      "name": "Full frame 17:9",
+      "photosites": [
+        12288,
+        6480
+      ],
+      "width_mm": 35.64,
+      "height_mm": 18.79,
+      "max_fps": 130,
+      "recorded": [
+        [
+          12288,
+          6480
+        ],
+        [
+          8192,
+          4320
+        ],
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "full-frame-2.4x1",
+      "name": "Full frame 2.4:1",
+      "photosites": [
+        12288,
+        5112
+      ],
+      "width_mm": 35.64,
+      "height_mm": 14.82,
+      "max_fps": 170,
+      "recorded": [
+        [
+          12288,
+          5112
+        ],
+        [
+          8192,
+          3408
+        ],
+        [
+          4096,
+          1704
+        ]
+      ]
+    },
+    {
+      "id": "full-frame-6x5",
+      "name": "Full frame 6:5",
+      "photosites": [
+        9648,
+        8040
+      ],
+      "width_mm": 27.98,
+      "height_mm": 23.32,
+      "max_fps": 60,
+      "recorded": [
+        [
+          9648,
+          8040
+        ]
+      ],
+      "squeeze": 2
+    }
+  ],
+  "sources": {
+    "manual": {
+      "title": "Blackmagic URSA Cine manual, pp. 22-23 and 110-111",
+      "publisher": "Blackmagic Design",
+      "url": "https://documents.blackmagicdesign.com/UserManuals/BlackmagicURSACineManual.pdf?_v=1789369210000",
+      "accessed": "2026-12-27"
+    },
+    "specs": {
+      "title": "URSA Cine technical specifications",
+      "publisher": "Blackmagic Design",
+      "url": "https://www.blackmagicdesign.com/products/blackmagicursacine/techspecs",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes": {
+      "source": "manual",
+      "grade": "published",
+      "note": "Blackmagic lists 17K, 12K, 8K and 4K pictures of the same shape separately. They read the same area, so they are one mode here. The fastest rates are for the smaller pictures."
+    },
+    "modes.2.4x1.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 2.9 um pitch. The manual prints 35.64 x 14.82 mm, the size of the 12K mode.",
+      "disputed": true
+    },
+    "modes.2.4x1.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 2.9 um pitch. The manual prints 35.64 x 14.82 mm, the size of the 12K mode.",
+      "disputed": true
+    },
+    "modes.full-frame-6x5.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 2.9 um pitch"
+    },
+    "modes.full-frame-6x5.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 2.9 um pitch"
+    }
+  },
+  "gaps": [
+    "Film Gen 5 curve and gamut from Blackmagic itself",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ]
+}

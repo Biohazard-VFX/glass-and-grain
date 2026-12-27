@@ -24,7 +24,7 @@ const filmPaths = (f: Film) => {
 const items = sections.flatMap((g) => g.entries);
 const unique = (a: string[]) => Array.from(new Set(a)).sort();
 const brands = unique(items.map((r) => r.brand));
-const focals = [...new Set(items.flatMap((i) => (i.focal ? [i.focal] : [])))].sort((a, b) => a - b);
+const focals = [...new Set(items.flatMap((i) => [i.focal, i.tele].flatMap((f) => (f ? [f] : []))))].sort((a, b) => a - b);
 const mounts = unique(items.flatMap((i) => i.mount ?? []));
 ---
 
@@ -122,6 +122,7 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
               data-series={r.name.replace(" Macro", "")}
               data-brand={r.brand}
               data-focal={r.focal}
+              data-tele={r.tele}
               data-mount={r.mount?.join(" ")}
             >
               <th scope="row">
@@ -673,7 +674,7 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
         const active = [...(s.querySelectorAll("tbody tr") as NodeListOf<HTMLTableRowElement>)].filter((r) => {
           r.hidden =
             !test(r.dataset.search!) ||
-            (range && !range.matches(r.dataset.focal)) ||
+            (range && !range.matches(r.dataset.focal, r.dataset.tele)) ||
             selects.some(
               (f) => f.value && !(r.dataset[f.id] ?? "").split(f.id === "mount" ? " " : "|").includes(f.value),
             );
