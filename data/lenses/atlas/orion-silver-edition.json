@@ -1,0 +1,255 @@
+{
+  "name": "Orion Series Silver Edition",
+  "maker": "atlas",
+  "use": "cinema",
+  "image_circle_mm": 31,
+  "squeeze": 2,
+  "mounts": [
+    "pl"
+  ],
+  "lenses": [
+    {
+      "id": "18",
+      "name": "18 mm",
+      "focal_mm": 18,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 450,
+      "length_mm": 187,
+      "front_diameter_mm": 136,
+      "weight_kg": 3.15,
+      "angle_of_view": {
+        "format": "Super 35 full aperture, 24.89 mm wide",
+        "horizontal": 140
+      }
+    },
+    {
+      "id": "21",
+      "name": "21 mm",
+      "focal_mm": 21,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 450,
+      "length_mm": 187,
+      "front_diameter_mm": 136,
+      "weight_kg": 3.1,
+      "angle_of_view": {
+        "format": "Super 35 full aperture, 24.89 mm wide",
+        "horizontal": 124
+      }
+    },
+    {
+      "id": "25",
+      "name": "25 mm",
+      "focal_mm": 25,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 450,
+      "length_mm": 187,
+      "front_diameter_mm": 136,
+      "weight_kg": 2.8,
+      "angle_of_view": {
+        "format": "Super 35 full aperture, 24.89 mm wide",
+        "horizontal": 109
+      }
+    },
+    {
+      "id": "28",
+      "name": "28 mm",
+      "focal_mm": 28,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 450,
+      "length_mm": 187,
+      "front_diameter_mm": 136,
+      "weight_kg": 2.9,
+      "angle_of_view": {
+        "format": "Super 35 full aperture, 24.89 mm wide",
+        "horizontal": 98
+      }
+    },
+    {
+      "id": "32",
+      "name": "32 mm",
+      "focal_mm": 32,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 530,
+      "length_mm": 170,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.1,
+      "angle_of_view": {
+        "format": "Super 35 full aperture, 24.89 mm wide",
+        "horizontal": 88
+      }
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 560,
+      "length_mm": 189,
+      "front_diameter_mm": 114,
+      "filter": "105 mm",
+      "weight_kg": 2.4,
+      "angle_of_view": {
+        "format": "Super 35 full aperture, 24.89 mm wide",
+        "horizontal": 66
+      }
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 760,
+      "length_mm": 178,
+      "front_diameter_mm": 114,
+      "filter": "105 mm",
+      "weight_kg": 2.3,
+      "angle_of_view": {
+        "format": "Super 35 full aperture, 24.89 mm wide",
+        "horizontal": 55
+      }
+    },
+    {
+      "id": "65",
+      "name": "65 mm",
+      "focal_mm": 65,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 840,
+      "length_mm": 184,
+      "front_diameter_mm": 114,
+      "filter": "105 mm",
+      "weight_kg": 2.3,
+      "angle_of_view": {
+        "format": "Super 35 full aperture, 24.89 mm wide",
+        "horizontal": 43
+      }
+    },
+    {
+      "id": "80",
+      "name": "80 mm",
+      "focal_mm": 80,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 910,
+      "length_mm": 212,
+      "front_diameter_mm": 114,
+      "filter": "105 mm",
+      "weight_kg": 2.7,
+      "angle_of_view": {
+        "format": "Super 35 full aperture, 24.89 mm wide",
+        "horizontal": 35
+      }
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 1100,
+      "length_mm": 250,
+      "front_diameter_mm": 114,
+      "filter": "105 mm",
+      "weight_kg": 3,
+      "angle_of_view": {
+        "format": "Super 35 full aperture, 24.89 mm wide",
+        "horizontal": 28
+      }
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135,
+      "t_stop": 2.2,
+      "t_closed": 16,
+      "close_focus_mm": 1100,
+      "length_mm": 305,
+      "front_diameter_mm": 114,
+      "weight_kg": 3.99,
+      "angle_of_view": {
+        "format": "Super 35 full aperture, 24.89 mm wide",
+        "horizontal": 20.9
+      }
+    },
+    {
+      "id": "200",
+      "name": "200 mm",
+      "focal_mm": 200,
+      "t_stop": 3.2,
+      "t_closed": 16,
+      "close_focus_mm": 1100,
+      "length_mm": 329,
+      "front_diameter_mm": 114,
+      "weight_kg": 4,
+      "angle_of_view": {
+        "format": "Super 35 full aperture, 24.89 mm wide",
+        "horizontal": 14.4
+      }
+    }
+  ],
+  "sources": {
+    "page": {
+      "title": "Orion Series Silver Edition anamorphic lenses",
+      "publisher": "Atlas Lens Co.",
+      "url": "https://atlaslensco.com/products/orion-silver-edition-anamorphic-lenses",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "page",
+      "grade": "published",
+      "note": "Atlas doesn't say where close focus or length is measured from."
+    },
+    "lenses.18.angle_of_view": {
+      "source": "page",
+      "grade": "published",
+      "disputed": true,
+      "note": "Wider than the 108.3 degrees that the focal length, squeeze and gate give without distortion."
+    },
+    "lenses.21.angle_of_view": {
+      "source": "page",
+      "grade": "published",
+      "disputed": true,
+      "note": "Wider than the 99.7 degrees that the focal length, squeeze and gate give without distortion."
+    },
+    "lenses.25.angle_of_view": {
+      "source": "page",
+      "grade": "published",
+      "disputed": true,
+      "note": "Wider than the 89.7 degrees that the focal length, squeeze and gate give without distortion."
+    },
+    "lenses.28.angle_of_view": {
+      "source": "page",
+      "grade": "published",
+      "disputed": true,
+      "note": "Wider than the 83.3 degrees that the focal length, squeeze and gate give without distortion."
+    },
+    "lenses.32.angle_of_view": {
+      "source": "page",
+      "grade": "published",
+      "disputed": true,
+      "note": "Wider than the 75.8 degrees that the focal length, squeeze and gate give without distortion."
+    },
+    "lenses.40.close_focus_mm": {
+      "source": "page",
+      "grade": "published",
+      "disputed": true,
+      "note": "Printed as 2 ft and 0.56 m, but 2 ft is 0.61 m."
+    }
+  },
+  "notes": "Orion lenses with other coatings and air spaces, for stronger flares. Atlas prints the same dimensions for both. The deepest rear element, on the 32 mm, reaches 18.45 mm behind the flange.",
+  "gaps": [
+    "Entrance pupils on both axes",
+    "Squeeze by focus distance",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
