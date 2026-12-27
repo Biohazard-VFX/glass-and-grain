@@ -76,7 +76,7 @@ export interface Workspace {
   ev: number;
   rev: string;
 }
-export const pin = "b24022f2a4cd9a8202567ea12fb5e2889fba477f";
+export const pin = "f292915d9da2896206acecd634aabe473621c7a4";
 export const clip = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(n, hi));
 export function fit(g: Size, squeeze: number, line: Guide) {
   const { w, h } = project(g, squeeze, line);

@@ -613,7 +613,9 @@ code {
     flex-wrap: wrap;
   }
   footer nav {
-    gap: 14px;
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 0 14px;
   }
   main {
     padding-bottom: 44px;
