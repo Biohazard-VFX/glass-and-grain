@@ -1,0 +1,235 @@
+{
+  "name": "ALEXA SXT W",
+  "maker": "arri",
+  "sensor": {
+    "technology": "ALEV III CMOS",
+    "filter": "Bayer",
+    "photosites": [
+      3424,
+      2202
+    ],
+    "width_mm": 28.25,
+    "height_mm": 18.17,
+    "pitch_um": 8.25
+  },
+  "exposure_index": {
+    "min": 160,
+    "max": 3200
+  },
+  "dynamic_range_stops": 14,
+  "mounts": [
+    "pl",
+    "lpl"
+  ],
+  "weight_kg": 7.4,
+  "colour": [
+    "arri/logc3-ei800"
+  ],
+  "modes": [
+    {
+      "id": "open-gate-3.4k",
+      "name": "Open Gate 3.4K",
+      "photosites": [
+        3424,
+        2202
+      ],
+      "width_mm": 28.25,
+      "height_mm": 18.17,
+      "max_fps": 90,
+      "recorded": [
+        [
+          3424,
+          2202
+        ]
+      ]
+    },
+    {
+      "id": "open-gate-4k-cine",
+      "name": "Open Gate 4K Cine",
+      "photosites": [
+        3414,
+        2198
+      ],
+      "width_mm": 28.17,
+      "height_mm": 18.13,
+      "max_fps": 48,
+      "recorded": [
+        [
+          4096,
+          2636
+        ]
+      ]
+    },
+    {
+      "id": "4x3-2.8k",
+      "name": "4:3 2.8K",
+      "photosites": [
+        2880,
+        2160
+      ],
+      "width_mm": 23.76,
+      "height_mm": 17.82,
+      "max_fps": 96,
+      "recorded": [
+        [
+          2880,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "6x5-2.6k",
+      "name": "6:5 2.6K",
+      "photosites": [
+        2578,
+        2160
+      ],
+      "width_mm": 21.38,
+      "height_mm": 17.82,
+      "max_fps": 96,
+      "recorded": [
+        [
+          2578,
+          2160
+        ]
+      ],
+      "squeeze": 2
+    },
+    {
+      "id": "6x5-prores-anamorphic",
+      "name": "6:5 ProRes Anamorphic",
+      "photosites": [
+        2560,
+        2146
+      ],
+      "width_mm": 21.12,
+      "height_mm": 17.7,
+      "max_fps": 96,
+      "recorded": [
+        [
+          4096,
+          1716
+        ],
+        [
+          2048,
+          858
+        ]
+      ],
+      "squeeze": 2
+    },
+    {
+      "id": "16x9-3.2k-prores",
+      "name": "16:9 3.2K ProRes",
+      "photosites": [
+        3200,
+        1800
+      ],
+      "width_mm": 26.4,
+      "height_mm": 14.85,
+      "max_fps": 72,
+      "recorded": [
+        [
+          3200,
+          1800
+        ],
+        [
+          3840,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "16x9-3.2k-arriraw",
+      "name": "16:9 3.2K ARRIRAW",
+      "photosites": [
+        3168,
+        1782
+      ],
+      "width_mm": 26.14,
+      "height_mm": 14.7,
+      "max_fps": 120,
+      "recorded": [
+        [
+          3168,
+          1782
+        ]
+      ]
+    },
+    {
+      "id": "16x9-2.8k",
+      "name": "16:9 2.8K",
+      "photosites": [
+        2880,
+        1620
+      ],
+      "width_mm": 23.76,
+      "height_mm": 13.37,
+      "max_fps": 120,
+      "recorded": [
+        [
+          2880,
+          1620
+        ],
+        [
+          2048,
+          1152
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "page": {
+      "title": "ALEXA SXT W technical data",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/en/cine-systems/cine-cameras/legacy-cine-cameras/alexa-sxt-w",
+      "accessed": "2026-12-27"
+    },
+    "logc": {
+      "title": "ALEXA Log C Curve: Usage in VFX",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/resource/blob/31918/66f56e6abb6e5b6553929edf9aa7483e/2017-03-alexa-logc-curve-in-vfx-data.pdf",
+      "accessed": "2026-12-27",
+      "date": "2017-03-09"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "page",
+      "grade": "published"
+    },
+    "colour": {
+      "source": "logc",
+      "grade": "published"
+    },
+    "dynamic_range_stops": {
+      "source": "page",
+      "grade": "published",
+      "note": "ARRI prints 14+."
+    },
+    "modes.4x3-2.8k.recorded": {
+      "source": "page",
+      "grade": "published",
+      "disputed": true,
+      "note": "ARRI prints 2280 x 2160 for ARRIRAW, against 2880 photosites."
+    },
+    "modes.open-gate-3.4k.max_fps": {
+      "source": "page",
+      "grade": "published",
+      "note": "In ARRIRAW. ProRes stops at 60."
+    },
+    "modes.4x3-2.8k.max_fps": {
+      "source": "page",
+      "grade": "published",
+      "note": "In ARRIRAW. ProRes stops at 60."
+    }
+  },
+  "gaps": [
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ]
+}
