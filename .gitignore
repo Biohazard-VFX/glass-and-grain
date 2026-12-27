@@ -7,3 +7,4 @@ dist/
 .DS_Store
 public/sdk/
 public/downloads/
+__pycache__/
