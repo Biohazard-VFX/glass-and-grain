@@ -184,7 +184,7 @@ export const elements = (d: Design) => d.surfaces.filter((f, i) => f.n && (f.rad
 export const length = (s: Surface[]) => s.slice(0, -1).reduce((a, f) => a + f.thickness, 0);
 
 /** The ray from far away at this angle that passes the middle of the stop, ignoring the rims. */
-function chief(s: Surface[], angle: number, guess: number) {
+export function chief(s: Surface[], angle: number, guess: number) {
   const stop = s.findIndex((f) => f.stop);
   const open = s.map((f) => ({ ...f, semi: Math.min(extent(f) * 0.9999, 1e4) }));
   const go = (y: number) => trace(open, [0, y, 0], [0, Math.sin(angle), Math.cos(angle)]);

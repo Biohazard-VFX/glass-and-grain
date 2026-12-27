@@ -2,7 +2,7 @@
 import Record from "../../components/Record.astro";
 import Specs from "../../components/Specs.astro";
 import OpticalBench from "../../components/OpticalBench.astro";
-import Plot from "../../components/Plot.astro";
+import Illumination from "../../components/Illumination.astro";
 import { build, elements, field, firstOrder } from "~/lib/optics";
 import { designs, maker } from "../../catalog";
 export const getStaticPaths = () => designs.map((d) => ({ params: { id: d.id }, props: { d } }));
@@ -12,7 +12,7 @@ const s = build(d),
   edge = points.at(-1)!;
 const k = d.focal_mm / d.printed.focal;
 const trace = firstOrder(s);
-const fields = points.map((p) => p.height);
+
 // A square grid as this lens would draw it. Bends are shown four times too strong, or they'd be invisible.
 const bend = (r: number) => {
   const i = points.findIndex((p) => p.height >= r);
@@ -48,6 +48,7 @@ const grid = [
       </span>
     </figcaption>
   </figure>
+  {d.petzval_compatible && <section class="block"><Illumination design={d.id} width={+edge.height.toFixed(6)*1.6} height={+edge.height.toFixed(6)*1.2} title="Vignetting · full design field" /></section>}
   <div class="measure block">
     <section>
       <h2>Optical design</h2>
@@ -82,17 +83,6 @@ const grid = [
         {Math.abs(edge.distortion).toFixed(2)}% {edge.distortion < 0 ? "barrel" : "pincushion"} · 4× scale
       </p>
     </figure>
-    <Plot
-      title="Relative illumination"
-      height={325}
-      x={{
-        label: "Image height (mm)",
-        range: [0, edge.height],
-        ticks: [0, 0.25, 0.5, 0.75, 1].map((t) => +(t * edge.height).toFixed(1)),
-      }}
-      y={{ label: "Illumination (%)", range: [0, 110], ticks: [0, 25, 50, 75, 100] }}
-      lines={[{ name: "Estimated", x: fields, y: points.map((p) => 100 * p.light), tone: "signal" }]}
-    />
   </div>
   <section class="block panel">
     <div class="spread">
@@ -159,7 +149,7 @@ const grid = [
   }
   .measure {
     display: grid;
-    grid-template-columns: 1.2fr 1fr 1.15fr;
+    grid-template-columns: 1fr 1.3fr;
     gap: var(--gap);
   }
   .grid {

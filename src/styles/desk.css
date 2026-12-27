@@ -919,3 +919,4 @@
   height: 17px;
   border: 0;
 }
+#desk > gg-illumination:not([hidden]){display:block;margin:26px auto 38px;max-width:1060px}

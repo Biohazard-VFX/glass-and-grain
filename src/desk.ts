@@ -416,7 +416,10 @@ export function desk(root: HTMLElement) {
     sel("mode").setAttribute("aria-label", "Recording mode " + id);
     option(
       sel("gate"),
-      [...lib.gates.map((t) => [t.id, t.name] as [string, string]), ["custom", "Custom gate"]],
+      [
+        ...lib.gates.map((t) => [t.id, t.kind === "film" ? "Film · " + t.name : t.name] as [string, string]),
+        ["custom", "Custom gate"],
+      ],
       s.gate,
     );
     option(sel("mode"), g?.modes.map((t) => [t.id, t.name]) ?? [], s.mode);
@@ -456,6 +459,10 @@ export function desk(root: HTMLElement) {
     $("#addLine").hidden = s.lines.length === 4;
     $("#adjust").hidden = !l;
     if (l) preset("aspect", l.ratio);
+    const chart = $("gg-illumination");
+    chart.dataset.width = String(s.w);
+    chart.dataset.height = String(s.h);
+    chart.dataset.design = s.factor === 1 && s.squeeze === 1 ? (lens?.prescription ?? "") : "";
     info();
     persist();
     paint();
