@@ -1,0 +1,259 @@
+{
+  "name": "KOMODO 6K",
+  "maker": "red",
+  "sensor": {
+    "shutter": "global",
+    "photosites": [
+      6144,
+      3240
+    ],
+    "width_mm": 27.03,
+    "height_mm": 14.26,
+    "pitch_um": 4.4
+  },
+  "mounts": [
+    "rf"
+  ],
+  "modes": [
+    {
+      "id": "6k-17x9",
+      "name": "6K 17:9",
+      "photosites": [
+        6144,
+        3240
+      ],
+      "width_mm": 27.03,
+      "height_mm": 14.26,
+      "max_fps": 40
+    },
+    {
+      "id": "6k-2x1",
+      "name": "6K 2:1",
+      "photosites": [
+        6144,
+        3072
+      ],
+      "width_mm": 27.03,
+      "height_mm": 13.52,
+      "max_fps": 42
+    },
+    {
+      "id": "6k-2.4x1",
+      "name": "6K 2.4:1",
+      "photosites": [
+        6144,
+        2592
+      ],
+      "width_mm": 27.03,
+      "height_mm": 11.4,
+      "max_fps": 50
+    },
+    {
+      "id": "6k-16x9",
+      "name": "6K 16:9",
+      "photosites": [
+        5760,
+        3240
+      ],
+      "width_mm": 25.34,
+      "height_mm": 14.26,
+      "max_fps": 40
+    },
+    {
+      "id": "6k-1x1",
+      "name": "6K 1:1",
+      "photosites": [
+        3240,
+        3240
+      ],
+      "width_mm": 14.26,
+      "height_mm": 14.26,
+      "max_fps": 40
+    },
+    {
+      "id": "6k-4x3-2x",
+      "name": "6K 4:3 2x",
+      "photosites": [
+        4320,
+        3240
+      ],
+      "width_mm": 19.01,
+      "height_mm": 14.26,
+      "max_fps": 40,
+      "squeeze": 2
+    },
+    {
+      "id": "6k-6x5-2x",
+      "name": "6K 6:5 2x",
+      "photosites": [
+        3888,
+        3240
+      ],
+      "width_mm": 17.11,
+      "height_mm": 14.26,
+      "max_fps": 40,
+      "squeeze": 2
+    },
+    {
+      "id": "5k-17x9",
+      "name": "5K 17:9",
+      "photosites": [
+        5120,
+        2700
+      ],
+      "width_mm": 22.53,
+      "height_mm": 11.88,
+      "max_fps": 48
+    },
+    {
+      "id": "5k-16x9",
+      "name": "5K 16:9",
+      "photosites": [
+        4800,
+        2700
+      ],
+      "width_mm": 21.12,
+      "height_mm": 11.88,
+      "max_fps": 48
+    },
+    {
+      "id": "4k-17x9",
+      "name": "4K 17:9",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 18.02,
+      "height_mm": 9.5,
+      "max_fps": 60
+    },
+    {
+      "id": "4k-2x1",
+      "name": "4K 2:1",
+      "photosites": [
+        4096,
+        2048
+      ],
+      "width_mm": 18.02,
+      "height_mm": 9.01,
+      "max_fps": 63
+    },
+    {
+      "id": "4k-2.4x1",
+      "name": "4K 2.4:1",
+      "photosites": [
+        4096,
+        1728
+      ],
+      "width_mm": 18.02,
+      "height_mm": 7.6,
+      "max_fps": 75
+    },
+    {
+      "id": "4k-16x9",
+      "name": "4K 16:9",
+      "photosites": [
+        3840,
+        2160
+      ],
+      "width_mm": 16.9,
+      "height_mm": 9.5,
+      "max_fps": 60
+    },
+    {
+      "id": "4k-1x1",
+      "name": "4K 1:1",
+      "photosites": [
+        2160,
+        2160
+      ],
+      "width_mm": 9.5,
+      "height_mm": 9.5,
+      "max_fps": 60
+    },
+    {
+      "id": "4k-4x3-2x",
+      "name": "4K 4:3 2x",
+      "photosites": [
+        2880,
+        2160
+      ],
+      "width_mm": 12.67,
+      "height_mm": 9.5,
+      "max_fps": 60,
+      "squeeze": 2
+    },
+    {
+      "id": "4k-6x5-2x",
+      "name": "4K 6:5 2x",
+      "photosites": [
+        2592,
+        2160
+      ],
+      "width_mm": 11.4,
+      "height_mm": 9.5,
+      "max_fps": 60,
+      "squeeze": 2
+    },
+    {
+      "id": "2k-17x9",
+      "name": "2K 17:9",
+      "photosites": [
+        2048,
+        1080
+      ],
+      "width_mm": 9.01,
+      "height_mm": 4.75,
+      "max_fps": 120
+    }
+  ],
+  "sources": {
+    "spec": {
+      "title": "KOMODO 6K technical specifications",
+      "publisher": "RED",
+      "url": "https://docs.red.com/955-0190_v1.7/955-0190_v1.7_REV-1.6_RED_PS_KOMODO_Operation_Guide/Content/C_TechSpecs/Specs_KOMODO.htm",
+      "accessed": "2026-12-26"
+    },
+    "guide": {
+      "title": "KOMODO operation guide, v1.7: Format",
+      "publisher": "RED",
+      "url": "https://docs.red.com/955-0190_v1.7/955-0190_v1.7_REV-1.6_RED_PS_KOMODO_Operation_Guide/Content/OT_Menus/ProjSet/Format.htm",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "spec",
+      "grade": "published"
+    },
+    "modes": {
+      "source": "guide",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Sensor width divided by photosites, rounded to 0.1 µm."
+    },
+    "weight_kg": {
+      "grade": "derived",
+      "source": "spec",
+      "note": "Converted from 2.10 lb."
+    },
+    "dynamic_range_stops": {
+      "grade": "published",
+      "source": "spec",
+      "note": "Lower bound. RED states 16+ stops."
+    }
+  },
+  "gaps": [
+    "Spectral sensitivity",
+    "Readout time",
+    "Firmware-specific codec restrictions"
+  ],
+  "weight_kg": 0.95,
+  "dynamic_range_stops": 16,
+  "colour": [
+    "red/log3g10"
+  ],
+  "notes": "Frame rates are for REDCODE HQ, MQ and LQ. RED specifies over 16 stops of dynamic range."
+}
