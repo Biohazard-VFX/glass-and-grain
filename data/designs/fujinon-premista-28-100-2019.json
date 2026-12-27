@@ -1,0 +1,408 @@
+{
+  "name": "Premista 28-100 mm",
+  "maker": "fujinon",
+  "use": "cinema",
+  "year": 2019,
+  "inventors": [
+    "Takuya Tanaka"
+  ],
+  "patent": {
+    "number": "US 11,125,986 B2",
+    "example": "Example 3",
+    "filed": "26 March 2019 in Japan, 24 March 2020 in the US"
+  },
+  "resembles": "FUJINON Premista 28-100mm T2.9",
+  "lens": "fujinon/premista/28-100",
+  "type": "Zoom, twenty-eight elements in five groups, four moving, three aspheres",
+  "focal_mm": 29.022,
+  "f_number": 2.74,
+  "field_deg": 79.2,
+  "printed": {
+    "focal": 29.022,
+    "back_focus": 38.591
+  },
+  "stop": {
+    "after": 28,
+    "fraction": 0.961141
+  },
+  "surfaces": [
+    {
+      "radius": 191.78045,
+      "thickness": 2.9,
+      "n": 1.7725,
+      "v": 49.6,
+      "even": [
+        4.3000648e-07,
+        -8.2443888e-11,
+        4.3152167e-14,
+        -1.8637084e-17,
+        4.7880576e-21,
+        -6.049924e-25,
+        9.5140393e-31,
+        1.3245182e-32,
+        -2.2181143e-36
+      ]
+    },
+    {
+      "radius": 49.74501,
+      "thickness": 26.241
+    },
+    {
+      "radius": -92.58733,
+      "thickness": 2.4,
+      "n": 1.618,
+      "v": 63.33
+    },
+    {
+      "radius": -1130.51571,
+      "thickness": 0.528
+    },
+    {
+      "radius": 106.37599,
+      "thickness": 4.46,
+      "n": 1.56732,
+      "v": 42.84
+    },
+    {
+      "radius": 179.15187,
+      "thickness": 2.842
+    },
+    {
+      "radius": 163.36873,
+      "thickness": 12.49,
+      "n": 1.437,
+      "v": 95.1
+    },
+    {
+      "radius": -137.01357,
+      "thickness": 0.13
+    },
+    {
+      "radius": 173.88007,
+      "thickness": 2.46,
+      "n": 1.84666,
+      "v": 23.78
+    },
+    {
+      "radius": 111.63652,
+      "thickness": 14.847
+    },
+    {
+      "radius": 62.88399,
+      "thickness": 13.78,
+      "n": 1.437,
+      "v": 95.1
+    },
+    {
+      "radius": 1082.06862,
+      "thickness": 0.562
+    },
+    {
+      "radius": 535.23816,
+      "thickness": 2.4,
+      "n": 1.8485,
+      "v": 43.79
+    },
+    {
+      "radius": 197.489,
+      "thickness": 9.71,
+      "n": 1.437,
+      "v": 95.1
+    },
+    {
+      "radius": -146.18434,
+      "thickness": 0.144
+    },
+    {
+      "radius": 75.79741,
+      "thickness": 5.61,
+      "n": 1.57099,
+      "v": 50.8,
+      "even": [
+        -7.3930517e-07,
+        -1.3102806e-10,
+        -2.4791192e-13,
+        1.9703935e-16,
+        -1.2514383e-19,
+        2.3601526e-23,
+        4.0913921e-28,
+        6.7513066e-32,
+        2.1146376e-36
+      ]
+    },
+    {
+      "radius": 260.59055,
+      "thickness": 1.442
+    },
+    {
+      "radius": 120.982,
+      "thickness": 1.19,
+      "n": 1.90366,
+      "v": 31.31,
+      "even": [
+        2.6473383e-07,
+        -6.1756994e-10,
+        7.9388612e-12,
+        -3.705062e-14,
+        9.0322833e-17,
+        -8.8523756e-20,
+        1.7732453e-25,
+        -1.1012843e-27,
+        2.9369501e-33
+      ]
+    },
+    {
+      "radius": 30.39833,
+      "thickness": 7.22
+    },
+    {
+      "radius": -102.70774,
+      "thickness": 1.15,
+      "n": 1.55032,
+      "v": 75.5
+    },
+    {
+      "radius": 34.672,
+      "thickness": 5.68,
+      "n": 2.0509,
+      "v": 26.94
+    },
+    {
+      "radius": null,
+      "thickness": 3.951
+    },
+    {
+      "radius": -43.47989,
+      "thickness": 1.78,
+      "n": 1.7552,
+      "v": 27.51
+    },
+    {
+      "radius": -36.818,
+      "thickness": 0.71,
+      "n": 1.755,
+      "v": 52.32
+    },
+    {
+      "radius": 328.63635,
+      "thickness": 4.648
+    },
+    {
+      "radius": 435.59798,
+      "thickness": 4.71,
+      "n": 1.437,
+      "v": 95.1
+    },
+    {
+      "radius": -50.077,
+      "thickness": 1.14,
+      "n": 1.80518,
+      "v": 25.46
+    },
+    {
+      "radius": -59.18006,
+      "thickness": 43.233
+    },
+    {
+      "radius": 250.78233,
+      "thickness": 2.9,
+      "n": 1.8919,
+      "v": 37.13
+    },
+    {
+      "radius": -160.07896,
+      "thickness": 0.118
+    },
+    {
+      "radius": 44.93882,
+      "thickness": 9.7,
+      "n": 1.48749,
+      "v": 70.24
+    },
+    {
+      "radius": -55.707,
+      "thickness": 0.5,
+      "n": 1.8485,
+      "v": 43.79
+    },
+    {
+      "radius": 137.68892,
+      "thickness": 21.503
+    },
+    {
+      "radius": 59.79724,
+      "thickness": 7.59,
+      "n": 1.59349,
+      "v": 67.0
+    },
+    {
+      "radius": -93.44633,
+      "thickness": 0.663
+    },
+    {
+      "radius": 920.02516,
+      "thickness": 1.2,
+      "n": 1.8485,
+      "v": 43.79
+    },
+    {
+      "radius": 46.894,
+      "thickness": 7.15,
+      "n": 1.84666,
+      "v": 23.83
+    },
+    {
+      "radius": -199.62733,
+      "thickness": 0.243
+    },
+    {
+      "radius": 45.04781,
+      "thickness": 8.22,
+      "n": 1.53775,
+      "v": 74.7
+    },
+    {
+      "radius": -55.707,
+      "thickness": 1.08,
+      "n": 1.84666,
+      "v": 23.78
+    },
+    {
+      "radius": 29.26807,
+      "thickness": 2.057
+    },
+    {
+      "radius": 41.2192,
+      "thickness": 13.19,
+      "n": 1.437,
+      "v": 95.1
+    },
+    {
+      "radius": -23.314,
+      "thickness": 1.01,
+      "n": 1.65412,
+      "v": 39.68
+    },
+    {
+      "radius": 233.59096,
+      "thickness": 3.361
+    },
+    {
+      "radius": -637.99182,
+      "thickness": 1.14,
+      "n": 1.717,
+      "v": 47.93
+    },
+    {
+      "radius": 83.535,
+      "thickness": 4.22,
+      "n": 1.80518,
+      "v": 25.46
+    },
+    {
+      "radius": -165.35896,
+      "thickness": 1.0
+    },
+    {
+      "radius": null,
+      "thickness": 2.62,
+      "n": 1.5168,
+      "v": 64.2
+    },
+    {
+      "radius": null
+    }
+  ],
+  "zoom": [
+    {
+      "focal": 29.022,
+      "f_number": 2.74,
+      "field_deg": 79.2,
+      "gaps": [
+        {
+          "after": 17,
+          "thickness": 1.442
+        },
+        {
+          "after": 25,
+          "thickness": 4.648
+        },
+        {
+          "after": 28,
+          "thickness": 43.233
+        },
+        {
+          "after": 33,
+          "thickness": 21.503
+        }
+      ],
+      "stop_fraction": 0.961141
+    },
+    {
+      "focal": 100.124,
+      "f_number": 2.75,
+      "field_deg": 25.4,
+      "gaps": [
+        {
+          "after": 17,
+          "thickness": 64.241
+        },
+        {
+          "after": 25,
+          "thickness": 1.513
+        },
+        {
+          "after": 28,
+          "thickness": 3.296
+        },
+        {
+          "after": 33,
+          "thickness": 1.776
+        }
+      ],
+      "stop_fraction": 0.490291
+    }
+  ],
+  "gaps": [
+    "Coatings",
+    "Clear radii: worked out from the field and aperture",
+    "Focus travel: spacings are for infinity",
+    "Zoom positions between the two ends"
+  ],
+  "notes": "Lengths are for the short end of the zoom. The last two surfaces are a flat filter in front of the sensor, which the patent counts in the design. US 11,125,985 and US 11,378,790 print the same example.",
+  "sources": {
+    "patent": {
+      "title": "US 11,125,986 B2: Zoom lens and imaging apparatus",
+      "publisher": "Fujifilm",
+      "url": "https://patents.google.com/patent/US11125986B2/en",
+      "date": "2021-09-21",
+      "accessed": "2026-12-27"
+    },
+    "sheet": {
+      "title": "Premista series operation manual, February 2021, p. 36",
+      "publisher": "Fujifilm",
+      "url": "https://asset.fujifilm.com/www/jp/files/2021-02/ed603bc0f9e3c15c8b839b62d6bddb0d/Premista_Series_Operation_Manual.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "patent",
+      "grade": "patent"
+    },
+    "focal_mm": {
+      "source": "patent",
+      "grade": "patent"
+    },
+    "resembles": {
+      "source": "sheet",
+      "grade": "estimated",
+      "note": "The patent does not name a product. The manual gives this lens a back focus of 41.33 mm in air, and this example has 41.32 mm. Its 29.0-100.1 mm range is rounded the way Fujifilm rounds its other zooms. One other example, in the same patent, has the same back focus, but it reaches 108 mm. No section drawing was found to compare against."
+    },
+    "lens": {
+      "source": "sheet",
+      "grade": "estimated",
+      "note": "The patent does not name a product. The manual gives this lens a back focus of 41.33 mm in air, and this example has 41.32 mm. Its 29.0-100.1 mm range is rounded the way Fujifilm rounds its other zooms. One other example, in the same patent, has the same back focus, but it reaches 108 mm. No section drawing was found to compare against."
+    }
+  }
+}
