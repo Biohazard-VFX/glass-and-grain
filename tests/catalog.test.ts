@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { check } from "../lib/check";
-import { coverage, fieldOfView, rows, search } from "../lib/geometry";
+import { coverage, fieldOfView, fitsArea, rows, search } from "../lib/geometry";
 import { claimFor, load } from "../lib/load";
 import { atD, build, field, firstOrder } from "../lib/optics";
 import { petzvalGrain, petzvalLens, STOPS } from "../lib/petzval";
@@ -86,6 +86,11 @@ describe("geometry", () => {
   test("coverage is measured corner to corner", () => {
     expect(coverage(31.1, 24.9, 18.7).covers).toBe(false);
     expect(coverage(31.2, 24.9, 18.7).covers).toBe(true);
+  });
+  test("a covered area must hold both sides of the picture", () => {
+    expect(fitsArea([36.7, 25.54], 36.7, 25.54)).toBe(true);
+    expect(fitsArea([36.7, 25.54], 40.96, 21.6)).toBe(false);
+    expect(fitsArea([36.7, 25.54], 25.34, 26)).toBe(false);
   });
   test("35mm doesn't find 135mm, and accents don't matter", () => {
     const all = rows(catalog);

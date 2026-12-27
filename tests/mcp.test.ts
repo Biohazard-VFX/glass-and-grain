@@ -40,6 +40,12 @@ test("works out an anamorphic field of view", async () => {
   expect(r.coverage.covers).toBe(true);
 });
 
+test("a covered area answers yes or unknown, never no", async () => {
+  const ask = async (camera: string, mode: string) => JSON.parse((await call("field_of_view", { camera, mode, lens: "atlas/mercury/42" })).content[0].text).coverage;
+  expect(await ask("arri/alexa-mini-lf", "4.5k-lf-3x2-open-gate")).toEqual({ covers: true, covered_area_mm: [36.7, 25.54] });
+  expect(await ask("red/v-raptor-x-8k-vv", "8k-17x9")).toStartWith("Unknown");
+});
+
 test("explains mistakes instead of failing", async () => {
   for (const [name, args] of [["get_record", { id: "none" }], ["field_of_view", { camera: "arri/alexa-35", mode: "none", focal_mm: 35 }], ["search", {}]] as const) {
     const r = await call(name, args);

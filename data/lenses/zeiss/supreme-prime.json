@@ -2,6 +2,7 @@
   "name": "Supreme Prime",
   "maker": "zeiss",
   "use": "cinema",
+  "image_circle_mm": 46.3,
   "squeeze": 1,
   "mounts": ["pl"],
   "lenses": [
@@ -180,10 +181,17 @@
       "publisher": "ZEISS",
       "url": "https://www.zeiss.com/photonics-and-optics/en/cinematography/lenses/supreme-prime-lenses.html",
       "accessed": "2026-12-26"
+    },
+    "brochure": {
+      "title": "ZEISS Supreme Prime & Supreme Prime Radiance Lenses, EN_10_025_0052III",
+      "publisher": "ZEISS",
+      "url": "https://www.bhphotovideo.com/lit_files/817221.pdf",
+      "accessed": "2026-12-27"
     }
   },
   "evidence": {
-    "*": { "source": "page", "grade": "published" }
+    "*": { "source": "page", "grade": "published" },
+    "image_circle_mm": { "source": "brochure", "grade": "published", "note": "The current brochure only says full frame and beyond." }
   },
-  "gaps": ["Image circle in millimetres", "Entrance pupils", "Distortion and shading by focus and stop", "Breathing"]
+  "gaps": ["Entrance pupils", "Distortion and shading by focus and stop", "Breathing"]
 }

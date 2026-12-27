@@ -2,6 +2,10 @@
   "name": "Kaizen Series",
   "maker": "atlas",
   "use": "cinema",
+  "covered_area_mm": [
+    44,
+    33
+  ],
   "squeeze": 1.5,
   "mounts": [
     "lpl"
@@ -76,6 +80,12 @@
       "publisher": "Atlas Lens Co.",
       "url": "https://atlaslensco.com/products/kaizen-series-anamorphic-5-lens-set",
       "accessed": "2026-12-27"
+    },
+    "area": {
+      "title": "Kaizen Series, as of April 20, 2026",
+      "publisher": "Atlas Lens Co.",
+      "url": "https://web.archive.org/web/20260420121723id_/https://atlaslensco.com/pages/kaizen",
+      "accessed": "2026-12-27"
     }
   },
   "evidence": {
@@ -83,6 +93,11 @@
       "source": "sheet",
       "grade": "published",
       "note": "Atlas doesn't say where close focus or length is measured from."
+    },
+    "covered_area_mm": {
+      "source": "area",
+      "grade": "published",
+      "note": "Printed as sensor coverage. The current sheet only says 65 mm format capable."
     },
     "mounts": {
       "source": "page",
@@ -97,7 +112,7 @@
   },
   "notes": "Atlas calls the image circle \"65mm Format Capable\". It tested coverage on the GFX ETERNA 55, ALEXA 265, URSA Cine 17K and RIALTO 65 for 2.40:1 delivery. Sold only as a set of five.",
   "gaps": [
-    "Image circle in millimetres. Atlas names 65 mm formats, and an April 2026 page gave sensor coverage of 44 x 33 mm.",
+    "Image circle in millimetres",
     "Angles of view",
     "Entrance pupils on both axes",
     "Squeeze by focus distance",

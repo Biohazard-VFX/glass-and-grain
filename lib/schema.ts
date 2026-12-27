@@ -75,6 +75,7 @@ export const series = z.strictObject({
   ...record,
   use: z.enum(["cinema", "photo"]),
   image_circle_mm: mm.optional(),
+  covered_area_mm: pair.optional().describe("Width and height the maker says the set covers, when it gives no image circle"),
   squeeze: z.number().min(1).default(1),
   mounts: z.array(slug),
   lenses: z.array(

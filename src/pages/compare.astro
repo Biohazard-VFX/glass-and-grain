@@ -32,6 +32,9 @@ const circles = lenses
     }));
   })
   .sort((a, b) => a.mm - b.mm);
+const areas = lenses.flatMap((s) =>
+  s.covered_area_mm && !s.image_circle_mm ? [{ area: s.covered_area_mm, name: `${maker(s.maker)} ${s.name}` }] : [],
+);
 ---
 
 <Base
@@ -48,12 +51,17 @@ const circles = lenses
   <div class="studio" data-gates={JSON.stringify(gates)}>
     <aside>
       <label class="field">
-        Image circle
+        Lens coverage
         <select data-circle>
           <option value="">No lens</option>
           {circles.map((c) => (
             <option value={c.mm}>
               {c.name} · {c.mm} mm
+            </option>
+          ))}
+          {areas.map(({ area, name }) => (
+            <option value={area.join("x")}>
+              {name} · {area.join(" × ")} mm area
             </option>
           ))}
           <option value="custom">Custom diameter</option>
@@ -233,7 +241,7 @@ const circles = lenses
 </style>
 <script>
   import { mountPickers } from "../picker";
-  import { coverage } from "~/lib/geometry";
+  import { coverage, fitsArea } from "~/lib/geometry";
   import { onPage } from "~/src/on-page";
 
   onPage("[data-gates]", (root) => {
@@ -261,7 +269,7 @@ const circles = lenses
         const g = gates.find((x) => x.id === id)!;
         chosen.push({ g, m: g.modes[0] });
       }
-    const diameter = params.get("circle") ?? (incoming.length ? "" : "43.3");
+    const diameter = params.get("area") ?? params.get("circle") ?? (incoming.length ? "" : "43.3");
     if (Number(diameter) > 0 && Number(diameter) <= 300 && ![...preset.options].some((o) => o.value === diameter)) {
       preset.value = "custom";
       input.value = diameter;
@@ -321,12 +329,13 @@ const circles = lenses
     }
     function draw() {
       custom.hidden = preset.value !== "custom";
-      const diameter = custom.hidden ? Number(preset.value) : input.validity.valid ? Number(input.value) : 0;
+      const area = preset.value.includes("x") ? preset.value.split("x").map(Number) : undefined;
+      const diameter = area ? 0 : custom.hidden ? Number(preset.value) : input.validity.valid ? Number(input.value) : 0;
       const W = stage.clientWidth,
         H = stage.clientHeight;
       const scale = Math.min(
-        (W - 56) / Math.max(diameter, ...chosen.map((x) => x.m.w)),
-        (H - 36) / Math.max(diameter, ...chosen.map((x) => x.m.h)),
+        (W - 56) / Math.max(diameter, area?.[0] ?? 0, ...chosen.map((x) => x.m.w)),
+        (H - 36) / Math.max(diameter, area?.[1] ?? 0, ...chosen.map((x) => x.m.h)),
       );
       const radius = (diameter * scale) / 2;
       stage.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -342,7 +351,9 @@ const circles = lenses
             (_, i) =>
               `<path transform="rotate(${5 * i})" d="M0 ${radius}v${i % 9 ? 4 : 10}" stroke="#ccc8bd" opacity="${i % 9 ? 0.43 : 1}"/>`,
           ).join("")
-        : "";
+        : area
+          ? `<rect x="${(-area[0] * scale) / 2}" y="${(-area[1] * scale) / 2}" width="${area[0] * scale}" height="${area[1] * scale}" stroke="#dfddd6" stroke-width="2" fill="none"/>`
+          : "";
       const fills: string[] = [],
         markers: string[] = [];
       const gates = chosen
@@ -358,19 +369,25 @@ const circles = lenses
         })
         .join("");
       drawing.innerHTML = cross + fills.join("") + ring + gates + markers.join("");
-      document.querySelector("[data-scale]")!.textContent = diameter ? `Ø ${diameter} mm` : "Active area";
+      document.querySelector("[data-scale]")!.textContent = diameter
+        ? `Ø ${diameter} mm`
+        : area
+          ? `Covered area ${area.join(" × ")} mm`
+          : "Active area";
       const summary = document.querySelector<HTMLElement>("[data-dark]")!;
-      const missed = chosen.flatMap(({ m }, i) => (coverage(diameter, m.w, m.h).covers ? [] : [letters[i]]));
+      const covers = (m: Mode) => (area ? fitsArea(area, m.w, m.h) : coverage(diameter, m.w, m.h).covers);
+      const missed = chosen.flatMap(({ m }, i) => (covers(m) ? [] : [letters[i]]));
       summary.textContent =
         !custom.hidden && !input.validity.valid
           ? "Enter 1–300 mm"
-          : !diameter
+          : !diameter && !area
             ? ""
             : missed.length
-              ? `Outside circle: ${missed.join(", ")}`
+              ? `${area ? "Coverage unknown" : "Outside circle"}: ${missed.join(", ")}`
               : "Full coverage";
       const link = new URL(location.pathname, location.origin);
       if (diameter) link.searchParams.set("circle", String(diameter));
+      if (area) link.searchParams.set("area", preset.value);
       table.replaceChildren(
         ...chosen.map(({ g, m }, i) => {
           link.searchParams.append("camera", `${g.id}@${m.id}`);
@@ -393,7 +410,7 @@ const circles = lenses
             Height: m.h.toFixed(2) + " mm",
             Area: (m.w * m.h).toFixed(1) + " mm²",
             Diagonal: v.diagonal.toFixed(2) + " mm",
-            Coverage: diameter ? (v.covers ? "Covers" : "Short by " + (-v.spare).toFixed(2) + " mm") : "–",
+            Coverage: area ? (covers(m) ? "Covers" : "Unknown") : diameter ? (v.covers ? "Covers" : "Short by " + (-v.spare).toFixed(2) + " mm") : "–",
           })) {
             const td = document.createElement("td");
             td.dataset.label = label;

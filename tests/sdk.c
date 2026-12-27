@@ -13,6 +13,7 @@ int main(void) {
     const gg_colour *c;
     assert(gate && gate->photosites_x == 4608 && gate->width_mm == 27.99);
     assert(gg_find_lens("arri/signature-prime/47")->entrance_pupil_mm == 155.8);
+    assert(gg_find_lens("atlas/mercury/42")->covered_width_mm == 36.7 && gg_find_lens("atlas/mercury/42")->image_circle_mm == 0);
     assert(!gg_find_camera("nobody/nothing") && !gg_find_mode(0, "x"));
     d = gg_designs(&n);
     for (i = 0; i < n; i++) assert(strlen(d[i].petzval) == d[i].petzval_length && strstr(d[i].petzval, "petzval.lens/1"));
