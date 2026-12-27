@@ -1,0 +1,90 @@
+{
+  "name": "Duvo",
+  "maker": "fujinon",
+  "use": "cinema",
+  "image_circle_mm": 28.5,
+  "squeeze": 1,
+  "mounts": [],
+  "close_focus_from": "front",
+  "lenses": [
+    {
+      "id": "14-100",
+      "name": "14-100 mm",
+      "focal_mm": 14,
+      "focal_tele_mm": 100,
+      "t_stop": 2.9,
+      "close_focus_mm": 280,
+      "length_mm": 266.9,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.54
+    },
+    {
+      "id": "24-300",
+      "name": "24-300 mm",
+      "focal_mm": 24,
+      "focal_tele_mm": 300,
+      "t_stop": 2.9,
+      "close_focus_mm": 880,
+      "length_mm": 270.5,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.95
+    },
+    {
+      "id": "25-1000",
+      "name": "25-1000 mm",
+      "focal_mm": 25,
+      "focal_tele_mm": 1000,
+      "f_stop": 2.8,
+      "close_focus_mm": 3500,
+      "length_mm": 669,
+      "weight_kg": 28.0
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Fujinon Duvo series catalogue, 2024",
+      "publisher": "Fujifilm",
+      "url": "https://asset.fujifilm.com/www/de/files/2024-08/6e64511c0c81db09235ba54ebaadb17a/240709_FF_FUJINON_catalog_EN_Duvo_Series.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Close focus is from the front of the lens. Fujifilm calls the length an approximate size."
+    },
+    "image_circle_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Without the built-in 1.5x expander. With it, the image circle is 41.3 mm."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.14-100.t_stop": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "T3.9 at the long end"
+    },
+    "lenses.24-300.t_stop": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "T4.2 at the long end"
+    },
+    "lenses.25-1000.f_stop": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Printed as an f-number: F2.8 to 465 mm, F5.0 at 1000 mm"
+    }
+  },
+  "notes": "Focal lengths and apertures are without the built-in 1.5x expander.",
+  "gaps": [
+    "Mount",
+    "Angles of view",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
