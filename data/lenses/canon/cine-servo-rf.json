@@ -1,0 +1,85 @@
+{
+  "name": "CINE-SERVO RF",
+  "maker": "canon",
+  "use": "cinema",
+  "covered_area_mm": [
+    26.2,
+    13.8
+  ],
+  "squeeze": 1,
+  "mounts": [
+    "rf",
+    "pl"
+  ],
+  "lenses": [
+    {
+      "id": "11-55",
+      "name": "11-55 mm",
+      "focal_mm": 11,
+      "focal_tele_mm": 55,
+      "t_stop": 2.95,
+      "close_focus_mm": 600,
+      "length_mm": 269,
+      "front_diameter_mm": 114,
+      "filter": "112 mm",
+      "weight_kg": 2.92,
+      "angle_of_view": {
+        "format": "Super 35, 26.2 x 13.8 mm, wide end",
+        "horizontal": 100,
+        "vertical": 64.2
+      }
+    },
+    {
+      "id": "17-120",
+      "name": "17-120 mm",
+      "focal_mm": 17,
+      "focal_tele_mm": 120,
+      "t_stop": 2.95,
+      "close_focus_mm": 850,
+      "length_mm": 254.9,
+      "front_diameter_mm": 114,
+      "filter": "112 mm",
+      "weight_kg": 3.04,
+      "angle_of_view": {
+        "format": "Super 35, 26.2 x 13.8 mm, wide end",
+        "horizontal": 75.2,
+        "vertical": 44.2
+      }
+    }
+  ],
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ],
+  "notes": "Lengths and weights are printed as approximate. Lengths are for the PL mount. These are the later models, sold with an RF or PL mount. Focal lengths and apertures are without the built-in 1.5x extender of the 11-55 mm.",
+  "sources": {
+    "broadcast": {
+      "title": "Canon Broadcast Solutions brochure, 2025, p. 16",
+      "publisher": "Canon",
+      "url": "https://canon.a.bigcontent.io/v1/static/canon_broadcast-solutions_2025_cs7_9d56c799994c496f85f35d969b4aa50f",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "broadcast",
+      "grade": "published",
+      "note": "Close focus is from the image sensor."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.11-55.t_stop": {
+      "source": "broadcast",
+      "grade": "published",
+      "note": "T2.95 to 41 mm, then T3.95 at 55 mm"
+    },
+    "lenses.17-120.t_stop": {
+      "source": "broadcast",
+      "grade": "published",
+      "note": "T2.95 to 91 mm, then T3.9 at 120 mm"
+    }
+  }
+}

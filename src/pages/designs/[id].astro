@@ -144,6 +144,7 @@ const grid = [
           <th>
             V<sub>{d.printed.line}</sub>
           </th>
+          {d.surfaces.some((x) => x.diameter) && <th>Clear Ø (mm)</th>}
           {d.surfaces.some((x) => x.even) && <th>Aspheric coefficients</th>}
         </tr>
       </thead>
@@ -158,8 +159,12 @@ const grid = [
             <td data-label="Thickness (mm)">{v.thickness != null ? (v.thickness * k).toFixed(4) : "–"}</td>
             <td data-label="Index">{v.n?.toFixed(5) ?? "Air"}</td>
             <td data-label="Abbe">{v.v?.toFixed(2) ?? "–"}</td>
+            {d.surfaces.some((x) => x.diameter) && (
+              <td data-label="Clear Ø (mm)">{v.diameter ? (v.diameter * k).toFixed(2) : "–"}</td>
+            )}
             {d.surfaces.some((x) => x.even) && (
               <td class="wide" data-label="Asphere">
+                {v.conic && `K ${v.conic} · `}
                 {v.even?.map((a, j) => `A${4 + 2 * j} ${(a / k ** (3 + 2 * j)).toExponential(4)}`).join(" · ")}
               </td>
             )}

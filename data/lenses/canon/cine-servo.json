@@ -1,0 +1,139 @@
+{
+  "name": "CINE-SERVO",
+  "maker": "canon",
+  "use": "cinema",
+  "covered_area_mm": [
+    26.2,
+    13.8
+  ],
+  "squeeze": 1,
+  "mounts": [
+    "ef",
+    "pl"
+  ],
+  "lenses": [
+    {
+      "id": "17-120",
+      "name": "17-120 mm",
+      "focal_mm": 17,
+      "focal_tele_mm": 120,
+      "t_stop": 2.95,
+      "close_focus_mm": 850,
+      "length_mm": 254.9,
+      "front_diameter_mm": 114,
+      "filter": "112 mm",
+      "weight_kg": 2.9,
+      "angle_of_view": {
+        "format": "Super 35, 26.2 x 13.8 mm, wide end",
+        "horizontal": 75.2,
+        "vertical": 44.2
+      }
+    },
+    {
+      "id": "15-120",
+      "name": "15-120 mm",
+      "focal_mm": 15,
+      "focal_tele_mm": 120,
+      "t_stop": 2.95,
+      "close_focus_mm": 850,
+      "length_mm": 286.9,
+      "front_diameter_mm": 114,
+      "filter": "112 mm",
+      "weight_kg": 3.4,
+      "angle_of_view": {
+        "format": "Super 35, 26.2 x 13.8 mm, wide end",
+        "horizontal": 82.3,
+        "vertical": 49.4
+      }
+    },
+    {
+      "id": "25-250",
+      "name": "25-250 mm",
+      "focal_mm": 25,
+      "focal_tele_mm": 250,
+      "t_stop": 2.95,
+      "close_focus_mm": 1200,
+      "length_mm": 274.1,
+      "front_diameter_mm": 114,
+      "filter": "112 mm",
+      "weight_kg": 3.06,
+      "angle_of_view": {
+        "format": "Super 35, 26.2 x 13.8 mm, wide end",
+        "horizontal": 55.3,
+        "vertical": 30.9
+      }
+    },
+    {
+      "id": "50-1000",
+      "name": "50-1000 mm",
+      "focal_mm": 50,
+      "focal_tele_mm": 1000,
+      "t_stop": 5,
+      "close_focus_mm": 3500,
+      "length_mm": 405.2,
+      "front_diameter_mm": 136,
+      "filter": "127 mm",
+      "weight_kg": 6.6,
+      "angle_of_view": {
+        "format": "Super 35, 26.2 x 13.8 mm, wide end",
+        "horizontal": 29.4,
+        "vertical": 15.7
+      }
+    }
+  ],
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ],
+  "notes": "Lengths and weights are printed as approximate. Lengths are for the PL mount. Focal lengths and apertures are without the built-in 1.5x extender, which the 17-120 mm does not have.",
+  "sources": {
+    "brochure": {
+      "title": "Canon Cinema Lenses brochure, September 2023, pp. 13-16",
+      "publisher": "Canon",
+      "url": "https://in.canon/media/document/2023/11/03/3b5cd1c8933941e3a12d0e1823bf3943_CineLensBrochure_Sep2023_whatsapp+%281%29.pdf",
+      "accessed": "2026-12-27"
+    },
+    "catalog": {
+      "title": "Canon Broadcast and Cinema Lens Catalog 2025/26, p. 41",
+      "publisher": "Canon",
+      "url": "https://asia.canon/media/document/2025/04/09/e7f5a2760f2c41a3bda5bee268e91a77_2025+%26+2026+BCTV+Brochure-v2.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "brochure",
+      "grade": "published",
+      "note": "Close focus is from the image sensor."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.17-120.t_stop": {
+      "source": "brochure",
+      "grade": "published",
+      "note": "T2.95 to 91 mm, then T3.9 at 120 mm"
+    },
+    "lenses.15-120": {
+      "source": "catalog",
+      "grade": "published"
+    },
+    "lenses.15-120.t_stop": {
+      "source": "catalog",
+      "grade": "published",
+      "note": "T2.95 to 90 mm, then T3.95 at 120 mm. A 2025 Canon brochure repeats the 17-120 mm line here by mistake."
+    },
+    "lenses.25-250.t_stop": {
+      "source": "brochure",
+      "grade": "published",
+      "note": "T2.95 to 187 mm, then T3.95 at 250 mm"
+    },
+    "lenses.50-1000.t_stop": {
+      "source": "brochure",
+      "grade": "published",
+      "note": "T5.0 to 560 mm, then T8.9 at 1000 mm"
+    }
+  }
+}

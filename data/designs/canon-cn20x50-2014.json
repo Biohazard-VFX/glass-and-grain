@@ -1,0 +1,429 @@
+{
+  "name": "CN20x50 50-1000 mm",
+  "maker": "canon",
+  "use": "cinema",
+  "year": 2014,
+  "inventors": [
+    "Tsuyoshi Wakazono",
+    "Shoichi Takemoto"
+  ],
+  "patent": {
+    "number": "EP 2 988 155 B1",
+    "example": "Numerical Embodiment 5",
+    "filed": "13 June 2014 in Japan"
+  },
+  "resembles": "Canon CINE-SERVO CN20x50 IAS H, 50-1000 mm T5.0-8.9",
+  "lens": "canon/cine-servo/50-1000",
+  "type": "Zoom, twenty-seven elements in four groups, two moving, two aspheres",
+  "focal_mm": 50.0,
+  "f_number": 4.5,
+  "field_deg": 32.98,
+  "printed": {
+    "focal": 50.0,
+    "back_focus": 55.0
+  },
+  "stop": {
+    "after": 29,
+    "fraction": 0.714286
+  },
+  "surfaces": [
+    {
+      "radius": 424.595,
+      "thickness": 11.09,
+      "n": 1.48749,
+      "v": 70.2,
+      "diameter": 126.35
+    },
+    {
+      "radius": -594.285,
+      "thickness": 0.2,
+      "diameter": 125.51
+    },
+    {
+      "radius": 173.957,
+      "thickness": 19.89,
+      "n": 1.43875,
+      "v": 94.9,
+      "diameter": 118.14
+    },
+    {
+      "radius": -291.286,
+      "thickness": 4.0,
+      "n": 1.72047,
+      "v": 34.7,
+      "diameter": 116.31
+    },
+    {
+      "radius": 807.691,
+      "thickness": 16.85,
+      "diameter": 113.22
+    },
+    {
+      "radius": 442.688,
+      "thickness": 8.68,
+      "n": 1.43387,
+      "v": 95.1,
+      "diameter": 108.28
+    },
+    {
+      "radius": -791.619,
+      "thickness": 0.2,
+      "diameter": 106.5
+    },
+    {
+      "radius": 178.245,
+      "thickness": 10.17,
+      "n": 1.43875,
+      "v": 94.9,
+      "diameter": 101.53
+    },
+    {
+      "radius": 6078.912,
+      "thickness": 2.5,
+      "n": 1.7495,
+      "v": 35.3,
+      "diameter": 99.95
+    },
+    {
+      "radius": 701.579,
+      "thickness": 3.0,
+      "diameter": 98.21
+    },
+    {
+      "radius": 1195.134,
+      "thickness": 10.09,
+      "n": 1.85478,
+      "v": 24.8,
+      "diameter": 96.69
+    },
+    {
+      "radius": -211.097,
+      "thickness": 2.2,
+      "n": 1.7495,
+      "v": 35.3,
+      "diameter": 95.28
+    },
+    {
+      "radius": 287.381,
+      "thickness": 4.0,
+      "diameter": 90.3
+    },
+    {
+      "radius": 650.746,
+      "thickness": 1.2,
+      "n": 1.7725,
+      "v": 49.6,
+      "even": [
+        1.93318e-06,
+        4.20833e-10,
+        -1.72913e-11,
+        1.51882e-13,
+        -7.31823e-16,
+        1.83686e-18,
+        -1.8603e-21
+      ],
+      "conic": 235.314,
+      "diameter": 34.49
+    },
+    {
+      "radius": 29.914,
+      "thickness": 5.46,
+      "diameter": 31.13
+    },
+    {
+      "radius": -1357.488,
+      "thickness": 1.0,
+      "n": 1.59522,
+      "v": 67.7,
+      "diameter": 30.87
+    },
+    {
+      "radius": 31.724,
+      "thickness": 6.97,
+      "n": 1.72047,
+      "v": 34.7,
+      "diameter": 30.14
+    },
+    {
+      "radius": -245.341,
+      "thickness": 3.24,
+      "diameter": 29.56
+    },
+    {
+      "radius": -35.831,
+      "thickness": 1.0,
+      "n": 1.59522,
+      "v": 67.7,
+      "diameter": 29.3
+    },
+    {
+      "radius": 189.754,
+      "thickness": 0.2,
+      "diameter": 29.59
+    },
+    {
+      "radius": 95.865,
+      "thickness": 2.86,
+      "n": 1.72047,
+      "v": 34.7,
+      "diameter": 29.74
+    },
+    {
+      "radius": -558.084,
+      "thickness": 130.93,
+      "diameter": 29.71
+    },
+    {
+      "radius": -70.636,
+      "thickness": 1.0,
+      "n": 1.72916,
+      "v": 54.7,
+      "diameter": 35.49
+    },
+    {
+      "radius": 124.13,
+      "thickness": 2.96,
+      "n": 1.85478,
+      "v": 24.8,
+      "diameter": 37.03
+    },
+    {
+      "radius": -4972.82,
+      "thickness": 8.32,
+      "diameter": 37.47
+    },
+    {
+      "radius": 133.386,
+      "thickness": 6.41,
+      "n": 1.60311,
+      "v": 60.6,
+      "diameter": 42.87
+    },
+    {
+      "radius": -82.961,
+      "thickness": 1.0,
+      "even": [
+        4.85459e-07,
+        1.21437e-10,
+        1.41513e-13,
+        5.06031e-17,
+        -2.55554e-19,
+        -5.54086e-22,
+        1.16997e-24
+      ],
+      "conic": -2.08328,
+      "diameter": 43.27
+    },
+    {
+      "radius": 44.374,
+      "thickness": 10.82,
+      "n": 1.48749,
+      "v": 70.2,
+      "diameter": 43.66
+    },
+    {
+      "radius": -115.328,
+      "thickness": 7.0,
+      "diameter": 42.62
+    },
+    {
+      "radius": 73.236,
+      "thickness": 7.38,
+      "n": 1.43875,
+      "v": 94.9,
+      "diameter": 34.52
+    },
+    {
+      "radius": -46.594,
+      "thickness": 1.2,
+      "n": 1.883,
+      "v": 40.8,
+      "diameter": 33.02
+    },
+    {
+      "radius": 75.284,
+      "thickness": 13.46,
+      "diameter": 31.4
+    },
+    {
+      "radius": 47.133,
+      "thickness": 6.57,
+      "n": 1.58913,
+      "v": 61.1,
+      "diameter": 29.35
+    },
+    {
+      "radius": -88.341,
+      "thickness": 1.0,
+      "diameter": 28.33
+    },
+    {
+      "radius": 177.549,
+      "thickness": 1.2,
+      "n": 1.95375,
+      "v": 32.3,
+      "diameter": 26.28
+    },
+    {
+      "radius": 18.943,
+      "thickness": 4.8,
+      "n": 1.64769,
+      "v": 33.8,
+      "diameter": 24.0
+    },
+    {
+      "radius": 49.212,
+      "thickness": 35.0,
+      "diameter": 23.7
+    },
+    {
+      "radius": 87.063,
+      "thickness": 4.31,
+      "n": 1.51633,
+      "v": 64.1,
+      "diameter": 29.91
+    },
+    {
+      "radius": -110.328,
+      "thickness": 15.29,
+      "diameter": 29.91
+    },
+    {
+      "radius": -67.625,
+      "thickness": 1.0,
+      "n": 1.883,
+      "v": 40.8,
+      "diameter": 27.71
+    },
+    {
+      "radius": 28.224,
+      "thickness": 9.58,
+      "n": 1.72825,
+      "v": 28.5,
+      "diameter": 28.46
+    },
+    {
+      "radius": -31.135,
+      "thickness": 4.91,
+      "diameter": 28.98
+    },
+    {
+      "radius": -21.87,
+      "thickness": 1.0,
+      "n": 1.95375,
+      "v": 32.3,
+      "diameter": 27.67
+    },
+    {
+      "radius": -87.522,
+      "thickness": 8.06,
+      "n": 1.51742,
+      "v": 52.4,
+      "diameter": 30.38
+    },
+    {
+      "radius": -21.424,
+      "diameter": 31.88
+    }
+  ],
+  "zoom": [
+    {
+      "focal": 50.0,
+      "f_number": 4.5,
+      "field_deg": 32.98,
+      "gaps": [
+        {
+          "after": 13,
+          "thickness": 4.0
+        },
+        {
+          "after": 22,
+          "thickness": 130.93
+        },
+        {
+          "after": 25,
+          "thickness": 8.32
+        }
+      ]
+    },
+    {
+      "focal": 400.0,
+      "f_number": 4.5,
+      "field_deg": 4.24,
+      "gaps": [
+        {
+          "after": 13,
+          "thickness": 111.7
+        },
+        {
+          "after": 22,
+          "thickness": 5.52
+        },
+        {
+          "after": 25,
+          "thickness": 26.02
+        }
+      ]
+    },
+    {
+      "focal": 970.0,
+      "f_number": 8.0,
+      "field_deg": 1.74,
+      "gaps": [
+        {
+          "after": 13,
+          "thickness": 129.65
+        },
+        {
+          "after": 22,
+          "thickness": 12.6
+        },
+        {
+          "after": 25,
+          "thickness": 1.0
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Coatings",
+    "Built-in 1.5x extender: the patent mentions one but prints no table for this example",
+    "Focus travel: spacings are for infinity"
+  ],
+  "notes": "The patent example runs from 50 to 970 mm. The lens on sale is marked 50-1000 mm. Lengths are for the short end of the zoom.",
+  "sources": {
+    "patent": {
+      "title": "EP 2 988 155 B1: Zoom lens and image pickup apparatus including the same",
+      "publisher": "Canon",
+      "url": "https://data.epo.org/publication-server/rest/v1.2/patents/EP2988155NWB1/document.html",
+      "date": "2020-05-27",
+      "accessed": "2026-12-27"
+    },
+    "sheet": {
+      "title": "Canon Cinema Lenses brochure, September 2023, p. 15",
+      "publisher": "Canon",
+      "url": "https://in.canon/media/document/2023/11/03/3b5cd1c8933941e3a12d0e1823bf3943_CineLensBrochure_Sep2023_whatsapp+%281%29.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "patent",
+      "grade": "patent"
+    },
+    "focal_mm": {
+      "source": "patent",
+      "grade": "patent"
+    },
+    "resembles": {
+      "source": "sheet",
+      "grade": "estimated",
+      "note": "The patent does not name a product. Of the Canon zoom examples found that start at 50 mm, this is the only one that loses light as the lens does (f/4.5 to f/8.0, against T5.0 to T8.9) and fits its barrel: 453 mm from front glass to sensor, where the lens has about 457 mm. No section drawing was found to compare against."
+    },
+    "lens": {
+      "source": "sheet",
+      "grade": "estimated",
+      "note": "The patent does not name a product. Of the Canon zoom examples found that start at 50 mm, this is the only one that loses light as the lens does (f/4.5 to f/8.0, against T5.0 to T8.9) and fits its barrel: 453 mm from front glass to sensor, where the lens has about 457 mm. No section drawing was found to compare against."
+    }
+  }
+}

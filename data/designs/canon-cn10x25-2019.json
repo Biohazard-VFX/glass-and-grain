@@ -1,0 +1,501 @@
+{
+  "name": "CN10x25 25-250 mm",
+  "maker": "canon",
+  "use": "cinema",
+  "year": 2019,
+  "inventors": [
+    "Kazufumi Goto"
+  ],
+  "patent": {
+    "number": "EP 3 816 695 B1",
+    "example": "Numerical Example 5",
+    "filed": "31 October 2019 in Japan"
+  },
+  "resembles": "Canon CINE-SERVO CN10x25 IAS S, 25-250 mm T2.95-3.95",
+  "lens": "canon/cine-servo/25-250",
+  "type": "Zoom, twenty-five elements in six groups, four moving, three aspheres",
+  "focal_mm": 25.0,
+  "f_number": 2.74,
+  "field_deg": 61.26,
+  "printed": {
+    "focal": 25.0,
+    "back_focus": 39.45
+  },
+  "stop": {
+    "after": 28,
+    "fraction": 0.845369
+  },
+  "surfaces": [
+    {
+      "radius": -157.45,
+      "thickness": 2.8,
+      "n": 1.74951,
+      "v": 35.3,
+      "diameter": 90.5
+    },
+    {
+      "radius": 146.589,
+      "thickness": 1.51,
+      "diameter": 85.55
+    },
+    {
+      "radius": 148.972,
+      "thickness": 5.22,
+      "n": 1.95906,
+      "v": 17.5,
+      "diameter": 85.42
+    },
+    {
+      "radius": 304.629,
+      "thickness": 3.22,
+      "diameter": 84.76
+    },
+    {
+      "radius": 440.197,
+      "thickness": 11.46,
+      "n": 1.60311,
+      "v": 60.6,
+      "diameter": 83.87
+    },
+    {
+      "radius": -137.797,
+      "thickness": 6.74,
+      "even": [
+        -7.41495e-07,
+        3.15111e-10,
+        -1.37097e-13,
+        4.45519e-17,
+        -6.96328e-21
+      ],
+      "conic": -17.2314,
+      "diameter": 83.01
+    },
+    {
+      "radius": 145.621,
+      "thickness": 2.5,
+      "n": 1.84666,
+      "v": 23.8,
+      "diameter": 78.2
+    },
+    {
+      "radius": 79.991,
+      "thickness": 9.08,
+      "n": 1.43875,
+      "v": 94.7,
+      "diameter": 75.68
+    },
+    {
+      "radius": 366.639,
+      "thickness": 6.92,
+      "diameter": 75.39
+    },
+    {
+      "radius": 125.432,
+      "thickness": 9.93,
+      "n": 1.43387,
+      "v": 95.1,
+      "diameter": 75.17
+    },
+    {
+      "radius": -285.452,
+      "thickness": 0.2,
+      "diameter": 74.86
+    },
+    {
+      "radius": 70.563,
+      "thickness": 9.55,
+      "n": 1.59522,
+      "v": 67.7,
+      "diameter": 70.61
+    },
+    {
+      "radius": 398.52,
+      "thickness": 0.97,
+      "diameter": 69.65
+    },
+    {
+      "radius": 121.039,
+      "thickness": 0.95,
+      "n": 1.755,
+      "v": 52.3,
+      "diameter": 28.84
+    },
+    {
+      "radius": 16.708,
+      "thickness": 7.42,
+      "diameter": 23.53
+    },
+    {
+      "radius": -31.712,
+      "thickness": 0.75,
+      "n": 1.43875,
+      "v": 94.9,
+      "diameter": 23.35
+    },
+    {
+      "radius": 80.329,
+      "thickness": 5.0,
+      "n": 1.8,
+      "v": 29.8,
+      "diameter": 23.61
+    },
+    {
+      "radius": -26.138,
+      "thickness": 1.15,
+      "diameter": 23.94
+    },
+    {
+      "radius": -21.573,
+      "thickness": 1.2,
+      "n": 1.7725,
+      "v": 49.6,
+      "diameter": 23.6
+    },
+    {
+      "radius": -474.767,
+      "thickness": 50.86,
+      "even": [
+        -1.21e-05,
+        -8.07839e-09,
+        6.42059e-12,
+        -1.61016e-13,
+        1.15068e-16
+      ],
+      "conic": 478.25,
+      "diameter": 25.15
+    },
+    {
+      "radius": -59.822,
+      "thickness": 4.14,
+      "n": 1.8081,
+      "v": 22.8,
+      "diameter": 30.31
+    },
+    {
+      "radius": -29.484,
+      "thickness": 1.1,
+      "n": 1.90525,
+      "v": 35.0,
+      "diameter": 31.05
+    },
+    {
+      "radius": -128.97,
+      "thickness": 0.62,
+      "diameter": 33.18
+    },
+    {
+      "radius": 83.013,
+      "thickness": 5.68,
+      "n": 1.6516,
+      "v": 58.5,
+      "even": [
+        -2.41039e-06,
+        7.84195e-10,
+        1.96909e-12,
+        -8.08416e-15,
+        8.96748e-18
+      ],
+      "conic": -2.0231,
+      "diameter": 35.49
+    },
+    {
+      "radius": -54.281,
+      "thickness": 0.18,
+      "diameter": 35.75
+    },
+    {
+      "radius": 123.375,
+      "thickness": 1.1,
+      "n": 1.85478,
+      "v": 24.8,
+      "diameter": 35.64
+    },
+    {
+      "radius": 57.357,
+      "thickness": 3.86,
+      "n": 1.48749,
+      "v": 70.2,
+      "diameter": 35.26
+    },
+    {
+      "radius": 510.997,
+      "thickness": 12.74,
+      "diameter": 35.23
+    },
+    {
+      "radius": 120.515,
+      "thickness": 6.66,
+      "n": 1.48749,
+      "v": 70.2,
+      "diameter": 35.2
+    },
+    {
+      "radius": -45.964,
+      "thickness": 1.2,
+      "n": 2.001,
+      "v": 29.1,
+      "diameter": 35.02
+    },
+    {
+      "radius": 133.866,
+      "thickness": 1.03,
+      "diameter": 35.84
+    },
+    {
+      "radius": 100.894,
+      "thickness": 6.29,
+      "n": 1.74,
+      "v": 28.3,
+      "diameter": 36.72
+    },
+    {
+      "radius": -62.8,
+      "thickness": 43.83,
+      "diameter": 37.01
+    },
+    {
+      "radius": 67.027,
+      "thickness": 7.73,
+      "n": 1.43875,
+      "v": 94.7,
+      "diameter": 36.38
+    },
+    {
+      "radius": -68.334,
+      "thickness": 0.76,
+      "diameter": 36.12
+    },
+    {
+      "radius": 41.831,
+      "thickness": 9.32,
+      "n": 1.8081,
+      "v": 22.8,
+      "diameter": 33.48
+    },
+    {
+      "radius": -50.458,
+      "thickness": 0.9,
+      "n": 2.001,
+      "v": 29.1,
+      "diameter": 31.49
+    },
+    {
+      "radius": 33.919,
+      "thickness": 3.94,
+      "diameter": 28.46
+    },
+    {
+      "radius": 70.93,
+      "thickness": 8.27,
+      "n": 1.48749,
+      "v": 70.2,
+      "diameter": 28.42
+    },
+    {
+      "radius": -25.391,
+      "thickness": 1.0,
+      "n": 2.001,
+      "v": 29.1,
+      "diameter": 28.03
+    },
+    {
+      "radius": 85.803,
+      "thickness": 3.04,
+      "diameter": 29.53
+    },
+    {
+      "radius": 68.284,
+      "thickness": 8.8,
+      "n": 1.62004,
+      "v": 36.3,
+      "diameter": 33.03
+    },
+    {
+      "radius": -38.769,
+      "diameter": 33.91
+    }
+  ],
+  "zoom": [
+    {
+      "focal": 25.0,
+      "f_number": 2.74,
+      "field_deg": 61.26,
+      "gaps": [
+        {
+          "after": 13,
+          "thickness": 0.97
+        },
+        {
+          "after": 18,
+          "thickness": 1.15
+        },
+        {
+          "after": 20,
+          "thickness": 50.86
+        },
+        {
+          "after": 23,
+          "thickness": 0.62
+        },
+        {
+          "after": 28,
+          "thickness": 12.74
+        }
+      ],
+      "stop_fraction": 0.845369
+    },
+    {
+      "focal": 46.91,
+      "f_number": 2.73,
+      "field_deg": 35.02,
+      "gaps": [
+        {
+          "after": 13,
+          "thickness": 22.43
+        },
+        {
+          "after": 18,
+          "thickness": 1.32
+        },
+        {
+          "after": 20,
+          "thickness": 16.66
+        },
+        {
+          "after": 23,
+          "thickness": 12.41
+        },
+        {
+          "after": 28,
+          "thickness": 13.53
+        }
+      ],
+      "stop_fraction": 0.854398
+    },
+    {
+      "focal": 75.75,
+      "f_number": 2.73,
+      "field_deg": 22.12,
+      "gaps": [
+        {
+          "after": 13,
+          "thickness": 35.84
+        },
+        {
+          "after": 18,
+          "thickness": 1.29
+        },
+        {
+          "after": 20,
+          "thickness": 4.72
+        },
+        {
+          "after": 23,
+          "thickness": 15.98
+        },
+        {
+          "after": 28,
+          "thickness": 8.52
+        }
+      ],
+      "stop_fraction": 0.768779
+    },
+    {
+      "focal": 177.0,
+      "f_number": 2.74,
+      "field_deg": 9.56,
+      "gaps": [
+        {
+          "after": 13,
+          "thickness": 51.2
+        },
+        {
+          "after": 18,
+          "thickness": 1.57
+        },
+        {
+          "after": 20,
+          "thickness": 2.51
+        },
+        {
+          "after": 23,
+          "thickness": 7.69
+        },
+        {
+          "after": 28,
+          "thickness": 3.36
+        }
+      ],
+      "stop_fraction": 0.41369
+    },
+    {
+      "focal": 249.99,
+      "f_number": 3.67,
+      "field_deg": 6.78,
+      "gaps": [
+        {
+          "after": 13,
+          "thickness": 54.61
+        },
+        {
+          "after": 18,
+          "thickness": 1.67
+        },
+        {
+          "after": 20,
+          "thickness": 2.3
+        },
+        {
+          "after": 23,
+          "thickness": 0.95
+        },
+        {
+          "after": 28,
+          "thickness": 6.81
+        }
+      ],
+      "stop_fraction": 0.71072
+    }
+  ],
+  "gaps": [
+    "Coatings",
+    "Built-in 1.5x extender: the patent prints a table for it, which is not recorded here",
+    "Focus travel: spacings are for infinity"
+  ],
+  "notes": "Lengths are for the short end of the zoom.",
+  "sources": {
+    "patent": {
+      "title": "EP 3 816 695 B1: Zoom lens and image pickup apparatus",
+      "publisher": "Canon",
+      "url": "https://data.epo.org/publication-server/rest/v1.2/patents/EP3816695NWB1/document.html",
+      "date": "2024-10-23",
+      "accessed": "2026-12-27"
+    },
+    "sheet": {
+      "title": "Canon Cinema Lenses brochure, September 2023, p. 15",
+      "publisher": "Canon",
+      "url": "https://in.canon/media/document/2023/11/03/3b5cd1c8933941e3a12d0e1823bf3943_CineLensBrochure_Sep2023_whatsapp+%281%29.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "patent",
+      "grade": "patent"
+    },
+    "focal_mm": {
+      "source": "patent",
+      "grade": "patent"
+    },
+    "resembles": {
+      "source": "sheet",
+      "grade": "estimated",
+      "note": "The patent does not name a product. Canon has several similar 26-250 mm examples in this patent, US 11,187,876 and US 11,187,878. This is the only one found that is a true 25-250 mm 10x zoom at the right speed (f/2.74 to f/3.67, against T2.95 to T3.95) with an extender near 1.5x. No section drawing was found to compare against."
+    },
+    "lens": {
+      "source": "sheet",
+      "grade": "estimated",
+      "note": "The patent does not name a product. Canon has several similar 26-250 mm examples in this patent, US 11,187,876 and US 11,187,878. This is the only one found that is a true 25-250 mm 10x zoom at the right speed (f/2.74 to f/3.67, against T2.95 to T3.95) with an extender near 1.5x. No section drawing was found to compare against."
+    }
+  }
+}

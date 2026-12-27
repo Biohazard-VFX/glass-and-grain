@@ -17,7 +17,8 @@ const every = [cameras, lenses, designs, films, formats, mounts, colour].flatMap
 );
 const unique = [...new Map(every.map((s) => [s.url, s])).values()];
 const patents = unique.filter((s) => host(s) === "patents.google.com");
-const documents = unique.filter((s) => !patents.includes(s));
+const european = unique.filter((s) => host(s) === "data.epo.org");
+const documents = unique.filter((s) => !patents.includes(s) && !european.includes(s));
 const archived = documents.filter((s) => host(s) === "web.archive.org");
 const kept = Object.entries(mirrors).filter(([h]) => documents.some((s) => host(s) === h));
 
@@ -68,7 +69,13 @@ const tools = [
         <a href="https://patents.google.com">Google Patents <Icon name="external" /></a>
       </p>
       <p>
-        Hosts all {plural(patents.length, "patent")} cited here, first published by national patent offices.
+        Hosts {plural(patents.length, "patent")} cited here, first published by national patent offices.
+      </p>
+      <p class="thanks">
+        <a href="https://data.epo.org/publication-server/">European Patent Office <Icon name="external" /></a>
+      </p>
+      <p>
+        Publishes the other {plural(european.length, "patent")} on its open publication server.
       </p>
       {kept.map(([h, [name, url]]) => (
         <Fragment>

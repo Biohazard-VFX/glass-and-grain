@@ -113,8 +113,16 @@ export function zoomed(d: Design, position: number): Position {
 /** One design for a prime, or one for each printed position of a zoom. */
 export const positions = (d: Design): Position[] => d.zoom?.map((_, i) => zoomed(d, i)) ?? [d];
 
-/** The printed table in millimetres, with its stop in place and clear radii worked out. */
+/** The printed table in millimetres, with its stop in place and clear radii worked out where they aren't printed. */
 export function build(d: Position): Surface[] {
+  const s = estimate(d);
+  // What the patent prints beats what we work out. The stop stays as wide as the f-number needs.
+  const printed = d.surfaces.map((p) => p.diameter && (p.diameter * d.focal_mm) / d.printed.focal / 2);
+  s.filter((f) => !f.stop).forEach((f, i) => printed[i] && (f.semi = printed[i]));
+  return s;
+}
+
+function estimate(d: Position): Surface[] {
   const s = place(d);
   const zoom = d.zoom ? d : d.whole;
   if (!zoom) {
@@ -270,14 +278,15 @@ export function field(s: Surface[], d: Pick<Design, "focal_mm" | "f_number" | "f
     for (let reach = 1.5 * pupil; ; reach *= 1.5) {
       let count = 0;
       let rim = false;
-      for (let i = 0; i < n; i++)
+      // The left half mirrors the right.
+      for (let i = 0; i < n / 2; i++)
         for (let j = 0; j < n; j++) {
           const [u, v] = [((i + 0.5) / n) * 2 - 1, ((j + 0.5) / n) * 2 - 1];
           if (!trace(s, [u * reach, y + v * reach, 0], [0, Math.sin(angle), Math.cos(angle)])) continue;
           count++;
-          rim ||= i === 0 || j === 0 || i === n - 1 || j === n - 1;
+          rim ||= i === 0 || j === 0 || j === n - 1;
         }
-      if (!rim) return count * reach * reach;
+      if (!rim) return 2 * count * reach * reach;
     }
   };
   const height = (r: NonNullable<ReturnType<typeof chief>>) => {

@@ -135,6 +135,24 @@ test("film charted against log exposure keeps out of the exposure bracket and th
 });
 
 describe("Zooms", () => {
+  for (const id of ["canon-cn20x50-2014", "canon-cn10x25-2019"])
+    test(`every position traces and keeps the printed length: ${id}`, () => {
+      const d = design(id);
+      const long = positions(d).map((p) => {
+        const s = build(p);
+        expect(Math.abs(firstOrder(s).focal / p.focal_mm - 1)).toBeLessThan(0.001);
+        return length(s) + firstOrder(s).back;
+      });
+      for (const v of long) expect(Math.abs(v - long[0])).toBeLessThan(0.15);
+    });
+  test("printed clear diameters are used, and come close to what we work out", () => {
+    const d = design("canon-cn20x50-2014");
+    const glass = (x: typeof d) => build(x).filter((f) => !f.stop).map((f) => f.semi);
+    const real = glass(d);
+    expect(real).toEqual(d.surfaces.map((f) => f.diameter! / 2));
+    const worked = glass({ ...d, surfaces: d.surfaces.map(({ diameter, ...f }) => f) });
+    for (const [i, v] of worked.entries()) expect(Math.abs(v / real[i] - 1)).toBeLessThan(0.25);
+  });
   const zoom = () => design("fujinon-mk-18-55-2017");
   test("every printed position traces to its focal length and comes to a focus", () => {
     const all = positions(zoom());
