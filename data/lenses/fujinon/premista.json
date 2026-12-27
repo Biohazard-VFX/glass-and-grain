@@ -10,6 +10,23 @@
   "close_focus_from": "front",
   "lenses": [
     {
+      "id": "19-45",
+      "name": "19-45 mm",
+      "focal_mm": 19,
+      "focal_tele_mm": 45,
+      "t_stop": 2.9,
+      "t_closed": 22,
+      "close_focus_mm": 600,
+      "length_mm": 228,
+      "front_diameter_mm": 114,
+      "weight_kg": 3.3,
+      "angle_of_view": {
+        "format": "40.96 x 21.60 mm, wide end",
+        "horizontal": 94.3,
+        "vertical": 59.2
+      }
+    },
+    {
       "id": "28-100",
       "name": "28-100 mm",
       "focal_mm": 28,
@@ -50,6 +67,12 @@
       "publisher": "Fujifilm",
       "url": "https://asset.fujifilm.com/www/us/files/2020-06/9e5c166044decc7a8ca9068f099a9249/Premista_Series.pdf",
       "accessed": "2026-12-27"
+    },
+    "manual": {
+      "title": "Premista series operation manual, February 2021, p. 36",
+      "publisher": "Fujifilm",
+      "url": "https://asset.fujifilm.com/www/jp/files/2021-02/ed603bc0f9e3c15c8b839b62d6bddb0d/Premista_Series_Operation_Manual.pdf",
+      "accessed": "2026-12-27"
     }
   },
   "evidence": {
@@ -66,6 +89,11 @@
       "source": "sheet",
       "grade": "published",
       "note": "T3.5 at the long end"
+    },
+    "lenses.19-45": {
+      "source": "manual",
+      "grade": "published",
+      "note": "Close focus is from the front of the lens."
     }
   },
   "gaps": [
