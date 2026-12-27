@@ -1,0 +1,27 @@
+{
+  "name": "Standard 16",
+  "maker": "arri",
+  "gauge": "16 mm",
+  "width_mm": 10.3,
+  "height_mm": 7.5,
+  "perforations": 1,
+  "sources": {
+    "arri": {
+      "title": "16SR3 Fiber Optic Viewing Screens, p. 2: standard 16 full silent aperture",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/resource/blob/319220/b4a78e3b58bf01c6843f3d8ad3607705/16sr3-fiber-optic-viewing-screens-data.pdf",
+      "accessed": "2026-12-26"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "arri",
+      "grade": "published"
+    },
+    "perforations": {
+      "grade": "estimated",
+      "note": "One perforation per frame is conventional; the drawing specifies aperture only."
+    }
+  },
+  "notes": "ARRI 16SR3 full silent camera aperture, not the 1.33 projection area."
+}
