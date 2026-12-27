@@ -2,7 +2,9 @@
 let serial = 0;
 function enhance(select: HTMLSelectElement) {
   if (select.hidden) return;
-  const name = select.getAttribute("aria-label") || select.labels?.[0]?.firstChild?.textContent?.trim() || "Choose";
+  const labelFor = () =>
+    select.getAttribute("aria-label") || select.labels?.[0]?.firstChild?.textContent?.trim() || "Choose";
+  const name = labelFor();
   const trigger = document.createElement("button");
   trigger.type = "button";
   trigger.className = "picker-trigger";
@@ -20,7 +22,7 @@ function enhance(select: HTMLSelectElement) {
   options.tabIndex = -1;
   options.setAttribute("aria-label", name);
   trigger.setAttribute("aria-controls", options.id);
-  const long = select.options.length > 9;
+  const long = select.options.length > 9 || select.id === "mode";
   const find = document.createElement("input");
   find.type = "search";
   find.placeholder = "Filter options";
@@ -41,7 +43,7 @@ function enhance(select: HTMLSelectElement) {
     const label = select.selectedOptions[0]?.textContent?.trim() || name;
     text.textContent = label;
     trigger.title = label;
-    trigger.setAttribute("aria-label", `${name}: ${label}`);
+    trigger.setAttribute("aria-label", `${labelFor()}: ${label}`);
     trigger.classList.toggle("chosen", !!select.value);
   };
   select.addEventListener("input", sync);

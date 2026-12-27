@@ -46,16 +46,16 @@ describe("optics", () => {
     expect(g.nd).toBeCloseTo(1.5168, 3);
     expect(Math.abs(g.vd - 64.17)).toBeLessThan(1);
   });
-  test("distortion and light start clean and stay sensible", () => {
-    for (const d of catalog.designs) {
+  for (const d of catalog.designs) {
+    test(`distortion and light start clean and stay sensible: ${d.id}`, () => {
       const points = field(build(d), d);
       expect(points).toHaveLength(25);
       expect(points[1].light).toBeGreaterThan(0.93);
       expect(points[1].light).toBeLessThan(1.05);
       expect(Math.abs(points[1].distortion)).toBeLessThan(0.05);
       for (const p of points) expect(p.light).toBeGreaterThan(0);
-    }
-  });
+    });
+  }
 });
 
 describe("Petzval compatibility", () => {
