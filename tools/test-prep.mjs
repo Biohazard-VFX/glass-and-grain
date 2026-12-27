@@ -18,6 +18,7 @@ try {
         "/compare/?camera=arri/alexa-35@4k-2x1&lens=zeiss-master-prime-50-2004",
       { waitUntil: "networkidle" },
     );
+    assert(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),"The page must fit the phone, including the footer");
     assert(await e("#prep").isVisible(), "Camera prep opens from Coverage");
     await tap("#prep");
     await e("#kit-name").fill("Shot 17B");
