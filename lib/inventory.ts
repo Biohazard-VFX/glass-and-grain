@@ -40,12 +40,13 @@ export function inventory(c: Catalog) {
       mm: l.focal_mm,
       tele: l.focal_tele_mm ?? 0,
       area: s.covered_area_mm,
-      frontFocus: s.close_focus_from === 'front' ? l.close_focus_mm : undefined,
+      frontFocus: s.close_focus_from === "front" ? l.close_focus_mm : undefined,
       circle: l.image_circle_mm ?? s.image_circle_mm ?? 0,
       squeeze: s.squeeze,
       t: l.t_stop ?? 0,
       stop: l.f_stop ?? 0,
       mount: s.mounts.join("/").toUpperCase(),
+      prescription: l.petzval_design,
       design: false,
       focusReview: false,
     })),
@@ -62,6 +63,7 @@ export function inventory(c: Catalog) {
     t: 0,
     stop: d.f_number,
     mount: "",
+    prescription: d.petzval_compatible ? d.id : undefined,
     design: true,
     // The pinned models miss the image plane by several mm at 80% pupil radius.
     // Keep the records for geometry, but don't present their blur as lens character.

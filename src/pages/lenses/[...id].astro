@@ -1,8 +1,9 @@
 ---
 import Icon from "~/src/components/Icon.astro";
 import Record from "../../components/Record.astro";
+import Illumination from "../../components/Illumination.astro";
 import Frame from "../../components/Frame.astro";
-import { cameras, lenses, maker } from "../../catalog";
+import { cameras, formats, lenses, maker } from "../../catalog";
 export const getStaticPaths = () => lenses.map((s) => ({ params: { id: s.id }, props: { s } }));
 const { s } = Astro.props;
 const first = s.lenses[0];
@@ -29,7 +30,11 @@ const specs = s.lenses.map((l) => {
       ],
       ["Mount", s.mounts.join(" / ").toUpperCase()],
       ["Projection", s.squeeze > 1 ? `Anamorphic ${s.squeeze}×` : "Spherical"],
-      ["Minimum focus", l.close_focus_mm && `${(l.close_focus_mm / 1000).toFixed(3)} m${s.close_focus_from === "front" ? " from front" : ""}`],
+      [
+        "Minimum focus",
+        l.close_focus_mm &&
+          `${(l.close_focus_mm / 1000).toFixed(3)} m${s.close_focus_from === "front" ? " from front" : ""}`,
+      ],
       ["Entrance pupil¹", l.entrance_pupil_mm != null ? `${l.entrance_pupil_mm} mm` : null],
       ["Magnification", l.magnification && `1:${(1 / l.magnification).toFixed(1)}`],
       ["Image circle", circle && `Ø ${circle} mm`],
@@ -53,7 +58,7 @@ const specs = s.lenses.map((l) => {
 
 <Record record={s} kind="lenses" title={`${maker(s.maker)} ${s.name}`}>
   <a class="btn" slot="actions" data-compare href="/compare/">
-    Coverage <Icon name="external" />
+    Check coverage <Icon name="external" />
   </a>
   <section data-id={s.id} data-series={JSON.stringify(specs)} data-squeeze={s.squeeze}>
     <nav class="focals" aria-label="Focal lengths">
@@ -82,11 +87,17 @@ const specs = s.lenses.map((l) => {
           <p class="note">¹ From the image plane at infinity focus.</p>
         )}
       </section>
-      <div>
-        <Frame width={start.w} height={start.h} focal={first.focal_mm} squeeze={s.squeeze} />
+      <div class="lens-tools">
         <label class="field">
-          Camera and recording mode
+          Camera mode or filmback
           <select data-format>
+            <optgroup label="Filmbacks">
+              {formats.map((g) => (
+                <option value={`film/${g.id}@full`} data-w={g.width_mm} data-h={g.height_mm}>
+                  {g.name}
+                </option>
+              ))}
+            </optgroup>
             {cameras.map((c) => (
               <optgroup label={`${maker(c.maker)} ${c.name}`}>
                 {gates
@@ -100,13 +111,31 @@ const specs = s.lenses.map((l) => {
             ))}
           </select>
         </label>
+        <nav class="tools" aria-label="Lens charts">
+          {["Coverage", "Vignetting", "Framing"].map((label) => (
+            <button data-tool={label}>{label}</button>
+          ))}
+        </nav>
+        <div data-panel="Coverage">
+          <svg viewBox="0 0 460 255" data-footprint role="img" aria-label="Recording area and lens coverage"></svg>
+          <div class="key">
+            <span>Gate</span>
+            <span data-bound></span>
+          </div>
+        </div>
+        <div data-panel="Vignetting" hidden>
+          <Illumination title="Light loss" />
+        </div>
+        <div data-panel="Framing" hidden>
+          <Frame width={start.w} height={start.h} focal={first.focal_mm} squeeze={s.squeeze} />
+        </div>
         <dl class="spec">
           <div>
             <dt>Angle of view (H × V)</dt>
             <dd data-angle></dd>
           </div>
           <div>
-            <dt>Sensor diagonal</dt>
+            <dt>Gate diagonal</dt>
             <dd data-diag></dd>
           </div>
         </dl>
@@ -144,6 +173,62 @@ const specs = s.lenses.map((l) => {
   </section>
 </Record>
 <style>
+  .lens-tools {
+    min-width: 0;
+  }
+  .lens-tools .field {
+    margin: 0 0 10px;
+  }
+  .tools {
+    display: flex;
+    gap: 20px;
+    margin: 0 0 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .tools button {
+    font-weight: 550;
+    font-size: 14px;
+    min-height: 44px;
+    color: var(--soft);
+  }
+  .tools [aria-pressed="true"] {
+    color: var(--ink);
+    box-shadow: inset 0 -2px var(--signal);
+  }
+  [data-footprint] {
+    width: 100%;
+    height: auto;
+    max-height: 350px;
+    display: block;
+    background: #171715;
+  }
+  .key {
+    display: flex;
+    justify-content: space-between;
+    font: 12px var(--mono);
+    padding-block: 10px;
+    color: var(--soft);
+  }
+  .key span:first-child {
+    color: var(--active);
+  }
+  @media (max-width: 760px) {
+    .lens-tools {
+      grid-row: 1;
+    }
+    .tools {
+      gap: 16px;
+    }
+    .lens-tools .field {
+      margin-top: 0;
+    }
+    .lens-layout {
+      gap: 24px;
+    }
+    .tools button {
+      font-size: 13px;
+    }
+  }
   .focals {
     display: flex;
     align-items: center;
@@ -245,6 +330,19 @@ const specs = s.lenses.map((l) => {
     const url = new URL(location.href);
     if ([...gate.options].some((o) => o.value === url.searchParams.get("gate")))
       gate.value = url.searchParams.get("gate")!;
+    gate.dispatchEvent(new Event("picker:sync"));
+    const chart = root.querySelector<HTMLElement>("gg-illumination")!;
+    const tools = [...root.querySelectorAll<HTMLButtonElement>("[data-tool]")];
+    const tool = (name: string) => {
+      for (const b of tools) b.setAttribute("aria-pressed", String(b.dataset.tool === name));
+      for (const el of root.querySelectorAll<HTMLElement>("[data-panel]")) el.hidden = el.dataset.panel !== name;
+    };
+    let preference = "";
+    for (const b of tools)
+      b.onclick = () => {
+        preference = b.dataset.tool!;
+        tool(preference);
+      };
     function show() {
       const l = list.find((r) => r.id === location.hash.slice(1)) ?? list[0],
         o = gate.selectedOptions[0],
@@ -261,6 +359,39 @@ const specs = s.lenses.map((l) => {
       root.querySelector("[data-lens]")!.textContent = l.name;
       const simulate = root.querySelector<HTMLElement>("[data-simulate]")!;
       simulate.hidden = !l.petzval;
+      chart.dataset.width = String(w);
+      chart.dataset.height = String(h);
+      chart.dataset.design = l.petzval ?? "";
+      tools[1].hidden = !l.petzval;
+      tool(
+        preference && !(preference === "Vignetting" && !l.petzval)
+          ? preference
+          : l.petzval
+            ? "Vignetting"
+            : "Coverage",
+      );
+      const scale = Math.min(
+        406 / Math.max(w, l.circle || l.area?.[0] || 0),
+        219 / Math.max(h, l.circle || l.area?.[1] || 0),
+      );
+      const box = (a: number, b: number) =>
+        `x="${230 - (a * scale) / 2}" y="${127.5 - (b * scale) / 2}" width="${a * scale}" height="${b * scale}"`;
+      const edge = l.circle
+        ? `<circle cx="230" cy="127.5" r="${(l.circle * scale) / 2}"/>`
+        : l.area
+          ? `<rect ${box(l.area[0], l.area[1])}/>`
+          : "";
+      const svg = root.querySelector<SVGSVGElement>("[data-footprint]")!;
+      svg.innerHTML = `<defs><pattern id="footprint-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="${l.circle ? "#ff6739" : "#aaa9a3"}" stroke-width="2"/></pattern><mask id="cut"><rect width="100%" height="100%" fill="white"/><g fill="black">${edge}</g></mask></defs>
+      <g stroke="#74726a" stroke-dasharray="2 5"><path d="M230 0V255 M0 127.5H460"/></g>
+      <g stroke="#f0ede4" stroke-width="1.2" fill="#ddd7c7" fill-opacity=".09">${edge}</g>
+      <rect ${box(w, h)} mask="url(#cut)" fill="url(#footprint-hatch)"/><rect ${box(w, h)} fill="none" stroke="#ff6739" stroke-width="1.8"/>
+      <text x="230" y="132" font-size="13" font-family="monospace" text-anchor="middle" fill="#ebe9e3">${w} × ${h} mm</text>`;
+      root.querySelector("[data-bound]")!.textContent = l.circle
+        ? `Ø ${l.circle} mm`
+        : l.area
+          ? `${l.area.join(" × ")} mm rated`
+          : "Coverage unknown";
       if (l.petzval) simulate.querySelector("a")!.href = `/designs/${l.petzval}/`;
       root.querySelector("[data-spec]")!.replaceChildren(
         ...l.fields.map(([key, val]) => {
@@ -282,8 +413,9 @@ const specs = s.lenses.map((l) => {
         `${angle.horizontal.toFixed(1)}° × ${angle.vertical.toFixed(1)}°`;
       root.querySelector("[data-diag]")!.textContent =
         `${Math.hypot(w, h).toFixed(2)} mm${l.circle ? (coverage(l.circle, w, h).covers ? " · Covered" : " · Outside image circle") : l.area ? (fitsArea(l.area, w, h) ? " · Covered" : " · Coverage unknown") : ""}`;
-      document.querySelector<HTMLAnchorElement>("[data-compare]")!.href =
-        `/compare/?camera=${encodeURIComponent(gate.value)}&lens=${root.dataset.id}/${l.id}`;
+      const target = `/compare/?camera=${encodeURIComponent(gate.value)}&lens=${root.dataset.id}/${l.id}`;
+      for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-compare],.utilities a[href^="/compare/"]'))
+        a.href = target;
     }
     gate.onchange = () => {
       const u = new URL(location.href);
@@ -295,6 +427,9 @@ const specs = s.lenses.map((l) => {
     const selection = () => {
       if (location.pathname === url.pathname) show();
     };
+    const controller = new AbortController();
+    addEventListener("hashchange", selection, { signal: controller.signal });
+    document.addEventListener("astro:before-swap", () => controller.abort(), { once: true });
     addEventListener("popstate", selection);
     document.addEventListener("astro:before-swap", () => removeEventListener("popstate", selection), { once: true });
     show();

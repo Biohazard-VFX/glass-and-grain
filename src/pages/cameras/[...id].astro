@@ -297,7 +297,7 @@ const name = `${maker(c.maker)} ${c.name}`;
       $("[data-angle]").textContent = !valid
         ? ""
         : `${m.name} · ${v.horizontal.toFixed(1)}° H × ${v.vertical.toFixed(1)}° V${m.squeeze ? ` · ${m.squeeze}× desqueeze` : ""}`;
-      document.querySelector<HTMLAnchorElement>("[data-compare]")!.href =
+      for(const a of document.querySelectorAll<HTMLAnchorElement>('[data-compare],.utilities a[href^="/compare/"]')) a.href =
         `/compare/?camera=${root.dataset.camera}@${m.id}${valid ? `&mm=${f}` : ""}`;
       root.querySelectorAll<HTMLTableRowElement>("[data-mode]").forEach((r) => {
         r.classList.toggle("selected", r.dataset.mode === m.id);

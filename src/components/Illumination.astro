@@ -1,0 +1,241 @@
+---
+interface Props {
+  design?: string;
+  width?: number;
+  height?: number;
+  title?: string;
+}
+const { design, width, height, title = "Vignetting" } = Astro.props;
+---
+
+<gg-illumination data-design={design} data-width={width} data-height={height} hidden={!design}>
+  <div class="heading">
+    <h2>{title}</h2>
+    <a data-patent>Patent model</a>
+  </div>
+  <p data-message role="status">
+    Tracing field…
+  </p>
+  <div data-ready hidden>
+    <div class="selector" aria-label="Aperture" role="group"></div>
+    <div class="chart">
+      <div class="map">
+        <canvas data-map role="img" aria-label="Falloff across the gate"></canvas>
+        <span class="marker"></span>
+      </div>
+      <canvas data-curve role="img" aria-label="Light loss in stops from center to corner"></canvas>
+    </div>
+    <div class="metrics">
+      <span>
+        Center <strong>0 EV</strong>
+      </span>
+      <span>
+        Side <strong data-side></strong>
+      </span>
+      <span>
+        Corner <strong data-corner></strong>
+      </span>
+    </div>
+    <div class="probe">
+      <span data-radius></span>
+      <output></output>
+    </div>
+    <input type="range" min="0" max="1000" step="1" aria-label="Sample from center to corner" value="500" />
+    <p class="method">
+      Infinity focus · Estimated clear apertures
+      <span data-hatch hidden>
+        {" "}
+        · Hatching: outside model
+      </span>
+    </p>
+  </div>
+</gg-illumination>
+<style>
+  gg-illumination {
+    display: block;
+    min-width: 0;
+    container-type: inline-size;
+    --amber: #ff743e;
+    --ui: 12px/1.35 var(--mono);
+  }
+  gg-illumination[hidden],
+  [hidden] {
+    display: none !important;
+  }
+  .heading,
+  .metrics,
+  .probe,
+  .selector {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+  }
+  .heading {
+    border-top: 1px solid var(--rule);
+    padding: 14px 0 12px;
+  }
+  .heading h2 {
+    font-size: 18px;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    margin: 0;
+    text-transform: none;
+  }
+  .heading a:not([href]) {
+    text-decoration: none;
+  }
+  .heading a {
+    color: var(--soft);
+    font: var(--ui);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .selector {
+    gap: 0;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    margin-bottom: 12px;
+  }
+  .selector :global(button) {
+    color: var(--soft);
+    font: var(--ui);
+    padding: 0 8px;
+    min-width: 40px;
+    flex: 1 0 auto;
+    height: 38px;
+    border-bottom: 1px solid var(--line);
+  }
+  .selector :global(button[aria-pressed="true"]) {
+    color: var(--amber);
+    box-shadow: inset 0 -2px var(--signal);
+    background: #ff60110d;
+  }
+  .selector :global(button:hover) {
+    color: var(--ink);
+  }
+  .chart {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: center;
+    background: #141413;
+    padding: 18px;
+    border: 1px solid var(--line);
+  }
+  .map {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+    margin: auto;
+    box-shadow: 0 0 0 1px #777570;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    touch-action: pan-y;
+    cursor: crosshair;
+  }
+  canvas[data-curve] {
+    height: 180px;
+  }
+  .marker {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--signal);
+    border: 1.5px solid #fff;
+    box-shadow: 0 0 0 1px #241204;
+  }
+  .metrics,
+  .probe,
+  .method,
+  [data-message] {
+    font: var(--ui);
+    color: var(--soft);
+  }
+  .metrics {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .metrics strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .probe {
+    padding-top: 12px;
+  }
+  output {
+    color: var(--amber);
+  }
+  input {
+    appearance: none;
+    padding: 0;
+    border: none;
+    background: linear-gradient(#6e6b65, #6e6b65) center/100% 1px no-repeat;
+    accent-color: var(--signal);
+    width: 100%;
+    margin: 0;
+    cursor: ew-resize;
+    display: block;
+    height: 34px;
+  }
+  input::-webkit-slider-thumb {
+    appearance: none;
+    background: var(--signal);
+    width: 4px;
+    height: 16px;
+  }
+  input::-moz-range-thumb {
+    background: var(--signal);
+    width: 4px;
+    height: 16px;
+    border: 0;
+  }
+  .method {
+    font-size: 11px;
+    margin: 0 0 12px;
+    line-height: 1.45;
+  }
+  @container (max-width:620px) {
+    .chart {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 13px;
+    }
+    .metrics span {
+      display: grid;
+      gap: 4px;
+    }
+    .metrics {
+      padding: 10px 0;
+    }
+    .selector :global(button) {
+      height: 44px;
+      min-width: 20%;
+      padding: 0 4px;
+    }
+    canvas[data-curve] {
+      height: 128px;
+    }
+    input {
+      height: 44px;
+    }
+    .heading h2 {
+      font-size: 16px;
+    }
+  }
+  @container (max-width:330px) {
+    .metrics,
+    .probe,
+    .heading a {
+      font-size: 11px;
+    }
+  }
+</style>
+<script>
+  import "../illumination";
+</script>
