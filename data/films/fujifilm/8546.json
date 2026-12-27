@@ -1,0 +1,42 @@
+{
+  "name": "ETERNA Vivid 250D 8546",
+  "maker": "fujifilm",
+  "codes": ["8546", "8646"],
+  "kind": "colour negative",
+  "process": "ECN-2",
+  "exposure_index": {
+    "daylight": 250,
+    "tungsten": 64
+  },
+  "characteristic": {
+    "stops": [-6.5, -6.0, -5.5, -5.0, -4.5, -4.0, -3.5, -3.0, -2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0],
+    "density": {
+      "red": [0.2694, 0.2727, 0.2739, 0.276, 0.2826, 0.297, 0.3174, 0.3476, 0.3934, 0.4565, 0.5331, 0.614, 0.6924, 0.7685, 0.8421, 0.9125, 0.9791, 1.0358, 1.0902, 1.1449, 1.2, 1.2569, 1.3162, 1.3772, 1.4379, 1.498],
+      "green": [0.5733, 0.5705, 0.5734, 0.5811, 0.5927, 0.6101, 0.6466, 0.7074, 0.7943, 0.8876, 0.9822, 1.0742, 1.1661, 1.2562, 1.3366, 1.4142, 1.4916, 1.5634, 1.6359, 1.7123, 1.7932, 1.8781, 1.9602, 2.0391, 2.1143, 2.1845],
+      "blue": [0.739, 0.738, 0.7376, 0.7381, 0.7422, 0.7515, 0.7685, 0.803, 0.8722, 0.9627, 1.0563, 1.1454, 1.2332, 1.3208, 1.4085, 1.4917, 1.5705, 1.6484, 1.7259, 1.8057, 1.8892, 1.972, 2.0482, 2.1194, 2.1879, 2.2523]
+    },
+    "densitometry": "Status M"
+  },
+  "gaps": ["Sharpness, spectral sensitivity, granularity and dye density: not in the film manual", "Color temperature: the manual says daylight"],
+  "sources": {
+    "sheet": {
+      "title": "Fujifilm Motion Picture Film Manual, KB-1101E",
+      "publisher": "Fujifilm",
+      "url": "https://web.archive.org/web/20130512023833/http://www.fujifilm.com/products/motion_picture/discontinued/pdf/fujifilm_motion_picture_film_manual.pdf",
+      "date": "2011-01",
+      "accessed": "2026-12-27",
+      "note": "The maker's own page, kept by the Internet Archive."
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "characteristic": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its printed axes."
+    }
+  }
+}

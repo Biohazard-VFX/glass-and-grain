@@ -66,5 +66,13 @@
   "atlas": {
     "name": "Atlas Lens Co.",
     "url": "https://atlaslensco.com"
+  },
+  "fujifilm": {
+    "name": "Fujifilm",
+    "url": "https://www.fujifilm.com"
+  },
+  "orwo": {
+    "name": "ORWO",
+    "url": "https://filmotec.de"
   }
 }

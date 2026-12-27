@@ -1,0 +1,43 @@
+{
+  "name": "ETERNA 250 8553",
+  "maker": "fujifilm",
+  "codes": ["8553", "8653"],
+  "kind": "colour negative",
+  "process": "ECN-2",
+  "balance_k": 3200,
+  "exposure_index": {
+    "daylight": 160,
+    "tungsten": 250
+  },
+  "characteristic": {
+    "stops": [-6.5, -6.0, -5.5, -5.0, -4.5, -4.0, -3.5, -3.0, -2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5],
+    "density": {
+      "red": [0.2587, 0.2634, 0.2679, 0.2721, 0.2787, 0.2983, 0.3238, 0.366, 0.4313, 0.4978, 0.5649, 0.6323, 0.7006, 0.7696, 0.8396, 0.9115, 0.9864, 1.0492, 1.1089, 1.1674, 1.2252, 1.2845, 1.347, 1.4165, 1.4703],
+      "green": [0.5609, 0.5598, 0.5621, 0.5704, 0.5912, 0.6229, 0.6713, 0.7336, 0.8067, 0.8832, 0.9598, 1.0363, 1.1161, 1.1961, 1.2761, 1.3561, 1.4362, 1.5162, 1.5958, 1.6753, 1.7549, 1.8344, 1.914, 1.9936, 2.0731],
+      "blue": [0.6818, 0.6903, 0.6991, 0.7082, 0.7182, 0.7445, 0.7866, 0.8389, 0.9, 0.9721, 1.049, 1.1273, 1.2084, 1.294, 1.3833, 1.4721, 1.5604, 1.6485, 1.7366, 1.8247, 1.9129, 2.0013, 2.0902, 2.1805, 2.2592]
+    },
+    "densitometry": "Status M"
+  },
+  "gaps": ["Sharpness, spectral sensitivity, granularity and dye density: not in the film manual"],
+  "sources": {
+    "sheet": {
+      "title": "Fujifilm Motion Picture Film Manual, KB-1101E",
+      "publisher": "Fujifilm",
+      "url": "https://web.archive.org/web/20130512023833/http://www.fujifilm.com/products/motion_picture/discontinued/pdf/fujifilm_motion_picture_film_manual.pdf",
+      "date": "2011-01",
+      "accessed": "2026-12-27",
+      "note": "The maker's own page, kept by the Internet Archive."
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "characteristic": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its printed axes."
+    }
+  }
+}

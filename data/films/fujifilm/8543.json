@@ -1,0 +1,43 @@
+{
+  "name": "ETERNA Vivid 160 8543",
+  "maker": "fujifilm",
+  "codes": ["8543", "8643"],
+  "kind": "colour negative",
+  "process": "ECN-2",
+  "balance_k": 3200,
+  "exposure_index": {
+    "daylight": 100,
+    "tungsten": 160
+  },
+  "characteristic": {
+    "stops": [-6.5, -6.0, -5.5, -5.0, -4.5, -4.0, -3.5, -3.0, -2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0],
+    "density": {
+      "red": [0.2545, 0.2569, 0.2595, 0.2626, 0.2696, 0.2878, 0.3145, 0.3507, 0.3989, 0.4612, 0.5322, 0.6043, 0.6769, 0.7498, 0.823, 0.8962, 0.9695, 1.0427, 1.1136, 1.1845, 1.2555, 1.3266, 1.3976, 1.4685, 1.5392, 1.6086],
+      "green": [0.5198, 0.5157, 0.5166, 0.5235, 0.5382, 0.5643, 0.6058, 0.6643, 0.7476, 0.8322, 0.9157, 0.9987, 1.0815, 1.1642, 1.2467, 1.3291, 1.4115, 1.4936, 1.5758, 1.6579, 1.7398, 1.8217, 1.9034, 1.9848, 2.066, 2.146],
+      "blue": [0.6604, 0.6633, 0.6674, 0.6765, 0.701, 0.7291, 0.7718, 0.8232, 0.8799, 0.9456, 1.0211, 1.0991, 1.1783, 1.2585, 1.3482, 1.443, 1.538, 1.6331, 1.7283, 1.8238, 1.9125, 1.9975, 2.0823, 2.1673, 2.249, 2.3289]
+    },
+    "densitometry": "Status M"
+  },
+  "gaps": ["Sharpness, spectral sensitivity, granularity and dye density: not in the film manual"],
+  "sources": {
+    "sheet": {
+      "title": "Fujifilm Motion Picture Film Manual, KB-1101E",
+      "publisher": "Fujifilm",
+      "url": "https://web.archive.org/web/20130512023833/http://www.fujifilm.com/products/motion_picture/discontinued/pdf/fujifilm_motion_picture_film_manual.pdf",
+      "date": "2011-01",
+      "accessed": "2026-12-27",
+      "note": "The maker's own page, kept by the Internet Archive."
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "characteristic": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its printed axes."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "PLUS-X Reversal 7276",
+  "maker": "kodak",
+  "codes": ["7276"],
+  "kind": "black and white reversal",
+  "process": "B&W reversal",
+  "exposure_index": {
+    "daylight": 50,
+    "tungsten": 40
+  },
+  "rms_granularity": 9,
+  "sensitometry": {
+    "axis": "log exposure",
+    "exposure": [-2.3, -2.2, -2.1, -2.0, -1.9, -1.8, -1.7, -1.6, -1.5, -1.4, -1.3, -1.2, -1.1, -1.0, -0.9, -0.8, -0.7, -0.6, -0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3],
+    "density": {
+      "visual": [2.3824, 2.3219, 2.2492, 2.1644, 2.0702, 1.9654, 1.8506, 1.7286, 1.6022, 1.4746, 1.349, 1.2242, 1.1008, 0.9826, 0.8733, 0.7729, 0.68, 0.5961, 0.5222, 0.4594, 0.4083, 0.3656, 0.3293, 0.3013, 0.2815, 0.2695, 0.2647]
+    },
+    "densitometry": "Diffuse visual"
+  },
+  "gaps": ["Curves printed in the sheet but not recorded yet: sharpness and spectral sensitivity"],
+  "sources": {
+    "sheet": {
+      "title": "PLUS-X Reversal Film 7276 technical data, H-1-7276",
+      "publisher": "Kodak",
+      "url": "https://web.archive.org/web/20000824075130/http://www.kodak.com:80/US/plugins/acrobat/en/motion/products/bw/h17276.pdf",
+      "date": "1999-02",
+      "accessed": "2026-12-27",
+      "note": "The maker's own page, kept by the Internet Archive."
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensitometry": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its printed axes."
+    }
+  }
+}

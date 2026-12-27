@@ -1,0 +1,43 @@
+{
+  "name": "REALA 500D 8592",
+  "maker": "fujifilm",
+  "codes": ["8592", "8692"],
+  "kind": "colour negative",
+  "process": "ECN-2",
+  "exposure_index": {
+    "daylight": 500,
+    "tungsten": 125
+  },
+  "sensitometry": {
+    "axis": "log exposure",
+    "exposure": [-3.5, -3.4, -3.3, -3.2, -3.1, -3.0, -2.9, -2.8, -2.7, -2.6, -2.5, -2.4, -2.3, -2.2, -2.1, -2.0, -1.9, -1.8, -1.7, -1.6, -1.5, -1.4, -1.3, -1.2, -1.1, -1.0, -0.9, -0.8, -0.7, -0.6, -0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3],
+    "density": {
+      "red": [0.2429, 0.2448, 0.2498, 0.2554, 0.2664, 0.2822, 0.3033, 0.3304, 0.3648, 0.4049, 0.445, 0.4874, 0.5331, 0.5819, 0.6311, 0.6797, 0.7281, 0.7766, 0.8254, 0.8749, 0.9217, 0.9677, 1.0134, 1.0594, 1.1061, 1.1488, 1.1847, 1.2189, 1.2555, 1.2974, 1.3403, 1.3834, 1.4265, 1.4691, 1.5103, 1.5507, 1.5909, 1.6315, 1.6716],
+      "green": [0.6313, 0.6332, 0.6377, 0.6441, 0.6541, 0.6741, 0.7019, 0.7371, 0.7809, 0.8356, 0.8923, 0.9494, 1.0065, 1.0628, 1.1175, 1.1705, 1.2235, 1.2801, 1.3401, 1.3941, 1.4449, 1.4956, 1.5461, 1.5964, 1.645, 1.6865, 1.7268, 1.7745, 1.8224, 1.8692, 1.9171, 1.9678, 2.022, 2.0742, 2.1243, 2.1727, 2.2193, 2.2638, 2.3011],
+      "blue": [0.8997, 0.9013, 0.9047, 0.9091, 0.9151, 0.9292, 0.9504, 0.9776, 1.0116, 1.0553, 1.1036, 1.1571, 1.2159, 1.2786, 1.3412, 1.3989, 1.4535, 1.512, 1.5743, 1.6324, 1.6853, 1.7388, 1.7923, 1.8456, 1.8985, 1.9504, 2.0009, 2.0514, 2.1029, 2.1564, 2.2115, 2.2672, 2.3212, 2.3693, 2.4149, 2.4589, 2.5016, 2.5432, 2.5801]
+    },
+    "densitometry": "Status M"
+  },
+  "gaps": ["Sharpness, spectral sensitivity, granularity and dye density: not in the film manual", "Color temperature: the manual says daylight"],
+  "sources": {
+    "sheet": {
+      "title": "Fujifilm Motion Picture Film Manual, KB-1101E",
+      "publisher": "Fujifilm",
+      "url": "https://web.archive.org/web/20130512023833/http://www.fujifilm.com/products/motion_picture/discontinued/pdf/fujifilm_motion_picture_film_manual.pdf",
+      "date": "2011-01",
+      "accessed": "2026-12-27",
+      "note": "The maker's own page, kept by the Internet Archive."
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensitometry": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its printed axes."
+    }
+  }
+}

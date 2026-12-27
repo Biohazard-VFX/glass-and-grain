@@ -1,0 +1,29 @@
+{
+  "name": "Color Negative 5247",
+  "maker": "kodak",
+  "codes": ["5247"],
+  "kind": "colour negative",
+  "process": "ECN-2",
+  "balance_k": 3200,
+  "exposure_index": {
+    "daylight": 80,
+    "tungsten": 125
+  },
+  "gaps": ["Curves: the charts in this sheet are pictures, not drawings, so they haven't been traced"],
+  "sources": {
+    "sheet": {
+      "title": "Color Negative Film 5247 technical information, TI0835",
+      "publisher": "Kodak",
+      "url": "https://web.archive.org/web/20000901222027/http://www.kodak.com:80/US/plugins/acrobat/en/motion/products/negative/ti0835.pdf",
+      "date": "1993-06",
+      "accessed": "2026-12-27",
+      "note": "The maker's own page, kept by the Internet Archive."
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    }
+  }
+}

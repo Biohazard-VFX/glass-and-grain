@@ -1,0 +1,28 @@
+{
+  "name": "EXR 500T 5296",
+  "maker": "kodak",
+  "codes": ["5296", "7296"],
+  "kind": "colour negative",
+  "process": "ECN-2",
+  "balance_k": 3200,
+  "exposure_index": {
+    "daylight": 320,
+    "tungsten": 500
+  },
+  "gaps": ["Curves: the charts in this sheet are pictures, not drawings, so they haven't been traced"],
+  "sources": {
+    "sheet": {
+      "title": "EXR 500T 5296 technical information, TI1664",
+      "publisher": "Kodak",
+      "url": "https://web.archive.org/web/20000901222146/http://www.kodak.com:80/US/plugins/acrobat/en/motion/products/negative/ti1664.pdf",
+      "accessed": "2026-12-27",
+      "note": "The maker's own page, kept by the Internet Archive."
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    }
+  }
+}

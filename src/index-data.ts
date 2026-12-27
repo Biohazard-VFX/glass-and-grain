@@ -33,6 +33,12 @@ const stop = (l: { t_stop?: number; f_stop?: number }) =>
   l.t_stop ? `T${l.t_stop.toFixed(1)}` : l.f_stop ? `f/${l.f_stop}` : "";
 const deg = (n: number) => `${n}°`;
 const dash = "—";
+const mono = (f: Film) => f.kind.startsWith("black and white");
+const tungsten = (f: Film) => !mono(f) && (f.exposure_index?.tungsten ?? 0) > (f.exposure_index?.daylight ?? 0);
+/** Some sheets say daylight or tungsten without giving a colour temperature. */
+const balance = (f: Film) =>
+  f.balance_k ? `${f.balance_k} K` : mono(f) ? "B&W" : !f.exposure_index ? dash : tungsten(f) ? "Tungsten" : "Daylight";
+
 export const groups: Group[] = [
   {
     key: "designs",
@@ -117,12 +123,12 @@ export const groups: Group[] = [
     entries: catalog.films.map((f) => ({
       href: `/films/${f.id}/`,
       brand: maker(f.maker),
-      name: f.name.replace(/ \d{4}$/, ""),
+      name: f.name.replace(/ (\d{4}|35\d\d[DX][ID]|SO 214)$/, ""),
       film: f,
-      text: `${keys.get(f.id)} ${f.process.toLowerCase()} ${f.balance_k === 3200 ? "tungsten" : f.balance_k ? "daylight" : "b&w"}`,
+      text: `${keys.get(f.id)} ${f.process.toLowerCase()} ${f.kind.replace("colour", "color")} ${balance(f).toLowerCase()} ${tungsten(f) ? "tungsten" : f.exposure_index && !mono(f) ? "daylight" : ""}`,
       values: [
         f.codes.join(" / "),
-        f.balance_k ? `${f.balance_k} K` : "B&W",
+        balance(f),
         f.exposure_index?.daylight ?? dash,
         f.exposure_index?.tungsten ?? dash,
         f.process,

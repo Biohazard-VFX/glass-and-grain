@@ -1,0 +1,29 @@
+{
+  "name": "High Speed Daylight 5297",
+  "maker": "kodak",
+  "codes": ["5297", "7297"],
+  "kind": "colour negative",
+  "process": "ECN-2",
+  "balance_k": 5500,
+  "exposure_index": {
+    "daylight": 250,
+    "tungsten": 64
+  },
+  "rms_granularity": 4,
+  "gaps": ["Curves: the charts in this sheet are pictures, not drawings, so they haven't been traced"],
+  "sources": {
+    "sheet": {
+      "title": "Color High Speed Daylight Negative Film 5297 technical information, TI1607",
+      "publisher": "Kodak",
+      "url": "https://web.archive.org/web/20041216095149/http://www.kodak.com:80/US/plugins/acrobat/en/motion/products/negative/ti1607.pdf",
+      "accessed": "2026-12-27",
+      "note": "The maker's own page, kept by the Internet Archive."
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    }
+  }
+}

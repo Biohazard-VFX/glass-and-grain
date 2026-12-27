@@ -1,0 +1,27 @@
+{
+  "name": "EKTACHROME 100D 7294",
+  "maker": "kodak",
+  "codes": ["5294", "7294"],
+  "kind": "colour reversal",
+  "process": "E-6",
+  "balance_k": 5500,
+  "exposure_index": {
+    "daylight": 100
+  },
+  "gaps": ["Curves: the charts in this sheet are pictures, not drawings, so they haven't been traced"],
+  "sources": {
+    "sheet": {
+      "title": "EKTACHROME 100D 5294 technical data, H-1-5294",
+      "publisher": "Kodak",
+      "url": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-EKTACHROME-100D-5294-7294-technical-information.pdf",
+      "date": "2026-03",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    }
+  }
+}

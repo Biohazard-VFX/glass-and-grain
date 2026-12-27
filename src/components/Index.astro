@@ -11,12 +11,27 @@ const { category } = Astro.props;
 const sections = category
   ? groups.filter((g) => g.key === category)
   : ["designs", "cameras", "films", "lenses"].map((k) => groups.find((g) => g.key === k)!);
+type Curve = { x: number[]; y: (number | null)[] };
+/** The stock's own curves, fitted to the thumbnail: spectral sensitivity, or density where there is none. */
 const filmPaths = (f: Film) => {
-  const s = f.spectral;
-  if (!s) return [];
-  return [s.yellow_forming, s.magenta_forming, s.cyan_forming].map((channel) =>
-    channel
-      .map((y, i) => (y == null ? null : `${((s.nm[i] - 350) * 0.3).toFixed(1)},${(38 - y * 10).toFixed(1)}`))
+  const { spectral: s, characteristic: c, sensitometry: e } = f;
+  const curves: Curve[] = s
+    ? [s.yellow_forming, s.magenta_forming, s.cyan_forming].map((y) => ({ x: s.nm, y }))
+    : c
+      ? [c.density.blue, c.density.green, c.density.red].map((y) => ({ x: c.stops, y }))
+      : Object.values(e?.density ?? {})
+          .toReversed()
+          .map((y) => ({ x: e!.exposure, y }));
+  if (!curves.length) return [];
+  const ys = curves.flatMap((q) => q.y.filter((v) => v !== null));
+  const xs = curves[0].x;
+  const X = s ? (v: number) => (v - 350) * 0.3 : (v: number) => 4 + ((v - xs[0]) / (xs.at(-1)! - xs[0])) * 97;
+  const Y = s
+    ? (v: number) => 38 - (v - Math.min(0, ...ys)) * 10
+    : (v: number) => 38 - ((v - Math.min(...ys)) / Math.max(2, Math.max(...ys) - Math.min(...ys))) * 34;
+  return curves.map(({ x, y }) =>
+    y
+      .map((v, i) => (v === null ? null : `${X(x[i]).toFixed(1)},${Y(v).toFixed(1)}`))
       .filter(Boolean)
       .join(" "),
   );
@@ -141,7 +156,7 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
                   )}
                   {r.film && (
                     <span class="sample stock">
-                      {r.film.spectral ? (
+                      {filmPaths(r.film).length ? (
                         <svg viewBox="0 0 105 42" aria-hidden="true">
                           {filmPaths(r.film).map((points, i) => (
                             <polyline
@@ -154,7 +169,7 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
                           ))}
                         </svg>
                       ) : (
-                        r.film.kind === "black and white negative" && <span class="num">B&W</span>
+                        r.film.kind.startsWith("black and white") && <span class="num">B&W</span>
                       )}
                     </span>
                   )}

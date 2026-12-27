@@ -81,6 +81,7 @@ export function check(c: Catalog): string[] {
       for (const [k, v] of Object.entries(curves)) if (v.length !== axis.length) say(`${name} ${k} has ${v.length} points for ${axis.length} positions`);
     };
     if (r.characteristic) same("characteristic", r.characteristic.stops, r.characteristic.density);
+    if (r.sensitometry) same("sensitometry", r.sensitometry.exposure, r.sensitometry.density);
     if (r.mtf) same("mtf", r.mtf.cycles_per_mm, r.mtf.percent);
     if (r.granularity) {
       same("granularity density", r.granularity.log_exposure, r.granularity.density);

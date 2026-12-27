@@ -16,7 +16,20 @@ const RGB = [
 ] as const;
 const nm = (values: number[]) =>
   [350, 400, 450, 500, 550, 600, 650, 700, 750, 800].filter((x) => x >= values[0] - 10 && x <= values.at(-1)! + 10);
-const mono = f.kind === "black and white negative";
+const mono = f.kind.startsWith("black and white");
+const emulsion = f.kind.replace("black and white", "B&W").replace("colour", "Color");
+const s = f.sensitometry;
+const span = s && [s.exposure[0], s.exposure.at(-1)!];
+const top = s && Math.max(...Object.values(s.density).flatMap((c) => c.map((v) => v ?? 0)));
+const steps = (from: number, to: number, by: number) =>
+  Array.from({ length: Math.round((to - from) / by) + 1 }, (_, i) => Number((from + i * by).toFixed(2)));
+const related = films.filter((q) => q.maker === f.maker && q.kind === f.kind);
+const coarse = g && Math.max(...Object.values(g.sigma_d).flatMap((c) => c.map((v) => v ?? 0))) > 0.05;
+/** Reversal films are slow enough for their log sensitivity to go below zero. */
+const low = f.spectral
+  ? Math.min(0, Math.floor(Math.min(...[f.spectral.cyan_forming, f.spectral.magenta_forming, f.spectral.yellow_forming].flatMap((c) => c.map((v) => v ?? 0)))))
+  : 0;
+const tones = { red: "red", green: "green", blue: "blue" } as const;
 ---
 
 <Record
@@ -25,6 +38,7 @@ const mono = f.kind === "black and white negative";
   title={`${maker(f.maker)} ${f.name}`}
   file={grain ? `grain/${f.id.replace("/", "-")}` : undefined}
 >
+  {(f.characteristic || mono) && (
   <figure class="strip" data-response={JSON.stringify(f.characteristic ?? null)}>
     <div class:list={["perf", { mono }]}>
       {(f.characteristic ? [-3, -2, -1, 0, 1, 2, 3] : [0]).map((n) => (
@@ -41,7 +55,7 @@ const mono = f.kind === "black and white negative";
     </div>
     <figcaption class="spread">
       <span class="meta">
-        {f.characteristic ? "Simulated exposure bracket" : "Monochrome reference · No density curve available"}
+        {f.characteristic ? "Simulated exposure bracket" : "Monochrome reference"}
       </span>
       {f.characteristic && (
         <button class="label" data-print aria-pressed="false">
@@ -50,13 +64,14 @@ const mono = f.kind === "black and white negative";
       )}
     </figcaption>
   </figure>
+  )}
   <div class="layout">
     <div class="plots">
       {f.spectral && (
         <Plot
           title="Spectral sensitivity"
           x={{ label: "Wavelength, nm", range: [350, 700], ticks: nm(f.spectral.nm) }}
-          y={{ label: "Log sensitivity", range: [0, 3.5], ticks: [0, 1, 2, 3] }}
+          y={{ label: "Log sensitivity", range: [low, 3.5], ticks: steps(low, 3, 1) }}
           lines={[
             { name: "Cyan-forming", x: f.spectral.nm, y: f.spectral.cyan_forming, tone: "red" },
             { name: "Magenta-forming", x: f.spectral.nm, y: f.spectral.magenta_forming, tone: "green" },
@@ -81,14 +96,33 @@ const mono = f.kind === "black and white negative";
           }))}
         />
       )}
+      {s && (
+        <Plot
+          title={f.kind === "colour print" ? "Characteristic curves, print" : "Characteristic curves"}
+          x={{
+            label: { stops: "Exposure (stops from 18% gray)", "log exposure": "Log exposure, lux-seconds", "relative log exposure": "Relative log exposure" }[s.axis],
+            range: s.axis === "stops" ? [-8, 8] : [Math.floor(span![0]), Math.ceil(span![1])],
+            ticks: s.axis === "stops" ? steps(-8, 8, 2) : steps(Math.floor(span![0]), Math.ceil(span![1]), 1),
+          }}
+          y={{ label: `Density, ${s.densitometry}`, range: [0, Math.ceil(top!)], ticks: steps(0, Math.ceil(top!), top! > 3 ? 1 : 0.5) }}
+          lines={Object.entries(s.density).map(([k, y], i) => ({
+            name: k[0].toUpperCase() + k.slice(1),
+            x: s.exposure,
+            y,
+            tone: tones[k as keyof typeof tones],
+            dash: !(k in tones) && i % 2 === 1,
+          }))}
+          note={f.evidence.sensitometry?.note?.split("its printed axes. ")[1]}
+        />
+      )}
       {g && (
         <Plot
           title="RMS granularity"
           x={{ label: "Relative log exposure", range: [0, 5], ticks: [0, 1, 2, 3, 4, 5] }}
           y={{
             label: "RMS granularity, σD",
-            range: [0.001, 0.05],
-            ticks: [0.001, 0.002, 0.005, 0.01, 0.02, 0.05],
+            range: [0.001, coarse ? 0.2 : 0.05],
+            ticks: [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, ...(coarse ? [0.1, 0.2] : [])],
             log: true,
           }}
           lines={RGB.map(([k, name]) => ({ name, x: g.log_exposure, y: g.sigma_d[k], tone: k }))}
@@ -122,7 +156,7 @@ const mono = f.kind === "black and white negative";
       <h2>Film stock</h2>
       <Specs
         items={[
-          ["Emulsion", mono ? "B&W negative" : "Color negative"],
+          ["Emulsion", emulsion],
           ["Stock codes", f.codes.join(" / ")],
           ["Color balance", f.balance_k && `${f.balance_k} K`],
           ["Daylight EI", f.exposure_index?.daylight],
@@ -148,17 +182,21 @@ const mono = f.kind === "black and white negative";
           </figcaption>
         </figure>
       )}
-      <nav class="block panel" aria-label="Film stocks">
-        <h2>Film stocks</h2>
-        {films.map((stock) => (
-          <a href={`/films/${stock.id}/`} aria-current={f.id === stock.id ? "page" : undefined}>
-            {stock.name}{" "}
-            <span>
-              <Icon name="external" />
-            </span>
-          </a>
-        ))}
-      </nav>
+      {related.length > 1 && (
+        <nav class="block panel" aria-label="Film stocks">
+          <h2>
+            {maker(f.maker)} {emulsion}
+          </h2>
+          {related.map((stock) => (
+            <a href={`/films/${stock.id}/`} aria-current={f.id === stock.id ? "page" : undefined}>
+              {stock.name}{" "}
+              <span>
+                <Icon name="external" />
+              </span>
+            </a>
+          ))}
+        </nav>
+      )}
     </aside>
   </div>
 </Record>
@@ -180,6 +218,7 @@ const mono = f.kind === "black and white negative";
     background-color: #99988f;
     padding: 0;
     max-height: 270px;
+    overflow: hidden;
   }
   .mono canvas {
     height: 100%;
@@ -238,6 +277,7 @@ const mono = f.kind === "black and white negative";
   }
   .plots {
     display: grid;
+    align-content: start;
     gap: 38px;
     min-width: 0;
   }
