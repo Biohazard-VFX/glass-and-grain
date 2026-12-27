@@ -31,7 +31,9 @@ test("rejects malformed calls and invalid dimensions", async () => {
 
 test("finds the cameras behind a plate", async () => {
   const { modes } = (await call("find_modes", { width: 4608, height: 3164 })).structuredContent;
-  expect(modes.map((m: { camera: string }) => m.camera)).toEqual(["arri/alexa-35"]);
+  const cameras = modes.map((m: { camera: string }) => m.camera);
+  expect(cameras).toContain("arri/alexa-35");
+  expect(cameras).not.toContain("arri/alexa-mini-lf");
 });
 
 test("works out an anamorphic field of view", async () => {

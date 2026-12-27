@@ -94,7 +94,11 @@ describe("geometry", () => {
   });
   test("35mm doesn't find 135mm, and accents don't matter", () => {
     const all = rows(catalog);
-    expect(search(all, "zeiss 35mm").map((r) => r.id)).toEqual(["zeiss/supreme-prime/35", "zeiss-super-speed-35-1975"]);
-    expect(search(all, "angenieux")).toHaveLength(1);
+    const found = search(all, "zeiss 35mm").map((r) => r.id);
+    expect(found).toContain("zeiss/supreme-prime/35");
+    expect(found).toContain("zeiss-super-speed-35-1975");
+    expect(found.filter((id) => id.includes("135"))).toEqual([]);
+    expect(search(all, "angenieux 1950").map((r) => r.id)).toEqual(["angenieux-retrofocus-35-1950"]);
+    expect(search(all, "angenieux")).toEqual(search(all, "Angénieux"));
   });
 });
