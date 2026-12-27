@@ -13,6 +13,7 @@ interface Entry {
   camera?: Camera;
   film?: Film;
   focal?: number;
+  tele?: number;
   mount?: string[];
 }
 interface Group {
@@ -23,6 +24,11 @@ interface Group {
 }
 const keys = new Map(rows(catalog).map((r) => [r.id, r.text]));
 const mm = (n: number) => `${n} mm`;
+/** A prime reads 50 mm and a zoom 28–100 mm. */
+const span = (l: { focal_mm: number; focal_tele_mm?: number }) =>
+  l.focal_tele_mm ? `${l.focal_mm}–${mm(l.focal_tele_mm)}` : mm(l.focal_mm);
+const stop = (l: { t_stop?: number; f_stop?: number }) =>
+  l.t_stop ? `T${l.t_stop.toFixed(1)}` : l.f_stop ? `f/${l.f_stop}` : "";
 const deg = (n: number) => `${n}°`;
 const dash = "—";
 export const groups: Group[] = [
@@ -57,17 +63,18 @@ export const groups: Group[] = [
         brand: maker(s.maker),
         name: s.name + (l.macro ? " Macro" : ""),
         focal: l.focal_mm,
+        tele: l.focal_tele_mm,
         mount: s.mounts,
         text: keys.get(`${s.id}/${l.id}`)!,
         values: [
-          mm(l.focal_mm),
-          l.t_stop ? `T${l.t_stop.toFixed(1)}` : dash,
-          s.mounts.join(" / ").toUpperCase(),
+          span(l),
+          stop(l) || dash,
+          s.mounts.join(" / ").toUpperCase() || dash,
           l.close_focus_mm ? `${(l.close_focus_mm / 1000).toFixed(3)} m` : dash,
           l.front_diameter_mm ? mm(l.front_diameter_mm) : dash,
           l.weight_kg ? `${l.weight_kg.toFixed(2)} kg` : dash,
         ],
-        brief: [mm(l.focal_mm), l.t_stop ? `T${l.t_stop.toFixed(1)}` : ""],
+        brief: [span(l), stop(l)],
       })),
     ),
   },

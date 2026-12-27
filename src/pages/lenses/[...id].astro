@@ -28,7 +28,7 @@ const specs = s.lenses.map((l) => {
       ],
       ["Mount", s.mounts.join(" / ").toUpperCase()],
       ["Projection", s.squeeze > 1 ? `Anamorphic ${s.squeeze}×` : "Spherical"],
-      ["Minimum focus", l.close_focus_mm && `${(l.close_focus_mm / 1000).toFixed(3)} m`],
+      ["Minimum focus", l.close_focus_mm && `${(l.close_focus_mm / 1000).toFixed(3)} m${s.close_focus_from === "front" ? " from front" : ""}`],
       ["Entrance pupil¹", l.entrance_pupil_mm != null ? `${l.entrance_pupil_mm} mm` : null],
       ["Magnification", l.magnification && `1:${(1 / l.magnification).toFixed(1)}`],
       ["Image circle", circle && `Ø ${circle} mm`],
@@ -59,7 +59,7 @@ const specs = s.lenses.map((l) => {
       <span class="label">mm</span>
       {s.lenses.map((l) => (
         <a href={`#${l.id}`} data-length={l.id} aria-label={l.name}>
-          {l.focal_mm}
+          {l.focal_tele_mm ? `${l.focal_mm}–${l.focal_tele_mm}` : l.focal_mm}
         </a>
       ))}
     </nav>
@@ -128,7 +128,7 @@ const specs = s.lenses.map((l) => {
             <th>
               <a href={`#${l.id}`}>{l.name}</a>
             </th>
-            <td data-label="Aperture">{l.t_stop && `T${l.t_stop.toFixed(1)}`}</td>
+            <td data-label="Aperture">{l.t_stop ? `T${l.t_stop.toFixed(1)}` : l.f_stop && `f/${l.f_stop}`}</td>
             <td data-label="Min. focus">{l.close_focus_mm && `${(l.close_focus_mm / 1000).toFixed(3)} m`}</td>
             <td data-label="Front Ø">{l.front_diameter_mm && `${l.front_diameter_mm} mm`}</td>
             <td data-label="Length">{l.length_mm && `${l.length_mm} mm`}</td>

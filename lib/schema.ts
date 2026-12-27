@@ -78,6 +78,7 @@ export const series = z.strictObject({
   covered_area_mm: pair.optional().describe("Width and height the maker says the set covers, when it gives no image circle"),
   squeeze: z.number().min(1).default(1),
   mounts: z.array(slug),
+  close_focus_from: z.literal("front").optional().describe("Set when the maker gives close focus only from the front of the lens"),
   lenses: z.array(
     z.strictObject({
       id: slug,

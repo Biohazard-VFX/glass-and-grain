@@ -55,8 +55,9 @@ export function focalRange(root: HTMLElement, params: URLSearchParams, changed: 
     get active() {
       return bounds[0] !== lo || bounds[1] !== hi;
     },
-    matches(value?: string) {
-      return !this.active || (value != null && +value >= bounds[0] && +value <= bounds[1]);
+    /** A zoom matches when any part of its range is inside the bounds. */
+    matches(value?: string, tele = value) {
+      return !this.active || (value != null && +tele! >= bounds[0] && +value <= bounds[1]);
     },
     reset() {
       bounds = [lo, hi];
