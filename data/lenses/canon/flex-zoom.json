@@ -1,0 +1,110 @@
+{
+  "name": "Flex Zoom",
+  "maker": "canon",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [
+    "ef",
+    "pl"
+  ],
+  "lenses": [
+    {
+      "id": "20-50",
+      "name": "20-50 mm",
+      "focal_mm": 20,
+      "focal_tele_mm": 50,
+      "t_stop": 2.4,
+      "close_focus_mm": 600,
+      "image_circle_mm": 46.4,
+      "length_mm": 233.3,
+      "front_diameter_mm": 114,
+      "filter": "112 mm",
+      "weight_kg": 3.3,
+      "angle_of_view": {
+        "format": "Full frame, 40.96 x 21.6 mm, wide end",
+        "horizontal": 91.4,
+        "vertical": 56.7
+      }
+    },
+    {
+      "id": "45-135",
+      "name": "45-135 mm",
+      "focal_mm": 45,
+      "focal_tele_mm": 135,
+      "t_stop": 2.4,
+      "close_focus_mm": 1000,
+      "image_circle_mm": 46.4,
+      "length_mm": 238.4,
+      "front_diameter_mm": 114,
+      "filter": "112 mm",
+      "weight_kg": 3.4,
+      "angle_of_view": {
+        "format": "Full frame, 40.96 x 21.6 mm, wide end",
+        "horizontal": 48.9,
+        "vertical": 27.0
+      }
+    },
+    {
+      "id": "14-35",
+      "name": "14-35 mm",
+      "focal_mm": 14,
+      "focal_tele_mm": 35,
+      "t_stop": 1.7,
+      "close_focus_mm": 600,
+      "image_circle_mm": 31.4,
+      "length_mm": 233.3,
+      "front_diameter_mm": 114,
+      "filter": "112 mm",
+      "weight_kg": 3.4,
+      "angle_of_view": {
+        "format": "Super 35, 26.2 x 13.8 mm, wide end",
+        "horizontal": 86.2,
+        "vertical": 52.5
+      }
+    },
+    {
+      "id": "31.5-95",
+      "name": "31.5-95 mm",
+      "focal_mm": 31.5,
+      "focal_tele_mm": 95,
+      "t_stop": 1.7,
+      "close_focus_mm": 1000,
+      "image_circle_mm": 31.4,
+      "length_mm": 238.4,
+      "front_diameter_mm": 114,
+      "filter": "112 mm",
+      "weight_kg": 3.5,
+      "angle_of_view": {
+        "format": "Super 35, 26.2 x 13.8 mm, wide end",
+        "horizontal": 45.2,
+        "vertical": 24.7
+      }
+    }
+  ],
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ],
+  "notes": "Lengths and weights are printed as approximate. Lengths are for the PL mount. Each zoom has a full frame and a Super 35 rear group, listed here as separate entries.",
+  "sources": {
+    "manual": {
+      "title": "Flex Zoom operation manual, pp. 2-4",
+      "publisher": "Canon",
+      "url": "https://gdlp01.c-wss.com/gds/3/0300048053/01/flexzoomlenz-om-en.pdf",
+      "date": "2023-07",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "manual",
+      "grade": "published",
+      "note": "Close focus is from the image sensor."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  }
+}

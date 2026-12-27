@@ -83,6 +83,7 @@ class Illumination extends HTMLElement {
       const p: Profile = await res.json();
       if (task.signal.aborted) return;
       this.profile = p;
+      this.find("[data-apertures]").textContent = p.printed ? "Patent clear apertures" : "Estimated clear apertures";
       const controls = this.find(".selector");
       controls.replaceChildren(
         ...p.stops.map(({ f }, i) => {

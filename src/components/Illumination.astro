@@ -42,7 +42,7 @@ const { design, width, height, title = "Vignetting" } = Astro.props;
     </div>
     <input type="range" min="0" max="1000" step="1" aria-label="Sample from center to corner" value="500" />
     <p class="method">
-      Infinity focus · Estimated clear apertures
+      Infinity focus · <span data-apertures>Estimated clear apertures</span>
       <span data-hatch hidden>
         {" "}
         · Hatching: outside model

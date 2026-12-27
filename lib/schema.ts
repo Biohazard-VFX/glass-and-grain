@@ -128,6 +128,7 @@ export const design = z.strictObject({
       v: z.number().positive().optional(),
       even: z.array(z.number()).optional().describe("Aspheric terms A4, A6, A8 and so on"),
       conic: z.number().optional(),
+      diameter: mm.optional().describe("Clear diameter. Left out when the patent doesn't print one, as most don't."),
     }),
   ).min(2).describe("As printed, front first. Multiply lengths by focal_mm / printed.focal."),
   zoom: z.array(

@@ -29,8 +29,10 @@ const mm = (n: number) => `${n} mm`;
 /** A prime reads 50 mm and a zoom 28–100 mm. */
 const span = (l: { focal_mm: number; focal_tele_mm?: number }) =>
   l.focal_tele_mm ? `${l.focal_mm}–${mm(l.focal_tele_mm)}` : mm(l.focal_mm);
+/** One decimal, as engraved, or two when the maker prints two. */
+export const tStop = (t: number) => `T${t.toFixed(Number.isInteger(Number((t * 10).toFixed(6))) ? 1 : 2)}`;
 const stop = (l: { t_stop?: number; f_stop?: number }) =>
-  l.t_stop ? `T${l.t_stop.toFixed(1)}` : l.f_stop ? `f/${l.f_stop}` : "";
+  l.t_stop ? tStop(l.t_stop) : l.f_stop ? `f/${l.f_stop}` : "";
 const deg = (n: number) => `${n}°`;
 const dash = "—";
 const mono = (f: Film) => f.kind.startsWith("black and white");

@@ -39,7 +39,7 @@ export function petzvalLens(d: Design & { id?: string }) {
     year: d.year,
     source: `${d.patent.number}, ${d.patent.example}. ${Object.values(d.sources)[0].url}`,
     imported_from: `${SITE}/designs/${d.id}`,
-    notes: `${film ? `Coating is assumed from the year: ${film.name}.` : "Uncoated, as was usual that year."} Clear radii are worked out, not printed. The iris is round because the patent gives no blade count.`,
+    notes: `${film ? `Coating is assumed from the year: ${film.name}.` : "Uncoated, as was usual that year."} ${d.surfaces.every((s) => s.diameter) ? "Clear radii are the ones the patent prints." : "Clear radii are worked out, not printed."} The iris is round because the patent gives no blade count.`,
     surfaces: surfaces.map((s, i) => {
       const air = !s.stop && !(s.glass && i > 0 && surfaces[i - 1].glass);
       return {

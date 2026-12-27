@@ -4,6 +4,7 @@ import Record from "../../components/Record.astro";
 import Illumination from "../../components/Illumination.astro";
 import Frame from "../../components/Frame.astro";
 import { cameras, formats, lenses, maker } from "../../catalog";
+import { tStop } from "../../index-data";
 export const getStaticPaths = () => lenses.map((s) => ({ params: { id: s.id }, props: { s } }));
 const { s } = Astro.props;
 const first = s.lenses[0];
@@ -61,7 +62,7 @@ const specs = s.lenses.map((l) => {
     Check coverage <Icon name="external" />
   </a>
   <section data-id={s.id} data-series={JSON.stringify(specs)} data-squeeze={s.squeeze}>
-    <nav class="focals" aria-label="Focal lengths">
+    <nav class:list={["focals", { zooms: s.lenses.some((l) => l.focal_tele_mm) }]} aria-label="Focal lengths">
       <span class="label">mm</span>
       {s.lenses.map((l) => (
         <a href={`#${l.id}`} data-length={l.id} aria-label={l.name}>
@@ -161,7 +162,7 @@ const specs = s.lenses.map((l) => {
             <th>
               <a href={`#${l.id}`}>{l.name}</a>
             </th>
-            <td data-label="Aperture">{l.t_stop ? `T${l.t_stop.toFixed(1)}` : l.f_stop && `f/${l.f_stop}`}</td>
+            <td data-label="Aperture">{l.t_stop ? tStop(l.t_stop) : l.f_stop && `f/${l.f_stop}`}</td>
             <td data-label="Min. focus">{l.close_focus_mm && `${(l.close_focus_mm / 1000).toFixed(3)} m`}</td>
             <td data-label="Front Ø">{l.front_diameter_mm && `${l.front_diameter_mm} mm`}</td>
             <td data-label="Length">{l.length_mm && `${l.length_mm} mm`}</td>
@@ -246,6 +247,8 @@ const specs = s.lenses.map((l) => {
     font: 14px var(--mono);
     min-width: 46px;
     min-height: 41px;
+    padding-inline: 8px;
+    white-space: nowrap;
     border: 1px solid var(--line);
     border-radius: 3px;
   }
@@ -301,6 +304,10 @@ const specs = s.lenses.map((l) => {
       min-width: 42px;
       min-height: 44px;
       max-width: 60px;
+    }
+    .focals.zooms a {
+      flex: 0 0 auto;
+      max-width: none;
     }
     .focals span {
       display: none;

@@ -4,6 +4,8 @@ import type { CatalogDesign } from "./load";
 export interface Profile {
   height: number[];
   stops: { f: number; light: number[] }[];
+  /** Set when the patent prints the clear diameters. Otherwise they are worked out. */
+  printed?: true;
 }
 // Integrate entrance-pupil area by tracing the rim of the admitted bundle.
 // One half-plane suffices for a rotationally symmetric design. Iris changes
@@ -65,7 +67,7 @@ export function illumination(d: CatalogDesign): Profile | null {
     );
     return { f: n, light };
   });
-  return { height: samples.map((r) => +r.h.toFixed(6)), stops };
+  return { height: samples.map((r) => +r.h.toFixed(6)), stops, ...(d.surfaces.every((q) => q.diameter) && { printed: true as const }) };
 }
 /** Signed loss in stops. Do not extrapolate beyond the optical field. */
 export function sampleLoss(p: Profile, index: number, r: number) {

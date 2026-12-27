@@ -1,0 +1,78 @@
+{
+  "name": "CN-E Zoom",
+  "maker": "canon",
+  "use": "cinema",
+  "covered_area_mm": [
+    24.6,
+    13.8
+  ],
+  "squeeze": 1,
+  "mounts": [
+    "ef",
+    "pl"
+  ],
+  "lenses": [
+    {
+      "id": "14.5-60",
+      "name": "14.5-60 mm",
+      "focal_mm": 14.5,
+      "focal_tele_mm": 60,
+      "t_stop": 2.6,
+      "close_focus_mm": 700,
+      "length_mm": 318,
+      "front_diameter_mm": 136,
+      "weight_kg": 4.5,
+      "angle_of_view": {
+        "format": "Super 35, 24.6 x 13.8 mm, wide end",
+        "horizontal": 80.6,
+        "vertical": 50.9
+      }
+    },
+    {
+      "id": "30-300",
+      "name": "30-300 mm",
+      "focal_mm": 30,
+      "focal_tele_mm": 300,
+      "t_stop": 2.95,
+      "close_focus_mm": 1500,
+      "length_mm": 342.1,
+      "front_diameter_mm": 136,
+      "weight_kg": 5.8,
+      "angle_of_view": {
+        "format": "Super 35, 24.6 x 13.8 mm, wide end",
+        "horizontal": 44.6,
+        "vertical": 25.9
+      }
+    }
+  ],
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ],
+  "notes": "Lengths and weights are printed as approximate. Lengths are for the PL mount.",
+  "sources": {
+    "brochure": {
+      "title": "Canon Cinema Lenses brochure, September 2023, pp. 13-16",
+      "publisher": "Canon",
+      "url": "https://in.canon/media/document/2023/11/03/3b5cd1c8933941e3a12d0e1823bf3943_CineLensBrochure_Sep2023_whatsapp+%281%29.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "brochure",
+      "grade": "published",
+      "note": "Close focus is from the image sensor."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.30-300.t_stop": {
+      "source": "brochure",
+      "grade": "published",
+      "note": "T2.95 to 240 mm, then T3.7 at 300 mm"
+    }
+  }
+}
