@@ -98,7 +98,7 @@ describe("geometry", () => {
     expect(found).toContain("zeiss/supreme-prime/35");
     expect(found).toContain("zeiss-super-speed-35-1975");
     expect(found.filter((id) => id.includes("135"))).toEqual([]);
-    expect(search(all, "angenieux").map((r) => r.id)).toContain("angenieux-retrofocus-35-1950");
+    expect(search(all, "angenieux 1950").map((r) => r.id)).toEqual(["angenieux-retrofocus-35-1950"]);
     expect(search(all, "angenieux")).toEqual(search(all, "Angénieux"));
   });
 });
