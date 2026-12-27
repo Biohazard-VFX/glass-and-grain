@@ -1,0 +1,189 @@
+{
+  "name": "Cinema Vista",
+  "maker": "tokina",
+  "use": "cinema",
+  "image_circle_mm": 46.7,
+  "squeeze": 1,
+  "mounts": [
+    "pl",
+    "lpl",
+    "ef"
+  ],
+  "lenses": [
+    {
+      "id": "18",
+      "name": "18 mm",
+      "focal_mm": 18,
+      "t_stop": 1.5,
+      "close_focus_mm": 450,
+      "magnification": 0.0696,
+      "length_mm": 182,
+      "front_diameter_mm": 114,
+      "filter": "112 mm",
+      "weight_kg": 2.68
+    },
+    {
+      "id": "21",
+      "name": "21 mm",
+      "focal_mm": 21,
+      "t_stop": 1.5,
+      "close_focus_mm": 360,
+      "magnification": 0.1066,
+      "length_mm": 162,
+      "front_diameter_mm": 114,
+      "filter": "112 mm",
+      "weight_kg": 2.33
+    },
+    {
+      "id": "25",
+      "name": "25 mm",
+      "focal_mm": 25,
+      "t_stop": 1.5,
+      "close_focus_mm": 350,
+      "magnification": 0.1282,
+      "length_mm": 155,
+      "front_diameter_mm": 114,
+      "filter": "112 mm",
+      "weight_kg": 2.19
+    },
+    {
+      "id": "29",
+      "name": "29 mm",
+      "focal_mm": 29,
+      "t_stop": 1.5,
+      "close_focus_mm": 350,
+      "magnification": 0.1486,
+      "length_mm": 165,
+      "front_diameter_mm": 114,
+      "filter": "112 mm",
+      "weight_kg": 2.25
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 1.5,
+      "close_focus_mm": 410,
+      "magnification": 0.128,
+      "length_mm": 145,
+      "front_diameter_mm": 114,
+      "filter": "112 mm",
+      "weight_kg": 1.95
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 1.5,
+      "close_focus_mm": 450,
+      "magnification": 0.1252,
+      "length_mm": 160,
+      "front_diameter_mm": 114,
+      "filter": "112 mm",
+      "weight_kg": 2.24
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 1.5,
+      "close_focus_mm": 480,
+      "magnification": 0.1427,
+      "length_mm": 145,
+      "front_diameter_mm": 114,
+      "filter": "112 mm",
+      "weight_kg": 2.11
+    },
+    {
+      "id": "65",
+      "name": "65 mm",
+      "focal_mm": 65,
+      "t_stop": 1.5,
+      "close_focus_mm": 690,
+      "magnification": 0.1164,
+      "length_mm": 161,
+      "front_diameter_mm": 114,
+      "filter": "112 mm",
+      "weight_kg": 2.29
+    },
+    {
+      "id": "85",
+      "name": "85 mm",
+      "focal_mm": 85,
+      "t_stop": 1.5,
+      "close_focus_mm": 950,
+      "magnification": 0.1008,
+      "length_mm": 145,
+      "front_diameter_mm": 114,
+      "filter": "112 mm",
+      "weight_kg": 2.15
+    },
+    {
+      "id": "105",
+      "name": "105 mm",
+      "focal_mm": 105,
+      "t_stop": 1.5,
+      "close_focus_mm": 1150,
+      "magnification": 0.1012,
+      "length_mm": 161,
+      "front_diameter_mm": 114,
+      "filter": "112 mm",
+      "weight_kg": 2.56
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135,
+      "t_stop": 1.5,
+      "close_focus_mm": 1400,
+      "magnification": 0.1026,
+      "length_mm": 187,
+      "front_diameter_mm": 114,
+      "filter": "112 mm",
+      "weight_kg": 2.99
+    },
+    {
+      "id": "180",
+      "name": "180 mm",
+      "focal_mm": 180,
+      "t_stop": 1.5,
+      "close_focus_mm": 1500,
+      "magnification": 0.1264,
+      "length_mm": 195,
+      "front_diameter_mm": 114,
+      "filter": "112 mm",
+      "weight_kg": 3.26
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Cinema Vista Prime specifications",
+      "publisher": "Tokina",
+      "url": "https://www.tokinacinemausa.com/pages/vista-prime-specifications",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Length is from the mount surface. The maker doesn't say where close focus is measured from."
+    },
+    "image_circle_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Printed for the PL mount"
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "notes": "Lengths and weights are for the PL mount. MFT and E mounts are also made.",
+  "gaps": [
+    "Angles of view",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
