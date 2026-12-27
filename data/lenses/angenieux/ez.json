@@ -1,0 +1,154 @@
+{
+  "name": "Type EZ",
+  "maker": "angenieux",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [
+    "pl"
+  ],
+  "lenses": [
+    {
+      "id": "45-135",
+      "name": "45-135 mm",
+      "focal_mm": 45,
+      "focal_tele_mm": 135,
+      "t_stop": 3,
+      "close_focus_mm": 600,
+      "image_circle_mm": 46.3,
+      "length_mm": 226,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.1,
+      "angle_of_view": {
+        "format": "37.7 x 24.9 mm, wide end",
+        "horizontal": 45.6,
+        "vertical": 30.8
+      }
+    },
+    {
+      "id": "30-90",
+      "name": "30-90 mm",
+      "focal_mm": 30,
+      "focal_tele_mm": 90,
+      "t_stop": 2,
+      "close_focus_mm": 600,
+      "image_circle_mm": 30.4,
+      "length_mm": 226,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.1,
+      "angle_of_view": {
+        "format": "24 x 13.5 mm, wide end",
+        "horizontal": 43.6,
+        "vertical": 25.1
+      }
+    },
+    {
+      "id": "22-60",
+      "name": "22-60 mm",
+      "focal_mm": 22,
+      "focal_tele_mm": 60,
+      "t_stop": 3,
+      "close_focus_mm": 600,
+      "image_circle_mm": 46.3,
+      "length_mm": 210,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.1,
+      "angle_of_view": {
+        "format": "37.7 x 24.9 mm, wide end",
+        "horizontal": 80.2,
+        "vertical": 57.4
+      }
+    },
+    {
+      "id": "15-40",
+      "name": "15-40 mm",
+      "focal_mm": 15,
+      "focal_tele_mm": 40,
+      "t_stop": 2,
+      "close_focus_mm": 600,
+      "image_circle_mm": 30.4,
+      "length_mm": 210,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.1,
+      "angle_of_view": {
+        "format": "24 x 13.5 mm, wide end",
+        "horizontal": 77.6,
+        "vertical": 44.5
+      }
+    },
+    {
+      "id": "68-250",
+      "name": "68-250 mm",
+      "focal_mm": 68,
+      "focal_tele_mm": 250,
+      "t_stop": 3.5,
+      "close_focus_mm": 1200,
+      "image_circle_mm": 46.3,
+      "length_mm": 265,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.6,
+      "angle_of_view": {
+        "format": "37.7 x 24.9 mm, wide end",
+        "horizontal": 31.1,
+        "vertical": 20.5
+      }
+    },
+    {
+      "id": "45-165",
+      "name": "45-165 mm",
+      "focal_mm": 45,
+      "focal_tele_mm": 165,
+      "t_stop": 2.3,
+      "close_focus_mm": 1200,
+      "image_circle_mm": 30.4,
+      "length_mm": 265,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.6,
+      "angle_of_view": {
+        "format": "24 x 13.5 mm, wide end",
+        "horizontal": 30,
+        "vertical": 16.8
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Type EZ Series specifications",
+      "publisher": "Angénieux",
+      "url": "https://www.angenieux.com/lenses/type-ez-series/",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The maker doesn't say where close focus is measured from."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.15-40.angle_of_view": {
+      "source": "sheet",
+      "grade": "published",
+      "disputed": true,
+      "note": "The focal length and format give 48.5 degrees vertical without distortion."
+    },
+    "lenses.68-250.t_stop": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "T4.5 at the long end"
+    },
+    "lenses.45-165.t_stop": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "T3 at the long end"
+    }
+  },
+  "notes": "Each zoom has a full frame and a Super 35 rear group, listed here as separate entries. RF, EF and E mounts can be fitted.",
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

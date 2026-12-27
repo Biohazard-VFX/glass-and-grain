@@ -1,0 +1,222 @@
+{
+  "name": "Optimo Prime",
+  "maker": "angenieux",
+  "use": "cinema",
+  "image_circle_mm": 46.31,
+  "squeeze": 1,
+  "mounts": [
+    "pl"
+  ],
+  "lenses": [
+    {
+      "id": "18",
+      "name": "18 mm",
+      "focal_mm": 18,
+      "t_stop": 2,
+      "close_focus_mm": 370,
+      "length_mm": 160,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.9,
+      "angle_of_view": {
+        "format": "40.5 x 22.4 mm",
+        "horizontal": 97,
+        "vertical": 65
+      }
+    },
+    {
+      "id": "21",
+      "name": "21 mm",
+      "focal_mm": 21,
+      "t_stop": 1.8,
+      "close_focus_mm": 370,
+      "length_mm": 140,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.9,
+      "angle_of_view": {
+        "format": "40.5 x 22.4 mm",
+        "horizontal": 87.8,
+        "vertical": 57
+      }
+    },
+    {
+      "id": "24",
+      "name": "24 mm",
+      "focal_mm": 24,
+      "t_stop": 1.8,
+      "close_focus_mm": 370,
+      "length_mm": 128,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.7,
+      "angle_of_view": {
+        "format": "40.5 x 22.4 mm",
+        "horizontal": 81.3,
+        "vertical": 51.4
+      }
+    },
+    {
+      "id": "28",
+      "name": "28 mm",
+      "focal_mm": 28,
+      "t_stop": 1.8,
+      "close_focus_mm": 370,
+      "length_mm": 128,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.7,
+      "angle_of_view": {
+        "format": "40.5 x 22.4 mm",
+        "horizontal": 72.5,
+        "vertical": 44.7
+      }
+    },
+    {
+      "id": "32",
+      "name": "32 mm",
+      "focal_mm": 32,
+      "t_stop": 1.8,
+      "close_focus_mm": 370,
+      "length_mm": 128,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.7,
+      "angle_of_view": {
+        "format": "40.5 x 22.4 mm",
+        "horizontal": 65.3,
+        "vertical": 39.5
+      }
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 1.8,
+      "close_focus_mm": 370,
+      "length_mm": 128,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.7,
+      "angle_of_view": {
+        "format": "40.5 x 22.4 mm",
+        "horizontal": 54.3,
+        "vertical": 32
+      }
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 1.8,
+      "close_focus_mm": 430,
+      "length_mm": 128,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.7,
+      "angle_of_view": {
+        "format": "40.5 x 22.4 mm",
+        "horizontal": 44.3,
+        "vertical": 25.7
+      }
+    },
+    {
+      "id": "60",
+      "name": "60 mm",
+      "focal_mm": 60,
+      "t_stop": 1.8,
+      "close_focus_mm": 550,
+      "length_mm": 128,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.7,
+      "angle_of_view": {
+        "format": "40.5 x 22.4 mm",
+        "horizontal": 37.3,
+        "vertical": 21.5
+      }
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 1.8,
+      "close_focus_mm": 600,
+      "length_mm": 128,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.7,
+      "angle_of_view": {
+        "format": "40.5 x 22.4 mm",
+        "horizontal": 30.1,
+        "vertical": 17.3
+      }
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 1.8,
+      "close_focus_mm": 550,
+      "length_mm": 128,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.8,
+      "angle_of_view": {
+        "format": "40.5 x 22.4 mm",
+        "horizontal": 22.9,
+        "vertical": 13
+      }
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135,
+      "t_stop": 1.8,
+      "close_focus_mm": 1000,
+      "length_mm": 140,
+      "front_diameter_mm": 95,
+      "weight_kg": 2.0,
+      "angle_of_view": {
+        "format": "40.5 x 22.4 mm",
+        "horizontal": 17,
+        "vertical": 9.6
+      }
+    },
+    {
+      "id": "200",
+      "name": "200 mm",
+      "focal_mm": 200,
+      "t_stop": 2.2,
+      "close_focus_mm": 1220,
+      "length_mm": 190,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.3,
+      "angle_of_view": {
+        "format": "40.5 x 22.4 mm",
+        "horizontal": 11.5,
+        "vertical": 6.5
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Optimo Prime Series specifications",
+      "publisher": "Angénieux",
+      "url": "https://www.angenieux.com/lenses/optimo-prime-series/",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Length is from the PL mount. The maker doesn't say where close focus is measured from. Weights are printed as upper limits."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.100.close_focus_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "disputed": true,
+      "note": "Printed as 0.55 m and 2,4 ft, which is 0.73 m."
+    }
+  },
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
