@@ -108,7 +108,7 @@ def chart(f, D, W):
     lv, bv = {v for v, _ in left}, {v for v, _ in low}
     kind = None
     if sum(0 < v <= 0.1 for v, _ in right) >= 4: kind = "grain"
-    elif len([v for v in bv if 250 <= v <= 850]) >= 5: kind = "dye" if len([v for v in lv if v % 1]) >= 3 else "spectral"
+    elif len([v for v in bv if 250 <= v <= 850]) >= 5: kind = "dye" if len([v for v in lv if v % 1]) >= 3 or any(t in ("Neutral", "Midscale") and x0 < x < x1 and y0 < y < y1 for t, x, y in W) else "spectral"
     elif {10, 100} <= lv and {10, 100} <= bv: kind = "mtf"
     elif len(left) >= 3 and (len(low) >= 5 or len(high) >= 5): kind = "density"
     return dict(kind=kind, frame=f, left=left, right=right, low=low, high=high, lines=L)

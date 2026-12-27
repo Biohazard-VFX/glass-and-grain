@@ -1,0 +1,43 @@
+{
+  "name": "EXR 100T 5248",
+  "maker": "kodak",
+  "codes": ["5248", "7248"],
+  "kind": "colour negative",
+  "process": "ECN-2",
+  "balance_k": 3200,
+  "exposure_index": {
+    "daylight": 64,
+    "tungsten": 100
+  },
+  "characteristic": {
+    "stops": [-6.5, -6.0, -5.5, -5.0, -4.5, -4.0, -3.5, -3.0, -2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0],
+    "density": {
+      "red": [0.198, 0.2006, 0.2131, 0.2441, 0.2953, 0.36, 0.4278, 0.4969, 0.5666, 0.6367, 0.7071, 0.7778, 0.8488, 0.9201, 0.9919, 1.0647, 1.1401, 1.2162, 1.2903, 1.3677, 1.4345, 1.4877],
+      "green": [0.589, 0.5985, 0.6112, 0.6364, 0.6888, 0.7617, 0.8392, 0.9186, 0.9988, 1.0794, 1.1606, 1.242, 1.3235, 1.4052, 1.4869, 1.5687, 1.651, 1.7335, 1.8155, 1.8919, 1.9595, 2.0176],
+      "blue": [1.0379, 1.0403, 1.051, 1.0775, 1.1336, 1.207, 1.284, 1.3622, 1.4411, 1.5203, 1.5998, 1.6795, 1.7593, 1.8393, 1.9194, 1.9997, 2.0809, 2.163, 2.2424, 2.3262, 2.4032, 2.4676]
+    },
+    "densitometry": "Status M"
+  },
+  "gaps": ["Curves printed in the sheet but not recorded yet: sharpness, granularity, spectral sensitivity and dye density"],
+  "sources": {
+    "sheet": {
+      "title": "EXR 100T 5248 technical data, H-1-7248",
+      "publisher": "Kodak",
+      "url": "https://web.archive.org/web/20000824075530/http://www.kodak.com:80/US/plugins/acrobat/en/motion/products/negative/7248.pdf",
+      "date": "1999-03",
+      "accessed": "2026-12-27",
+      "note": "The maker's own page, kept by the Internet Archive."
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "characteristic": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its printed axes."
+    }
+  }
+}

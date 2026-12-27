@@ -1,0 +1,32 @@
+{
+  "name": "N 75",
+  "maker": "orwo",
+  "codes": ["N 75"],
+  "kind": "black and white negative",
+  "process": "D-96",
+  "exposure_index": {
+    "daylight": 320
+  },
+  "rms_granularity": 16,
+  "gaps": ["Curves: the charts in this sheet are pictures, not drawings, so they haven't been traced"],
+  "sources": {
+    "sheet": {
+      "title": "Negative Film N 75 technical information, TI-N75-VIII/2019",
+      "publisher": "Filmotec",
+      "url": "https://filmotec.de/wp-content/uploads/2022/07/Technische-Info-N75.pdf",
+      "date": "2019-08",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "exposure_index": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The sheet gives one ISO speed and doesn't name the light."
+    }
+  }
+}

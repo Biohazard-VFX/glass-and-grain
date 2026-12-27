@@ -24,7 +24,7 @@ describe("the checks catch", () => {
   test("a value without evidence", () => expect(broken((c) => delete c.cameras[0].evidence["*"])).toContain("has no evidence"));
   test("a published value without a source", () => expect(broken((c) => delete c.mounts[0].evidence["*"].source)).toContain("without a source"));
   test("a sensor size that doesn't fit its photosites", () => expect(broken((c) => (c.cameras[0].modes[0].height_mm -= 1))).toContain("gives a pitch"));
-  test("a curve of the wrong length", () => expect(broken((c) => c.films[0].mtf!.percent.red.pop())).toContain("points for"));
+  test("a curve of the wrong length", () => expect(broken((c) => c.films.find((f) => f.mtf)!.mtf!.percent.red.pop())).toContain("points for"));
   test("a log curve whose halves don't meet", () => expect(broken((c) => (c.colour[0].curve.cut += 0.05))).toContain("miss by"));
 });
 
@@ -122,4 +122,11 @@ describe("geometry", () => {
 test("a sensor filter isn't counted as an element", () => {
   expect(elements(design("sigma-ff-high-speed-20-2015"))).toBe(15);
   expect(elements(design("zeiss-tessar-1902"))).toBe(4);
+});
+
+test("film charted against log exposure keeps out of the exposure bracket and the grain files", () => {
+  const print = catalog.films.find((f) => f.id === "kodak/2383")!;
+  expect(print.characteristic).toBeUndefined();
+  expect(Math.max(...(print.sensitometry!.density.red as number[]))).toBeGreaterThan(4);
+  expect(petzvalGrain(print)).toBeUndefined();
 });

@@ -1,0 +1,78 @@
+{
+  "name": "VISION Color Print Film 2383",
+  "maker": "kodak",
+  "codes": ["2383", "3383"],
+  "kind": "colour print",
+  "process": "ECP-2D",
+  "sensitometry": {
+    "axis": "log exposure",
+    "exposure": [-1.0, -0.9, -0.8, -0.7, -0.6, -0.5, -0.4, -0.3, -0.2, -0.1, -0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6],
+    "density": {
+      "red": [null, null, null, null, null, null, 0.0416, 0.0442, 0.0469, 0.0495, 0.0548, 0.0629, 0.0738, 0.0966, 0.1283, 0.1732, 0.2362, 0.3256, 0.4562, 0.6594, 0.957, 1.3449, 1.7883, 2.2462, 2.6986, 3.0911, 3.4028, 3.6366, 3.7939, 3.9091, 3.9943, 4.0469, 4.0763, 4.0919, 4.0972, 4.1007, 4.1031],
+      "green": [null, null, null, 0.0455, 0.0508, 0.056, 0.0613, 0.0666, 0.0746, 0.089, 0.1103, 0.1465, 0.2015, 0.2935, 0.4203, 0.5873, 0.8127, 1.0961, 1.4344, 1.8284, 2.2444, 2.6585, 3.0191, 3.32, 3.5619, 3.7421, 3.8734, 3.9638, 4.022, 4.056, 4.0725, 4.0812, 4.0866, 4.0874, null, null, null],
+      "blue": [0.1006, 0.1058, 0.111, 0.1163, 0.1216, 0.1296, 0.1442, 0.1686, 0.2053, 0.2631, 0.3499, 0.4644, 0.6147, 0.8183, 1.0938, 1.4489, 1.8995, 2.3673, 2.8179, 3.2149, 3.5103, 3.7067, 3.8369, 3.9274, 3.9879, 4.0252, 4.0517, 4.069, 4.0829, 4.0904, 4.0952, null, null, null, null, null, null]
+    },
+    "densitometry": "Status A"
+  },
+  "mtf": {
+    "cycles_per_mm": [2.5, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 70, 80],
+    "percent": {
+      "red": [104.7, 101.5, 96.8, 93.2, 90.3, 87.1, 85.9, 85.3, 82.7, 78.4, 74.6, 71.8, 67.1, 63.6, 60.9, 58.1, 55.1],
+      "green": [108.3, 105.6, 101.7, 98.7, 96.6, 92.2, 87.4, 83.6, 81.1, 80.3, 80.0, 80.0, 80.1, 79.9, 78.9, 74.3, 66.3],
+      "blue": [102.7, 99.4, 94.5, 90.6, 87.7, 83.4, 82.3, 80.6, 74.9, 65.2, 57.8, 52.2, 44.2, 38.8, 35.1, 32.6, 31.1]
+    }
+  },
+  "granularity": {
+    "aperture_um": 48,
+    "log_exposure": [0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8],
+    "density": {
+      "red": [0.0448, 0.0482, 0.0605, 0.0872, 0.1699, 0.3608, 0.7622, 1.5928, 2.3848],
+      "green": [0.0465, 0.0568, 0.0736, 0.1031, 0.2242, 0.5023, 0.9658, 1.7439, 2.4683],
+      "blue": [0.0588, 0.064, 0.0868, 0.1401, 0.27, 0.5244, 0.9631, 1.753, 2.5502]
+    },
+    "sigma_d": {
+      "red": [0.0026, 0.0026, 0.003, 0.0037, 0.005, 0.0073, 0.0109, 0.0154, 0.0174],
+      "green": [0.0024, 0.0025, 0.0027, 0.0034, 0.0043, 0.0064, 0.0095, 0.0125, 0.0146],
+      "blue": [0.0082, 0.0094, 0.0124, 0.0169, 0.0257, 0.0382, 0.0517, 0.061, 0.0654]
+    }
+  },
+  "gaps": ["Curves printed in the sheet but not recorded yet: spectral sensitivity and dye density"],
+  "sources": {
+    "sheet": {
+      "title": "VISION Color Print Film 2383 technical data, H-1-2383",
+      "publisher": "Kodak",
+      "url": "https://www.kodak.com/content/products-brochures/Film/KODAK-VISION-Color-Print-Film-2383-3383-data-sheet.pdf",
+      "date": "2022-03",
+      "accessed": "2026-12-27"
+    },
+    "charts": {
+      "title": "VISION Color Print Film 2383 technical data, H-1-2383t",
+      "publisher": "Kodak",
+      "url": "https://www.archives.gov/files/preservation/products/resources/2383-TI.pdf",
+      "date": "2005-03",
+      "accessed": "2026-12-27",
+      "note": "Used for the charts, which are vector drawings here and pictures in the 2022 edition. This copy is kept by the US National Archives."
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensitometry": {
+      "source": "charts",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its printed axes."
+    },
+    "mtf": {
+      "source": "charts",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its own tick labels."
+    },
+    "granularity": {
+      "source": "charts",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its own tick labels."
+    }
+  }
+}

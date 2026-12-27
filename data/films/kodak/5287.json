@@ -1,0 +1,29 @@
+{
+  "name": "EXR 200T 5287",
+  "maker": "kodak",
+  "codes": ["5287", "7287"],
+  "kind": "colour negative",
+  "process": "ECN-2",
+  "balance_k": 3200,
+  "exposure_index": {
+    "daylight": 125,
+    "tungsten": 200
+  },
+  "gaps": ["Curves: the charts in this sheet are pictures, not drawings, so they haven't been traced"],
+  "sources": {
+    "sheet": {
+      "title": "EXR 200T 5287 technical information, TI2124",
+      "publisher": "Kodak",
+      "url": "https://web.archive.org/web/20000901222107/http://www.kodak.com:80/US/plugins/acrobat/en/motion/products/negative/ti2124.pdf",
+      "date": "1994-06",
+      "accessed": "2026-12-27",
+      "note": "The maker's own page, kept by the Internet Archive."
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    }
+  }
+}

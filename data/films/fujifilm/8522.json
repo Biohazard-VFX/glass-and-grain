@@ -1,0 +1,43 @@
+{
+  "name": "F-64D 8522",
+  "maker": "fujifilm",
+  "codes": ["8522", "8622"],
+  "kind": "colour negative",
+  "process": "ECN-2",
+  "exposure_index": {
+    "daylight": 64,
+    "tungsten": 16
+  },
+  "sensitometry": {
+    "axis": "log exposure",
+    "exposure": [-2.7, -2.6, -2.5, -2.4, -2.3, -2.2, -2.1, -2.0, -1.9, -1.8, -1.7, -1.6, -1.5, -1.4, -1.3, -1.2, -1.1, -1.0, -0.9, -0.8, -0.7, -0.6, -0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2],
+    "density": {
+      "red": [0.1657, 0.1657, 0.1657, 0.1661, 0.1685, 0.1754, 0.1889, 0.2111, 0.2411, 0.2782, 0.3202, 0.365, 0.4119, 0.4608, 0.5109, 0.5616, 0.613, 0.6675, 0.7233, 0.7794, 0.8352, 0.8903, 0.9442, 0.9962, 1.0463, 1.0956, 1.1446, 1.1933, 1.2415, 1.2883],
+      "green": [0.4621, 0.4621, 0.4621, 0.4621, 0.4621, 0.4661, 0.4751, 0.4921, 0.5316, 0.5875, 0.6452, 0.702, 0.758, 0.8142, 0.8706, 0.9275, 0.9852, 1.0437, 1.1031, 1.1605, 1.2158, 1.2702, 1.3242, 1.3781, 1.432, 1.486, 1.5403, 1.5949, 1.6498, 1.7058],
+      "blue": [0.784, 0.784, 0.784, 0.784, 0.7902, 0.8034, 0.8207, 0.842, 0.8671, 0.8958, 0.9289, 0.9681, 1.0182, 1.0762, 1.1355, 1.1955, 1.2558, 1.316, 1.3756, 1.4344, 1.493, 1.5519, 1.6108, 1.6696, 1.7281, 1.7862, 1.8437, 1.9002, 1.9555, 2.0083]
+    },
+    "densitometry": "Status M"
+  },
+  "gaps": ["Sharpness, spectral sensitivity, granularity and dye density: not in the film manual", "Color temperature: the manual says daylight"],
+  "sources": {
+    "sheet": {
+      "title": "Fujifilm Motion Picture Film Manual, KB-1101E",
+      "publisher": "Fujifilm",
+      "url": "https://web.archive.org/web/20130512023833/http://www.fujifilm.com/products/motion_picture/discontinued/pdf/fujifilm_motion_picture_film_manual.pdf",
+      "date": "2011-01",
+      "accessed": "2026-12-27",
+      "note": "The maker's own page, kept by the Internet Archive."
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensitometry": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its printed axes."
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "ETERNA-CP 3512",
+  "maker": "fujifilm",
+  "codes": ["3512", "3612"],
+  "kind": "colour print",
+  "process": "ECP-2D",
+  "sensitometry": {
+    "axis": "relative log exposure",
+    "exposure": [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3.0, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.0, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.0, 5.1, 5.2],
+    "density": {
+      "red": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.0754, 0.0788, 0.0819, 0.0849, 0.0877, 0.0901, 0.0922, 0.0936, 0.0939, 0.093, 0.0944, 0.0995, 0.112, 0.1395, 0.1812, 0.2413, 0.3432, 0.49, 0.7076, 1.0074, 1.3488, 1.7142, 2.1145, 2.5308, 2.8916, 3.177, 3.3814, 3.4677, 3.5117, 3.5355, 3.5443],
+      "green": [null, null, null, null, null, null, null, null, null, null, 0.0949, 0.0967, 0.0984, 0.0999, 0.1014, 0.1026, 0.1036, 0.104, 0.1018, 0.1014, 0.1081, 0.1265, 0.1621, 0.2315, 0.3365, 0.4875, 0.699, 0.977, 1.2954, 1.6215, 1.9538, 2.2866, 2.601, 2.9233, 3.2067, 3.4117, 3.5536, 3.6511, 3.7057, 3.7294, 3.7379, null, null, null, null, null, null, null, null, null, null],
+      "blue": [0.1042, 0.1042, 0.1042, 0.1042, 0.1042, 0.1042, 0.1046, 0.1059, 0.1118, 0.1201, 0.1403, 0.1628, 0.2053, 0.2542, 0.3276, 0.423, 0.5439, 0.7336, 1.0121, 1.4261, 1.8993, 2.3673, 2.8173, 3.0488, 3.1958, 3.3009, 3.3775, 3.4347, 3.467, 3.4847, 3.489, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]
+    },
+    "densitometry": "Status A"
+  },
+  "gaps": ["Sharpness, spectral sensitivity, granularity and dye density: not in the film manual", "Absolute exposure: the chart only gives a scale"],
+  "sources": {
+    "sheet": {
+      "title": "Fujifilm Motion Picture Film Manual, KB-1101E",
+      "publisher": "Fujifilm",
+      "url": "https://web.archive.org/web/20130512023833/http://www.fujifilm.com/products/motion_picture/discontinued/pdf/fujifilm_motion_picture_film_manual.pdf",
+      "date": "2011-01",
+      "accessed": "2026-12-27",
+      "note": "The maker's own page, kept by the Internet Archive."
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensitometry": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its printed axes. Fujifilm shifts the green and blue curves by 1.0 log exposure so they don't overlap. They are recorded as printed."
+    }
+  }
+}
