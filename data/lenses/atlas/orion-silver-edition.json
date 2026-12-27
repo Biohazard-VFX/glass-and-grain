@@ -89,7 +89,7 @@
       "focal_mm": 40,
       "t_stop": 2,
       "t_closed": 16,
-      "close_focus_mm": 560,
+      "close_focus_mm": 610,
       "length_mm": 189,
       "front_diameter_mm": 114,
       "filter": "105 mm",
@@ -153,7 +153,7 @@
       "focal_mm": 100,
       "t_stop": 2,
       "t_closed": 16,
-      "close_focus_mm": 1100,
+      "close_focus_mm": 1067,
       "length_mm": 250,
       "front_diameter_mm": 114,
       "filter": "105 mm",
@@ -169,7 +169,7 @@
       "focal_mm": 135,
       "t_stop": 2.2,
       "t_closed": 16,
-      "close_focus_mm": 1100,
+      "close_focus_mm": 1067,
       "length_mm": 305,
       "front_diameter_mm": 114,
       "weight_kg": 3.99,
@@ -184,7 +184,7 @@
       "focal_mm": 200,
       "t_stop": 3.2,
       "t_closed": 16,
-      "close_focus_mm": 1100,
+      "close_focus_mm": 1067,
       "length_mm": 329,
       "front_diameter_mm": 114,
       "weight_kg": 4,
@@ -206,7 +206,7 @@
     "*": {
       "source": "page",
       "grade": "published",
-      "note": "Atlas doesn't say where close focus or length is measured from."
+      "note": "Atlas has described the 18 mm close focus as from the image plane. It does not say where length is measured from."
     },
     "lenses.18.angle_of_view": {
       "source": "page",
@@ -242,10 +242,25 @@
       "source": "page",
       "grade": "published",
       "disputed": true,
-      "note": "Printed as 2 ft and 0.56 m, but 2 ft is 0.61 m."
+      "note": "Printed as 2 ft and 0.56 m, which disagree. The focus scale starts at 2 ft, so this is 2 ft converted."
+    },
+    "lenses.100.close_focus_mm": {
+      "source": "page",
+      "grade": "published",
+      "note": "Printed as 3.5 ft and 1.1 m. This is 3.5 ft converted, because the metres are rounded."
+    },
+    "lenses.135.close_focus_mm": {
+      "source": "page",
+      "grade": "published",
+      "note": "Printed as 3.5 ft and 1.1 m. This is 3.5 ft converted, because the metres are rounded."
+    },
+    "lenses.200.close_focus_mm": {
+      "source": "page",
+      "grade": "published",
+      "note": "Printed as 3.5 ft and 1.1 m. This is 3.5 ft converted, because the metres are rounded."
     }
   },
-  "notes": "Orion lenses with other coatings and air spaces, for stronger flares. Atlas prints the same dimensions for both. The deepest rear element, on the 32 mm, reaches 18.45 mm behind the flange.",
+  "notes": "A limited run of the Orion lenses with adjusted air spaces and Silver Edition coatings, which change the flares. Atlas prints the same dimensions for both. The deepest rear element, on the 32 mm, reaches 18.45 mm behind the flange.",
   "gaps": [
     "Entrance pupils on both axes",
     "Squeeze by focus distance",
