@@ -58,6 +58,8 @@ Copy the table exactly as the patent prints it, for the focal length it prints. 
 
 The check traces a ray through your table. A focal length off by more than 1 percent, or a back focus off by more than 2, almost always means a misread digit or sign. Some patents really are wrong. If yours is, mark `focal_mm` as disputed and say what it traces to.
 
+A design is Petzval compatible when its table comes to a sharp focus at full aperture. The site works that out, so no file can claim it. To flag a lens, name it in the design's `lens`. Never fit or adapt a design to stand in for a lens.
+
 ## Film curves
 
 `tools/trace_kodak.py` reads curves from the vector drawings inside Kodak's PDFs, calibrated on their own tick labels. Add a stock to its table of charts. Don't trace a screenshot if a vector version exists.

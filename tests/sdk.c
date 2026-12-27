@@ -16,7 +16,8 @@ int main(void) {
     assert(gg_find_lens("atlas/mercury/42")->covered_width_mm == 36.7 && gg_find_lens("atlas/mercury/42")->image_circle_mm == 0);
     assert(!gg_find_camera("nobody/nothing") && !gg_find_mode(0, "x"));
     d = gg_designs(&n);
-    for (i = 0; i < n; i++) assert(strlen(d[i].petzval) == d[i].petzval_length && strstr(d[i].petzval, "petzval.lens/1"));
+    for (i = 0; i < n; i++) assert(!d[i].petzval || (strlen(d[i].petzval) == d[i].petzval_length && strstr(d[i].petzval, "petzval.lens/1")));
+    assert(gg_find_design(gg_find_lens("arri/master-prime/50")->petzval_design)->petzval && !gg_find_lens("arri/master-prime/75")->petzval_design);
     f = gg_films(&n);
     for (i = 0; i < n; i++) assert(!f[i].petzval || strlen(f[i].petzval) == f[i].petzval_length);
     c = gg_colours(&n);

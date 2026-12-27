@@ -13,7 +13,7 @@ const files: Record<string, string> = {
   "README.md": readFileSync("sdk/README.md", "utf8"),
   LICENSE: readFileSync("LICENSE", "utf8"),
 };
-for (const d of catalog.designs) files[`petzval/lenses/${d.id}.json`] = `${JSON.stringify(petzvalLens(d), null, 1)}\n`;
+for (const d of catalog.designs) if (d.petzval_compatible) files[`petzval/lenses/${d.id}.json`] = `${JSON.stringify(petzvalLens(d), null, 1)}\n`;
 for (const f of catalog.films) {
   const grain = petzvalGrain(f);
   if (grain) files[`petzval/grain/${f.id.replace("/", "-")}.json`] = `${JSON.stringify(grain)}\n`;

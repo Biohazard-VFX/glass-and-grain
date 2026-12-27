@@ -14,6 +14,7 @@ interface Entry {
   film?: Film;
   focal?: number;
   tele?: number;
+  petzval?: boolean;
   mount?: string[];
 }
 interface Group {
@@ -42,6 +43,7 @@ export const groups: Group[] = [
       name: d.name.replace(/ [0-9.]+ mm.*/, ""),
       design: d,
       focal: Math.round(d.focal_mm),
+      petzval: d.petzval_compatible,
       text: `${keys.get(d.id)} ${Math.round(d.focal_mm)}mm`,
       values: [
         mm(d.focal_mm),
@@ -64,6 +66,7 @@ export const groups: Group[] = [
         name: s.name + (l.macro ? " Macro" : ""),
         focal: l.focal_mm,
         tele: l.focal_tele_mm,
+        petzval: !!l.petzval_design,
         mount: s.mounts,
         text: keys.get(`${s.id}/${l.id}`)!,
         values: [

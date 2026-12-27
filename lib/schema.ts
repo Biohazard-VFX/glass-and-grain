@@ -109,6 +109,7 @@ export const design = z.strictObject({
   inventors: z.array(z.string()),
   patent: z.strictObject({ number: z.string(), example: z.string(), filed: z.string().optional() }),
   resembles: z.string().optional().describe("The lens on sale this is believed to describe"),
+  lens: key.optional().describe("That lens in this catalog, as series and lens id"),
   type: z.string(),
   focal_mm: mm.describe("Focal length once scaled"),
   f_number: mm,

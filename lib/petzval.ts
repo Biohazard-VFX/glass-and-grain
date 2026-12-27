@@ -1,5 +1,5 @@
 /** Documents Petzval opens as they are: petzval.lens/1 and petzval.grain/1. */
-import { build } from "./optics";
+import { axialBlur, build } from "./optics";
 import type { Design, Film } from "./schema";
 
 const round = (v: number, digits = 7) => Number(v.toPrecision(digits));
@@ -10,6 +10,11 @@ export function coating(year: number) {
   if (year < 1940) return undefined;
   return { type: "preset", name: year < 1970 ? "single-mgf2" : year < 1995 ? "multicoat-1970s" : "broadband-modern" };
 }
+
+/** Real designs in the catalog blur by less than 0.8 thousandths of their focal length. Misprinted ones reach 8. */
+const SHARP = 0.002;
+/** Whether the printed table comes to a focus, so that Petzval can simulate the lens. */
+export const petzvalCompatible = (d: Design) => axialBlur(build(d), d) < SHARP;
 
 export function petzvalLens(d: Design) {
   const surfaces = build(d);

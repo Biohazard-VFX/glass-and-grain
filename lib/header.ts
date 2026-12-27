@@ -15,10 +15,10 @@ export function header(c: Catalog, version: string) {
     at += r.modes.length;
     return line;
   });
-  const lenses = c.lenses.flatMap((s) => s.lenses.map((l) => `  {${text(`${s.id}/${l.id}`)}, ${text(c.makers[s.maker].name)}, ${text(`${s.name} ${l.name}`)}, ${l.focal_mm}, ${num(l.focal_tele_mm)}, ${num(l.t_stop)}, ${num(l.close_focus_mm)}, ${num(l.entrance_pupil_mm)}, ${num(l.image_circle_mm ?? s.image_circle_mm)}, ${s.squeeze}, ${num(s.covered_area_mm?.[0])}, ${num(s.covered_area_mm?.[1])}}`));
+  const lenses = c.lenses.flatMap((s) => s.lenses.map((l) => `  {${text(`${s.id}/${l.id}`)}, ${text(c.makers[s.maker].name)}, ${text(`${s.name} ${l.name}`)}, ${l.focal_mm}, ${num(l.focal_tele_mm)}, ${num(l.t_stop)}, ${num(l.close_focus_mm)}, ${num(l.entrance_pupil_mm)}, ${num(l.image_circle_mm ?? s.image_circle_mm)}, ${s.squeeze}, ${num(s.covered_area_mm?.[0])}, ${num(s.covered_area_mm?.[1])}, ${text(l.petzval_design)}}`));
   const designs = c.designs.map((r) => {
-    const doc = JSON.stringify(petzvalLens(r));
-    return `  {${text(r.id)}, ${text(c.makers[r.maker].name)}, ${text(r.name)}, ${text(r.resembles)}, ${r.focal_mm}, ${r.f_number}, ${r.year},${long(doc)}, ${new TextEncoder().encode(doc).length}}`;
+    const doc = r.petzval_compatible && JSON.stringify(petzvalLens(r));
+    return `  {${text(r.id)}, ${text(c.makers[r.maker].name)}, ${text(r.name)}, ${text(r.resembles)}, ${r.focal_mm}, ${r.f_number}, ${r.year},${doc ? long(doc) : " 0"}, ${doc ? new TextEncoder().encode(doc).length : 0}}`;
   });
   const films = c.films.map((r) => {
     const grain = petzvalGrain(r);
@@ -56,9 +56,11 @@ extern "C" {
 typedef struct { const char *id, *name; int photosites_x, photosites_y; double width_mm, height_mm, max_fps, squeeze; } gg_mode;
 typedef struct { const char *id, *maker, *name; double width_mm, height_mm, pitch_um; const char *colour; const gg_mode *modes; int mode_count; } gg_camera;
 /* entrance_pupil_mm is measured forward from the image plane, focused at infinity.
-   covered_width_mm and covered_height_mm are set when the maker gives an area and no image circle. */
-typedef struct { const char *id, *maker, *name; double focal_mm, focal_tele_mm, t_stop, close_focus_mm, entrance_pupil_mm, image_circle_mm, squeeze, covered_width_mm, covered_height_mm; } gg_lens;
-/* A prescription from a patent. resembles names the lens it is believed to describe. */
+   covered_width_mm and covered_height_mm are set when the maker gives an area and no image circle.
+   petzval_design is the gg_design Petzval can simulate this lens with. Most lenses have none. */
+typedef struct { const char *id, *maker, *name; double focal_mm, focal_tele_mm, t_stop, close_focus_mm, entrance_pupil_mm, image_circle_mm, squeeze, covered_width_mm, covered_height_mm; const char *petzval_design; } gg_lens;
+/* A prescription from a patent. resembles names the lens it is believed to describe.
+   petzval is null when the printed table does not come to a focus. */
 typedef struct { const char *id, *maker, *name, *resembles; double focal_mm, f_number; int year; const char *petzval; size_t petzval_length; } gg_design;
 typedef struct { const char *id, *maker, *name; double exposure_index, balance_k; const char *petzval; size_t petzval_length; } gg_film;
 /* primaries holds red, green, blue and white as CIE xy. */

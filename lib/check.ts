@@ -5,7 +5,7 @@ import { build, firstOrder } from "./optics";
 import { KINDS, type Kind } from "./schema";
 
 const off = (a: number, b: number) => Math.abs(a / b - 1);
-const SKIP = new Set(["id", "name", "maker", "notes", "gaps", "sources", "evidence", "use"]);
+const SKIP = new Set(["id", "name", "maker", "notes", "gaps", "sources", "evidence", "use", "petzval_compatible", "petzval_design"]);
 
 function paths(value: unknown, at = ""): string[] {
   if (Array.isArray(value) && value.every((v) => typeof v !== "object" || v === null)) return [at];
@@ -57,8 +57,12 @@ export function check(c: Catalog): string[] {
     }
   }
 
+  const lenses = new Set(c.lenses.flatMap((s) => s.lenses.map((l) => `${s.id}/${l.id}`)));
   for (const r of c.designs) {
     const say = (text: string) => bad.push(`designs/${r.id}: ${text}`);
+    if (r.lens && !lenses.has(r.lens)) say(`unknown lens ${r.lens}`);
+    if (r.lens && !r.resembles) say("names a lens in the catalog without resembles");
+    if (!r.petzval_compatible && !r.gaps?.some((g) => g.includes("focus"))) say("doesn't come to a focus. Recheck the table, or say so in gaps if the patent is wrong");
     if (r.stop.after >= r.surfaces.length || r.surfaces[r.stop.after - 1].n) say("the stop is not in an air space");
     if (r.surfaces.at(-1)!.n) say("the last surface leads into glass");
     if (r.surfaces.some((f) => f.n && !f.v)) say("a glass has no Abbe number");

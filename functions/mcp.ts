@@ -43,7 +43,7 @@ const tools = [
   {
     name: "petzval_document",
     title: "Get a file for Petzval",
-    description: "A petzval.lens/1 document for a prescription, or a petzval.grain/1 document for a film stock.",
+    description: "A petzval.lens/1 document for a patent design or a Petzval compatible lens, or a petzval.grain/1 document for a film stock.",
     inputSchema: { type: "object", properties: { id }, required: ["id"] },
     annotations: readOnly,
   },
@@ -97,7 +97,11 @@ async function run(name: string, a: Arguments, c: Catalog, env: Env): Promise<un
     return { camera: camera.id, mode: mode.id, width_mm: mode.width_mm, height_mm: mode.height_mm, focal_mm: focal, degrees: fieldOfView(focal, mode.width_mm, mode.height_mm, squeeze), coverage: circle ? coverage(circle, mode.width_mm, mode.height_mm) : area ? (fitsArea(area, mode.width_mm, mode.height_mm) ? { covers: true, covered_area_mm: area } : `Unknown. The maker only says it covers ${area.join(" x ")} mm`) : "The maker's image circle is not on record", note: "Focused at infinity, without distortion" };
   }
   if (name === "petzval_document") {
-    const key = wanted(a, "id");
+    const asked = wanted(a, "id");
+    const lens = c.lenses.flatMap((s) => s.lenses.map((l) => ({ id: `${s.id}/${l.id}`, design: l.petzval_design }))).find((l) => l.id === asked);
+    if (lens && !lens.design) throw new Mistake(`${asked} isn't Petzval compatible. The catalog has no working patent design for it.`);
+    const key = lens?.design ?? asked;
+    if (c.designs.some((d) => d.id === key && !d.petzval_compatible)) throw new Mistake(`${key} isn't Petzval compatible. The table its patent prints does not come to a focus.`);
     const path = c.designs.some((d) => d.id === key) ? `lenses/${key}` : c.films.some((f) => f.id === key && f.granularity) ? `grain/${key.replace("/", "-")}` : undefined;
     if (!path) throw new Mistake(`There is no Petzval file for ${key}. Prescriptions and film stocks with grain curves have one.`);
     return (await env.ASSETS.fetch(`${SITE}/api/v1/petzval/${path}.json`)).json();

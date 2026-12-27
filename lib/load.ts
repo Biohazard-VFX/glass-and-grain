@@ -1,13 +1,19 @@
 /** Reads data/ and checks it. The path of a file is its id. */
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { petzvalCompatible } from "./petzval";
 import { type Camera, type Claim, type Colour, type Design, type Film, type Format, KINDS, type Kind, makers as makersSchema, type Mount, type Series } from "./schema";
+
+/** Worked out on loading, so no file can claim it. */
+export type CatalogDesign = Design & { petzval_compatible: boolean };
+/** petzval_design is a patent design of this lens that Petzval can simulate. */
+export type CatalogSeries = Omit<Series, "lenses"> & { lenses: (Series["lenses"][number] & { petzval_design?: string })[] };
 
 export interface Catalog {
   makers: Record<string, { name: string; url: string }>;
   cameras: Camera[];
-  lenses: Series[];
-  designs: Design[];
+  lenses: CatalogSeries[];
+  designs: CatalogDesign[];
   films: Film[];
   formats: Format[];
   mounts: Mount[];
@@ -32,7 +38,14 @@ export function load(root = join(process.cwd(), "data")): { catalog: Catalog; pr
       return [{ id, ...parsed.data }];
     });
   }
-  return { catalog: catalog as unknown as Catalog, problems };
+  const done = catalog as unknown as Catalog;
+  for (const d of done.designs) {
+    d.petzval_compatible = petzvalCompatible(d);
+    if (!d.lens || !d.petzval_compatible) continue;
+    const lens = done.lenses.flatMap((s) => s.lenses.map((l) => ({ id: `${s.id}/${l.id}`, l }))).find((x) => x.id === d.lens);
+    if (lens) lens.l.petzval_design = d.id;
+  }
+  return { catalog: done, problems };
 }
 
 /** Where a value came from: the closest claim at or above its path. */
