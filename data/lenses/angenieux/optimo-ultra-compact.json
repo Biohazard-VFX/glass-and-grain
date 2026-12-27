@@ -1,0 +1,99 @@
+{
+  "name": "Optimo Ultra Compact",
+  "maker": "angenieux",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [
+    "pl"
+  ],
+  "lenses": [
+    {
+      "id": "37-102",
+      "name": "37-102 mm",
+      "focal_mm": 37,
+      "focal_tele_mm": 102,
+      "t_stop": 2.9,
+      "close_focus_mm": 600,
+      "image_circle_mm": 46.3,
+      "length_mm": 235,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.5,
+      "angle_of_view": {
+        "format": "40.96 x 21.6 mm, wide end",
+        "horizontal": 57.3
+      }
+    },
+    {
+      "id": "28-76",
+      "name": "28-76 mm",
+      "focal_mm": 28,
+      "focal_tele_mm": 76,
+      "t_stop": 2.2,
+      "close_focus_mm": 600,
+      "image_circle_mm": 34.6,
+      "length_mm": 235,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.5,
+      "angle_of_view": {
+        "format": "30.7 x 15.8 mm, wide end",
+        "horizontal": 57.3
+      }
+    },
+    {
+      "id": "21-56",
+      "name": "21-56 mm",
+      "focal_mm": 21,
+      "focal_tele_mm": 56,
+      "t_stop": 2.9,
+      "close_focus_mm": 600,
+      "image_circle_mm": 46.3,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.6,
+      "angle_of_view": {
+        "format": "40.96 x 21.6 mm, wide end",
+        "horizontal": 87.5
+      }
+    },
+    {
+      "id": "16-42",
+      "name": "16-42 mm",
+      "focal_mm": 16,
+      "focal_tele_mm": 42,
+      "t_stop": 2.2,
+      "close_focus_mm": 600,
+      "image_circle_mm": 34.6,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.6,
+      "angle_of_view": {
+        "format": "30.7 x 15.8 mm, wide end",
+        "horizontal": 87.5
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Optimo Ultra Compact brochure, June 2025, p. 6",
+      "publisher": "Angénieux",
+      "url": "https://www.angenieux.com/wp-content/uploads/2025/06/Brochure-Ultra-Compact-juin-2025.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The maker doesn't say where close focus is measured from."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "notes": "Two zooms, each with a full frame and a Super 35 rear group, listed here as separate entries.",
+  "gaps": [
+    "Length of the wide zoom",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
