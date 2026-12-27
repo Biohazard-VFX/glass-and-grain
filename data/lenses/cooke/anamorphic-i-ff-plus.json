@@ -1,0 +1,180 @@
+{
+  "name": "Anamorphic/i Full Frame Plus",
+  "maker": "cooke",
+  "use": "cinema",
+  "image_circle_mm": 43.3,
+  "squeeze": 1.8,
+  "mounts": [
+    "pl",
+    "lpl"
+  ],
+  "lenses": [
+    {
+      "id": "32",
+      "name": "32 mm",
+      "focal_mm": 32,
+      "t_stop": 2.3,
+      "t_closed": 22,
+      "close_focus_mm": 900,
+      "length_mm": 206,
+      "front_diameter_mm": 136,
+      "filter": "M131 x 1.0",
+      "weight_kg": 4.2,
+      "angle_of_view": {
+        "format": "Full frame",
+        "horizontal": 89,
+        "vertical": 40
+      }
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 2.3,
+      "t_closed": 22,
+      "close_focus_mm": 900,
+      "length_mm": 212,
+      "front_diameter_mm": 136,
+      "filter": "M131 x 1.0",
+      "weight_kg": 4.4,
+      "angle_of_view": {
+        "format": "Full frame",
+        "horizontal": 78,
+        "vertical": 33
+      }
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 2.3,
+      "t_closed": 22,
+      "close_focus_mm": 850,
+      "length_mm": 204,
+      "front_diameter_mm": 110,
+      "filter": "M105 x 0.75",
+      "weight_kg": 4,
+      "angle_of_view": {
+        "format": "Full frame",
+        "horizontal": 67,
+        "vertical": 27
+      }
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 2.3,
+      "t_closed": 22,
+      "close_focus_mm": 1000,
+      "length_mm": 206,
+      "front_diameter_mm": 110,
+      "filter": "M105 x 0.75",
+      "weight_kg": 3.5,
+      "angle_of_view": {
+        "format": "Full frame",
+        "horizontal": 45,
+        "vertical": 18
+      }
+    },
+    {
+      "id": "85",
+      "name": "85 mm",
+      "focal_mm": 85,
+      "t_stop": 2.8,
+      "t_closed": 22,
+      "close_focus_mm": 550,
+      "length_mm": 272,
+      "front_diameter_mm": 136,
+      "filter": "M131 x 1.0",
+      "weight_kg": 5.2,
+      "angle_of_view": {
+        "format": "Full frame",
+        "horizontal": 39,
+        "vertical": 16
+      }
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 2.3,
+      "t_closed": 22,
+      "close_focus_mm": 1200,
+      "length_mm": 228,
+      "front_diameter_mm": 110,
+      "filter": "M105 x 0.75",
+      "weight_kg": 3.8,
+      "angle_of_view": {
+        "format": "Full frame",
+        "horizontal": 34,
+        "vertical": 14
+      }
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135,
+      "t_stop": 2.3,
+      "t_closed": 22,
+      "close_focus_mm": 1500,
+      "length_mm": 271,
+      "front_diameter_mm": 110,
+      "filter": "M105 x 0.75",
+      "weight_kg": 5,
+      "angle_of_view": {
+        "format": "Full frame",
+        "horizontal": 25,
+        "vertical": 10
+      }
+    },
+    {
+      "id": "180",
+      "name": "180 mm",
+      "focal_mm": 180,
+      "t_stop": 2.9,
+      "t_closed": 22,
+      "close_focus_mm": 2100,
+      "length_mm": 314,
+      "front_diameter_mm": 110,
+      "filter": "M105 x 0.75",
+      "weight_kg": 6.2,
+      "angle_of_view": {
+        "format": "Full frame",
+        "horizontal": 19,
+        "vertical": 8
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Anamorphic/i Full Frame Plus T2.3 Primes: basic specification, version 030623",
+      "publisher": "Cooke",
+      "url": "https://cookeoptics.com/wp-content/uploads/2022/10/COOKE_Anamorphic-i-Full-Frame_Specification_030623.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Cooke prints a minimum marked object distance without saying where it is measured from."
+    },
+    "image_circle_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Printed as optimised for 43.3 mm. Cooke's 2020 brochure prints 46.31 mm."
+    },
+    "squeeze": {
+      "source": "sheet",
+      "grade": "published"
+    }
+  },
+  "notes": "Lengths and weights are for the PL mount.",
+  "gaps": [
+    "Entrance pupils on both axes",
+    "Squeeze by focus distance",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
