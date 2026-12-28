@@ -1,0 +1,97 @@
+{
+  "name": "PMW-F55",
+  "maker": "sony",
+  "sensor": {
+    "technology": "CMOS",
+    "photosites": [
+      4096,
+      2160
+    ],
+    "width_mm": 24,
+    "height_mm": 12.7,
+    "pitch_um": 5.86,
+    "shutter": "global"
+  },
+  "exposure_index": {
+    "base": [
+      1250
+    ]
+  },
+  "dynamic_range_stops": 14,
+  "mounts": [
+    "fz",
+    "pl"
+  ],
+  "weight_kg": 2.2,
+  "modes": [
+    {
+      "id": "s35-4k-17x9",
+      "name": "Super 35 4K 17:9",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 24,
+      "height_mm": 12.7,
+      "max_fps": 120,
+      "recorded": [
+        [
+          4096,
+          2160
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "brochure": {
+      "title": "PMW-F55 brochure, PDF pages 13 and 14: Sony cameras compared",
+      "publisher": "Sony",
+      "url": "https://www.avbroadcast.fr/media/productfile/s/o/sony_pmw-f55_brochure.pdf",
+      "date": "2013-06-03",
+      "accessed": "2026-12-28"
+    },
+    "catalog": {
+      "title": "CineAlta camera catalog (Japanese), 2016",
+      "publisher": "Sony",
+      "url": "https://www.sony.jp/professional/support/catalog_pdf/c_c/CineAlta_Camera_1611.pdf",
+      "date": "2016-11",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "brochure",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "exposure_index": {
+      "source": "brochure",
+      "grade": "published",
+      "note": "In S-Log 2"
+    },
+    "sensor.shutter": {
+      "source": "brochure",
+      "grade": "published",
+      "note": "PDF page 3. Sony calls it frame image scan and says rolling shutter distortions are completely eliminated."
+    },
+    "mounts": {
+      "source": "brochure",
+      "grade": "published",
+      "note": "Has the FZ mount. PL is through the adapter that comes with it."
+    },
+    "modes.s35-4k-17x9.max_fps": {
+      "source": "catalog",
+      "grade": "published",
+      "note": "In raw and X-OCN ST with S48 series AXS cards. 60 fps otherwise."
+    }
+  },
+  "gaps": [
+    "Film curve and gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ]
+}

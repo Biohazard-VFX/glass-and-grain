@@ -1,0 +1,23 @@
+{
+  "name": "Sony FZ",
+  "maker": "sony",
+  "flange_mm": 19,
+  "sources": {
+    "brochure": {
+      "title": "PMW-F55 brochure, PDF page 13: Sony cameras compared",
+      "publisher": "Sony",
+      "url": "https://www.avbroadcast.fr/media/productfile/s/o/sony_pmw-f55_brochure.pdf",
+      "date": "2013-06-03",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "brochure",
+      "grade": "published"
+    }
+  },
+  "gaps": [
+    "Inner diameter"
+  ]
+}

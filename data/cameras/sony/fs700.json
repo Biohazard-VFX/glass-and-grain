@@ -1,0 +1,109 @@
+{
+  "name": "NEX-FS700",
+  "maker": "sony",
+  "sensor": {
+    "technology": "CMOS",
+    "photosites": [
+      4096,
+      2160
+    ],
+    "width_mm": 24,
+    "height_mm": 12.7,
+    "pitch_um": 5.86
+  },
+  "exposure_index": {
+    "base": [
+      500
+    ]
+  },
+  "dynamic_range_stops": 12,
+  "mounts": [
+    "e"
+  ],
+  "weight_kg": 1.68,
+  "modes": [
+    {
+      "id": "s35-4k-17x9",
+      "name": "Super 35 4K 17:9",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 24,
+      "height_mm": 12.7,
+      "recorded": [
+        [
+          4096,
+          2160
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "brochure": {
+      "title": "PMW-F55 brochure, PDF pages 13 and 14: Sony cameras compared",
+      "publisher": "Sony",
+      "url": "https://www.avbroadcast.fr/media/productfile/s/o/sony_pmw-f55_brochure.pdf",
+      "date": "2013-06-03",
+      "accessed": "2026-12-28"
+    },
+    "fs700": {
+      "title": "NEX-FS700 brochure, PDF pages 3 and 12",
+      "publisher": "Sony",
+      "url": "https://www.spectratech.gr/Web/Sony/pdf/NEX-FS700E.pdf",
+      "accessed": "2026-12-28",
+      "note": "Page 3 gives the other sensor size"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "brochure",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "exposure_index": {
+      "source": "brochure",
+      "grade": "published",
+      "note": "In standard gamma"
+    },
+    "sensor.width_mm": {
+      "source": "brochure",
+      "grade": "published",
+      "disputed": true,
+      "note": "The camera's own brochure shows a Super 35 sensor of 23.6 x 13.3 mm. That is the 16:9 size of the F3 and FS100."
+    },
+    "sensor.height_mm": {
+      "source": "brochure",
+      "grade": "published",
+      "disputed": true,
+      "note": "The camera's own brochure shows a Super 35 sensor of 23.6 x 13.3 mm. That is the 16:9 size of the F3 and FS100."
+    },
+    "dynamic_range_stops": {
+      "source": "brochure",
+      "grade": "published",
+      "note": "Printed as over 12 stops, in CineGamma 4"
+    },
+    "modes.s35-4k-17x9.recorded": {
+      "source": "brochure",
+      "grade": "published",
+      "note": "As raw to the AXS-R5 recorder"
+    },
+    "weight_kg": {
+      "source": "fs700",
+      "grade": "published",
+      "note": "Body only"
+    }
+  },
+  "gaps": [
+    "Fastest frame rate in 4K raw",
+    "Areas read for Full HD video",
+    "Film curve and gamut",
+    "Shutter type",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ]
+}

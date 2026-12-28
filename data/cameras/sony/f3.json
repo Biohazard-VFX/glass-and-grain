@@ -1,0 +1,85 @@
+{
+  "name": "PMW-F3",
+  "maker": "sony",
+  "sensor": {
+    "technology": "CMOS",
+    "photosites": [
+      2448,
+      1377
+    ],
+    "width_mm": 23.6,
+    "height_mm": 13.3,
+    "pitch_um": 9.64
+  },
+  "exposure_index": {
+    "base": [
+      1600
+    ]
+  },
+  "dynamic_range_stops": 12.5,
+  "mounts": [
+    "fz",
+    "pl"
+  ],
+  "weight_kg": 2.4,
+  "modes": [
+    {
+      "id": "s35-16x9",
+      "name": "Super 35 16:9",
+      "photosites": [
+        2448,
+        1377
+      ],
+      "width_mm": 23.6,
+      "height_mm": 13.3,
+      "max_fps": 60,
+      "recorded": [
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "brochure": {
+      "title": "PMW-F55 brochure, PDF pages 13 and 14: Sony cameras compared",
+      "publisher": "Sony",
+      "url": "https://www.avbroadcast.fr/media/productfile/s/o/sony_pmw-f55_brochure.pdf",
+      "date": "2013-06-03",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "brochure",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "exposure_index": {
+      "source": "brochure",
+      "grade": "published",
+      "note": "In S-Log"
+    },
+    "mounts": {
+      "source": "brochure",
+      "grade": "published",
+      "note": "Has the FZ mount. PL is through the adapter that comes with it."
+    },
+    "modes.s35-16x9.max_fps": {
+      "source": "brochure",
+      "grade": "published",
+      "note": "With the SR-R1 recorder. 30 fps to its own cards."
+    }
+  },
+  "gaps": [
+    "Film curve and gamut",
+    "Shutter type",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ]
+}
