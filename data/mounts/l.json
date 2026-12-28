@@ -1,0 +1,20 @@
+{
+  "name": "L",
+  "maker": "leica",
+  "flange_mm": 20,
+  "diameter_mm": 51.6,
+  "sources": {
+    "faq": {
+      "title": "L-Mount questions and answers",
+      "publisher": "L-Mount Alliance",
+      "url": "https://l-mount.com/en/q-and-a",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "faq",
+      "grade": "published"
+    }
+  }
+}

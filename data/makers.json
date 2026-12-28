@@ -74,5 +74,9 @@
   "orwo": {
     "name": "ORWO",
     "url": "https://filmotec.de"
+  },
+  "panasonic": {
+    "name": "Panasonic",
+    "url": "https://www.panasonic.com"
   }
 }

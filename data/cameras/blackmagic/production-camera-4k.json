@@ -1,0 +1,109 @@
+{
+  "name": "Production Camera 4K",
+  "maker": "blackmagic",
+  "sensor": {
+    "shutter": "global",
+    "photosites": [
+      4000,
+      2160
+    ],
+    "width_mm": 22,
+    "height_mm": 11.88,
+    "pitch_um": 5.5
+  },
+  "dynamic_range_stops": 12,
+  "mounts": [
+    "ef",
+    "pl"
+  ],
+  "modes": [
+    {
+      "id": "4k-raw",
+      "name": "4K RAW",
+      "photosites": [
+        4000,
+        2160
+      ],
+      "width_mm": 22,
+      "height_mm": 11.88,
+      "max_fps": 30,
+      "recorded": [
+        [
+          4000,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "uhd",
+      "name": "Ultra HD",
+      "photosites": [
+        3840,
+        2160
+      ],
+      "width_mm": 21.12,
+      "height_mm": 11.88,
+      "max_fps": 30,
+      "recorded": [
+        [
+          3840,
+          2160
+        ]
+      ]
+    }
+  ],
+  "gaps": [
+    "Area read for HD recording",
+    "Film curve and gamut from Blackmagic itself",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names",
+    "Weight"
+  ],
+  "sources": {
+    "specs": {
+      "title": "Cinema Camera and Production Camera technical specifications, archived 16 April 2016",
+      "publisher": "Blackmagic Design",
+      "url": "https://web.archive.org/web/20160416064859/https://www.blackmagicdesign.com/products/cinemacameras/techspecs",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "specs",
+      "grade": "published",
+      "note": "The largest mode"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "mounts": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Sold in two versions with fixed mounts"
+    },
+    "modes": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Modes are the sensor areas the camera reads. Pictures scaled from the same area are listed together, and frame rates are for the largest one."
+    },
+    "modes.uhd.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.5 um pitch"
+    },
+    "modes.uhd.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.5 um pitch"
+    },
+    "modes.uhd.photosites": {
+      "source": "specs",
+      "grade": "derived",
+      "note": "The picture is as tall as the 2160 rows of the sensor, so it is not scaled."
+    }
+  }
+}

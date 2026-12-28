@@ -1,0 +1,180 @@
+{
+  "name": "Pocket Cinema Camera 6K",
+  "maker": "blackmagic",
+  "sensor": {
+    "photosites": [
+      6144,
+      3456
+    ],
+    "width_mm": 23.1,
+    "height_mm": 12.99,
+    "pitch_um": 3.76
+  },
+  "exposure_index": {
+    "base": [
+      400,
+      3200
+    ]
+  },
+  "dynamic_range_stops": 13,
+  "mounts": [
+    "ef"
+  ],
+  "modes": [
+    {
+      "id": "6k-16x9",
+      "name": "6K 16:9",
+      "photosites": [
+        6144,
+        3456
+      ],
+      "width_mm": 23.1,
+      "height_mm": 12.99,
+      "max_fps": 50,
+      "recorded": [
+        [
+          6144,
+          3456
+        ]
+      ]
+    },
+    {
+      "id": "6k-2.4x1",
+      "name": "6K 2.4:1",
+      "photosites": [
+        6144,
+        2560
+      ],
+      "width_mm": 23.1,
+      "height_mm": 9.62,
+      "max_fps": 60,
+      "recorded": [
+        [
+          6144,
+          2560
+        ]
+      ]
+    },
+    {
+      "id": "5.7k-17x9",
+      "name": "5.7K 17:9",
+      "photosites": [
+        5744,
+        3024
+      ],
+      "width_mm": 21.6,
+      "height_mm": 11.37,
+      "max_fps": 60,
+      "recorded": [
+        [
+          5744,
+          3024
+        ]
+      ]
+    },
+    {
+      "id": "3.7k-6x5",
+      "name": "3.7K 6:5 anamorphic",
+      "photosites": [
+        3728,
+        3020
+      ],
+      "width_mm": 14.02,
+      "height_mm": 11.35,
+      "max_fps": 60,
+      "recorded": [
+        [
+          3728,
+          3020
+        ]
+      ]
+    },
+    {
+      "id": "2.8k-17x9",
+      "name": "2.8K 17:9",
+      "photosites": [
+        2868,
+        1512
+      ],
+      "width_mm": 10.78,
+      "height_mm": 5.68,
+      "max_fps": 120,
+      "recorded": [
+        [
+          2868,
+          1512
+        ]
+      ]
+    }
+  ],
+  "notes": "The 2019 camera. Its 3.7K and 2.8K pictures are slightly smaller than on the 6K G2 and 6K Pro.",
+  "gaps": [
+    "Areas read for 4K DCI, Ultra HD and HD",
+    "Film curve and gamut from Blackmagic itself",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names",
+    "Weight",
+    "Shutter type"
+  ],
+  "sources": {
+    "specs": {
+      "title": "Pocket Cinema Camera technical specifications, archived 12 May 2020",
+      "publisher": "Blackmagic Design",
+      "url": "https://web.archive.org/web/20200512044636/https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "specs",
+      "grade": "published",
+      "note": "The largest mode"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "mounts": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Modes are the sensor areas the camera reads. Pictures scaled from the same area are listed together, and frame rates are for the largest one."
+    },
+    "modes.6k-2.4x1.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.76 um pitch"
+    },
+    "modes.5.7k-17x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.76 um pitch"
+    },
+    "modes.5.7k-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.76 um pitch"
+    },
+    "modes.3.7k-6x5.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.76 um pitch"
+    },
+    "modes.3.7k-6x5.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.76 um pitch"
+    },
+    "modes.2.8k-17x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.76 um pitch"
+    },
+    "modes.2.8k-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.76 um pitch"
+    }
+  }
+}

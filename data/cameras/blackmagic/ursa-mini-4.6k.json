@@ -1,0 +1,283 @@
+{
+  "name": "URSA Mini 4.6K",
+  "maker": "blackmagic",
+  "sensor": {
+    "photosites": [
+      4608,
+      2592
+    ],
+    "width_mm": 25.34,
+    "height_mm": 14.25,
+    "pitch_um": 5.5
+  },
+  "dynamic_range_stops": 15,
+  "mounts": [
+    "ef",
+    "pl"
+  ],
+  "weight_kg": 2.38,
+  "modes": [
+    {
+      "id": "4.6k",
+      "name": "4.6K",
+      "photosites": [
+        4608,
+        2592
+      ],
+      "width_mm": 25.34,
+      "height_mm": 14.25,
+      "max_fps": 40,
+      "recorded": [
+        [
+          4608,
+          2592
+        ],
+        [
+          4096,
+          2304
+        ],
+        [
+          3840,
+          2160
+        ],
+        [
+          2048,
+          1152
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "4.6k-2.4x1",
+      "name": "4.6K 2.4:1",
+      "photosites": [
+        4608,
+        1920
+      ],
+      "width_mm": 25.34,
+      "height_mm": 10.56,
+      "max_fps": 50,
+      "recorded": [
+        [
+          4608,
+          1920
+        ]
+      ]
+    },
+    {
+      "id": "4k-16x9",
+      "name": "4K 16:9 window",
+      "photosites": [
+        4096,
+        2304
+      ],
+      "width_mm": 22.52,
+      "height_mm": 12.67,
+      "max_fps": 50,
+      "recorded": [
+        [
+          4096,
+          2304
+        ]
+      ]
+    },
+    {
+      "id": "4k-dci",
+      "name": "4K DCI window",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 22.52,
+      "height_mm": 11.88,
+      "max_fps": 50,
+      "recorded": [
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "uhd",
+      "name": "Ultra HD window",
+      "photosites": [
+        3840,
+        2160
+      ],
+      "width_mm": 21.12,
+      "height_mm": 11.88,
+      "max_fps": 60,
+      "recorded": [
+        [
+          3840,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "2k-16x9",
+      "name": "2K 16:9 window",
+      "photosites": [
+        2048,
+        1152
+      ],
+      "width_mm": 11.26,
+      "height_mm": 6.33,
+      "max_fps": 120,
+      "recorded": [
+        [
+          2048,
+          1152
+        ]
+      ]
+    },
+    {
+      "id": "2k-dci",
+      "name": "2K DCI window",
+      "photosites": [
+        2048,
+        1080
+      ],
+      "width_mm": 11.26,
+      "height_mm": 5.94,
+      "max_fps": 120,
+      "recorded": [
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "hd-window",
+      "name": "HD window",
+      "photosites": [
+        1920,
+        1080
+      ],
+      "width_mm": 10.56,
+      "height_mm": 5.94,
+      "max_fps": 120,
+      "recorded": [
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "notes": "4K DCI and 2K DCI can also be scaled from the full sensor width. The specifications page lists a 3072 x 2560 anamorphic picture that the manual does not, so it is left out.",
+  "gaps": [
+    "Film curve and gamut from Blackmagic itself",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names",
+    "Shutter type"
+  ],
+  "sources": {
+    "specs": {
+      "title": "URSA Mini Pro and URSA Mini technical specifications, archived 10 April 2018",
+      "publisher": "Blackmagic Design",
+      "url": "https://web.archive.org/web/20180410024010/https://www.blackmagicdesign.com/products/blackmagicursaminipro/techspecs",
+      "accessed": "2026-12-28"
+    },
+    "manual": {
+      "title": "URSA Mini manual: maximum frame rates, window sensor",
+      "publisher": "Blackmagic Design",
+      "url": "https://documents.blackmagicdesign.com/UserManuals/BlackmagicURSAMiniPro12KManual.pdf",
+      "date": "2025-03",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "specs",
+      "grade": "published",
+      "note": "The largest mode"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "mounts": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Sold in two versions"
+    },
+    "weight_kg": {
+      "source": "specs",
+      "grade": "published",
+      "note": "PL version, without side handle or turret dust cap"
+    },
+    "modes": {
+      "source": "manual",
+      "grade": "published",
+      "note": "Modes are the sensor areas the camera reads. Pictures scaled from the same area are listed together, and frame rates are for the largest one."
+    },
+    "modes.4.6k-2.4x1.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.5 um pitch"
+    },
+    "modes.4k-16x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.5 um pitch"
+    },
+    "modes.4k-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.5 um pitch"
+    },
+    "modes.4k-dci.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.5 um pitch"
+    },
+    "modes.4k-dci.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.5 um pitch"
+    },
+    "modes.uhd.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.5 um pitch"
+    },
+    "modes.uhd.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.5 um pitch"
+    },
+    "modes.2k-16x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.5 um pitch"
+    },
+    "modes.2k-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.5 um pitch"
+    },
+    "modes.2k-dci.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.5 um pitch"
+    },
+    "modes.2k-dci.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.5 um pitch"
+    },
+    "modes.hd-window.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.5 um pitch"
+    },
+    "modes.hd-window.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.5 um pitch"
+    },
+    "modes.4.6k.recorded": {
+      "source": "manual",
+      "grade": "published",
+      "note": "The 16:9 pictures the manual lists with a full sensor scan"
+    }
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "name": "Pocket Cinema Camera 4K",
+  "maker": "blackmagic",
+  "sensor": {
+    "photosites": [
+      4096,
+      2160
+    ],
+    "width_mm": 18.96,
+    "height_mm": 10,
+    "pitch_um": 4.63
+  },
+  "exposure_index": {
+    "base": [
+      400,
+      3200
+    ]
+  },
+  "dynamic_range_stops": 13,
+  "mounts": [
+    "mft"
+  ],
+  "modes": [
+    {
+      "id": "4k-dci",
+      "name": "4K DCI",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 18.96,
+      "height_mm": 10,
+      "max_fps": 60,
+      "recorded": [
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "4k-2.4x1",
+      "name": "4K 2.4:1",
+      "photosites": [
+        4096,
+        1720
+      ],
+      "width_mm": 18.96,
+      "height_mm": 7.96,
+      "max_fps": 75,
+      "recorded": [
+        [
+          4096,
+          1720
+        ]
+      ]
+    },
+    {
+      "id": "uhd",
+      "name": "Ultra HD",
+      "photosites": [
+        3840,
+        2160
+      ],
+      "width_mm": 17.78,
+      "height_mm": 10,
+      "max_fps": 60,
+      "recorded": [
+        [
+          3840,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "2.8k-4x3",
+      "name": "2.8K anamorphic",
+      "photosites": [
+        2880,
+        2160
+      ],
+      "width_mm": 13.33,
+      "height_mm": 10,
+      "max_fps": 80,
+      "recorded": [
+        [
+          2880,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "2.6k-16x9",
+      "name": "2.6K 16:9",
+      "photosites": [
+        2688,
+        1512
+      ],
+      "width_mm": 12.44,
+      "height_mm": 7,
+      "max_fps": 120,
+      "recorded": [
+        [
+          2688,
+          1512
+        ]
+      ]
+    },
+    {
+      "id": "hd-window",
+      "name": "HD window",
+      "photosites": [
+        1920,
+        1080
+      ],
+      "width_mm": 8.89,
+      "height_mm": 5,
+      "max_fps": 120,
+      "recorded": [
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "notes": "HD can also be scaled from the full sensor or from the 2.6K area.",
+  "gaps": [
+    "Film curve and gamut from Blackmagic itself",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names",
+    "Weight",
+    "Shutter type"
+  ],
+  "sources": {
+    "specs": {
+      "title": "Pocket Cinema Camera technical specifications",
+      "publisher": "Blackmagic Design",
+      "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+      "accessed": "2026-12-28"
+    },
+    "manual": {
+      "title": "Pocket Cinema Camera manual: maximum sensor frame rates",
+      "publisher": "Blackmagic Design",
+      "url": "https://documents.blackmagicdesign.com/UserManuals/BlackmagicPocketCinemaCamera6KManual.pdf",
+      "date": "2025-03",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "specs",
+      "grade": "published",
+      "note": "The largest mode"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "mounts": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes": {
+      "source": "manual",
+      "grade": "published",
+      "note": "Modes are the sensor areas the camera reads. Pictures scaled from the same area are listed together, and frame rates are for the largest one."
+    },
+    "modes.4k-2.4x1.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 4.63 um pitch"
+    },
+    "modes.uhd.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 4.63 um pitch"
+    },
+    "modes.uhd.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 4.63 um pitch"
+    },
+    "modes.2.8k-4x3.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 4.63 um pitch"
+    },
+    "modes.2.8k-4x3.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 4.63 um pitch"
+    },
+    "modes.2.6k-16x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 4.63 um pitch"
+    },
+    "modes.2.6k-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 4.63 um pitch"
+    },
+    "modes.hd-window.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 4.63 um pitch"
+    },
+    "modes.hd-window.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 4.63 um pitch"
+    }
+  }
+}

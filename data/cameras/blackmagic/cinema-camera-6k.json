@@ -1,0 +1,261 @@
+{
+  "name": "Cinema Camera 6K",
+  "maker": "blackmagic",
+  "sensor": {
+    "photosites": [
+      6048,
+      4032
+    ],
+    "width_mm": 36,
+    "height_mm": 24,
+    "pitch_um": 5.95
+  },
+  "exposure_index": {
+    "base": [
+      400,
+      3200
+    ]
+  },
+  "dynamic_range_stops": 13,
+  "mounts": [
+    "l"
+  ],
+  "modes": [
+    {
+      "id": "open-gate-3x2",
+      "name": "Open gate 3:2",
+      "photosites": [
+        6048,
+        4032
+      ],
+      "width_mm": 36,
+      "height_mm": 24,
+      "max_fps": 36,
+      "recorded": [
+        [
+          6048,
+          4032
+        ]
+      ]
+    },
+    {
+      "id": "6x5",
+      "name": "6:5 anamorphic",
+      "photosites": [
+        4832,
+        4032
+      ],
+      "width_mm": 28.76,
+      "height_mm": 24,
+      "max_fps": 36,
+      "recorded": [
+        [
+          4832,
+          4032
+        ]
+      ]
+    },
+    {
+      "id": "6k-17x9",
+      "name": "6K DCI 17:9",
+      "photosites": [
+        6048,
+        3200
+      ],
+      "width_mm": 36,
+      "height_mm": 19.05,
+      "max_fps": 48,
+      "recorded": [
+        [
+          6048,
+          3200
+        ]
+      ]
+    },
+    {
+      "id": "6k-2.4x1",
+      "name": "6K 2.4:1",
+      "photosites": [
+        6048,
+        2520
+      ],
+      "width_mm": 36,
+      "height_mm": 15,
+      "max_fps": 60,
+      "recorded": [
+        [
+          6048,
+          2520
+        ]
+      ]
+    },
+    {
+      "id": "super-35-4x3",
+      "name": "Super 35 4:3",
+      "photosites": [
+        4096,
+        3072
+      ],
+      "width_mm": 24.38,
+      "height_mm": 18.29,
+      "max_fps": 50,
+      "recorded": [
+        [
+          4096,
+          3072
+        ]
+      ]
+    },
+    {
+      "id": "4k-17x9",
+      "name": "4K DCI 17:9",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 24.38,
+      "height_mm": 12.86,
+      "max_fps": 60,
+      "recorded": [
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "super-16-16x9",
+      "name": "Super 16 16:9",
+      "photosites": [
+        2112,
+        1184
+      ],
+      "width_mm": 12.57,
+      "height_mm": 7.05,
+      "max_fps": 100,
+      "recorded": [
+        [
+          2112,
+          1184
+        ]
+      ]
+    },
+    {
+      "id": "hd",
+      "name": "HD 16:9",
+      "photosites": [
+        1920,
+        1080
+      ],
+      "width_mm": 11.43,
+      "height_mm": 6.43,
+      "max_fps": 120,
+      "recorded": [
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "gaps": [
+    "Film curve and gamut from Blackmagic itself",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names",
+    "Weight",
+    "Shutter type"
+  ],
+  "sources": {
+    "specs": {
+      "title": "Cinema Camera 6K technical specifications",
+      "publisher": "Blackmagic Design",
+      "url": "https://www.blackmagicdesign.com/products/blackmagiccinemacamera/techspecs",
+      "accessed": "2026-12-28"
+    },
+    "manual": {
+      "title": "Cinema Camera 6K manual: maximum sensor frame rates",
+      "publisher": "Blackmagic Design",
+      "url": "https://documents.blackmagicdesign.com/UserManuals/BlackmagicCinemaCamera6KManual.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "specs",
+      "grade": "published",
+      "note": "The largest mode"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "mounts": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes": {
+      "source": "manual",
+      "grade": "published",
+      "note": "Modes are the sensor areas the camera reads. Pictures scaled from the same area are listed together, and frame rates are for the largest one."
+    },
+    "modes.6x5.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.95 um pitch"
+    },
+    "modes.6x5.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.95 um pitch"
+    },
+    "modes.6k-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.95 um pitch"
+    },
+    "modes.6k-2.4x1.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.95 um pitch"
+    },
+    "modes.super-35-4x3.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.95 um pitch"
+    },
+    "modes.super-35-4x3.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.95 um pitch"
+    },
+    "modes.4k-17x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.95 um pitch"
+    },
+    "modes.4k-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.95 um pitch"
+    },
+    "modes.super-16-16x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.95 um pitch"
+    },
+    "modes.super-16-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.95 um pitch"
+    },
+    "modes.hd.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.95 um pitch"
+    },
+    "modes.hd.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.95 um pitch"
+    },
+    "modes.6x5.max_fps": {
+      "source": "specs",
+      "grade": "published",
+      "disputed": true,
+      "note": "The manual prints 26 fps. The specifications page prints 36, the same as open gate, which has as many rows."
+    }
+  }
+}

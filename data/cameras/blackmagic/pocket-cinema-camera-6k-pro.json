@@ -1,0 +1,223 @@
+{
+  "name": "Pocket Cinema Camera 6K Pro",
+  "maker": "blackmagic",
+  "sensor": {
+    "photosites": [
+      6144,
+      3456
+    ],
+    "width_mm": 23.1,
+    "height_mm": 12.99,
+    "pitch_um": 3.76
+  },
+  "exposure_index": {
+    "base": [
+      400,
+      3200
+    ]
+  },
+  "dynamic_range_stops": 13,
+  "mounts": [
+    "ef"
+  ],
+  "modes": [
+    {
+      "id": "6k-16x9",
+      "name": "6K 16:9",
+      "photosites": [
+        6144,
+        3456
+      ],
+      "width_mm": 23.1,
+      "height_mm": 12.99,
+      "max_fps": 50,
+      "recorded": [
+        [
+          6144,
+          3456
+        ],
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "6k-2.4x1",
+      "name": "6K 2.4:1",
+      "photosites": [
+        6144,
+        2560
+      ],
+      "width_mm": 23.1,
+      "height_mm": 9.62,
+      "max_fps": 60,
+      "recorded": [
+        [
+          6144,
+          2560
+        ]
+      ]
+    },
+    {
+      "id": "5.7k-17x9",
+      "name": "5.7K 17:9",
+      "photosites": [
+        5744,
+        3024
+      ],
+      "width_mm": 21.6,
+      "height_mm": 11.37,
+      "max_fps": 60,
+      "recorded": [
+        [
+          5744,
+          3024
+        ],
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "4k-dci",
+      "name": "4K DCI",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 15.4,
+      "height_mm": 8.12,
+      "max_fps": 60,
+      "recorded": [
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "3.7k-6x5",
+      "name": "3.7K 6:5 anamorphic",
+      "photosites": [
+        3728,
+        3104
+      ],
+      "width_mm": 14.02,
+      "height_mm": 11.67,
+      "max_fps": 60,
+      "recorded": [
+        [
+          3728,
+          3104
+        ]
+      ]
+    },
+    {
+      "id": "2.8k-17x9",
+      "name": "2.8K 17:9",
+      "photosites": [
+        2880,
+        1512
+      ],
+      "width_mm": 10.83,
+      "height_mm": 5.68,
+      "max_fps": 120,
+      "recorded": [
+        [
+          2880,
+          1512
+        ]
+      ]
+    }
+  ],
+  "notes": "The 4K DCI window is Blackmagic RAW only. In ProRes, 4K DCI is scaled from 5.7K. Ultra HD and HD can also be scaled from a 16:9 part of the 5.7K area, and HD from a 2.7K one. Blackmagic does not print the size of those parts.",
+  "gaps": [
+    "Film curve and gamut from Blackmagic itself",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names",
+    "Weight",
+    "Shutter type"
+  ],
+  "sources": {
+    "specs": {
+      "title": "Pocket Cinema Camera technical specifications",
+      "publisher": "Blackmagic Design",
+      "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+      "accessed": "2026-12-28"
+    },
+    "manual": {
+      "title": "Pocket Cinema Camera manual: maximum sensor frame rates",
+      "publisher": "Blackmagic Design",
+      "url": "https://documents.blackmagicdesign.com/UserManuals/BlackmagicPocketCinemaCamera6KManual.pdf",
+      "date": "2025-03",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "specs",
+      "grade": "published",
+      "note": "The largest mode"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "mounts": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes": {
+      "source": "manual",
+      "grade": "published",
+      "note": "Modes are the sensor areas the camera reads. Pictures scaled from the same area are listed together, and frame rates are for the largest one."
+    },
+    "modes.6k-2.4x1.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.76 um pitch"
+    },
+    "modes.5.7k-17x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.76 um pitch"
+    },
+    "modes.5.7k-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.76 um pitch"
+    },
+    "modes.4k-dci.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.76 um pitch"
+    },
+    "modes.4k-dci.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.76 um pitch"
+    },
+    "modes.3.7k-6x5.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.76 um pitch"
+    },
+    "modes.3.7k-6x5.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.76 um pitch"
+    },
+    "modes.2.8k-17x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.76 um pitch"
+    },
+    "modes.2.8k-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.76 um pitch"
+    }
+  }
+}

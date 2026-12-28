@@ -1,0 +1,218 @@
+{
+  "name": "URSA Mini Pro 12K",
+  "maker": "blackmagic",
+  "sensor": {
+    "photosites": [
+      12288,
+      6480
+    ],
+    "width_mm": 27.03,
+    "height_mm": 14.25,
+    "pitch_um": 2.2
+  },
+  "dynamic_range_stops": 14,
+  "mounts": [
+    "pl",
+    "ef"
+  ],
+  "modes": [
+    {
+      "id": "17x9",
+      "name": "17:9",
+      "photosites": [
+        12288,
+        6480
+      ],
+      "width_mm": 27.03,
+      "height_mm": 14.25,
+      "max_fps": 60,
+      "recorded": [
+        [
+          12288,
+          6480
+        ],
+        [
+          8192,
+          4320
+        ],
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "16x9",
+      "name": "16:9",
+      "photosites": [
+        11520,
+        6480
+      ],
+      "width_mm": 25.34,
+      "height_mm": 14.25,
+      "max_fps": 60,
+      "recorded": [
+        [
+          11520,
+          6480
+        ],
+        [
+          7680,
+          4320
+        ],
+        [
+          3840,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "2.4x1",
+      "name": "2.4:1",
+      "photosites": [
+        12288,
+        5112
+      ],
+      "width_mm": 27.03,
+      "height_mm": 11.24,
+      "max_fps": 75,
+      "recorded": [
+        [
+          12288,
+          5112
+        ],
+        [
+          8192,
+          3408
+        ],
+        [
+          4096,
+          1704
+        ]
+      ]
+    },
+    {
+      "id": "6x5",
+      "name": "6:5 anamorphic",
+      "photosites": [
+        7680,
+        6408
+      ],
+      "width_mm": 16.89,
+      "height_mm": 14.1,
+      "max_fps": 60,
+      "recorded": [
+        [
+          7680,
+          6408
+        ],
+        [
+          5120,
+          4272
+        ],
+        [
+          2560,
+          2136
+        ]
+      ]
+    },
+    {
+      "id": "super-16",
+      "name": "Super 16",
+      "photosites": [
+        6144,
+        3240
+      ],
+      "width_mm": 13.52,
+      "height_mm": 7.13,
+      "max_fps": 120,
+      "recorded": [
+        [
+          6144,
+          3240
+        ],
+        [
+          4096,
+          2160
+        ]
+      ]
+    }
+  ],
+  "notes": "8K pictures run up to 120 fps, or 160 fps in 2.4:1. 4K Super 16 runs up to 240 fps.",
+  "gaps": [
+    "Film curve and gamut from Blackmagic itself",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names",
+    "Weight",
+    "Shutter type"
+  ],
+  "sources": {
+    "specs": {
+      "title": "URSA Mini Pro technical specifications",
+      "publisher": "Blackmagic Design",
+      "url": "https://www.blackmagicdesign.com/products/blackmagicursaminipro/techspecs",
+      "accessed": "2026-12-28"
+    },
+    "manual": {
+      "title": "URSA Mini manual: maximum frame rates, window sensor",
+      "publisher": "Blackmagic Design",
+      "url": "https://documents.blackmagicdesign.com/UserManuals/BlackmagicURSAMiniPro12KManual.pdf",
+      "date": "2025-03",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "specs",
+      "grade": "published",
+      "note": "The largest mode"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "mounts": {
+      "source": "specs",
+      "grade": "published",
+      "note": "PL included, EF optional. A Nikon F mount is also sold."
+    },
+    "modes": {
+      "source": "manual",
+      "grade": "published",
+      "note": "Modes are the sensor areas the camera reads. Pictures scaled from the same area are listed together, and frame rates are for the largest one."
+    },
+    "modes.16x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 2.2 um pitch"
+    },
+    "modes.16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 2.2 um pitch"
+    },
+    "modes.2.4x1.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 2.2 um pitch"
+    },
+    "modes.6x5.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 2.2 um pitch"
+    },
+    "modes.6x5.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 2.2 um pitch"
+    },
+    "modes.super-16.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 2.2 um pitch"
+    },
+    "modes.super-16.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 2.2 um pitch"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "name": "Pocket Cinema Camera",
+  "maker": "blackmagic",
+  "sensor": {
+    "photosites": [
+      1920,
+      1080
+    ],
+    "width_mm": 12.48,
+    "height_mm": 7.02,
+    "pitch_um": 6.5
+  },
+  "dynamic_range_stops": 13,
+  "mounts": [
+    "mft"
+  ],
+  "modes": [
+    {
+      "id": "hd",
+      "name": "HD",
+      "photosites": [
+        1920,
+        1080
+      ],
+      "width_mm": 12.48,
+      "height_mm": 7.02,
+      "max_fps": 30,
+      "recorded": [
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "notes": "The 2013 camera, with a Super 16 sized sensor.",
+  "gaps": [
+    "Film curve and gamut from Blackmagic itself",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names",
+    "Weight",
+    "Shutter type"
+  ],
+  "sources": {
+    "specs": {
+      "title": "Pocket Cinema Camera technical specifications, archived 6 March 2016",
+      "publisher": "Blackmagic Design",
+      "url": "https://web.archive.org/web/20160306130709/https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "specs",
+      "grade": "published",
+      "note": "The largest mode"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "mounts": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Modes are the sensor areas the camera reads. Pictures scaled from the same area are listed together, and frame rates are for the largest one."
+    }
+  }
+}
