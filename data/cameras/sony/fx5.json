@@ -1,0 +1,282 @@
+{
+  "name": "FX5",
+  "maker": "sony",
+  "sensor": {
+    "technology": "Stacked CMOS",
+    "photosites": [
+      4992,
+      3328
+    ],
+    "width_mm": 35.9,
+    "height_mm": 24.0,
+    "pitch_um": 7.19
+  },
+  "exposure_index": {
+    "min": 320,
+    "max": 409600,
+    "base": [
+      800,
+      4000,
+      12800
+    ]
+  },
+  "dynamic_range_stops": 15,
+  "mounts": [
+    "e"
+  ],
+  "weight_kg": 0.643,
+  "colour": [
+    "sony/s-gamut3-s-log3",
+    "sony/s-gamut3cine-s-log3"
+  ],
+  "modes": [
+    {
+      "id": "ff-5k-3x2",
+      "name": "FF 5K 3:2",
+      "photosites": [
+        4992,
+        3328
+      ],
+      "width_mm": 35.9,
+      "height_mm": 23.93,
+      "max_fps": 60
+    },
+    {
+      "id": "ff-5k-17x9",
+      "name": "FF 5K 17:9",
+      "photosites": [
+        4992,
+        2632
+      ],
+      "width_mm": 35.9,
+      "height_mm": 18.93,
+      "max_fps": 120,
+      "recorded": [
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "ff-5k-16x9",
+      "name": "FF 5K 16:9",
+      "photosites": [
+        4992,
+        2808
+      ],
+      "width_mm": 35.9,
+      "height_mm": 20.19,
+      "max_fps": 240,
+      "recorded": [
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "ffc-4.5k-17x9",
+      "name": "FFc 4.5K 17:9",
+      "photosites": [
+        4552,
+        2400
+      ],
+      "width_mm": 32.74,
+      "height_mm": 17.26,
+      "max_fps": 120,
+      "recorded": [
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "ffc-4.5k-16x9",
+      "name": "FFc 4.5K 16:9",
+      "photosites": [
+        4552,
+        2560
+      ],
+      "width_mm": 32.74,
+      "height_mm": 18.41,
+      "max_fps": 120,
+      "recorded": [
+        [
+          3840,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "ffc-3.8k-16x9",
+      "name": "FFc 3.8K 16:9",
+      "photosites": [
+        3840,
+        2160
+      ],
+      "width_mm": 27.62,
+      "height_mm": 15.53,
+      "max_fps": 60
+    },
+    {
+      "id": "s35-3.2k-16x9",
+      "name": "S35 3.2K 16:9",
+      "photosites": [
+        3264,
+        1836
+      ],
+      "width_mm": 23.47,
+      "height_mm": 13.2,
+      "max_fps": 240,
+      "recorded": [
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "guide": {
+      "title": "ILME-FX5 help guide: configuring basic operation",
+      "publisher": "Sony",
+      "url": "https://helpguide.sony.net/ilc/2630/v1/en/contents/basic_action.html",
+      "accessed": "2026-12-28"
+    },
+    "iso": {
+      "title": "ILME-FX5 help guide: selecting the base sensitivity",
+      "publisher": "Sony",
+      "url": "https://helpguide.sony.net/ilc/2630/v1/en/contents/base_iso.html",
+      "accessed": "2026-12-28"
+    },
+    "specs": {
+      "title": "ILME-FX5 and ILME-FX5B specifications",
+      "publisher": "Sony",
+      "url": "https://www.sony.com/en-cd/electronics/interchangeable-lens-cameras/ilme-fx5/specifications",
+      "accessed": "2026-12-28"
+    },
+    "summary": {
+      "title": "Technical Summary for S-Gamut3.Cine/S-Log3 and S-Gamut3/S-Log3",
+      "publisher": "Sony",
+      "url": "https://pro.sony/s3/cms-static-content/uploadfile/06/1237494271406.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "guide",
+      "grade": "published",
+      "note": "The effective picture elements of FF 5K 3:2"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Sensor width over photosites"
+    },
+    "exposure_index.base": {
+      "source": "iso",
+      "grade": "published"
+    },
+    "dynamic_range_stops": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Sony prints 15+ in S-Log3."
+    },
+    "weight_kg": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Body only. 734 g with battery and memory card."
+    },
+    "colour": {
+      "source": "summary",
+      "grade": "published"
+    },
+    "modes": {
+      "source": "guide",
+      "grade": "published",
+      "note": "Sizes recorded are for XAVC. Sony doesn't print the X-OCN picture sizes."
+    },
+    "modes.ff-5k-17x9.max_fps": {
+      "source": "guide",
+      "grade": "published",
+      "note": "60 fps with dual gain and in X-OCN"
+    },
+    "modes.ff-5k-16x9.max_fps": {
+      "source": "guide",
+      "grade": "published",
+      "note": "For 1920 x 1080. 3840 x 2160 reaches 120 fps, or 60 fps with dual gain and in X-OCN."
+    },
+    "modes.ff-5k-3x2.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 7.19 um pitch"
+    },
+    "modes.ff-5k-3x2.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 7.19 um pitch"
+    },
+    "modes.ff-5k-17x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 7.19 um pitch"
+    },
+    "modes.ff-5k-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 7.19 um pitch"
+    },
+    "modes.ff-5k-16x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 7.19 um pitch"
+    },
+    "modes.ff-5k-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 7.19 um pitch"
+    },
+    "modes.ffc-4.5k-17x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 7.19 um pitch"
+    },
+    "modes.ffc-4.5k-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 7.19 um pitch"
+    },
+    "modes.ffc-4.5k-16x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 7.19 um pitch"
+    },
+    "modes.ffc-4.5k-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 7.19 um pitch"
+    },
+    "modes.ffc-3.8k-16x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 7.19 um pitch"
+    },
+    "modes.ffc-3.8k-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 7.19 um pitch"
+    },
+    "modes.s35-3.2k-16x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 7.19 um pitch"
+    },
+    "modes.s35-3.2k-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 7.19 um pitch"
+    }
+  },
+  "notes": "Open gate records only in X-OCN. Sony plans 240 fps X-OCN and open gate XAVC in a later firmware.",
+  "gaps": [
+    "Picture sizes recorded in X-OCN",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ]
+}

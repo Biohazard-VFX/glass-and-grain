@@ -1,0 +1,23 @@
+{
+  "name": "E",
+  "maker": "sony",
+  "flange_mm": 18,
+  "sources": {
+    "manual": {
+      "title": "BURANO MPC-2610 operating instructions, firmware 3.0: specifications, camera section",
+      "publisher": "Sony",
+      "url": "https://www.sony.com/electronics/support/res/manuals/5056/e3fd8db3224c8fac7a717358298feca7/50560981M.pdf",
+      "date": "2026-05",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "manual",
+      "grade": "published"
+    }
+  },
+  "gaps": [
+    "Throat diameter"
+  ]
+}
