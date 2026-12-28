@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { check } from "../lib/check";
 import { coverage, fieldOfView, fitsArea, rows, search } from "../lib/geometry";
 import { claimFor, load } from "../lib/load";
+import { measurement } from "../lib/schema";
 import { atD, build, elements, field, firstOrder, length, positions } from "../lib/optics";
 import { petzvalCompatible, petzvalFiles, petzvalGrain, petzvalLens, STOPS } from "../lib/petzval";
 
@@ -27,6 +28,67 @@ describe("the checks catch", () => {
   test("a sensor size that doesn't fit its photosites", () => expect(broken((c) => (c.cameras[0].modes[0].height_mm -= 1))).toContain("gives a pitch"));
   test("a curve of the wrong length", () => expect(broken((c) => c.films.find((f) => f.mtf)!.mtf!.percent.red.pop())).toContain("points for"));
   test("a log curve whose halves don't meet", () => expect(broken((c) => (c.colour[0].curve.cut += 0.05))).toContain("miss by"));
+});
+
+describe("measurements", () => {
+  // Made up for these tests. Nothing like it is in data/.
+  const example = (change: (m: Record<string, any>) => void = () => {}) => {
+    const m: Record<string, any> = {
+      name: "Test copy",
+      maker: "zeiss",
+      lens: "zeiss/supreme-prime/50",
+      specimen: { copy: "blue-heron", setup: "as-received", label: "Copy A", mount: "pl", state: "original" },
+      measured: { by: "Test", date: "2026-01-01", instrument: "Test bench", method: "Invented numbers that only exist to test the checks." },
+      results: [
+        { id: "focal", quantity: "focal_length", focus_mm: "infinity", value: 50.2, uncertainty: 0.1 },
+        { id: "open", quantity: "transmission", focus_mm: "infinity", t_stop: 1.5, value: 1.55, uncertainty: 0.03 },
+        { id: "falloff", quantity: "illumination", focus_mm: "infinity", t_stop: 1.5, uncertainty: 0.05, image_height_mm: [0, 10, 20], loss_stops: [0, 0.3, 1.1] },
+      ],
+      sources: { raw: { title: "Raw readings", publisher: "Test", url: "https://example.com/raw", accessed: "2026-01-01" } },
+      evidence: { "*": { source: "raw", grade: "measured" } },
+    };
+    change(m);
+    const parsed = measurement.safeParse(m);
+    if (!parsed.success) return parsed.error.issues.map((i) => i.path.join(".")).join("\n");
+    return broken((c) => c.measurements.push({ id: "zeiss/test", ...parsed.data }));
+  };
+  test("a complete one passes", () => expect(example()).toBe(""));
+  test("no result without a focus distance", () => expect(example((m) => delete m.results[0].focus_mm)).toContain("results.0.focus_mm"));
+  test("no result without its uncertainty", () => expect(example((m) => delete m.results[0].uncertainty)).toContain("has no uncertainty"));
+  test("an unknown uncertainty can be a gap", () => expect(example((m) => { delete m.results[0].uncertainty; m.gaps = ["Uncertainty of the focal length"]; })).toBe(""));
+  test("no published or worked out values", () => expect(example((m) => (m.evidence["results.focal"] = { grade: "derived" }))).toContain("only measured values"));
+  test("the lens must exist", () => expect(example((m) => (m.lens = "zeiss/supreme-prime/51"))).toContain("unknown lens"));
+  test("a slipped digit", () => expect(example((m) => (m.results[0].value = 52 + 10))).toContain("far from the marked"));
+  test("a disputed one can stand", () => expect(example((m) => { m.results[0].value = 62; m.evidence["results.focal"] = { source: "raw", grade: "measured", disputed: true, note: "Read twice" }; })).toBe(""));
+  test("curves of one length", () => expect(example((m) => m.results[2].loss_stops.pop())).toContain("points for"));
+  test("a zoom says where it was set", () => expect(example((m) => { m.lens = "zeiss/cz-2/28-80"; m.results = [{ id: "circle", quantity: "image_circle", focus_mm: "infinity", t_stop: 2.9, value: 46, uncertainty: 1 }]; })).toContain("which focal length"));
+  test("a distance says where it starts", () => {
+    expect(example((m) => (m.results[0].focus_mm = 1500))).toContain("image plane or the front");
+    expect(example((m) => Object.assign(m.results[0], { focus_mm: 1500, focus_from: "front" }))).toBe("");
+  });
+  test("a stop is a T-stop or an f-number", () => {
+    expect(example((m) => (m.results[1].f_stop = 1.4))).toContain("not both");
+    expect(example((m) => { delete m.results[1].t_stop; m.results[1].f_stop = 1.7; })).toContain("can't beat its f-number");
+  });
+  test("an anamorphic curve says which way it runs", () => {
+    const curve = (extra: object) => example((m) => { m.lens = "cooke/anamorphic-i-s35/50"; m.maker = "cooke"; m.results = [{ ...m.results[2], ...extra }]; });
+    expect(curve({})).toContain("azimuth_deg");
+    expect(curve({ azimuth_deg: 90 })).toBe("");
+  });
+  test("a copy id that hides the serial number", () => expect(example((m) => Object.assign(m.specimen, { serial: "A1234", copy: "lens-a1234" }))).toContain("gives away the serial"));
+  test("before and after are two records of one copy, and one copy is one lens", () => {
+    const pair = (lens: string) => {
+      const c = structuredClone(catalog);
+      const base = { name: "Test", maker: "zeiss", measured: { by: "Test", date: "2026-01-01", instrument: "Test bench", method: "Invented numbers that only exist to test the checks." }, results: [{ id: "focal", quantity: "focal_length" as const, focus_mm: "infinity" as const, value: 50, uncertainty: 0.1 }], sources: { raw: { title: "Raw readings", publisher: "Test", url: "https://example.com/raw", accessed: "2026-01-01" } }, evidence: { "*": { source: "raw", grade: "measured" as const } } };
+      const specimen = { copy: "blue-heron", label: "Copy A", mount: "pl" };
+      c.measurements.push({ ...base, id: "zeiss/a", lens: "zeiss/supreme-prime/50", specimen: { ...specimen, setup: "as-received", state: "original" } });
+      c.measurements.push({ ...base, id: "zeiss/b", lens, specimen: { ...specimen, setup: "shimmed", state: "modified" } });
+      return check(c).join("\n");
+    };
+    expect(pair("zeiss/supreme-prime/50")).toBe("");
+    expect(pair("zeiss/supreme-prime/65")).toContain("is also a");
+  });
+  test("they leave the maker's figures alone", () => expect(JSON.stringify(catalog.lenses)).not.toContain('"measured"'));
 });
 
 test("the closest claim wins", () => {

@@ -83,6 +83,42 @@ export function check(c: Catalog): string[] {
     if (printed && off(back, printed) > 0.02 * slack) say(`back focus traces to ${back.toFixed(2)} mm, not ${printed.toFixed(2)} mm`);
   }
 
+  for (const r of c.measurements) {
+    const say = (text: string) => bad.push(`measurements/${r.id}: ${text}`);
+    const set = c.lenses.find((s) => r.lens.startsWith(`${s.id}/`));
+    const lens = set?.lenses.find((l) => `${set.id}/${l.id}` === r.lens);
+    if (!set || !lens) {
+      say(`unknown lens ${r.lens}`);
+      continue;
+    }
+    if (r.maker !== set.maker) say(`the lens is by ${set.maker}, not ${r.maker}`);
+    if (r.specimen.mount && !mounts.has(r.specimen.mount)) say(`unknown mount ${r.specimen.mount}`);
+    if (r.measured.camera && !c.cameras.some((k) => k.id === r.measured.camera)) say(`unknown camera ${r.measured.camera}`);
+    if (new Set(r.results.map((q) => q.id)).size !== r.results.length) say("two results share an id");
+    if (r.specimen.serial && r.specimen.copy.includes(r.specimen.serial.toLowerCase())) say("the copy id gives away the serial number");
+    for (const o of c.measurements) if (o !== r && o.specimen.copy === r.specimen.copy && o.lens !== r.lens) say(`copy ${r.specimen.copy} is also a ${o.lens} in ${o.id}`);
+    for (const q of r.results) {
+      const claim = claimFor(r.evidence, `results.${q.id}`);
+      if (claim && claim.grade !== "measured") say(`${q.id} is graded ${claim.grade}. A measurement holds only measured values`);
+      if (q.uncertainty === undefined && !r.gaps?.some((g) => g.toLowerCase().includes("uncertainty"))) say(`${q.id} has no uncertainty. Give one, or say in gaps that it isn't known`);
+      if (q.focus_mm !== "infinity" && !q.focus_from) say(`${q.id}: say whether the focus distance is from the image plane or the front`);
+      if (q.t_stop && q.f_stop) say(`${q.id}: a lens is marked in T-stops or f-numbers, not both`);
+      if (lens.focal_tele_mm && !q.focal_mm) say(`${q.id}: say which focal length the zoom was set to`);
+      if ("image_height_mm" in q) {
+        if (set.squeeze > 1 && q.azimuth_deg === undefined) say(`${q.id}: an anamorphic lens differs by direction, so give azimuth_deg`);
+        const curves = q.quantity === "illumination" ? { loss_stops: q.loss_stops } : q.quantity === "distortion" ? { percent: q.percent } : { sagittal: q.sagittal, tangential: q.tangential };
+        for (const [k, v] of Object.entries(curves)) if (v.length !== q.image_height_mm.length) say(`${q.id} ${k} has ${v.length} points for ${q.image_height_mm.length} heights`);
+        if (q.image_height_mm.some((h, i) => i > 0 && h <= q.image_height_mm[i - 1])) say(`${q.id}: heights must rise from the center out`);
+      }
+      // A lens far from its engraving is possible, but a slip in the reading is likelier.
+      const disputed = claim?.disputed;
+      const marked = q.quantity === "focal_length" ? (q.focal_mm ?? lens.focal_mm) : q.quantity === "transmission" ? q.t_stop : undefined;
+      if (q.quantity === "transmission" && !q.t_stop && !q.f_stop) say(`${q.id}: say which stop was marked`);
+      if (q.quantity === "transmission" && q.f_stop && q.value < q.f_stop * 0.98 && !disputed) say(`${q.id}: a T-stop can't beat its f-number`);
+      if (marked && "value" in q && !disputed && off(q.value, marked) > (q.quantity === "transmission" ? 0.25 : 0.08)) say(`${q.id} is ${q.value}, far from the marked ${marked}. Check it, or mark it disputed and say why`);
+    }
+  }
+
   for (const r of c.films) {
     const say = (text: string) => bad.push(`films/${r.id}: ${text}`);
     const same = (name: string, axis: unknown[], curves: Record<string, unknown[]>) => {

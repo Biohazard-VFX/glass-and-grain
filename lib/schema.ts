@@ -9,7 +9,7 @@ const key = z.string().regex(/^[a-z0-9/.-]+$/).describe("The id of another recor
 export const GRADES = {
   published: "Printed by the maker.",
   patent: "Printed in a patent. The lens on sale may differ.",
-  measured: "Measured by a contributor, with the method in the source.",
+  measured: "Measured on a real piece of equipment, with the method and instrument recorded.",
   derived: "Calculated from other values in this record.",
   estimated: "A reasoned guess. Check it before you rely on it.",
 } as const;
@@ -169,6 +169,60 @@ export const film = z.strictObject({
 export const format = z.strictObject({ ...record, gauge: z.string(), perforations: z.number().optional(), width_mm: mm, height_mm: mm });
 export const mount = z.strictObject({ ...record, flange_mm: mm, diameter_mm: mm.optional() });
 
+/** How the lens was set for one result. */
+const setting = {
+  id: slug,
+  focal_mm: mm.optional().describe("Zoom setting. Leave out for a prime"),
+  focus_mm: z.union([mm, z.literal("infinity")]).describe("Focus distance"),
+  focus_from: z.enum(["image", "front"]).optional().describe("Where the focus distance starts: the image plane or the front of the lens. Needed for every distance but infinity"),
+  t_stop: mm.optional().describe("Marked stop, if the lens is engraved in T-stops"),
+  f_stop: mm.optional().describe("Marked stop, if the lens is engraved in f-numbers"),
+  light: z.string().optional().describe("The light it was measured in, such as tungsten 3200 K or a green LED"),
+  nm: mm.optional().describe("Wavelength, if the light was narrow band"),
+  uncertainty: z.number().positive().optional().describe("Plus or minus, at about 95 percent confidence, in the unit of the result. If it isn't known, say so in gaps"),
+  note: z.string().optional(),
+};
+const field = {
+  image_height_mm: z.array(z.number().min(0)).min(2).describe("Distance from the center of the picture on the sensor, in mm"),
+  azimuth_deg: z.number().min(0).lt(360).optional().describe("Direction from the center: 0 is right, 90 is up, seen in the upright picture before desqueezing. Leave out only for readings averaged around the picture"),
+};
+const single = <Q extends string>(quantity: Q, unit: string) => z.strictObject({ ...setting, quantity: z.literal(quantity), value: z.number().describe(unit) });
+
+export const measurement = z.strictObject({
+  ...record,
+  lens: key.describe("The lens in this catalog, as series and lens id"),
+  specimen: z.strictObject({
+    copy: slug.describe("Made-up id for this physical lens, the same in all its measurements. Never the serial number or part of it"),
+    setup: slug.describe("How the copy was set up when tested, such as as-received or shimmed-2026-12. A change to the lens gets a new setup and a new file"),
+    label: z.string().min(1).describe("The name to show for this copy"),
+    serial: z.string().optional().describe("Leave out unless the owner wants it public"),
+    mount: slug.optional(),
+    state: z.enum(["original", "serviced", "modified", "unknown"]).describe("Modified covers rehousing, recoating and tuning"),
+    note: z.string().optional(),
+  }),
+  measured: z.strictObject({
+    by: z.string().min(2),
+    date: z.iso.date(),
+    instrument: z.string().min(3).describe("Make and model, and when it was last calibrated if known"),
+    method: z.string().min(20).describe("Enough for someone else to repeat it"),
+    camera: key.optional().describe("The camera that took the pictures, if one did"),
+    temperature_c: z.number().optional(),
+    repeats: z.number().int().positive().optional().describe("How many times each reading was taken"),
+  }),
+  results: z.array(
+    z.discriminatedUnion("quantity", [
+      single("focal_length", "mm"),
+      single("transmission", "Measured T-number at the marked stop"),
+      single("close_focus", "mm from the image plane"),
+      single("entrance_pupil", "mm in front of the image plane"),
+      single("image_circle", "Diameter in mm. Say in the note where it was taken to end"),
+      z.strictObject({ ...setting, quantity: z.literal("illumination"), ...field, loss_stops: z.array(z.number()).describe("Light lost against the center, in stops") }),
+      z.strictObject({ ...setting, quantity: z.literal("distortion"), ...field, percent: z.array(z.number()).describe("Positive is pincushion") }),
+      z.strictObject({ ...setting, quantity: z.literal("mtf"), cycles_per_mm: mm, ...field, sagittal: z.array(z.number()), tangential: z.array(z.number()).describe("Both in percent") }),
+    ]),
+  ).min(1),
+});
+
 const xy = z.tuple([z.number(), z.number()]);
 export const colour = z.strictObject({
   ...record,
@@ -188,7 +242,7 @@ export const colour = z.strictObject({
 
 export const makers = z.record(slug, z.strictObject({ name: z.string(), url: z.url() }));
 
-export const KINDS = { cameras: camera, lenses: series, designs: design, films: film, formats: format, mounts: mount, colour } as const;
+export const KINDS = { cameras: camera, lenses: series, designs: design, films: film, formats: format, mounts: mount, colour, measurements: measurement } as const;
 export type Kind = keyof typeof KINDS;
 export type Camera = z.infer<typeof camera> & { id: string };
 export type Series = z.infer<typeof series> & { id: string };
@@ -197,5 +251,6 @@ export type Film = z.infer<typeof film> & { id: string };
 export type Format = z.infer<typeof format> & { id: string };
 export type Mount = z.infer<typeof mount> & { id: string };
 export type Colour = z.infer<typeof colour> & { id: string };
+export type Measurement = z.infer<typeof measurement> & { id: string };
 export type Claim = z.infer<typeof claim>;
 export type Source = z.infer<typeof source>;
