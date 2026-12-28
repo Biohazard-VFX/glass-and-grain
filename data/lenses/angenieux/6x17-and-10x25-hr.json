@@ -1,0 +1,96 @@
+{
+  "name": "6x17 and 10x25 HR Zooms",
+  "maker": "angenieux",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [],
+  "lenses": [
+    {
+      "id": "17-102",
+      "name": "6x17, 17-102 mm",
+      "focal_mm": 17,
+      "focal_tele_mm": 102,
+      "t_stop": 2.9,
+      "f_stop": 2.5,
+      "close_focus_mm": 750,
+      "image_circle_mm": 27.2,
+      "weight_kg": 7.8,
+      "angle_of_view": {
+        "format": "35 mm, wide end",
+        "horizontal": 66
+      }
+    },
+    {
+      "id": "25-250-hr",
+      "name": "10x25 HR, 25-250 mm",
+      "focal_mm": 25,
+      "focal_tele_mm": 250,
+      "t_stop": 3.5,
+      "f_stop": 3.2,
+      "close_focus_mm": 1700,
+      "image_circle_mm": 27.2,
+      "weight_kg": 4.3,
+      "angle_of_view": {
+        "format": "35 mm, wide end",
+        "horizontal": 47
+      }
+    },
+    {
+      "id": "19.5-117",
+      "name": "6x19.5, 19.5-117 mm",
+      "focal_mm": 19.5,
+      "focal_tele_mm": 117,
+      "t_stop": 3.3,
+      "f_stop": 2.8,
+      "close_focus_mm": 750,
+      "image_circle_mm": 31.1,
+      "weight_kg": 7.8,
+      "angle_of_view": {
+        "format": "Super 35, wide end",
+        "horizontal": 66
+      }
+    },
+    {
+      "id": "30-300-hr",
+      "name": "10x30 HR, 30-300 mm",
+      "focal_mm": 30,
+      "focal_tele_mm": 300,
+      "t_stop": 4.4,
+      "f_stop": 3.9,
+      "close_focus_mm": 1700,
+      "image_circle_mm": 31.1,
+      "weight_kg": 4.3,
+      "angle_of_view": {
+        "format": "Super 35, wide end",
+        "horizontal": 45
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Lenses for motion pictures, 1990s, pp. 3-4",
+      "publisher": "Angénieux",
+      "url": "https://www.pacificrimcamera.com/rl/01071/01071.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Close focus is from the image plane."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "notes": "The 6x19.5 and 10x30 HR are the 6x17 and 10x25 HR converted with a kit to cover Super 35. The 10x25 HR is drawn with a PL mount. The brochure is undated. It shows an Arriflex 16SR 3, a camera ARRI was selling by 1993.",
+  "gaps": [
+    "Mounts",
+    "Length and front diameter",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
