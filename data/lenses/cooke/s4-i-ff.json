@@ -1,0 +1,181 @@
+{
+  "name": "S4 FF/i",
+  "maker": "cooke",
+  "use": "cinema",
+  "image_circle_mm": 46.53,
+  "squeeze": 1,
+  "mounts": [
+    "pl",
+    "lpl"
+  ],
+  "lenses": [
+    {
+      "id": "18",
+      "name": "18 mm",
+      "focal_mm": 18,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 300,
+      "length_mm": 124,
+      "front_diameter_mm": 87,
+      "weight_kg": 1.8,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "diagonal": 101.9
+      }
+    },
+    {
+      "id": "25",
+      "name": "25 mm",
+      "focal_mm": 25,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 280,
+      "length_mm": 110,
+      "front_diameter_mm": 87,
+      "filter": "M82 x 0.75",
+      "weight_kg": 1.65,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "diagonal": 83.6
+      }
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 280,
+      "length_mm": 107.5,
+      "front_diameter_mm": 87,
+      "filter": "M82 x 0.75",
+      "weight_kg": 1.7,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "diagonal": 63.4
+      }
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 350,
+      "length_mm": 94.6,
+      "front_diameter_mm": 87,
+      "filter": "M82 x 0.75",
+      "weight_kg": 1.45,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "diagonal": 46.7
+      }
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 450,
+      "length_mm": 89.3,
+      "front_diameter_mm": 87,
+      "filter": "M82 x 0.75",
+      "weight_kg": 1.6,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "diagonal": 32.2
+      }
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 650,
+      "length_mm": 106.6,
+      "front_diameter_mm": 87,
+      "filter": "M82 x 0.75",
+      "weight_kg": 1.65,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "diagonal": 24.4
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "S4 FF/i basic specification, version 113026",
+      "publisher": "Cooke",
+      "url": "https://cookeoptics.com/wp-content/uploads/2026/10/COOKE_S4-FF-i_Specification_113026.pdf",
+      "date": "2026-11-30",
+      "accessed": "2026-12-28"
+    },
+    "page": {
+      "title": "S4 FF/i product page",
+      "publisher": "Cooke",
+      "url": "https://cookeoptics.com/lens/s4-ff-i",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical primes"
+    },
+    "image_circle_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Printed as full frame and beyond, optimised for coverage of 46.53 mm. Not a measured cutoff."
+    },
+    "lenses.18.close_focus_mm": {
+      "source": "page",
+      "grade": "published",
+      "note": "The page says close focus is from the camera sensor."
+    },
+    "lenses.25.close_focus_mm": {
+      "source": "page",
+      "grade": "published",
+      "note": "The page says close focus is from the camera sensor."
+    },
+    "lenses.35.close_focus_mm": {
+      "source": "page",
+      "grade": "published",
+      "note": "The page says close focus is from the camera sensor."
+    },
+    "lenses.50.close_focus_mm": {
+      "source": "page",
+      "grade": "published",
+      "note": "The page says close focus is from the camera sensor."
+    },
+    "lenses.75.close_focus_mm": {
+      "source": "page",
+      "grade": "published",
+      "note": "The page says close focus is from the camera sensor."
+    },
+    "lenses.100.close_focus_mm": {
+      "source": "page",
+      "grade": "published",
+      "note": "The page says close focus is from the camera sensor. The metric scale stops at 650 mm and the imperial scale at 2 ft 3 in, which is 686 mm.",
+      "disputed": true
+    },
+    "lenses.18.length_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Cooke prints 124 mm and 5.07 in, which is 129 mm. The metric length fits its close focus from the front of the lens, so the inches look like the misprint.",
+      "disputed": true
+    }
+  },
+  "notes": "Lengths and weights are for the PL mount. The 18 mm takes no screw-in filter.",
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
