@@ -13,7 +13,8 @@
   "dynamic_range_stops": 12,
   "mounts": [
     "pl",
-    "ef"
+    "ef",
+    "nikon-f"
   ],
   "weight_kg": 3,
   "modes": [
@@ -244,7 +245,7 @@
     "mounts": {
       "source": "sheet",
       "grade": "published",
-      "note": "Also sold with Nikon F and C mounts"
+      "note": "Also sold with a C mount"
     },
     "weight_kg": {
       "source": "sheet",

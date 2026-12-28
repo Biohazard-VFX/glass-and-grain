@@ -1,4 +1,4 @@
-import { catalog, maker } from "./catalog";
+import { catalog, maker, mountNames } from "./catalog";
 import { rows } from "../lib/geometry";
 import { elements, positions } from "../lib/optics";
 import type { Design, Film, Camera } from "../lib/schema";
@@ -84,7 +84,7 @@ export const groups: Group[] = [
         values: [
           span(l),
           stop(l) || dash,
-          s.mounts.join(" / ").toUpperCase() || dash,
+          mountNames(s.mounts) || dash,
           l.close_focus_mm ? `${(l.close_focus_mm / 1000).toFixed(3)} m` : dash,
           l.front_diameter_mm ? mm(l.front_diameter_mm) : dash,
           l.weight_kg ? weight(l.weight_kg) : dash,
@@ -114,7 +114,7 @@ export const groups: Group[] = [
           `${size} mm`,
           s.photosites.join(" × "),
           s.pitch_um ? `${s.pitch_um.toFixed(3)} µm` : dash,
-          c.mounts.join(" / ").toUpperCase(),
+          mountNames(c.mounts) || dash,
           c.modes.length,
         ],
         brief: [size, "mm"],

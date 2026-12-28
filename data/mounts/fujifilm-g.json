@@ -1,0 +1,17 @@
+{
+  "name": "Fujifilm G",
+  "maker": "fujifilm",
+  "flange_mm": 26.7,
+  "diameter_mm": 65,
+  "sources": {
+    "brochure": {
+      "title": "GFX system brochure, PDF page 12",
+      "publisher": "Fujifilm",
+      "url": "https://dl.fujifilm-x.com/global/products/cameras/gfx-50s/pdf/gfx_catalogue_01.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": { "source": "brochure", "grade": "published" }
+  }
+}

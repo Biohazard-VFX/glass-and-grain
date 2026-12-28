@@ -10,7 +10,9 @@
     "height_mm": 15.7,
     "pitch_um": 3.04
   },
-  "mounts": [],
+  "mounts": [
+    "fujifilm-x"
+  ],
   "weight_kg": 0.476,
   "modes": [
     {
@@ -187,7 +189,6 @@
     }
   ],
   "gaps": [
-    "Mounts: the Fujifilm X mount is not in this catalog yet",
     "Dynamic range",
     "Shutter type",
     "Film curve and gamut",

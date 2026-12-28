@@ -20,7 +20,8 @@
   "mounts": [
     "pl",
     "ef",
-    "lpl"
+    "lpl",
+    "leica-m"
   ],
   "weight_kg": 4.1,
   "modes": [
@@ -131,7 +132,7 @@
       "note": "ARRI's AMIRA quick guide prints a different count, 1760 x 980."
     }
   },
-  "notes": "The width and height are the largest area it records. B4 and Leica M mounts are also made.",
+  "notes": "The width and height are the largest area it records. A B4 mount is also made.",
   "gaps": [
     "Log curve",
     "Readout time per mode",

@@ -6,7 +6,8 @@
   "mounts": [
     "pl",
     "ef",
-    "e"
+    "e",
+    "nikon-f"
   ],
   "lenses": [
     {
@@ -113,7 +114,7 @@
       "note": "Schneider prints 0.46 m and 16 in, which is 0.41 m."
     }
   },
-  "notes": "For formats up to full frame. Interchangeable mounts, also sold for Nikon F.",
+  "notes": "For formats up to full frame. Interchangeable mounts.",
   "gaps": [
     "Image circle",
     "Length",

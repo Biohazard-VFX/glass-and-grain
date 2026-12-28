@@ -13,7 +13,8 @@
   "dynamic_range_stops": 15,
   "mounts": [
     "ef",
-    "pl"
+    "pl",
+    "nikon-f"
   ],
   "modes": [
     {
@@ -223,7 +224,7 @@
     "mounts": {
       "source": "specs",
       "grade": "published",
-      "note": "EF included, PL optional. B4 and Nikon F mounts are also sold."
+      "note": "EF included. PL and Nikon F are optional. A B4 mount is also sold."
     },
     "modes": {
       "source": "manual",

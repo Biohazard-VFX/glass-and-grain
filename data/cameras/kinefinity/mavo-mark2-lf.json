@@ -19,6 +19,7 @@
   },
   "dynamic_range_stops": 14,
   "mounts": [
+    "kinemount",
     "pl",
     "lpl",
     "ef",

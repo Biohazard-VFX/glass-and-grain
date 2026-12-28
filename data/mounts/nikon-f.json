@@ -1,0 +1,32 @@
+{
+  "name": "Nikon F",
+  "maker": "nikon",
+  "flange_mm": 46.5,
+  "diameter_mm": 44,
+  "sources": {
+    "rayfact": {
+      "title": "Industrial Lenses Rayfact, PDF page 17",
+      "publisher": "Nikon",
+      "url": "https://www.nikon.com/business/industrial-lenses/assets/pdf/rayfact-pamphlet_en.pdf",
+      "date": "2025-12-10",
+      "accessed": "2026-12-28",
+      "note": "Gives the flange distance of a lens with an F mount"
+    },
+    "news": {
+      "title": "NIKKOR SLR Lenses: 45 Million and Counting",
+      "publisher": "Nikon",
+      "url": "https://www.nikon.com/company/news/2008/0922_45million_02.html",
+      "date": "2008-09-22",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": { "source": "rayfact", "grade": "published" },
+    "diameter_mm": {
+      "source": "news",
+      "grade": "published",
+      "disputed": true,
+      "note": "Nikon also prints 47 mm, on PDF page 15 of its 2018 Z mount engineer interview brochure. It says inner diameter both times and doesn't explain the difference."
+    }
+  }
+}

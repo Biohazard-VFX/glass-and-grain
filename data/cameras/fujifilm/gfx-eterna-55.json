@@ -12,6 +12,7 @@
   },
   "dynamic_range_stops": 14,
   "mounts": [
+    "fujifilm-g",
     "pl"
   ],
   "weight_kg": 2,
@@ -393,7 +394,7 @@
     "mounts": {
       "source": "specs",
       "grade": "published",
-      "note": "Through the PL adapter that comes with the camera. The camera itself has the Fujifilm G mount."
+      "note": "The camera has the G mount. PL is through the adapter that comes with it."
     },
     "weight_kg": {
       "source": "specs",

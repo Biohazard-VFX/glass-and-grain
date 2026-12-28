@@ -14,7 +14,8 @@
   "dynamic_range_stops": 17,
   "mounts": [
     "pl",
-    "ef"
+    "ef",
+    "leica-m"
   ],
   "weight_kg": 1.52,
   "colour": [
@@ -1217,7 +1218,7 @@
     "mounts": {
       "source": "guide",
       "grade": "published",
-      "note": "Interchangeable. RED also sold Leica M mounts."
+      "note": "Interchangeable"
     },
     "colour": {
       "source": "guide",

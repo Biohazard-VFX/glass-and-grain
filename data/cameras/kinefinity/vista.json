@@ -15,7 +15,8 @@
   "mounts": [
     "pl",
     "e",
-    "ef"
+    "ef",
+    "kinemount"
   ],
   "weight_kg": 0.61,
   "modes": [

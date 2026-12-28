@@ -1,0 +1,17 @@
+{
+  "name": "KineMOUNT",
+  "maker": "kinefinity",
+  "flange_mm": 15,
+  "sources": {
+    "specs": {
+      "title": "VISTA specifications",
+      "publisher": "Kinefinity",
+      "url": "https://kinefinity.com/products/vista/specs",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": { "source": "specs", "grade": "published" }
+  },
+  "gaps": ["Inner diameter"]
+}

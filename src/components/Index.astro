@@ -1,6 +1,7 @@
 ---
 import Icon from "~/src/components/Icon.astro";
 import type { Film } from "~/lib/schema";
+import { mountNames } from "../catalog";
 import { groups, type Category } from "../index-data";
 import FocalRange from "./FocalRange.astro";
 import OpticalBench from "./OpticalBench.astro";
@@ -82,7 +83,7 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
       <select aria-label="Lens mount" id="mount">
         <option value="">Mount</option>
         {mounts.map((m) => (
-          <option value={m}>{m.toUpperCase()}</option>
+          <option value={m}>{mountNames([m])}</option>
         ))}
       </select>
     )}

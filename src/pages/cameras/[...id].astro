@@ -2,7 +2,7 @@
 import Icon from "~/src/components/Icon.astro";
 import Record from "../../components/Record.astro";
 import Specs from "../../components/Specs.astro";
-import { cameras, colour, maker } from "../../catalog";
+import { cameras, colour, maker, mountNames } from "../../catalog";
 export const getStaticPaths = () => cameras.map((c) => ({ params: { id: c.id }, props: { c } }));
 const { c } = Astro.props;
 const s = c.sensor,
@@ -37,7 +37,7 @@ const long = c.modes.length > 16 && resolutions.length > 1;
             ["Pixel pitch", s.pitch_um && `${s.pitch_um} µm`],
             ["Color filter array", s.filter],
             ["Shutter", s.shutter],
-            ["Mount", c.mounts.join(" / ").toUpperCase()],
+            ["Mount", mountNames(c.mounts)],
             ["Base EI", ei?.base?.join(" / ")],
             ["EI range", ei?.min && `${ei.min} – ${ei.max}`],
             ["Dynamic range", c.dynamic_range_stops && `${c.dynamic_range_stops} stops`],

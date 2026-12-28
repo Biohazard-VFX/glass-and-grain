@@ -14,7 +14,9 @@
   "dynamic_range_stops": 16.5,
   "mounts": [
     "pl",
-    "ef"
+    "ef",
+    "nikon-f",
+    "leica-m"
   ],
   "weight_kg": 1.52,
   "colour": [
@@ -1217,7 +1219,7 @@
     "mounts": {
       "source": "guide",
       "grade": "published",
-      "note": "Interchangeable. RED also sold Nikon F and Leica M mounts."
+      "note": "Interchangeable"
     },
     "colour": {
       "source": "guide",
