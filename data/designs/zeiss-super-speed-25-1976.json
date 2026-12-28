@@ -1,0 +1,162 @@
+{
+  "name": "Super Speed 25 mm f/1.24",
+  "maker": "zeiss",
+  "use": "cinema",
+  "year": 1976,
+  "inventors": [
+    "Erhard Glatzel"
+  ],
+  "patent": {
+    "number": "US 4,136,931",
+    "example": "Example 6, Fig. 1",
+    "filed": "2 December 1976"
+  },
+  "resembles": "ZEISS Super Speed 25 mm T1.3",
+  "type": "Retrofocus wide angle, ten elements, one asphere",
+  "focal_mm": 25,
+  "f_number": 1.24,
+  "field_deg": 60,
+  "printed": {
+    "focal": 1,
+    "back_focus": 1.04162,
+    "line": "d"
+  },
+  "stop": {
+    "after": 12,
+    "fraction": 0.5
+  },
+  "surfaces": [
+    {
+      "radius": 2.37259,
+      "thickness": 0.082227,
+      "n": 1.68273,
+      "v": 44.51
+    },
+    {
+      "radius": 1.0522,
+      "thickness": 0.323144
+    },
+    {
+      "radius": 5.42735,
+      "thickness": 0.115655,
+      "n": 1.65016,
+      "v": 39.14
+    },
+    {
+      "radius": 1.49703,
+      "thickness": 0.478375
+    },
+    {
+      "radius": 1.96776,
+      "thickness": 0.266661,
+      "n": 1.744,
+      "v": 44.77
+    },
+    {
+      "radius": -9.79152,
+      "thickness": 0.096059
+    },
+    {
+      "radius": 7.89031,
+      "thickness": 0.190582,
+      "n": 1.713,
+      "v": 53.85
+    },
+    {
+      "radius": -2.90218,
+      "thickness": 0.003074
+    },
+    {
+      "radius": 0.86642,
+      "thickness": 0.161764,
+      "n": 1.717,
+      "v": 47.99
+    },
+    {
+      "radius": 1.00774,
+      "thickness": 0.330828
+    },
+    {
+      "radius": 5.70604,
+      "thickness": 0.059557,
+      "n": 1.54814,
+      "v": 45.75,
+      "conic": -1,
+      "even": [
+        -0.3425317
+      ]
+    },
+    {
+      "radius": 0.90465,
+      "thickness": 0.24937
+    },
+    {
+      "radius": -0.8298,
+      "thickness": 0.041498,
+      "n": 1.84666,
+      "v": 23.82
+    },
+    {
+      "radius": 2.54792,
+      "thickness": 0.255134,
+      "n": 1.78831,
+      "v": 47.37
+    },
+    {
+      "radius": -1.03717,
+      "thickness": 0.003842
+    },
+    {
+      "radius": 9.51371,
+      "thickness": 0.139478,
+      "n": 1.713,
+      "v": 53.85
+    },
+    {
+      "radius": -1.77821,
+      "thickness": 0.003074
+    },
+    {
+      "radius": 3.05211,
+      "thickness": 0.139862,
+      "n": 1.7335,
+      "v": 51.65
+    },
+    {
+      "radius": -4.40528
+    }
+  ],
+  "sources": {
+    "patent": {
+      "title": "US 4,136,931: High speed wide angle lens system",
+      "publisher": "Carl Zeiss",
+      "url": "https://patents.google.com/patent/US4136931A/en",
+      "date": "1979-01-30",
+      "accessed": "2026-12-27"
+    }
+  },
+  "notes": "The patent has eight examples, all for a 60 to 62 degree field at about f/1.25. This one traces to its printed focal length and back focus.",
+  "gaps": [
+    "Coatings",
+    "Clear radii: worked out from the field and aperture"
+  ],
+  "evidence": {
+    "*": {
+      "source": "patent",
+      "grade": "patent"
+    },
+    "focal_mm": {
+      "grade": "derived",
+      "note": "The size this record is scaled to"
+    },
+    "resembles": {
+      "grade": "estimated",
+      "note": "Judged from the maker, date, speed and field. The patent does not name a product or say which example was built."
+    },
+    "stop": {
+      "source": "patent",
+      "grade": "estimated",
+      "note": "The patent marks which air space holds the diaphragm but not where in it. The middle is assumed."
+    }
+  }
+}
