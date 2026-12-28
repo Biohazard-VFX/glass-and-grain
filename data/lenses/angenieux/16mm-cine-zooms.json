@@ -1,0 +1,221 @@
+{
+  "name": "16 mm Cine Zooms (1976)",
+  "maker": "angenieux",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [],
+  "lenses": [
+    {
+      "id": "2.8x16-f0.95",
+      "name": "2.8x16 f/0.95, 16-45 mm",
+      "focal_mm": 16,
+      "focal_tele_mm": 45,
+      "t_stop": 1.1,
+      "f_stop": 0.95,
+      "t_closed": 22,
+      "close_focus_mm": 1500,
+      "image_circle_mm": 12.8,
+      "filter": "M72 x 0.75",
+      "weight_kg": 0.92,
+      "angle_of_view": {
+        "format": "Object angular field, wide end",
+        "diagonal": 43
+      }
+    },
+    {
+      "id": "2.8x16-f1.1",
+      "name": "2.8x16 f/1.1, 16-45 mm",
+      "focal_mm": 16,
+      "focal_tele_mm": 45,
+      "t_stop": 1.3,
+      "f_stop": 1.1,
+      "t_closed": 22,
+      "close_focus_mm": 1500,
+      "image_circle_mm": 12.8,
+      "filter": "M72 x 0.75",
+      "weight_kg": 0.92,
+      "angle_of_view": {
+        "format": "Object angular field, wide end",
+        "diagonal": 43
+      }
+    },
+    {
+      "id": "4x17",
+      "name": "4x17, 17-68 mm",
+      "focal_mm": 17,
+      "focal_tele_mm": 68,
+      "t_stop": 2.5,
+      "f_stop": 2.2,
+      "t_closed": 22,
+      "close_focus_mm": 1200,
+      "image_circle_mm": 12.8,
+      "filter": "45 mm, 36 threads per inch",
+      "weight_kg": 0.4,
+      "angle_of_view": {
+        "format": "Object angular field, wide end",
+        "diagonal": 41
+      }
+    },
+    {
+      "id": "4x17.5",
+      "name": "4x17.5, 17.5-70 mm",
+      "focal_mm": 17.5,
+      "focal_tele_mm": 70,
+      "t_stop": 2.5,
+      "f_stop": 2.2,
+      "t_closed": 22,
+      "close_focus_mm": 1200,
+      "image_circle_mm": 12.8,
+      "filter": "45 mm, 36 threads per inch",
+      "weight_kg": 0.4,
+      "angle_of_view": {
+        "format": "Object angular field, wide end",
+        "diagonal": 41
+      }
+    },
+    {
+      "id": "6x9.5",
+      "name": "6x9.5, 9.5-57 mm",
+      "focal_mm": 9.5,
+      "focal_tele_mm": 57,
+      "t_stop": 1.9,
+      "f_stop": 1.6,
+      "t_closed": 22,
+      "close_focus_mm": 600,
+      "image_circle_mm": 12.8,
+      "filter": "M65 x 0.75",
+      "weight_kg": 0.82,
+      "angle_of_view": {
+        "format": "Object angular field, wide end",
+        "diagonal": 68
+      }
+    },
+    {
+      "id": "6x12.5",
+      "name": "6x12.5, 12.5-75 mm",
+      "focal_mm": 12.5,
+      "focal_tele_mm": 75,
+      "t_stop": 2.5,
+      "f_stop": 2.2,
+      "t_closed": 22,
+      "close_focus_mm": 1200,
+      "image_circle_mm": 12.8,
+      "filter": "56 mm, 36 threads per inch",
+      "weight_kg": 0.53,
+      "angle_of_view": {
+        "format": "Object angular field, wide end",
+        "diagonal": 54
+      }
+    },
+    {
+      "id": "10x9.5",
+      "name": "10x9.5, 9.5-95 mm",
+      "focal_mm": 9.5,
+      "focal_tele_mm": 95,
+      "t_stop": 2.8,
+      "f_stop": 2.2,
+      "t_closed": 22,
+      "close_focus_mm": 750,
+      "image_circle_mm": 12.8,
+      "filter": "M86 x 0.75",
+      "weight_kg": 1.36,
+      "angle_of_view": {
+        "format": "Object angular field, wide end",
+        "diagonal": 68
+      }
+    },
+    {
+      "id": "10x12",
+      "name": "10x12, 12-120 mm",
+      "focal_mm": 12,
+      "focal_tele_mm": 120,
+      "t_stop": 2.5,
+      "f_stop": 2.2,
+      "t_closed": 22,
+      "close_focus_mm": 1500,
+      "image_circle_mm": 12.8,
+      "filter": "M72 x 0.75",
+      "weight_kg": 0.86,
+      "angle_of_view": {
+        "format": "Object angular field, wide end",
+        "diagonal": 56
+      }
+    },
+    {
+      "id": "15x10",
+      "name": "15x10, 10-150 mm",
+      "focal_mm": 10,
+      "focal_tele_mm": 150,
+      "t_stop": 2.3,
+      "f_stop": 2,
+      "t_closed": 22,
+      "close_focus_mm": 1500,
+      "image_circle_mm": 12.8,
+      "filter": "M72 x 0.75",
+      "weight_kg": 0.92,
+      "angle_of_view": {
+        "format": "Object angular field, wide end",
+        "diagonal": 65
+      }
+    },
+    {
+      "id": "20x12",
+      "name": "20x12, 12-240 mm",
+      "focal_mm": 12,
+      "focal_tele_mm": 240,
+      "t_stop": 4.2,
+      "f_stop": 3.5,
+      "t_closed": 22,
+      "close_focus_mm": 1500,
+      "image_circle_mm": 12.8,
+      "filter": "M96 x 0.75",
+      "weight_kg": 1.97,
+      "angle_of_view": {
+        "format": "Object angular field, wide end",
+        "diagonal": 56
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Lenses for motion-pictures, FAD 6002, December 1976",
+      "publisher": "Angénieux",
+      "url": "https://www.pacificrimcamera.com/rl/01069/01069.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Close focus is from the film plane."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.6x9.5.t_stop": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "T2.4 at the long end"
+    },
+    "lenses.15x10.t_stop": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "T3.2 at the long end"
+    },
+    "lenses.20x12.f_stop": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "f/4.8 at the long end. The brochure gives one T-stop."
+    }
+  },
+  "notes": "As sold in 1976, in most common mounts. Figures are for the models without a viewfinder.",
+  "gaps": [
+    "Mounts",
+    "Length to the mount flange",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

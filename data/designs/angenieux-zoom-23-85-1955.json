@@ -1,0 +1,194 @@
+{
+  "name": "Zoom 23-85 mm f/2.5",
+  "maker": "angenieux",
+  "use": "cinema",
+  "year": 1955,
+  "inventors": [
+    "Pierre Angénieux"
+  ],
+  "patent": {
+    "number": "US 2,847,907",
+    "example": "Table II, Fig. 2",
+    "filed": "10 January 1956, priority France 24 January 1955"
+  },
+  "type": "Zoom, ten elements in four groups, two moving",
+  "focal_mm": 22.8,
+  "f_number": 2.5,
+  "field_deg": 31.4,
+  "printed": {
+    "focal": 22.8
+  },
+  "stop": {
+    "after": 10,
+    "fraction": 0.5
+  },
+  "surfaces": [
+    {
+      "radius": 61.47,
+      "thickness": 1.22,
+      "n": 1.6658,
+      "v": 32.2
+    },
+    {
+      "radius": 28.32,
+      "thickness": 9.71,
+      "n": 1.6088,
+      "v": 56.6
+    },
+    {
+      "radius": -504.28,
+      "thickness": 5.36
+    },
+    {
+      "radius": -161.6,
+      "thickness": 1.22,
+      "n": 1.6208,
+      "v": 60.0
+    },
+    {
+      "radius": 32.63,
+      "thickness": 3.31
+    },
+    {
+      "radius": -70.61,
+      "thickness": 0.91,
+      "n": 1.6566,
+      "v": 57.4
+    },
+    {
+      "radius": 21.57,
+      "thickness": 2.51,
+      "n": 1.6986,
+      "v": 30.3
+    },
+    {
+      "radius": 370.97,
+      "thickness": 41.99
+    },
+    {
+      "radius": -160.42,
+      "thickness": 1.2,
+      "n": 1.6605,
+      "v": 36.2
+    },
+    {
+      "radius": 112.61,
+      "thickness": 1.58
+    },
+    {
+      "radius": 64.5,
+      "thickness": 2.8,
+      "n": 1.6913,
+      "v": 53.8
+    },
+    {
+      "radius": -41.95,
+      "thickness": 0.15
+    },
+    {
+      "radius": 20.0,
+      "thickness": 2.5,
+      "n": 1.6913,
+      "v": 53.8
+    },
+    {
+      "radius": 85.5,
+      "thickness": 4.0
+    },
+    {
+      "radius": -31.7,
+      "thickness": 7.7,
+      "n": 1.6992,
+      "v": 30.2
+    },
+    {
+      "radius": 20.5,
+      "thickness": 1.65
+    },
+    {
+      "radius": 75.0,
+      "thickness": 4.0,
+      "n": 1.6913,
+      "v": 53.8
+    },
+    {
+      "radius": -20.4
+    }
+  ],
+  "zoom": [
+    {
+      "focal": 22.8,
+      "f_number": 2.5,
+      "field_deg": 31.4,
+      "gaps": [
+        {
+          "after": 3,
+          "thickness": 5.36
+        },
+        {
+          "after": 8,
+          "thickness": 41.99
+        },
+        {
+          "after": 10,
+          "thickness": 1.58
+        }
+      ]
+    },
+    {
+      "focal": 85.08,
+      "f_number": 2.5,
+      "field_deg": 8.6,
+      "gaps": [
+        {
+          "after": 3,
+          "thickness": 47.36
+        },
+        {
+          "after": 8,
+          "thickness": 1.35
+        },
+        {
+          "after": 10,
+          "thickness": 0.22
+        }
+      ]
+    }
+  ],
+  "notes": "This is the patent behind Angénieux's first zooms. Its two examples zoom 3.7 times and are f/2.5, so neither is the 17-68 mm f/2.2 that went on sale. Table I is left out because its spacings contradict the patent's own equations.",
+  "gaps": [
+    "Coatings",
+    "Clear radii: worked out from the field and aperture",
+    "Focus travel: spacings are for infinity",
+    "Zoom positions between the two ends"
+  ],
+  "sources": {
+    "patent": {
+      "title": "US 2,847,907: Variable focal-length objectives",
+      "publisher": "Pierre Angénieux",
+      "url": "https://patents.google.com/patent/US2847907A/en",
+      "date": "1958-08-19",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "patent",
+      "grade": "patent"
+    },
+    "field_deg": {
+      "grade": "derived",
+      "note": "The patent gives no field. This is the 12.8 mm image circle Angénieux gives for its 16 mm zooms."
+    },
+    "zoom": {
+      "source": "patent",
+      "grade": "patent",
+      "note": "The third spacing is printed as variable, and follows from the sum the patent gives. Fields are for a 12.8 mm image circle."
+    },
+    "stop": {
+      "source": "patent",
+      "grade": "estimated",
+      "note": "The patent puts the diaphragm between the two parts of the rear group, but not where in that space. The middle is assumed."
+    }
+  }
+}

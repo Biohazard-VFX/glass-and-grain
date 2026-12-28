@@ -1,0 +1,75 @@
+{
+  "name": "35 mm Cine Zooms (1976)",
+  "maker": "angenieux",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [],
+  "lenses": [
+    {
+      "id": "6x20-l2",
+      "name": "6x20 L2, 20-120 mm",
+      "focal_mm": 20,
+      "focal_tele_mm": 120,
+      "t_stop": 3,
+      "f_stop": 2.6,
+      "t_closed": 22,
+      "close_focus_mm": 1000,
+      "image_circle_mm": 27.2,
+      "filter": "M122.5 x 0.75",
+      "weight_kg": 4.1,
+      "angle_of_view": {
+        "format": "Object angular field, wide end",
+        "diagonal": 68.5
+      }
+    },
+    {
+      "id": "10x25-t2",
+      "name": "10x25 T2, 25-250 mm",
+      "focal_mm": 25,
+      "focal_tele_mm": 250,
+      "t_stop": 3.9,
+      "f_stop": 3.2,
+      "t_closed": 22,
+      "close_focus_mm": 1700,
+      "image_circle_mm": 27.2,
+      "filter": "M108.5 x 0.75",
+      "weight_kg": 2.3,
+      "angle_of_view": {
+        "format": "Object angular field, wide end",
+        "diagonal": 57
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Lenses for motion-pictures, FAD 6002, December 1976",
+      "publisher": "Angénieux",
+      "url": "https://www.pacificrimcamera.com/rl/01069/01069.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Close focus is from the film plane."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.6x20-l2.weight_kg": {
+      "source": "sheet",
+      "grade": "derived",
+      "note": "A punch hole hides the first digit. The rest reads .1 kg and 9 lb, which is 4.1 kg."
+    }
+  },
+  "notes": "As sold in 1976.",
+  "gaps": [
+    "Mounts",
+    "Length to the mount flange",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

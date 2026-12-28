@@ -1,0 +1,222 @@
+{
+  "name": "16 mm Cine Primes (1976)",
+  "maker": "angenieux",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [],
+  "lenses": [
+    {
+      "id": "r7-5.9",
+      "name": "R7 5.9 mm",
+      "focal_mm": 5.9,
+      "t_stop": 2,
+      "f_stop": 1.8,
+      "t_closed": 22,
+      "image_circle_mm": 12.8,
+      "weight_kg": 0.38,
+      "angle_of_view": {
+        "format": "Object angular field",
+        "diagonal": 94
+      }
+    },
+    {
+      "id": "r21-10",
+      "name": "R21 10 mm",
+      "focal_mm": 10,
+      "t_stop": 2,
+      "f_stop": 1.8,
+      "t_closed": 22,
+      "image_circle_mm": 13,
+      "weight_kg": 0.16,
+      "angle_of_view": {
+        "format": "Object angular field",
+        "diagonal": 64
+      }
+    },
+    {
+      "id": "r22-10",
+      "name": "R22 10 mm",
+      "focal_mm": 10,
+      "t_stop": 2,
+      "f_stop": 1.8,
+      "t_closed": 22,
+      "image_circle_mm": 13,
+      "weight_kg": 0.16,
+      "angle_of_view": {
+        "format": "Object angular field",
+        "diagonal": 64
+      }
+    },
+    {
+      "id": "r41-15",
+      "name": "R41 15 mm",
+      "focal_mm": 15,
+      "t_stop": 1.5,
+      "f_stop": 1.3,
+      "t_closed": 16,
+      "close_focus_mm": 250,
+      "image_circle_mm": 13,
+      "filter": "39.3 mm, 36 threads per inch",
+      "weight_kg": 0.18,
+      "angle_of_view": {
+        "format": "Object angular field",
+        "diagonal": 47
+      }
+    },
+    {
+      "id": "s41-25",
+      "name": "S41 25 mm",
+      "focal_mm": 25,
+      "t_stop": 1.5,
+      "f_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 500,
+      "image_circle_mm": 16,
+      "filter": "39.3 mm, 36 threads per inch",
+      "weight_kg": 0.12,
+      "angle_of_view": {
+        "format": "Object angular field",
+        "diagonal": 30
+      }
+    },
+    {
+      "id": "s42-25",
+      "name": "S42 25 mm",
+      "focal_mm": 25,
+      "t_stop": 1.5,
+      "f_stop": 1.4,
+      "t_closed": 22,
+      "close_focus_mm": 500,
+      "image_circle_mm": 16,
+      "filter": "39.3 mm, 36 threads per inch",
+      "weight_kg": 0.12,
+      "angle_of_view": {
+        "format": "Object angular field",
+        "diagonal": 30
+      }
+    },
+    {
+      "id": "m1-25",
+      "name": "M1 25 mm",
+      "focal_mm": 25,
+      "t_stop": 1.1,
+      "f_stop": 0.95,
+      "t_closed": 22,
+      "close_focus_mm": 500,
+      "image_circle_mm": 13,
+      "filter": "39.3 mm, 36 threads per inch",
+      "weight_kg": 0.14,
+      "angle_of_view": {
+        "format": "Object angular field",
+        "diagonal": 30
+      }
+    },
+    {
+      "id": "m2-28",
+      "name": "M2 28 mm",
+      "focal_mm": 28,
+      "t_stop": 1.2,
+      "f_stop": 1.1,
+      "t_closed": 22,
+      "close_focus_mm": 500,
+      "image_circle_mm": 13,
+      "filter": "51 mm, 36 threads per inch",
+      "weight_kg": 0.41,
+      "angle_of_view": {
+        "format": "Object angular field",
+        "diagonal": 26
+      }
+    },
+    {
+      "id": "s5-50",
+      "name": "S5 50 mm",
+      "focal_mm": 50,
+      "t_stop": 1.6,
+      "f_stop": 1.5,
+      "t_closed": 22,
+      "close_focus_mm": 600,
+      "image_circle_mm": 19,
+      "filter": "44.35 mm, 36 threads per inch",
+      "weight_kg": 0.23,
+      "angle_of_view": {
+        "format": "Object angular field",
+        "diagonal": 15
+      }
+    },
+    {
+      "id": "p3-75",
+      "name": "P3 75 mm",
+      "focal_mm": 75,
+      "t_stop": 2.7,
+      "f_stop": 2.5,
+      "t_closed": 32,
+      "close_focus_mm": 1000,
+      "image_circle_mm": 16,
+      "filter": "39.3 mm, 36 threads per inch",
+      "weight_kg": 0.16,
+      "angle_of_view": {
+        "format": "Object angular field",
+        "diagonal": 10
+      }
+    },
+    {
+      "id": "p2-100",
+      "name": "P2 100 mm",
+      "focal_mm": 100,
+      "t_stop": 2.7,
+      "f_stop": 2.5,
+      "t_closed": 32,
+      "close_focus_mm": 1000,
+      "image_circle_mm": 19,
+      "filter": "44.35 mm, 36 threads per inch",
+      "weight_kg": 0.27,
+      "angle_of_view": {
+        "format": "Object angular field",
+        "diagonal": 7
+      }
+    },
+    {
+      "id": "p4-150",
+      "name": "P4 150 mm",
+      "focal_mm": 150,
+      "t_stop": 2.9,
+      "f_stop": 2.7,
+      "t_closed": 32,
+      "close_focus_mm": 1500,
+      "image_circle_mm": 14,
+      "filter": "57.9 mm, 32 threads per inch",
+      "weight_kg": 0.6,
+      "angle_of_view": {
+        "format": "Object angular field",
+        "diagonal": 5
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Lenses for motion-pictures, FAD 6002, December 1976",
+      "publisher": "Angénieux",
+      "url": "https://www.pacificrimcamera.com/rl/01069/01069.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Close focus is from the film plane."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "notes": "As sold in 1976. The brochure gives each length from the film plane, not from the mount. The R7, R21 and R22 have fixed focus. The S42 is for the Bolex H16 Reflex and the M2 for the Arriflex 16 St and 16 BL.",
+  "gaps": [
+    "Mounts",
+    "Length to the mount flange",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
