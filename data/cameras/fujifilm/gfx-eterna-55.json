@@ -1,0 +1,483 @@
+{
+  "name": "GFX ETERNA 55",
+  "maker": "fujifilm",
+  "sensor": {
+    "photosites": [
+      11648,
+      8736
+    ],
+    "width_mm": 43.8,
+    "height_mm": 32.9,
+    "pitch_um": 3.76
+  },
+  "dynamic_range_stops": 14,
+  "mounts": [
+    "pl"
+  ],
+  "weight_kg": 2,
+  "modes": [
+    {
+      "id": "open-gate",
+      "name": "GF Open Gate 4:3",
+      "photosites": [
+        11603,
+        8699
+      ],
+      "width_mm": 43.63,
+      "height_mm": 32.71,
+      "max_fps": 48.0,
+      "recorded": [
+        [
+          3840,
+          2880
+        ]
+      ]
+    },
+    {
+      "id": "gf-16x9",
+      "name": "GF 16:9",
+      "photosites": [
+        11603,
+        6529
+      ],
+      "width_mm": 43.63,
+      "height_mm": 24.55,
+      "max_fps": 59.94,
+      "recorded": [
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "gf-17x9",
+      "name": "GF 17:9",
+      "photosites": [
+        11603,
+        6119
+      ],
+      "width_mm": 43.63,
+      "height_mm": 23.01,
+      "max_fps": 59.94,
+      "recorded": [
+        [
+          4096,
+          2160
+        ],
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "premista-16x9",
+      "name": "Premista 16:9",
+      "photosites": [
+        10709,
+        6023
+      ],
+      "width_mm": 40.27,
+      "height_mm": 22.65,
+      "max_fps": 59.94,
+      "recorded": [
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "anamorphic-1.38x1",
+      "name": "Anamorphic 1.38:1",
+      "photosites": [
+        9326,
+        6760
+      ],
+      "width_mm": 35.07,
+      "height_mm": 25.42,
+      "max_fps": 24.0,
+      "recorded": [
+        [
+          8192,
+          2968
+        ],
+        [
+          4664,
+          3380
+        ]
+      ],
+      "squeeze": 2
+    },
+    {
+      "id": "premista-5.4k-17x9",
+      "name": "Premista 5.4K 17:9",
+      "photosites": [
+        10879,
+        5736
+      ],
+      "width_mm": 40.91,
+      "height_mm": 21.57,
+      "max_fps": 29.97,
+      "recorded": [
+        [
+          5440,
+          2868
+        ]
+      ]
+    },
+    {
+      "id": "35mm-3x2",
+      "name": "35mm 3:2",
+      "photosites": [
+        9552,
+        6367
+      ],
+      "width_mm": 35.92,
+      "height_mm": 23.94,
+      "max_fps": 24.0,
+      "recorded": [
+        [
+          4776,
+          3184
+        ]
+      ]
+    },
+    {
+      "id": "premista-17x9",
+      "name": "Premista 17:9",
+      "photosites": [
+        10709,
+        5646
+      ],
+      "width_mm": 40.27,
+      "height_mm": 21.23,
+      "max_fps": 59.94,
+      "recorded": [
+        [
+          4096,
+          2160
+        ],
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "gf-2.39x1",
+      "name": "GF 2.39:1",
+      "photosites": [
+        11648,
+        4872
+      ],
+      "width_mm": 43.8,
+      "height_mm": 18.32,
+      "max_fps": 29.97,
+      "recorded": [
+        [
+          5824,
+          2436
+        ]
+      ]
+    },
+    {
+      "id": "anamorphic-1.195x1",
+      "name": "Anamorphic 1.195:1",
+      "photosites": [
+        8079,
+        6760
+      ],
+      "width_mm": 30.38,
+      "height_mm": 25.42,
+      "max_fps": 24.0,
+      "recorded": [
+        [
+          8080,
+          3380
+        ],
+        [
+          4040,
+          3380
+        ]
+      ],
+      "squeeze": 2
+    },
+    {
+      "id": "35mm-16x9",
+      "name": "35mm 16:9",
+      "photosites": [
+        9552,
+        5375
+      ],
+      "width_mm": 35.92,
+      "height_mm": 20.21,
+      "max_fps": 29.97,
+      "recorded": [
+        [
+          4776,
+          2688
+        ],
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "35mm-17x9",
+      "name": "35mm 17:9",
+      "photosites": [
+        9552,
+        5039
+      ],
+      "width_mm": 35.92,
+      "height_mm": 18.95,
+      "max_fps": 29.97,
+      "recorded": [
+        [
+          4096,
+          2160
+        ],
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "8k-17x9",
+      "name": "8K 17:9",
+      "photosites": [
+        8192,
+        4320
+      ],
+      "width_mm": 30.8,
+      "height_mm": 16.24,
+      "max_fps": 29.97,
+      "recorded": [
+        [
+          8192,
+          4320
+        ]
+      ]
+    },
+    {
+      "id": "8k-16x9",
+      "name": "8K 16:9",
+      "photosites": [
+        7680,
+        4320
+      ],
+      "width_mm": 28.88,
+      "height_mm": 16.24,
+      "max_fps": 29.97,
+      "recorded": [
+        [
+          7680,
+          4320
+        ]
+      ]
+    },
+    {
+      "id": "super35-16x9",
+      "name": "Super35 16:9",
+      "photosites": [
+        6382,
+        3590
+      ],
+      "width_mm": 24,
+      "height_mm": 13.5,
+      "max_fps": 29.97,
+      "recorded": [
+        [
+          6382,
+          3590
+        ],
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "super35-17x9",
+      "name": "Super35 17:9",
+      "photosites": [
+        6382,
+        3367
+      ],
+      "width_mm": 24,
+      "height_mm": 12.66,
+      "max_fps": 29.97,
+      "recorded": [
+        [
+          4096,
+          2160
+        ],
+        [
+          2048,
+          1080
+        ]
+      ]
+    }
+  ],
+  "gaps": [
+    "Shutter type",
+    "Film curve and gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ],
+  "sources": {
+    "paper": {
+      "title": "GFX ETERNA technical guide, white paper ver. 1.02, p. 7",
+      "publisher": "Fujifilm",
+      "url": "https://dl.fujifilm-x.com/support/lut/GFX_ETERNA_WhitePaper_261215_v102.pdf",
+      "date": "2026-12-15",
+      "accessed": "2026-12-28"
+    },
+    "specs": {
+      "title": "GFX ETERNA 55 specifications",
+      "publisher": "Fujifilm",
+      "url": "https://www.fujifilm-x.com/global/products/cameras/gfx-eterna-55/specifications/",
+      "accessed": "2026-12-28"
+    },
+    "gfx100ii": {
+      "title": "GFX100 II specifications",
+      "publisher": "Fujifilm",
+      "url": "https://www.fujifilm-x.com/global/products/cameras/gfx100-ii/specifications/",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "paper",
+      "grade": "published"
+    },
+    "sensor": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "gfx100ii",
+      "grade": "derived",
+      "note": "Fujifilm prints 102 million pixels here, and 11648 x 8736 for the same size and type of sensor in the GFX100 II."
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "dynamic_range_stops": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Printed as 14+ stops in F-Log2"
+    },
+    "mounts": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Through the PL adapter that comes with the camera. The camera itself has the Fujifilm G mount."
+    },
+    "weight_kg": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Without battery and card"
+    },
+    "modes": {
+      "source": "paper",
+      "grade": "published",
+      "note": "Areas in mm are printed for every recording format. Formats that share an area are listed together. Frame rates are for the largest picture recorded from each area."
+    },
+    "modes.open-gate.photosites": {
+      "grade": "derived",
+      "note": "Printed area over the photosite pitch, rounded"
+    },
+    "modes.gf-16x9.photosites": {
+      "grade": "derived",
+      "note": "Printed area over the photosite pitch, rounded"
+    },
+    "modes.gf-17x9.photosites": {
+      "grade": "derived",
+      "note": "Printed area over the photosite pitch, rounded"
+    },
+    "modes.premista-16x9.photosites": {
+      "grade": "derived",
+      "note": "Printed area over the photosite pitch, rounded"
+    },
+    "modes.anamorphic-1.38x1.photosites": {
+      "grade": "derived",
+      "note": "Printed area over the photosite pitch, rounded"
+    },
+    "modes.anamorphic-1.38x1.squeeze": {
+      "source": "paper",
+      "grade": "published",
+      "note": "The 8K picture from this area is desqueezed 2x. The camera also has settings for 1.3x, 1.33x, 1.5x and 1.8x lenses."
+    },
+    "modes.premista-5.4k-17x9.photosites": {
+      "grade": "derived",
+      "note": "Printed area over the photosite pitch, rounded"
+    },
+    "modes.35mm-3x2.photosites": {
+      "grade": "derived",
+      "note": "Printed area over the photosite pitch, rounded"
+    },
+    "modes.premista-17x9.photosites": {
+      "grade": "derived",
+      "note": "Printed area over the photosite pitch, rounded"
+    },
+    "modes.gf-2.39x1.photosites": {
+      "grade": "derived",
+      "note": "Printed area over the photosite pitch, rounded"
+    },
+    "modes.anamorphic-1.195x1.photosites": {
+      "grade": "derived",
+      "note": "Printed area over the photosite pitch, rounded"
+    },
+    "modes.anamorphic-1.195x1.squeeze": {
+      "source": "paper",
+      "grade": "published",
+      "note": "The 8K picture from this area is desqueezed 2x. The camera also has settings for 1.3x, 1.33x, 1.5x and 1.8x lenses."
+    },
+    "modes.35mm-16x9.photosites": {
+      "grade": "derived",
+      "note": "Printed area over the photosite pitch, rounded"
+    },
+    "modes.35mm-17x9.photosites": {
+      "grade": "derived",
+      "note": "Printed area over the photosite pitch, rounded"
+    },
+    "modes.8k-17x9.photosites": {
+      "grade": "derived",
+      "note": "The recorded size, which fills the printed area pixel for pixel"
+    },
+    "modes.8k-16x9.photosites": {
+      "grade": "derived",
+      "note": "The recorded size, which fills the printed area pixel for pixel"
+    },
+    "modes.super35-16x9.photosites": {
+      "grade": "derived",
+      "note": "Printed area over the photosite pitch, rounded"
+    },
+    "modes.super35-17x9.photosites": {
+      "grade": "derived",
+      "note": "Printed area over the photosite pitch, rounded"
+    }
+  }
+}
