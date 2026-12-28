@@ -1,0 +1,260 @@
+{
+  "name": "Phantom VEO 4K 990",
+  "maker": "vision-research",
+  "sensor": {
+    "photosites": [
+      4096,
+      2304
+    ],
+    "width_mm": 27.6,
+    "height_mm": 15.6,
+    "pitch_um": 6.74
+  },
+  "dynamic_range_stops": 12,
+  "mounts": [
+    "pl",
+    "ef"
+  ],
+  "weight_kg": 3,
+  "modes": [
+    {
+      "id": "4096-x-2304",
+      "name": "4096 x 2304",
+      "photosites": [
+        4096,
+        2304
+      ],
+      "width_mm": 27.6,
+      "height_mm": 15.6,
+      "max_fps": 938,
+      "recorded": [
+        [
+          4096,
+          2304
+        ]
+      ]
+    },
+    {
+      "id": "4096-x-2160",
+      "name": "4096 x 2160",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 27.6,
+      "height_mm": 14.55,
+      "max_fps": 1000,
+      "recorded": [
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "4096-x-2048",
+      "name": "4096 x 2048",
+      "photosites": [
+        4096,
+        2048
+      ],
+      "width_mm": 27.6,
+      "height_mm": 13.8,
+      "max_fps": 1050,
+      "recorded": [
+        [
+          4096,
+          2048
+        ]
+      ]
+    },
+    {
+      "id": "4096-x-1152",
+      "name": "4096 x 1152",
+      "photosites": [
+        4096,
+        1152
+      ],
+      "width_mm": 27.6,
+      "height_mm": 7.76,
+      "max_fps": 1850,
+      "recorded": [
+        [
+          4096,
+          1152
+        ]
+      ]
+    },
+    {
+      "id": "4096-x-1080",
+      "name": "4096 x 1080",
+      "photosites": [
+        4096,
+        1080
+      ],
+      "width_mm": 27.6,
+      "height_mm": 7.28,
+      "max_fps": 1970,
+      "recorded": [
+        [
+          4096,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "4096-x-720",
+      "name": "4096 x 720",
+      "photosites": [
+        4096,
+        720
+      ],
+      "width_mm": 27.6,
+      "height_mm": 4.85,
+      "max_fps": 2930,
+      "recorded": [
+        [
+          4096,
+          720
+        ]
+      ]
+    },
+    {
+      "id": "2048-x-2048",
+      "name": "2048 x 2048",
+      "photosites": [
+        2048,
+        2048
+      ],
+      "width_mm": 13.8,
+      "height_mm": 13.8,
+      "max_fps": 1050,
+      "recorded": [
+        [
+          2048,
+          2048
+        ]
+      ]
+    },
+    {
+      "id": "2048-x-1152",
+      "name": "2048 x 1152",
+      "photosites": [
+        2048,
+        1152
+      ],
+      "width_mm": 13.8,
+      "height_mm": 7.76,
+      "max_fps": 1850,
+      "recorded": [
+        [
+          2048,
+          1152
+        ]
+      ]
+    },
+    {
+      "id": "2048-x-1080",
+      "name": "2048 x 1080",
+      "photosites": [
+        2048,
+        1080
+      ],
+      "width_mm": 13.8,
+      "height_mm": 7.28,
+      "max_fps": 1970,
+      "recorded": [
+        [
+          2048,
+          1080
+        ]
+      ]
+    }
+  ],
+  "notes": "The shutter can be switched between global and rolling. The sheet also lists strips from 360 down to 8 lines high.",
+  "gaps": [
+    "Shutter type",
+    "Film curve and gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Phantom VEO4K 990 and 590 data sheet, rev 2",
+      "publisher": "Vision Research",
+      "url": "https://www.ats.co.il/wp-content/uploads/2024/07/wDSVEO4KFamily.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy of the maker's document on another site."
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "modes.4096-x-2160.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 6.74 um pitch"
+    },
+    "modes.4096-x-2048.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 6.74 um pitch"
+    },
+    "modes.4096-x-1152.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 6.74 um pitch"
+    },
+    "modes.4096-x-1080.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 6.74 um pitch"
+    },
+    "modes.4096-x-720.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 6.74 um pitch"
+    },
+    "modes.2048-x-2048.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 6.74 um pitch"
+    },
+    "modes.2048-x-2048.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 6.74 um pitch"
+    },
+    "modes.2048-x-1152.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 6.74 um pitch"
+    },
+    "modes.2048-x-1152.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 6.74 um pitch"
+    },
+    "modes.2048-x-1080.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 6.74 um pitch"
+    },
+    "modes.2048-x-1080.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 6.74 um pitch"
+    },
+    "mounts": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Also sold with Nikon F and C mounts"
+    },
+    "weight_kg": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The S model. The L model is 2.7 kg."
+    },
+    "dynamic_range_stops": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "With the rolling shutter. 9 stops with the global shutter."
+    }
+  }
+}

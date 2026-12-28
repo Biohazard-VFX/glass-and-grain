@@ -1,0 +1,125 @@
+{
+  "name": "D16",
+  "maker": "digital-bolex",
+  "sensor": {
+    "photosites": [
+      2336,
+      1753
+    ],
+    "width_mm": 12.85,
+    "height_mm": 9.64,
+    "pitch_um": 5.5
+  },
+  "exposure_index": {
+    "base": [
+      100,
+      200,
+      400
+    ]
+  },
+  "mounts": [
+    "ef",
+    "pl",
+    "mft"
+  ],
+  "weight_kg": 2.27,
+  "modes": [
+    {
+      "id": "super-16",
+      "name": "Super 16",
+      "photosites": [
+        2048,
+        1152
+      ],
+      "width_mm": 11.26,
+      "height_mm": 6.34,
+      "max_fps": 32,
+      "recorded": [
+        [
+          2048,
+          1152
+        ]
+      ]
+    },
+    {
+      "id": "16-mm",
+      "name": "16 mm",
+      "photosites": [
+        1920,
+        1080
+      ],
+      "width_mm": 10.56,
+      "height_mm": 5.94,
+      "recorded": [
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "gaps": [
+    "Areas read for 720p and 480p",
+    "Shutter type",
+    "Dynamic range",
+    "Film curve and gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ],
+  "sources": {
+    "sheet": {
+      "title": "D16 Digital Cinema Camera spec sheet",
+      "publisher": "Digital Bolex",
+      "url": "https://www.film-tv-video.de/wp-content/uploads/2016/02/d16specsheet-2013.pdf",
+      "date": "2013",
+      "accessed": "2026-12-28",
+      "note": "A copy of the maker's document on another site."
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "grade": "derived",
+      "note": "Sensor size over the printed 5.5 um pixel"
+    },
+    "mounts": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "C mount comes as standard, which is not in this catalog yet"
+    },
+    "weight_kg": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Printed as 5 lb"
+    },
+    "modes.super-16.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the printed 5.5 um pixel"
+    },
+    "modes.super-16.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the printed 5.5 um pixel"
+    },
+    "modes.16-mm.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the printed 5.5 um pixel"
+    },
+    "modes.16-mm.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the printed 5.5 um pixel"
+    },
+    "exposure_index": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The ISO options printed"
+    }
+  }
+}

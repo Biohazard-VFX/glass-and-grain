@@ -13,7 +13,14 @@ const mirrors: Record<string, [name: string, url: string]> = {
   "teltec.de": ["Teltec", "https://teltec.de"],
   "www.davidelkins.com": ["David Elkins", "http://www.davidelkins.com"],
   "api.syntex.cz": ["Syntex", "https://www.syntex.cz"],
+  "www.syntex.cz": ["Syntex", "https://www.syntex.cz"],
   "filmcolors.org": ["Timeline of Historical Film Colors", "https://filmcolors.org"],
+  "gafpagear.com": ["Gafpa Gear", "https://gafpagear.com"],
+  "www.rentaphoto.ru": ["Rentaphoto", "https://www.rentaphoto.ru"],
+  "img1.wsimg.com": ["A site on GoDaddy hosting", "https://www.godaddy.com"],
+  "www.avelocidad.com": ["Avelocidad", "https://www.avelocidad.com"],
+  "www.ats.co.il": ["ATS", "https://www.ats.co.il"],
+  "www.film-tv-video.de": ["film-tv-video.de", "https://www.film-tv-video.de"],
   "www.archives.gov": ["US National Archives", "https://www.archives.gov"],
 };
 
@@ -26,7 +33,9 @@ const patents = unique.filter((s) => host(s) === "patents.google.com");
 const european = unique.filter((s) => host(s) === "data.epo.org");
 const documents = unique.filter((s) => !patents.includes(s) && !european.includes(s));
 const archived = documents.filter((s) => host(s) === "web.archive.org");
-const kept = Object.entries(mirrors).filter(([h]) => documents.some((s) => host(s) === h));
+const kept = Object.entries(mirrors)
+  .filter(([h]) => documents.some((s) => host(s) === h))
+  .filter(([, [name]], i, all) => all.findIndex(([, [other]]) => other === name) === i);
 
 const byName = (a: string, b: string) => a.localeCompare(b, "en", { sensitivity: "base", numeric: true });
 const publishers = Object.entries(Object.groupBy(documents, (s) => s.publisher))

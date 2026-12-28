@@ -1,0 +1,142 @@
+{
+  "name": "Ronin 4D with Zenmuse X9-6K",
+  "maker": "dji",
+  "sensor": {
+    "photosites": [
+      6008,
+      3168
+    ],
+    "width_mm": 35.7,
+    "height_mm": 18.8,
+    "pitch_um": 5.94
+  },
+  "exposure_index": {
+    "base": [
+      800,
+      5000
+    ]
+  },
+  "mounts": [],
+  "modes": [
+    {
+      "id": "full-frame-17x9",
+      "name": "Full frame 17:9",
+      "photosites": [
+        6008,
+        3168
+      ],
+      "width_mm": 35.7,
+      "height_mm": 18.8,
+      "max_fps": 60,
+      "recorded": [
+        [
+          6008,
+          3168
+        ]
+      ]
+    },
+    {
+      "id": "full-frame-17x9-5952-wide",
+      "name": "Full frame 17:9, 5952 wide",
+      "photosites": [
+        5952,
+        3136
+      ],
+      "width_mm": 35.4,
+      "height_mm": 18.6,
+      "recorded": [
+        [
+          5952,
+          3136
+        ],
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "full-frame-2.39x1",
+      "name": "Full frame 2.39:1",
+      "photosites": [
+        6008,
+        2512
+      ],
+      "width_mm": 35.7,
+      "height_mm": 14.9,
+      "recorded": [
+        [
+          6008,
+          2512
+        ]
+      ]
+    },
+    {
+      "id": "super-35-17x9",
+      "name": "Super 35 17:9",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 24.3,
+      "height_mm": 12.8,
+      "max_fps": 120,
+      "recorded": [
+        [
+          4096,
+          2160
+        ],
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "super-35-2.39x1",
+      "name": "Super 35 2.39:1",
+      "photosites": [
+        4096,
+        1712
+      ],
+      "width_mm": 24.3,
+      "height_mm": 10.2,
+      "recorded": [
+        [
+          4096,
+          1712
+        ]
+      ]
+    }
+  ],
+  "notes": "2K from the full frame runs to 120 fps.",
+  "gaps": [
+    "Mounts: the camera takes interchangeable mount units",
+    "Weight",
+    "Shutter type",
+    "Dynamic range",
+    "Film curve and gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Ronin 4D user manual v1.4, pp. 23 and 38",
+      "publisher": "DJI",
+      "url": "https://dl.djicdn.com/downloads/DJI_Ronin_4D/20231214/DJI_Ronin_4D_User_Manual_v1.4_en.pdf",
+      "date": "2023-12",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    }
+  }
+}

@@ -1,0 +1,587 @@
+{
+  "name": "MAVO 6K S35",
+  "maker": "kinefinity",
+  "sensor": {
+    "shutter": "rolling",
+    "photosites": [
+      6016,
+      4016
+    ],
+    "width_mm": 24,
+    "height_mm": 16,
+    "pitch_um": 3.99
+  },
+  "exposure_index": {
+    "base": [
+      800
+    ]
+  },
+  "dynamic_range_stops": 14,
+  "mounts": [
+    "pl",
+    "ef",
+    "e"
+  ],
+  "weight_kg": 0.99,
+  "modes": [
+    {
+      "id": "6k-wide",
+      "name": "6K Wide",
+      "photosites": [
+        6016,
+        2520
+      ],
+      "width_mm": 24,
+      "height_mm": 10.05,
+      "max_fps": 60,
+      "recorded": [
+        [
+          6016,
+          2520
+        ]
+      ]
+    },
+    {
+      "id": "6k-dci",
+      "name": "6K DCI",
+      "photosites": [
+        6016,
+        3172
+      ],
+      "width_mm": 24,
+      "height_mm": 12.65,
+      "max_fps": 50,
+      "recorded": [
+        [
+          6016,
+          3172
+        ]
+      ]
+    },
+    {
+      "id": "6k-hd-wide",
+      "name": "6K HD Wide",
+      "photosites": [
+        5760,
+        2400
+      ],
+      "width_mm": 22.98,
+      "height_mm": 9.57,
+      "max_fps": 66,
+      "recorded": [
+        [
+          5760,
+          2400
+        ],
+        [
+          3840,
+          1600
+        ],
+        [
+          2944,
+          1227
+        ]
+      ]
+    },
+    {
+      "id": "6k-hd",
+      "name": "6K HD",
+      "photosites": [
+        5760,
+        3240
+      ],
+      "width_mm": 22.98,
+      "height_mm": 12.93,
+      "max_fps": 50,
+      "recorded": [
+        [
+          5760,
+          3240
+        ],
+        [
+          3840,
+          2160
+        ],
+        [
+          2944,
+          1620
+        ]
+      ]
+    },
+    {
+      "id": "6k-open-gate",
+      "name": "6K Open Gate",
+      "photosites": [
+        6016,
+        4016
+      ],
+      "width_mm": 24,
+      "height_mm": 16,
+      "max_fps": 40,
+      "recorded": [
+        [
+          6016,
+          4016
+        ]
+      ]
+    },
+    {
+      "id": "4x3-anamorphic",
+      "name": "4:3 Anamorphic",
+      "photosites": [
+        5376,
+        4016
+      ],
+      "width_mm": 21.45,
+      "height_mm": 16,
+      "max_fps": 40,
+      "recorded": [
+        [
+          5376,
+          4016
+        ]
+      ]
+    },
+    {
+      "id": "6x5-anamorphic",
+      "name": "6:5 Anamorphic",
+      "photosites": [
+        4864,
+        4016
+      ],
+      "width_mm": 19.4,
+      "height_mm": 16,
+      "max_fps": 40,
+      "recorded": [
+        [
+          4864,
+          4016
+        ]
+      ]
+    },
+    {
+      "id": "5k-wide",
+      "name": "5K Wide",
+      "photosites": [
+        5120,
+        2160
+      ],
+      "width_mm": 20.43,
+      "height_mm": 8.62,
+      "max_fps": 74,
+      "recorded": [
+        [
+          5120,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "5k-dci",
+      "name": "5K DCI",
+      "photosites": [
+        5120,
+        2704
+      ],
+      "width_mm": 20.43,
+      "height_mm": 10.79,
+      "max_fps": 58,
+      "recorded": [
+        [
+          5120,
+          2704
+        ]
+      ]
+    },
+    {
+      "id": "m43-4k-wide",
+      "name": "M43 4K Wide",
+      "photosites": [
+        4096,
+        1720
+      ],
+      "width_mm": 16.34,
+      "height_mm": 6.86,
+      "max_fps": 92,
+      "recorded": [
+        [
+          4096,
+          1720
+        ]
+      ]
+    },
+    {
+      "id": "m43-4k",
+      "name": "M43 4K",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 16.34,
+      "height_mm": 8.62,
+      "max_fps": 74,
+      "recorded": [
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "m43-4k-hd-wide",
+      "name": "M43 4K HD Wide",
+      "photosites": [
+        3840,
+        1600
+      ],
+      "width_mm": 15.32,
+      "height_mm": 6.38,
+      "max_fps": 100,
+      "recorded": [
+        [
+          3840,
+          1600
+        ]
+      ]
+    },
+    {
+      "id": "m43-4k-hd",
+      "name": "M43 4K HD",
+      "photosites": [
+        3840,
+        2160
+      ],
+      "width_mm": 15.32,
+      "height_mm": 8.62,
+      "max_fps": 74,
+      "recorded": [
+        [
+          3840,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "s16-3k-wide",
+      "name": "S16 3K Wide",
+      "photosites": [
+        3072,
+        1280
+      ],
+      "width_mm": 12.26,
+      "height_mm": 5.11,
+      "max_fps": 120,
+      "recorded": [
+        [
+          3072,
+          1280
+        ]
+      ]
+    },
+    {
+      "id": "s16-3k",
+      "name": "S16 3K",
+      "photosites": [
+        3072,
+        1620
+      ],
+      "width_mm": 12.26,
+      "height_mm": 6.46,
+      "max_fps": 99,
+      "recorded": [
+        [
+          3072,
+          1620
+        ]
+      ]
+    },
+    {
+      "id": "s16-3k-hd-wide",
+      "name": "S16 3K HD Wide",
+      "photosites": [
+        2944,
+        1227
+      ],
+      "width_mm": 11.74,
+      "height_mm": 4.89,
+      "max_fps": 130,
+      "recorded": [
+        [
+          2944,
+          1227
+        ]
+      ]
+    },
+    {
+      "id": "s16-3k-hd",
+      "name": "S16 3K HD",
+      "photosites": [
+        2944,
+        1620
+      ],
+      "width_mm": 11.74,
+      "height_mm": 6.46,
+      "max_fps": 99,
+      "recorded": [
+        [
+          2944,
+          1620
+        ]
+      ]
+    },
+    {
+      "id": "16-mm-2k-wide",
+      "name": "16 mm 2K Wide",
+      "photosites": [
+        2048,
+        860
+      ],
+      "width_mm": 8.17,
+      "height_mm": 3.43,
+      "max_fps": 180,
+      "recorded": [
+        [
+          2048,
+          860
+        ]
+      ]
+    },
+    {
+      "id": "16-mm-2k",
+      "name": "16 mm 2K",
+      "photosites": [
+        2048,
+        1080
+      ],
+      "width_mm": 8.17,
+      "height_mm": 4.31,
+      "max_fps": 144,
+      "recorded": [
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "16-mm-2k-hd-wide",
+      "name": "16 mm 2K HD Wide",
+      "photosites": [
+        1920,
+        800
+      ],
+      "width_mm": 7.66,
+      "height_mm": 3.19,
+      "max_fps": 192,
+      "recorded": [
+        [
+          1920,
+          800
+        ]
+      ]
+    },
+    {
+      "id": "16-mm-2k-hd",
+      "name": "16 mm 2K HD",
+      "photosites": [
+        1920,
+        1080
+      ],
+      "width_mm": 7.66,
+      "height_mm": 4.31,
+      "max_fps": 144,
+      "recorded": [
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "notes": "Pictures scaled down from the same sensor area are listed together, and frame rates are for the largest one. The M43, S16 and 16 mm modes are crops.",
+  "gaps": [
+    "Film curve and gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ],
+  "sources": {
+    "sheet": {
+      "title": "MAVO operation manual, KineOS 6.2, pp. 43-44",
+      "publisher": "Kinefinity",
+      "url": "https://img1.wsimg.com/blobby/go/32cb2fcf-79da-4797-99d1-3006e0e607a4/downloads/Operation%20Manual%20MAVO%20(KineOS6.2)_en.pdf?ver=1792260050677",
+      "date": "2019",
+      "accessed": "2026-12-28",
+      "note": "A copy of the maker's document on another site."
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "modes.6k-wide.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.6k-dci.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.6k-hd-wide.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.6k-hd-wide.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.6k-hd.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.6k-hd.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.4x3-anamorphic.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.6x5-anamorphic.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.5k-wide.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.5k-wide.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.5k-dci.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.5k-dci.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.m43-4k-wide.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.m43-4k-wide.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.m43-4k.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.m43-4k.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.m43-4k-hd-wide.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.m43-4k-hd-wide.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.m43-4k-hd.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.m43-4k-hd.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.s16-3k-wide.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.s16-3k-wide.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.s16-3k.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.s16-3k.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.s16-3k-hd-wide.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.s16-3k-hd-wide.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.s16-3k-hd.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.s16-3k-hd.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.16-mm-2k-wide.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.16-mm-2k-wide.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.16-mm-2k.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.16-mm-2k.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.16-mm-2k-hd-wide.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.16-mm-2k-hd-wide.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.16-mm-2k-hd.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "modes.16-mm-2k-hd.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 3.99 um pitch"
+    },
+    "mounts": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Through solid adapters on the native KineMOUNT"
+    },
+    "weight_kg": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Body only"
+    },
+    "dynamic_range_stops": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Printed as more than 14 stops"
+    }
+  }
+}

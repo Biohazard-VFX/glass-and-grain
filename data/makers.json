@@ -114,5 +114,29 @@
   "tribe7": {
     "name": "Tribe7",
     "url": "https://www.blackwing7.com"
+  },
+  "kinefinity": {
+    "name": "Kinefinity",
+    "url": "https://kinefinity.com"
+  },
+  "z-cam": {
+    "name": "Z CAM",
+    "url": "https://www.z-cam.com"
+  },
+  "dji": {
+    "name": "DJI",
+    "url": "https://www.dji.com"
+  },
+  "vision-research": {
+    "name": "Vision Research",
+    "url": "https://www.phantomhighspeed.com"
+  },
+  "freefly": {
+    "name": "Freefly",
+    "url": "https://freeflysystems.com"
+  },
+  "digital-bolex": {
+    "name": "Digital Bolex",
+    "url": "https://www.digitalbolex.com"
   }
 }

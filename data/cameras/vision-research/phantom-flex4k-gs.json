@@ -1,0 +1,132 @@
+{
+  "name": "Phantom Flex4K-GS",
+  "maker": "vision-research",
+  "sensor": {
+    "photosites": [
+      4096,
+      2304
+    ],
+    "width_mm": 27.6,
+    "height_mm": 15.6,
+    "pitch_um": 6.74
+  },
+  "dynamic_range_stops": 12,
+  "mounts": [
+    "pl",
+    "ef"
+  ],
+  "weight_kg": 6.3,
+  "modes": [
+    {
+      "id": "4096-x-2304",
+      "name": "4096 x 2304",
+      "photosites": [
+        4096,
+        2304
+      ],
+      "width_mm": 27.6,
+      "height_mm": 15.6,
+      "max_fps": 938,
+      "recorded": [
+        [
+          4096,
+          2304
+        ]
+      ]
+    },
+    {
+      "id": "2048-x-2048",
+      "name": "2048 x 2048",
+      "photosites": [
+        2048,
+        2048
+      ],
+      "width_mm": 13.8,
+      "height_mm": 13.8,
+      "max_fps": 1060,
+      "recorded": [
+        [
+          2048,
+          2048
+        ]
+      ]
+    },
+    {
+      "id": "1920-x-1080",
+      "name": "1920 x 1080",
+      "photosites": [
+        1920,
+        1080
+      ],
+      "width_mm": 13,
+      "height_mm": 7.3,
+      "max_fps": 1975,
+      "recorded": [
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "1280-x-720",
+      "name": "1280 x 720",
+      "photosites": [
+        1280,
+        720
+      ],
+      "width_mm": 8.6,
+      "height_mm": 4.9,
+      "max_fps": 2930,
+      "recorded": [
+        [
+          1280,
+          720
+        ]
+      ]
+    }
+  ],
+  "notes": "The shutter can be switched between global and rolling.",
+  "gaps": [
+    "Shutter type",
+    "Film curve and gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Phantom Flex4K-GS data sheet",
+      "publisher": "Vision Research",
+      "url": "http://www.avelocidad.com/imgprod/DS_WEB-Flex4K-GS.pdf",
+      "date": "2017-03",
+      "accessed": "2026-12-28",
+      "note": "A copy of the maker's document on another site."
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "mounts": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Also sold with Nikon F"
+    },
+    "weight_kg": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Without lens, viewfinder or battery"
+    },
+    "dynamic_range_stops": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "With the rolling shutter. 9 stops with the global shutter."
+    }
+  }
+}

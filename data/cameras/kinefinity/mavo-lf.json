@@ -1,0 +1,259 @@
+{
+  "name": "MAVO LF",
+  "maker": "kinefinity",
+  "sensor": {
+    "photosites": [
+      6016,
+      3984
+    ],
+    "width_mm": 36,
+    "height_mm": 24,
+    "pitch_um": 5.98
+  },
+  "exposure_index": {
+    "base": [
+      800,
+      5120
+    ]
+  },
+  "dynamic_range_stops": 14,
+  "mounts": [
+    "pl",
+    "lpl",
+    "ef",
+    "e"
+  ],
+  "modes": [
+    {
+      "id": "ff-6k-2.4x1",
+      "name": "FF 6K 2.4:1",
+      "photosites": [
+        6016,
+        2520
+      ],
+      "width_mm": 36,
+      "height_mm": 15.2,
+      "max_fps": 75,
+      "recorded": [
+        [
+          6016,
+          2520
+        ]
+      ]
+    },
+    {
+      "id": "ff-6k-17x9",
+      "name": "FF 6K 17:9",
+      "photosites": [
+        6016,
+        3172
+      ],
+      "width_mm": 36,
+      "height_mm": 19.1,
+      "max_fps": 60,
+      "recorded": [
+        [
+          6016,
+          3172
+        ]
+      ]
+    },
+    {
+      "id": "ff-5k-2.4x1",
+      "name": "FF 5K 2.4:1",
+      "photosites": [
+        5120,
+        2160
+      ],
+      "width_mm": 30.5,
+      "height_mm": 12.9,
+      "max_fps": 86,
+      "recorded": [
+        [
+          5120,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "ff-5k-dci",
+      "name": "FF 5K DCI",
+      "photosites": [
+        5120,
+        2704
+      ],
+      "width_mm": 30.5,
+      "height_mm": 16.2,
+      "max_fps": 70,
+      "recorded": [
+        [
+          5120,
+          2704
+        ]
+      ]
+    },
+    {
+      "id": "ff-6k-3x2-og",
+      "name": "FF 6K 3:2 OG",
+      "photosites": [
+        6016,
+        3984
+      ],
+      "width_mm": 36,
+      "height_mm": 24,
+      "max_fps": 48,
+      "recorded": [
+        [
+          6016,
+          3984
+        ]
+      ]
+    },
+    {
+      "id": "ff-5k-4x3",
+      "name": "FF 5K 4:3",
+      "photosites": [
+        5376,
+        3984
+      ],
+      "width_mm": 32,
+      "height_mm": 24,
+      "max_fps": 48,
+      "recorded": [
+        [
+          5376,
+          3984
+        ]
+      ]
+    },
+    {
+      "id": "ff-5k-6x5",
+      "name": "FF 5K 6:5",
+      "photosites": [
+        4864,
+        3984
+      ],
+      "width_mm": 29,
+      "height_mm": 24,
+      "max_fps": 48,
+      "recorded": [
+        [
+          4864,
+          3984
+        ]
+      ]
+    },
+    {
+      "id": "s35-4k-hd-2.4x1",
+      "name": "S35 4K HD 2.4:1",
+      "photosites": [
+        3840,
+        1600
+      ],
+      "width_mm": 23,
+      "height_mm": 9.6,
+      "max_fps": 150,
+      "recorded": [
+        [
+          3840,
+          1600
+        ]
+      ]
+    },
+    {
+      "id": "s35-4k-dci",
+      "name": "S35 4K DCI",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 24.5,
+      "height_mm": 12.9,
+      "max_fps": 112,
+      "recorded": [
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "s35-4k-4x3",
+      "name": "S35 4K 4:3",
+      "photosites": [
+        4096,
+        3072
+      ],
+      "width_mm": 24.4,
+      "height_mm": 18.3,
+      "max_fps": 80,
+      "recorded": [
+        [
+          4096,
+          3072
+        ]
+      ]
+    },
+    {
+      "id": "s35-3k-1x1",
+      "name": "S35 3K 1:1",
+      "photosites": [
+        3072,
+        3072
+      ],
+      "width_mm": 18.3,
+      "height_mm": 18.3,
+      "max_fps": 80,
+      "recorded": [
+        [
+          3072,
+          3072
+        ]
+      ]
+    }
+  ],
+  "gaps": [
+    "Areas read for the smaller crop modes",
+    "Weight",
+    "Shutter type",
+    "Film curve and gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ],
+  "sources": {
+    "sheet": {
+      "title": "MAVO LF operation manual, KineOS 6.4, p. 50",
+      "publisher": "Kinefinity",
+      "url": "https://gafpagear.com/wp-content/uploads/2021/01/Operation-Manual_MAVO_LF_KineOS6.4_en.pdf",
+      "date": "2020",
+      "accessed": "2026-12-28",
+      "note": "A copy of the maker's document on another site."
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "mounts": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Through solid adapters on the native KineMOUNT"
+    },
+    "dynamic_range_stops": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Printed as more than 14 stops"
+    },
+    "modes.s35-4k-hd-2.4x1.width_mm": {
+      "grade": "derived",
+      "disputed": true,
+      "note": "Kinefinity prints 24.5 mm here, which is the width of 4096 photosites. 3840 at this pitch is 23.0 mm, the figure it prints for the same mode on the MAVO Edge 6K."
+    }
+  }
+}

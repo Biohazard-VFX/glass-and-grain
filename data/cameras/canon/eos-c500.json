@@ -1,0 +1,104 @@
+{
+  "name": "EOS C500",
+  "maker": "canon",
+  "sensor": {
+    "photosites": [
+      4096,
+      2160
+    ],
+    "width_mm": 26.2,
+    "height_mm": 13.8,
+    "pitch_um": 6.4
+  },
+  "mounts": [
+    "ef",
+    "pl"
+  ],
+  "weight_kg": 1.82,
+  "modes": [
+    {
+      "id": "4k",
+      "name": "4K",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 26.2,
+      "height_mm": 13.8,
+      "max_fps": 60,
+      "recorded": [
+        [
+          4096,
+          2160
+        ],
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "ultra-hd",
+      "name": "Ultra HD",
+      "photosites": [
+        3840,
+        2160
+      ],
+      "width_mm": 24.56,
+      "height_mm": 13.8,
+      "max_fps": 60,
+      "recorded": [
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "notes": "Half RAW reads every other line, 4096 x 1080, up to 120 fps.",
+  "gaps": [
+    "Shutter type",
+    "Dynamic range",
+    "Film curve and gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ],
+  "sources": {
+    "sheet": {
+      "title": "EOS C500 brochure, pp. 5 and 10",
+      "publisher": "Canon",
+      "url": "https://downloads.canon.com/cinemaeos/eos-c500-brochure-011113.pdf",
+      "date": "2013-01",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "modes.ultra-hd.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 6.4 um pitch"
+    },
+    "mounts": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Sold in an EF and a PL version"
+    },
+    "weight_kg": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "EF body. The PL body is 1.93 kg."
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "name": "Ember S5K",
+  "maker": "freefly",
+  "sensor": {
+    "shutter": "global",
+    "photosites": [
+      5120,
+      4096
+    ],
+    "width_mm": 23.04,
+    "height_mm": 18.43,
+    "pitch_um": 4.5
+  },
+  "exposure_index": {
+    "base": [
+      100,
+      200,
+      400
+    ]
+  },
+  "dynamic_range_stops": 11,
+  "mounts": [
+    "ef",
+    "pl",
+    "lpl",
+    "rf"
+  ],
+  "weight_kg": 0.918,
+  "modes": [
+    {
+      "id": "5k-full-height",
+      "name": "5K full height",
+      "photosites": [
+        5120,
+        4096
+      ],
+      "width_mm": 23.04,
+      "height_mm": 18.43,
+      "recorded": [
+        [
+          5120,
+          4096
+        ]
+      ]
+    },
+    {
+      "id": "5k-16x9",
+      "name": "5K 16:9",
+      "photosites": [
+        5120,
+        2880
+      ],
+      "width_mm": 23.04,
+      "height_mm": 12.96,
+      "max_fps": 600,
+      "recorded": [
+        [
+          5120,
+          2880
+        ]
+      ]
+    },
+    {
+      "id": "4k-17x9",
+      "name": "4K 17:9",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 18.43,
+      "height_mm": 9.72,
+      "max_fps": 800,
+      "recorded": [
+        [
+          4096,
+          2160
+        ]
+      ]
+    }
+  ],
+  "gaps": [
+    "Areas read for S2.5K",
+    "Film curve and gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Ember camera specifications",
+      "publisher": "Freefly",
+      "url": "https://docs.freeflysystems.com/products/products/ember-camera/specifications",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "modes.5k-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 4.5 um pitch"
+    },
+    "modes.4k-17x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 4.5 um pitch"
+    },
+    "modes.4k-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 4.5 um pitch"
+    },
+    "mounts": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Active EF. PL is through KipperTie mounts, and LPL and RF are passive."
+    },
+    "weight_kg": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "With the active EF mount"
+    },
+    "exposure_index": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The ISO settings printed"
+    }
+  }
+}
