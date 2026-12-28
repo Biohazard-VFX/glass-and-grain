@@ -1,0 +1,187 @@
+{
+  "name": "Blackwing7",
+  "maker": "tribe7",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [
+    "pl"
+  ],
+  "lenses": [
+    {
+      "id": "17",
+      "name": "17 mm",
+      "focal_mm": 17,
+      "t_stop": 1.9,
+      "t_closed": 22,
+      "close_focus_mm": 220,
+      "weight_kg": 1.75,
+      "image_circle_mm": 54
+    },
+    {
+      "id": "20.7",
+      "name": "20.7 mm",
+      "focal_mm": 20.7,
+      "t_stop": 1.9,
+      "t_closed": 22,
+      "close_focus_mm": 230,
+      "weight_kg": 1.5,
+      "image_circle_mm": 50
+    },
+    {
+      "id": "23.7",
+      "name": "23.7 mm",
+      "focal_mm": 23.7,
+      "t_stop": 1.9,
+      "t_closed": 22,
+      "close_focus_mm": 260,
+      "weight_kg": 1.5,
+      "image_circle_mm": 50
+    },
+    {
+      "id": "27",
+      "name": "27 mm",
+      "focal_mm": 27,
+      "t_stop": 1.9,
+      "t_closed": 22,
+      "close_focus_mm": 340,
+      "weight_kg": 1.7,
+      "image_circle_mm": 52
+    },
+    {
+      "id": "37",
+      "name": "37 mm",
+      "focal_mm": 37,
+      "t_stop": 1.9,
+      "t_closed": 22,
+      "close_focus_mm": 457,
+      "weight_kg": 1.6,
+      "image_circle_mm": 60
+    },
+    {
+      "id": "47",
+      "name": "47 mm",
+      "focal_mm": 47,
+      "t_stop": 1.9,
+      "t_closed": 22,
+      "close_focus_mm": 445,
+      "weight_kg": 1.5,
+      "image_circle_mm": 57
+    },
+    {
+      "id": "57",
+      "name": "57 mm",
+      "focal_mm": 57,
+      "t_stop": 1.9,
+      "t_closed": 22,
+      "close_focus_mm": 483,
+      "weight_kg": 1.6,
+      "image_circle_mm": 60
+    },
+    {
+      "id": "77",
+      "name": "77 mm",
+      "focal_mm": 77,
+      "t_stop": 1.8,
+      "t_closed": 22,
+      "close_focus_mm": 660,
+      "weight_kg": 1.4,
+      "image_circle_mm": 60
+    },
+    {
+      "id": "107",
+      "name": "107 mm",
+      "focal_mm": 107,
+      "t_stop": 1.8,
+      "t_closed": 22,
+      "close_focus_mm": 685,
+      "weight_kg": 1.4,
+      "image_circle_mm": 60
+    },
+    {
+      "id": "137",
+      "name": "137 mm",
+      "focal_mm": 137,
+      "t_stop": 1.9,
+      "t_closed": 22,
+      "close_focus_mm": 813,
+      "weight_kg": 1.5,
+      "image_circle_mm": 60
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "BLACKWING7 technical specifications",
+      "publisher": "Tribe7",
+      "url": "https://blackwing7.directus.app/assets/bf9636f1-c0c5-4f80-a378-6ce3d31b2c8c?download",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The sheet does not say where close focus is measured from."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.17.image_circle_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Tribe7 prints 54 mm as the minimum and 56 mm as the maximum."
+    },
+    "lenses.20.7.image_circle_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Tribe7 prints 50 mm as the minimum and 56 mm as the maximum."
+    },
+    "lenses.23.7.image_circle_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Tribe7 prints 50 mm as the minimum and 56 mm as the maximum."
+    },
+    "lenses.27.image_circle_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Tribe7 prints 52 mm as the minimum and 56 mm as the maximum."
+    },
+    "lenses.37.image_circle_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Tribe7 prints 60 mm as the minimum and 67 mm as the maximum."
+    },
+    "lenses.47.image_circle_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Tribe7 prints 57 mm as the minimum and 60 mm as the maximum."
+    },
+    "lenses.57.image_circle_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Tribe7 prints 60 mm as the minimum and 67 mm as the maximum."
+    },
+    "lenses.77.image_circle_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Tribe7 prints 60 mm as the minimum and 67 mm as the maximum."
+    },
+    "lenses.107.image_circle_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Tribe7 prints 60 mm as the minimum and 67 mm as the maximum."
+    },
+    "lenses.137.image_circle_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Tribe7 prints 60 mm as the minimum and 67 mm as the maximum."
+    }
+  },
+  "gaps": [
+    "Length",
+    "Front diameter",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

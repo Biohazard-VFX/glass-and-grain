@@ -1,0 +1,148 @@
+{
+  "name": "Optimo",
+  "maker": "angenieux",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [
+    "pl"
+  ],
+  "lenses": [
+    {
+      "id": "15-40",
+      "name": "15-40 mm",
+      "focal_mm": 15,
+      "focal_tele_mm": 40,
+      "t_stop": 2.6,
+      "close_focus_mm": 600,
+      "image_circle_mm": 31.4,
+      "length_mm": 186,
+      "front_diameter_mm": 114,
+      "weight_kg": 1.92,
+      "angle_of_view": {
+        "format": "Super 35, 22 x 16 mm, wide end",
+        "horizontal": 73
+      }
+    },
+    {
+      "id": "28-76",
+      "name": "28-76 mm",
+      "focal_mm": 28,
+      "focal_tele_mm": 76,
+      "t_stop": 2.6,
+      "close_focus_mm": 600,
+      "image_circle_mm": 31.4,
+      "length_mm": 186,
+      "front_diameter_mm": 114,
+      "weight_kg": 1.92,
+      "angle_of_view": {
+        "format": "Super 35, 22 x 16 mm, wide end",
+        "horizontal": 42.8
+      }
+    },
+    {
+      "id": "45-120",
+      "name": "45-120 mm",
+      "focal_mm": 45,
+      "focal_tele_mm": 120,
+      "t_stop": 2.8,
+      "close_focus_mm": 940,
+      "image_circle_mm": 31.4,
+      "length_mm": 203,
+      "front_diameter_mm": 114,
+      "weight_kg": 1.95,
+      "angle_of_view": {
+        "format": "Super 35, 22 x 16 mm, wide end",
+        "horizontal": 27.4
+      }
+    },
+    {
+      "id": "19.5-94",
+      "name": "19.5-94 mm",
+      "focal_mm": 19.5,
+      "focal_tele_mm": 94,
+      "t_stop": 2.6,
+      "close_focus_mm": 620,
+      "image_circle_mm": 31.4,
+      "length_mm": 335,
+      "front_diameter_mm": 136,
+      "weight_kg": 5.6,
+      "angle_of_view": {
+        "format": "Super 35, 22 x 16 mm, wide end",
+        "horizontal": 58.2
+      }
+    },
+    {
+      "id": "24-290",
+      "name": "24-290 mm",
+      "focal_mm": 24,
+      "focal_tele_mm": 290,
+      "t_stop": 2.8,
+      "close_focus_mm": 1220,
+      "image_circle_mm": 30,
+      "length_mm": 440,
+      "front_diameter_mm": 162,
+      "weight_kg": 11,
+      "angle_of_view": {
+        "format": "Super 35, 22 x 16 mm, wide end",
+        "horizontal": 49.2
+      }
+    },
+    {
+      "id": "28-340",
+      "name": "28-340 mm",
+      "focal_mm": 28,
+      "focal_tele_mm": 340,
+      "t_stop": 3.2,
+      "close_focus_mm": 1230,
+      "image_circle_mm": 31.4,
+      "length_mm": 454,
+      "front_diameter_mm": 162,
+      "weight_kg": 11.1,
+      "angle_of_view": {
+        "format": "Super 35, 22 x 16 mm, wide end",
+        "horizontal": 42.7
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Angénieux collection catalogue, April 2014, pp. 44-45",
+      "publisher": "Angénieux",
+      "url": "https://api.syntex.cz/media/document/2653/Angenieux_Catalog_2014.pdf",
+      "date": "2014-04",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The sheet does not say where close focus is measured from."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.24-290.image_circle_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "31.4 mm with the 1.4x extender"
+    },
+    "lenses.19.5-94.length_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "In PL. 330 mm in Panavision mount."
+    },
+    "lenses.28-340.length_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "In PL. 449 mm in Panavision mount."
+    }
+  },
+  "notes": "The 15-40, 28-76 and 45-120 mm are also sold with a servo unit, which adds 0.7 kg. The 19.5-94 and 28-340 mm were also sold in Panavision mount.",
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

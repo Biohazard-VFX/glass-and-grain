@@ -1,0 +1,105 @@
+{
+  "name": "Technovision 1.5X",
+  "maker": "ps-technik",
+  "use": "cinema",
+  "image_circle_mm": 43.3,
+  "squeeze": 1.5,
+  "mounts": [],
+  "lenses": [
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 2.2,
+      "close_focus_mm": 660,
+      "front_diameter_mm": 136,
+      "weight_kg": 2.8
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 2.2,
+      "close_focus_mm": 660,
+      "front_diameter_mm": 136,
+      "weight_kg": 3
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 2.5,
+      "close_focus_mm": 1000,
+      "front_diameter_mm": 136,
+      "weight_kg": 4
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 2.5,
+      "close_focus_mm": 1000,
+      "front_diameter_mm": 136,
+      "weight_kg": 4.2
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135,
+      "t_stop": 2.5,
+      "close_focus_mm": 1050,
+      "front_diameter_mm": 136,
+      "weight_kg": 5.5
+    },
+    {
+      "id": "150",
+      "name": "150 mm",
+      "focal_mm": 150,
+      "t_stop": 2.5,
+      "close_focus_mm": 1050,
+      "front_diameter_mm": 136,
+      "weight_kg": 5.6
+    },
+    {
+      "id": "200",
+      "name": "200 mm",
+      "focal_mm": 200,
+      "t_stop": 3.2,
+      "close_focus_mm": 1050,
+      "front_diameter_mm": 136,
+      "weight_kg": 5.3
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "TECHNOVISION 1.5X primes: technical data",
+      "publisher": "P+S Technik",
+      "url": "https://www.pstechnik.de/tpl/download/TECHNOVISION_Primes_TechnicalData_20211029.pdf",
+      "date": "2021-10-29",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The sheet does not say where close focus is measured from."
+    },
+    "image_circle_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Printed as a minimum"
+    },
+    "squeeze": {
+      "source": "sheet",
+      "grade": "published"
+    }
+  },
+  "gaps": [
+    "Mounts",
+    "Length",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

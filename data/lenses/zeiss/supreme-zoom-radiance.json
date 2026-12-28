@@ -1,0 +1,100 @@
+{
+  "name": "Supreme Zoom Radiance",
+  "maker": "zeiss",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [],
+  "lenses": [
+    {
+      "id": "15-30",
+      "name": "15-30 mm",
+      "focal_mm": 15,
+      "focal_tele_mm": 30,
+      "t_stop": 2.9,
+      "t_closed": 22,
+      "close_focus_mm": 550,
+      "length_mm": 198,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.95,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm, wide end",
+        "diagonal": 110.4
+      }
+    },
+    {
+      "id": "28-80",
+      "name": "28-80 mm",
+      "focal_mm": 28,
+      "focal_tele_mm": 80,
+      "t_stop": 2.9,
+      "t_closed": 22,
+      "close_focus_mm": 830,
+      "length_mm": 198,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.76,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm, wide end",
+        "diagonal": 75
+      }
+    },
+    {
+      "id": "70-200",
+      "name": "70-200 mm",
+      "focal_mm": 70,
+      "focal_tele_mm": 200,
+      "t_stop": 2.9,
+      "t_closed": 22,
+      "close_focus_mm": 1500,
+      "length_mm": 232,
+      "front_diameter_mm": 114,
+      "weight_kg": 3.18,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm, wide end",
+        "diagonal": 35
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "ZEISS Supreme lenses brochure: technical details",
+      "publisher": "ZEISS",
+      "url": "https://www.zeiss.com/content/dam/pno/downloads/cine-lenses/brochures/brochure-zeiss-supreme-lenses.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "lenses.15-30.angle_of_view": {
+      "source": "sheet",
+      "grade": "published",
+      "disputed": true,
+      "note": "Printed as the horizontal angle. A full frame picture has this angle across its diagonal, so it is recorded as diagonal."
+    },
+    "lenses.28-80.angle_of_view": {
+      "source": "sheet",
+      "grade": "published",
+      "disputed": true,
+      "note": "Printed as the horizontal angle. A full frame picture has this angle across its diagonal, so it is recorded as diagonal."
+    },
+    "lenses.70-200.angle_of_view": {
+      "source": "sheet",
+      "grade": "published",
+      "disputed": true,
+      "note": "Printed as the horizontal angle. A full frame picture has this angle across its diagonal, so it is recorded as diagonal."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "gaps": [
+    "Image circle",
+    "Mounts",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

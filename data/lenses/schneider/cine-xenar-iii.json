@@ -1,0 +1,116 @@
+{
+  "name": "Cine-Xenar III",
+  "maker": "schneider",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [
+    "pl",
+    "ef"
+  ],
+  "lenses": [
+    {
+      "id": "14",
+      "name": "14 mm",
+      "focal_mm": 14,
+      "t_stop": 2.2,
+      "t_closed": 16,
+      "close_focus_mm": 260,
+      "front_diameter_mm": 104,
+      "weight_kg": 2.36,
+      "filter": "M 100 x 1 mm"
+    },
+    {
+      "id": "18",
+      "name": "18 mm",
+      "focal_mm": 18,
+      "t_stop": 2.2,
+      "t_closed": 16,
+      "close_focus_mm": 260,
+      "front_diameter_mm": 104,
+      "weight_kg": 2.06,
+      "filter": "M 100 x 1 mm"
+    },
+    {
+      "id": "25",
+      "name": "25 mm",
+      "focal_mm": 25,
+      "t_stop": 2.1,
+      "t_closed": 16,
+      "close_focus_mm": 300,
+      "front_diameter_mm": 104,
+      "weight_kg": 1.89,
+      "filter": "M 100 x 1 mm"
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 300,
+      "front_diameter_mm": 104,
+      "weight_kg": 1.83,
+      "filter": "M 100 x 1 mm"
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 370,
+      "front_diameter_mm": 104,
+      "weight_kg": 1.59,
+      "filter": "M 100 x 1 mm"
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 450,
+      "front_diameter_mm": 104,
+      "weight_kg": 1.69,
+      "filter": "M 100 x 1 mm"
+    },
+    {
+      "id": "95",
+      "name": "95 mm",
+      "focal_mm": 95,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 680,
+      "front_diameter_mm": 104,
+      "weight_kg": 1.81,
+      "filter": "M 100 x 1 mm"
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Cine-Xenar III lens line-up",
+      "publisher": "Schneider-Kreuznach",
+      "url": "https://schneiderkreuznach.com/application/files/6815/1013/6198/cine-optics-cine-xenar-lens-line-up-camera-compatibility.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The sheet does not say where close focus is measured from."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "notes": "For formats up to Super 35.",
+  "gaps": [
+    "Image circle",
+    "Length",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

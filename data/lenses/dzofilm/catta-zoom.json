@@ -1,0 +1,79 @@
+{
+  "name": "Catta Zoom",
+  "maker": "dzofilm",
+  "use": "cinema",
+  "image_circle_mm": 43.5,
+  "squeeze": 1,
+  "mounts": [
+    "e",
+    "rf",
+    "l",
+    "z"
+  ],
+  "lenses": [
+    {
+      "id": "18-35",
+      "name": "18-35 mm",
+      "focal_mm": 18,
+      "focal_tele_mm": 35,
+      "t_stop": 2.9,
+      "t_closed": 22,
+      "close_focus_mm": 510,
+      "length_mm": 212.4,
+      "front_diameter_mm": 80,
+      "weight_kg": 1.68,
+      "filter": "M77"
+    },
+    {
+      "id": "35-80",
+      "name": "35-80 mm",
+      "focal_mm": 35,
+      "focal_tele_mm": 80,
+      "t_stop": 2.9,
+      "t_closed": 22,
+      "close_focus_mm": 740,
+      "length_mm": 212.4,
+      "front_diameter_mm": 80,
+      "weight_kg": 1.532,
+      "filter": "M77"
+    },
+    {
+      "id": "70-135",
+      "name": "70-135 mm",
+      "focal_mm": 70,
+      "focal_tele_mm": 135,
+      "t_stop": 2.9,
+      "t_closed": 22,
+      "close_focus_mm": 760,
+      "length_mm": 212.4,
+      "front_diameter_mm": 80,
+      "weight_kg": 1.597,
+      "filter": "M77"
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "DZOFILM Catta Zoom brochure",
+      "publisher": "DZOFILM",
+      "url": "https://offload-assets.framercoder.com/689046c9-6715-4224-91fe-38575c77a6c2/80706020-815b-452a-b6f0-c5bf428ee3d5_DZOFILM_Catta_Zoom_Brochures_EN.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Close focus is from the sensor plane. Length is from the front of the lens to the mount flange. Length is for the RF and L mounts."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "notes": "Interchangeable mounts for mirrorless cameras, also sold for Fujifilm X.",
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

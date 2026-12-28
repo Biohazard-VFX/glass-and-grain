@@ -1,0 +1,83 @@
+{
+  "name": "Optimo Style",
+  "maker": "angenieux",
+  "use": "cinema",
+  "image_circle_mm": 31.4,
+  "squeeze": 1,
+  "mounts": [
+    "pl"
+  ],
+  "lenses": [
+    {
+      "id": "16-40",
+      "name": "16-40 mm",
+      "focal_mm": 16,
+      "focal_tele_mm": 40,
+      "t_stop": 2.8,
+      "close_focus_mm": 600,
+      "length_mm": 186,
+      "front_diameter_mm": 114,
+      "weight_kg": 1.92,
+      "angle_of_view": {
+        "format": "Super 35, 22 x 16 mm, wide end",
+        "horizontal": 69
+      }
+    },
+    {
+      "id": "30-76",
+      "name": "30-76 mm",
+      "focal_mm": 30,
+      "focal_tele_mm": 76,
+      "t_stop": 2.8,
+      "close_focus_mm": 600,
+      "length_mm": 186,
+      "front_diameter_mm": 114,
+      "weight_kg": 1.92,
+      "angle_of_view": {
+        "format": "Super 35, 22 x 16 mm, wide end",
+        "horizontal": 40.2
+      }
+    },
+    {
+      "id": "25-250",
+      "name": "25-250 mm",
+      "focal_mm": 25,
+      "focal_tele_mm": 250,
+      "t_stop": 3.5,
+      "close_focus_mm": 1220,
+      "length_mm": 377.4,
+      "front_diameter_mm": 136,
+      "weight_kg": 7.3,
+      "angle_of_view": {
+        "format": "Super 35, 22 x 16 mm, wide end",
+        "horizontal": 47.6
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Angénieux collection catalogue, April 2014, pp. 44-45",
+      "publisher": "Angénieux",
+      "url": "https://api.syntex.cz/media/document/2653/Angenieux_Catalog_2014.pdf",
+      "date": "2014-04",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The sheet does not say where close focus is measured from."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "notes": "The 16-40 and 30-76 mm are also sold with a servo unit, which adds 0.7 kg.",
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

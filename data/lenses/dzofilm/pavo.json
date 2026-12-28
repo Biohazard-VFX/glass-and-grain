@@ -1,0 +1,145 @@
+{
+  "name": "PAVO",
+  "maker": "dzofilm",
+  "use": "cinema",
+  "image_circle_mm": 31.5,
+  "squeeze": 2,
+  "mounts": [
+    "pl",
+    "ef"
+  ],
+  "lenses": [
+    {
+      "id": "28",
+      "name": "28 mm",
+      "focal_mm": 28,
+      "t_stop": 2.1,
+      "t_closed": 22,
+      "close_focus_mm": 400,
+      "length_mm": 106.3,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.203,
+      "filter": "M86"
+    },
+    {
+      "id": "32",
+      "name": "32 mm",
+      "focal_mm": 32,
+      "t_stop": 2.1,
+      "t_closed": 22,
+      "close_focus_mm": 400,
+      "length_mm": 105.7,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.278,
+      "filter": "M86"
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 2.1,
+      "t_closed": 22,
+      "close_focus_mm": 450,
+      "length_mm": 107.6,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.3,
+      "filter": "M86"
+    },
+    {
+      "id": "55",
+      "name": "55 mm",
+      "focal_mm": 55,
+      "t_stop": 2.1,
+      "t_closed": 22,
+      "close_focus_mm": 600,
+      "length_mm": 108.4,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.262,
+      "filter": "M86"
+    },
+    {
+      "id": "65",
+      "name": "65 mm",
+      "focal_mm": 65,
+      "t_stop": 2.8,
+      "t_closed": 22,
+      "close_focus_mm": 366,
+      "length_mm": 160,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.963,
+      "filter": "M86"
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 2.1,
+      "t_closed": 22,
+      "close_focus_mm": 840,
+      "length_mm": 126.9,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.466,
+      "filter": "M86"
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 2.4,
+      "t_closed": 22,
+      "close_focus_mm": 950,
+      "length_mm": 143.1,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.654,
+      "filter": "M86"
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135,
+      "t_stop": 2.5,
+      "t_closed": 22,
+      "close_focus_mm": 990,
+      "length_mm": 160,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.994,
+      "filter": "M86"
+    },
+    {
+      "id": "180",
+      "name": "180 mm",
+      "focal_mm": 180,
+      "t_stop": 2.8,
+      "t_closed": 22,
+      "close_focus_mm": 1040,
+      "length_mm": 160,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.95,
+      "filter": "M86"
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "DZOFILM PAVO Anamorphic brochure",
+      "publisher": "DZOFILM",
+      "url": "https://offload-assets.framercoder.com/689046c9-6715-4224-91fe-38575c77a6c2/56a88f52-facd-461f-aa59-00511d60a2b7_DZOFILM_Pavo_Anamorphic_Brochures_EN.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Close focus is from the sensor plane. Length is from the front of the lens to the mount flange."
+    },
+    "squeeze": {
+      "source": "sheet",
+      "grade": "published"
+    }
+  },
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "name": "1.33x Anamorphic",
+  "maker": "sirui",
+  "use": "cinema",
+  "squeeze": 1.33,
+  "mounts": [
+    "mft"
+  ],
+  "lenses": [
+    {
+      "id": "24",
+      "name": "24 mm",
+      "focal_mm": 24,
+      "t_stop": 2.9,
+      "t_closed": 16,
+      "close_focus_mm": 600,
+      "length_mm": 130.1,
+      "weight_kg": 0.85,
+      "filter": "M67 × 0.75"
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 640,
+      "length_mm": 122.2,
+      "weight_kg": 0.803,
+      "filter": "M67 × 0.75"
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 850,
+      "length_mm": 118.2,
+      "weight_kg": 0.79,
+      "filter": "M67 × 0.75"
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 1200,
+      "length_mm": 130.8,
+      "weight_kg": 0.855,
+      "filter": "M67 × 0.75"
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "SIRUI lens specification table",
+      "publisher": "SIRUI",
+      "url": "https://store.sirui.com/pages/lens-spec-table",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The sheet does not say where close focus is measured from."
+    },
+    "squeeze": {
+      "source": "sheet",
+      "grade": "published"
+    }
+  },
+  "notes": "Micro Four Thirds is the largest format they cover.",
+  "gaps": [
+    "Image circle",
+    "Front diameter",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

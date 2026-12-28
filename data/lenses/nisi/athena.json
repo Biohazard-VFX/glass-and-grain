@@ -1,0 +1,176 @@
+{
+  "name": "ATHENA Prime",
+  "maker": "nisi",
+  "use": "cinema",
+  "image_circle_mm": 46,
+  "squeeze": 1,
+  "mounts": [
+    "pl",
+    "rf",
+    "e",
+    "l"
+  ],
+  "lenses": [
+    {
+      "id": "14",
+      "name": "14 mm",
+      "focal_mm": 14,
+      "t_stop": 2.4,
+      "t_closed": 22,
+      "close_focus_mm": 250,
+      "front_diameter_mm": 80,
+      "weight_kg": 0.8,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 103.6,
+        "vertical": 79.8,
+        "diagonal": 113.9
+      }
+    },
+    {
+      "id": "18",
+      "name": "18 mm",
+      "focal_mm": 18,
+      "t_stop": 2.2,
+      "t_closed": 22,
+      "close_focus_mm": 250,
+      "front_diameter_mm": 80,
+      "weight_kg": 0.8,
+      "filter": "M77",
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 88.8,
+        "vertical": 65.9,
+        "diagonal": 99.5
+      }
+    },
+    {
+      "id": "25",
+      "name": "25 mm",
+      "focal_mm": 25,
+      "t_stop": 1.9,
+      "t_closed": 22,
+      "close_focus_mm": 300,
+      "front_diameter_mm": 80,
+      "weight_kg": 0.8,
+      "filter": "M77",
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 71.7,
+        "vertical": 51.1,
+        "diagonal": 82.1
+      }
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 1.9,
+      "t_closed": 22,
+      "close_focus_mm": 300,
+      "front_diameter_mm": 80,
+      "weight_kg": 0.8,
+      "filter": "M77",
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 55.1,
+        "vertical": 38.1,
+        "diagonal": 64.3
+      }
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 1.9,
+      "t_closed": 22,
+      "close_focus_mm": 400,
+      "front_diameter_mm": 80,
+      "weight_kg": 0.8,
+      "filter": "M77",
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 48.8,
+        "vertical": 33.5,
+        "diagonal": 57.1
+      }
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 1.9,
+      "t_closed": 22,
+      "close_focus_mm": 500,
+      "front_diameter_mm": 80,
+      "weight_kg": 0.8,
+      "filter": "M77",
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 40.1,
+        "vertical": 27.2,
+        "diagonal": 47.5
+      }
+    },
+    {
+      "id": "85",
+      "name": "85 mm",
+      "focal_mm": 85,
+      "t_stop": 1.9,
+      "t_closed": 22,
+      "close_focus_mm": 800,
+      "front_diameter_mm": 80,
+      "weight_kg": 0.8,
+      "filter": "M77",
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 24,
+        "vertical": 16.1,
+        "diagonal": 28.6
+      }
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135,
+      "t_stop": 2.2,
+      "t_closed": 22,
+      "close_focus_mm": 1000,
+      "front_diameter_mm": 80,
+      "weight_kg": 0.98,
+      "filter": "M77",
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 15.1,
+        "vertical": 10.1,
+        "diagonal": 18.1
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "ATHENA PRIME specifications",
+      "publisher": "NiSi",
+      "url": "https://nisioptics.co.uk/wp-content/uploads/2024/05/Athena-Specs.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The sheet does not say where close focus is measured from. Weight is for the PL mount."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "notes": "Also sold for Fujifilm G mount.",
+  "gaps": [
+    "Length",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

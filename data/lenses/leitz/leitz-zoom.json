@@ -1,0 +1,80 @@
+{
+  "name": "LEITZ ZOOM",
+  "maker": "leitz",
+  "use": "cinema",
+  "image_circle_mm": 46.5,
+  "squeeze": 1,
+  "mounts": [
+    "pl",
+    "lpl"
+  ],
+  "lenses": [
+    {
+      "id": "25-75",
+      "name": "25-75 mm",
+      "focal_mm": 25,
+      "focal_tele_mm": 75,
+      "t_stop": 2.8,
+      "close_focus_mm": 910,
+      "length_mm": 266.6,
+      "front_diameter_mm": 114,
+      "weight_kg": 3.7,
+      "filter": "M 112 mm x 1.5 mm screw-in",
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm, wide end",
+        "horizontal": 71.5
+      },
+      "entrance_pupil_mm": 268.7
+    },
+    {
+      "id": "55-125",
+      "name": "55-125 mm",
+      "focal_mm": 55,
+      "focal_tele_mm": 125,
+      "t_stop": 2.8,
+      "close_focus_mm": 1050,
+      "length_mm": 279.9,
+      "front_diameter_mm": 114,
+      "weight_kg": 4.4,
+      "filter": "M 112 mm x 1.5 mm screw-in",
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm, wide end",
+        "horizontal": 36.2
+      },
+      "entrance_pupil_mm": 238.1
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "LEITZ ZOOM technical specifications",
+      "publisher": "Leitz Cine",
+      "url": "https://www.bhphotovideo.com/lit_files/778687.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The sheet does not say where close focus is measured from. Entrance pupils are from the sensor plane, focused at infinity."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.25-75.entrance_pupil_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "At 25 mm. 266 mm at 50 mm and 258.7 mm at 75 mm."
+    },
+    "lenses.55-125.entrance_pupil_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "At 55 mm. 199.8 mm at 90 mm and 179.6 mm at 125 mm."
+    }
+  },
+  "gaps": [
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

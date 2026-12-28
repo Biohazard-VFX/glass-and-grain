@@ -1,0 +1,92 @@
+{
+  "name": "Aureus Prime",
+  "maker": "nisi",
+  "use": "cinema",
+  "image_circle_mm": 46,
+  "squeeze": 1,
+  "mounts": [
+    "pl"
+  ],
+  "lenses": [
+    {
+      "id": "18",
+      "name": "18 mm",
+      "focal_mm": 18,
+      "t_stop": 1.4,
+      "close_focus_mm": 250,
+      "length_mm": 110,
+      "front_diameter_mm": 90,
+      "weight_kg": 1.3,
+      "filter": "M86"
+    },
+    {
+      "id": "24",
+      "name": "24 mm",
+      "focal_mm": 24,
+      "t_stop": 1.4,
+      "close_focus_mm": 330,
+      "length_mm": 110,
+      "front_diameter_mm": 90,
+      "weight_kg": 1.3,
+      "filter": "M86"
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 1.4,
+      "close_focus_mm": 350,
+      "length_mm": 110,
+      "front_diameter_mm": 90,
+      "weight_kg": 1.3,
+      "filter": "M86"
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 1.4,
+      "close_focus_mm": 550,
+      "length_mm": 110,
+      "front_diameter_mm": 90,
+      "weight_kg": 1.3,
+      "filter": "M86"
+    },
+    {
+      "id": "85",
+      "name": "85 mm",
+      "focal_mm": 85,
+      "t_stop": 1.4,
+      "close_focus_mm": 900,
+      "length_mm": 110,
+      "front_diameter_mm": 90,
+      "weight_kg": 1.3,
+      "filter": "M86"
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Aureus catalogue",
+      "publisher": "NiSi",
+      "url": "https://nisiopticsusa.com/wp-content/uploads/2025/03/Aureus-20250321-optimized.pdf",
+      "date": "2025-03-21",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The sheet does not say where close focus is measured from."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

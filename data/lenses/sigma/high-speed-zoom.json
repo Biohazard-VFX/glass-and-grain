@@ -1,0 +1,75 @@
+{
+  "name": "High Speed Zoom",
+  "maker": "sigma",
+  "use": "cinema",
+  "image_circle_mm": 28.4,
+  "squeeze": 1,
+  "mounts": [
+    "pl",
+    "ef",
+    "e"
+  ],
+  "lenses": [
+    {
+      "id": "18-35",
+      "name": "18-35 mm",
+      "focal_mm": 18,
+      "focal_tele_mm": 35,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 280,
+      "length_mm": 121.5,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.4,
+      "filter": "M82 x 0.75",
+      "magnification": 0.233,
+      "angle_of_view": {
+        "format": "Super 35, 24.6 x 13.8 mm, wide end",
+        "horizontal": 68.7
+      }
+    },
+    {
+      "id": "50-100",
+      "name": "50-100 mm",
+      "focal_mm": 50,
+      "focal_tele_mm": 100,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 950,
+      "length_mm": 167.2,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.9,
+      "filter": "M82 x 0.75",
+      "magnification": 0.149,
+      "angle_of_view": {
+        "format": "Super 35, 24.6 x 13.8 mm, wide end",
+        "horizontal": 27.6
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "SIGMA CINE spec sheet, August 2023",
+      "publisher": "SIGMA",
+      "url": "https://www.sigma-global.com/en/cine-lenses/download/SIGMA%20CINE%20spec%20sheet_EN_2023.pdf",
+      "date": "2023-08",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Close focus is from the image plane. Length is from the front of the lens to the mount flange. Weight is without the support foot."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
