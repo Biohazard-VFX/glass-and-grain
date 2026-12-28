@@ -1,0 +1,163 @@
+{
+  "name": "ALEXA 65",
+  "maker": "arri",
+  "sensor": {
+    "technology": "ARRI A3X CMOS",
+    "filter": "Bayer",
+    "photosites": [
+      6560,
+      3100
+    ],
+    "width_mm": 54.12,
+    "height_mm": 25.58,
+    "pitch_um": 8.25
+  },
+  "exposure_index": {
+    "min": 200,
+    "max": 3200,
+    "base": [
+      800
+    ]
+  },
+  "dynamic_range_stops": 14,
+  "mounts": [
+    "lpl"
+  ],
+  "weight_kg": 10.5,
+  "modes": [
+    {
+      "id": "open-gate",
+      "name": "Open Gate",
+      "photosites": [
+        6560,
+        3100
+      ],
+      "width_mm": 54.12,
+      "height_mm": 25.58,
+      "max_fps": 60,
+      "recorded": [
+        [
+          6560,
+          3100
+        ]
+      ]
+    },
+    {
+      "id": "5.1k-16x9",
+      "name": "5.1K 16:9",
+      "photosites": [
+        5120,
+        2880
+      ],
+      "width_mm": 42.24,
+      "height_mm": 23.76,
+      "max_fps": 60,
+      "recorded": [
+        [
+          5120,
+          2880
+        ]
+      ]
+    },
+    {
+      "id": "lf-open-gate",
+      "name": "LF Open Gate",
+      "photosites": [
+        4448,
+        3096
+      ],
+      "width_mm": 36.7,
+      "height_mm": 25.54,
+      "max_fps": 60,
+      "recorded": [
+        [
+          4448,
+          3096
+        ]
+      ]
+    },
+    {
+      "id": "4.3k-3x2",
+      "name": "4.3K 3:2",
+      "photosites": [
+        4320,
+        2880
+      ],
+      "width_mm": 35.64,
+      "height_mm": 23.76,
+      "max_fps": 60,
+      "recorded": [
+        [
+          4320,
+          2880
+        ]
+      ]
+    },
+    {
+      "id": "uhd-16x9",
+      "name": "4K UHD",
+      "photosites": [
+        3840,
+        2160
+      ],
+      "width_mm": 31.68,
+      "height_mm": 17.82,
+      "max_fps": 60,
+      "recorded": [
+        [
+          3840,
+          2160
+        ]
+      ]
+    }
+  ],
+  "gaps": [
+    "Colour space and log curve",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ],
+  "sources": {
+    "specs": {
+      "title": "ALEXA 65 technical data",
+      "publisher": "ARRI Rental",
+      "url": "https://www.arrirental.com/en/cameras/digital-65-mm-cameras/alexa-65",
+      "accessed": "2026-12-28"
+    },
+    "formats": {
+      "title": "Formats and resolutions overview of ARRI digital motion picture cameras, v6.3",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/resource/blob/405022/a7f09a1b2b341f7231be2503b9660c84/2026-07-arri-formatsandresolutionsoverview-v6-3-data.pdf",
+      "date": "2026-07",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes": {
+      "source": "formats",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "sensor.filter": {
+      "grade": "estimated",
+      "note": "As on every other ALEXA. Not printed for this camera."
+    },
+    "dynamic_range_stops": {
+      "source": "specs",
+      "grade": "published",
+      "note": "ARRI prints >14."
+    },
+    "mounts": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Launched with the ARRI XPL mount and later changed to LPL"
+    }
+  }
+}

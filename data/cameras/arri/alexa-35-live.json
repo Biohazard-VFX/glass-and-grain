@@ -1,0 +1,174 @@
+{
+  "name": "ALEXA 35 Live",
+  "maker": "arri",
+  "sensor": {
+    "technology": "ALEV 4 CMOS",
+    "filter": "Bayer",
+    "photosites": [
+      4608,
+      3164
+    ],
+    "width_mm": 27.99,
+    "height_mm": 19.22,
+    "pitch_um": 6.075
+  },
+  "exposure_index": {
+    "min": 160,
+    "max": 6400
+  },
+  "dynamic_range_stops": 17,
+  "mounts": [
+    "pl",
+    "lpl",
+    "ef"
+  ],
+  "weight_kg": 2.9,
+  "colour": [
+    "arri/logc4"
+  ],
+  "modes": [
+    {
+      "id": "4k-16x9",
+      "name": "4K 16:9",
+      "photosites": [
+        4096,
+        2304
+      ],
+      "width_mm": 24.88,
+      "height_mm": 14.0,
+      "max_fps": 120,
+      "recorded": [
+        [
+          4096,
+          2304
+        ],
+        [
+          3840,
+          2160
+        ],
+        [
+          2048,
+          1152
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "4k-2x1",
+      "name": "4K 2:1",
+      "photosites": [
+        4096,
+        2048
+      ],
+      "width_mm": 24.88,
+      "height_mm": 12.44,
+      "max_fps": 120,
+      "recorded": [
+        [
+          4096,
+          2048
+        ]
+      ]
+    },
+    {
+      "id": "3.8k-16x9",
+      "name": "3.8K 16:9",
+      "photosites": [
+        3840,
+        2160
+      ],
+      "width_mm": 23.33,
+      "height_mm": 13.12,
+      "max_fps": 120,
+      "recorded": [
+        [
+          3840,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "2k-16x9-s16",
+      "name": "2K 16:9 S16",
+      "photosites": [
+        2048,
+        1152
+      ],
+      "width_mm": 12.44,
+      "height_mm": 7.0,
+      "max_fps": 120,
+      "recorded": [
+        [
+          2048,
+          1152
+        ]
+      ]
+    }
+  ],
+  "notes": "The frame rates are from the 2026 formats overview. The 2024 brochure stops at 60 fps.",
+  "gaps": [
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ],
+  "sources": {
+    "specs": {
+      "title": "ALEXA 35 Live brochure: technical data",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/resource/blob/370332/16d0eb08bbc9531d9fea90db2b4b14e3/alexa-35-live-brochure-data.pdf",
+      "date": "2024-04",
+      "accessed": "2026-12-28"
+    },
+    "formats": {
+      "title": "Formats and resolutions overview of ARRI digital motion picture cameras, v6.3",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/resource/blob/405022/a7f09a1b2b341f7231be2503b9660c84/2026-07-arri-formatsandresolutionsoverview-v6-3-data.pdf",
+      "date": "2026-07",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes": {
+      "source": "formats",
+      "grade": "published"
+    },
+    "weight_kg": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Body with three antennas and PL mount"
+    },
+    "mounts": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Interchangeable. B4 lenses through an adapter."
+    },
+    "modes.4k-16x9.max_fps": {
+      "source": "formats",
+      "grade": "published",
+      "note": "In UHD, 2K and HD. 4K stops at 100."
+    },
+    "modes.4k-2x1.height_mm": {
+      "source": "formats",
+      "grade": "published",
+      "disputed": true,
+      "note": "The value printed for the same mode of the ALEXA 35 Premium. The Live table prints 10.42, which does not match 2048 photosites. The brochure prints 12.40."
+    },
+    "modes.3.8k-16x9.width_mm": {
+      "source": "formats",
+      "grade": "published",
+      "note": "ARRI prints 23.325."
+    },
+    "sensor.photosites": {
+      "source": "specs",
+      "grade": "published",
+      "note": "The whole sensor. No recording on this camera uses all of it."
+    }
+  }
+}

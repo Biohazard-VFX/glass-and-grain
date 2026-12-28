@@ -1,0 +1,181 @@
+{
+  "name": "ALEXA Plus 4:3",
+  "maker": "arri",
+  "sensor": {
+    "technology": "ALEV III CMOS",
+    "filter": "Bayer",
+    "photosites": [
+      3414,
+      2198
+    ],
+    "width_mm": 28.17,
+    "height_mm": 18.13,
+    "pitch_um": 8.25
+  },
+  "exposure_index": {
+    "min": 160,
+    "max": 3200,
+    "base": [
+      800
+    ]
+  },
+  "dynamic_range_stops": 14,
+  "mounts": [
+    "pl"
+  ],
+  "weight_kg": 7.0,
+  "colour": [
+    "arri/logc3-ei800"
+  ],
+  "modes": [
+    {
+      "id": "4x3-2.8k",
+      "name": "4:3 2.8K",
+      "photosites": [
+        2880,
+        2160
+      ],
+      "width_mm": 23.76,
+      "height_mm": 17.82,
+      "max_fps": 60,
+      "recorded": [
+        [
+          2880,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "4x3-2k",
+      "name": "4:3 2K",
+      "photosites": [
+        2868,
+        2152
+      ],
+      "width_mm": 23.66,
+      "height_mm": 17.75,
+      "max_fps": 48,
+      "recorded": [
+        [
+          2048,
+          1536
+        ]
+      ]
+    },
+    {
+      "id": "16x9-2.8k",
+      "name": "16:9 2.8K",
+      "photosites": [
+        2880,
+        1620
+      ],
+      "width_mm": 23.76,
+      "height_mm": 13.37,
+      "max_fps": 120,
+      "recorded": [
+        [
+          2880,
+          1620
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "16x9-2k",
+      "name": "16:9 2K",
+      "photosites": [
+        2868,
+        1614
+      ],
+      "width_mm": 23.66,
+      "height_mm": 13.32,
+      "max_fps": 60,
+      "recorded": [
+        [
+          2048,
+          1152
+        ]
+      ]
+    }
+  ],
+  "notes": "ARRIRAW goes to an external recorder. With the XR Module upgrade these cameras record the 16:9 and 4:3 formats of the ALEXA XT.",
+  "gaps": [
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ],
+  "sources": {
+    "specs": {
+      "title": "ALEXA pocket guide, SUP 11.0: technical specifications",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/resource/blob/76284/703c25ee4e321db2cf47bd6f35a98dd6/alexa-xt-sup-11-0-pocket-guide-data.pdf",
+      "accessed": "2026-12-28"
+    },
+    "formats": {
+      "title": "Formats and resolutions overview of ARRI digital motion picture cameras, v6.3",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/resource/blob/405022/a7f09a1b2b341f7231be2503b9660c84/2026-07-arri-formatsandresolutionsoverview-v6-3-data.pdf",
+      "date": "2026-07",
+      "accessed": "2026-12-28"
+    },
+    "areas": {
+      "title": "ALEXA Classic recording areas, surround views and electronic framelines",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/resource/blob/178012/d6a32bdbaee788486bce45ec1de9e4f1/alexa-classic-and-xt-recording-areas-surround-views-framelines-sup-11-data.pdf",
+      "date": "2015-03-02",
+      "accessed": "2026-12-28"
+    },
+    "logc": {
+      "title": "ALEXA Log C Curve: Usage in VFX",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/resource/blob/31918/66f56e6abb6e5b6553929edf9aa7483e/2017-03-alexa-logc-curve-in-vfx-data.pdf",
+      "date": "2017-03-09",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes": {
+      "source": "formats",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "areas",
+      "grade": "published",
+      "note": "The whole sensor. No recording on this camera uses all of it."
+    },
+    "sensor.width_mm": {
+      "source": "areas",
+      "grade": "published"
+    },
+    "sensor.height_mm": {
+      "source": "areas",
+      "grade": "published"
+    },
+    "dynamic_range_stops": {
+      "source": "specs",
+      "grade": "published",
+      "note": "ARRI prints 14+."
+    },
+    "weight_kg": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Body with SxS Module"
+    },
+    "modes.16x9-2.8k.max_fps": {
+      "source": "formats",
+      "grade": "published",
+      "note": "With the High Speed licence. 60 fps without it."
+    },
+    "colour": {
+      "source": "logc",
+      "grade": "published"
+    }
+  }
+}
