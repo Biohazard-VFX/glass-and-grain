@@ -1,0 +1,43 @@
+{
+  "name": "PLUS-X Pan Professional PXE and PXT",
+  "maker": "kodak",
+  "codes": ["PXE", "PXT"],
+  "kind": "black and white negative",
+  "process": "HC-110 (dilution B)",
+  "exposure_index": {
+    "daylight": 125
+  },
+  "rms_granularity": 14,
+  "sensitometry": {
+    "axis": "log exposure",
+    "exposure": [-2.6, -2.5, -2.4, -2.3, -2.2, -2.1, -2.0, -1.9, -1.8, -1.7, -1.6, -1.5, -1.4, -1.3, -1.2, -1.1, -1.0, -0.9, -0.8, -0.7, -0.6, -0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2],
+    "density": {
+      "3 min": [0.0924, 0.103, 0.1161, 0.1324, 0.1519, 0.1734, 0.1992, 0.2321, 0.269, 0.305, 0.3402, 0.3754, 0.4129, 0.4547, 0.4991, 0.544, 0.5888, 0.6336, 0.6786, 0.7235, 0.7697, 0.818, 0.8675, 0.9172, 0.9654, 1.0126, 1.063, 1.1176, 1.1757],
+      "6 min": [0.1323, 0.1447, 0.1618, 0.1859, 0.2196, 0.2612, 0.3068, 0.3501, 0.3932, 0.44, 0.4892, 0.5393, 0.5905, 0.6439, 0.6998, 0.7583, 0.8191, 0.8823, 0.9469, 1.0118, 1.0779, 1.1464, 1.2185, 1.2953, 1.3761, 1.4592, 1.5434, 1.628, 1.7127],
+      "9 min": [0.1723, 0.2021, 0.235, 0.2706, 0.3078, 0.3447, 0.387, 0.4428, 0.5062, 0.5684, 0.6286, 0.6887, 0.7513, 0.8179, 0.8871, 0.9574, 1.0298, 1.1063, 1.1855, 1.2654, 1.3465, 1.4299, 1.5155, 1.6032, 1.6895, 1.7731, 1.859, 1.9487, 2.0416],
+      "15 min": [0.2423, 0.2634, 0.2907, 0.3281, 0.3795, 0.4438, 0.5111, 0.5696, 0.6279, 0.6978, 0.7782, 0.8617, 0.945, 1.0267, 1.1094, 1.1958, 1.2836, 1.3702, 1.458, 1.5493, 1.6421, 1.7339, 1.8263, 1.9228, 2.0221, 2.1217, 2.2214, 2.3211, 2.4207]
+    },
+    "densitometry": "Diffuse visual"
+  },
+  "gaps": ["Sharpness", "Spectral sensitivity", "Curves printed in the sheet for other developers", "Halation"],
+  "sources": {
+    "sheet": {
+      "title": "PLUS-X Pan and PLUS-X Pan Professional Films technical data, F-8",
+      "publisher": "Kodak",
+      "url": "https://web.archive.org/web/20000817192255/http://www.kodak.com/global/en/professional/support/techPubs/f8/f8.pdf",
+      "date": "1997-09",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensitometry": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "HC-110 dilution B, large tank, 20 C. Traced from the vector chart in the PDF, calibrated on its own tick labels."
+    }
+  }
+}

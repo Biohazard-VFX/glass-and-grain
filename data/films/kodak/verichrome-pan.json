@@ -1,0 +1,43 @@
+{
+  "name": "VERICHROME Pan",
+  "maker": "kodak",
+  "codes": [],
+  "kind": "black and white negative",
+  "process": "D-76",
+  "exposure_index": {
+    "daylight": 125
+  },
+  "rms_granularity": 9,
+  "sensitometry": {
+    "axis": "log exposure",
+    "exposure": [-3.0, -2.9, -2.8, -2.7, -2.6, -2.5, -2.4, -2.3, -2.2, -2.1, -2.0, -1.9, -1.8, -1.7, -1.6, -1.5, -1.4, -1.3, -1.2, -1.1, -1.0, -0.9, -0.8, -0.7, -0.6, -0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6],
+    "density": {
+      "7 min": [0.1923, 0.1932, 0.1963, 0.2028, 0.2135, 0.2271, 0.2445, 0.2668, 0.2955, 0.3309, 0.3703, 0.4107, 0.4536, 0.5009, 0.5519, 0.6056, 0.6604, 0.7159, 0.7739, 0.8358, 0.8991, 0.961, 1.0228, 1.0864, 1.1497, 1.2114, 1.2718, 1.3319, 1.3921, 1.4522, 1.5123, 1.5721, 1.6292, 1.6821, 1.7326, 1.7828, 1.8329],
+      "9 min": [0.1724, 0.1774, 0.1842, 0.1935, 0.2073, 0.2274, 0.2554, 0.2908, 0.3301, 0.3706, 0.4134, 0.4608, 0.5132, 0.5703, 0.6299, 0.6899, 0.7486, 0.8058, 0.8654, 0.9309, 0.999, 1.0656, 1.1294, 1.1914, 1.2547, 1.322, 1.3917, 1.4614, 1.5287, 1.5922, 1.6556, 1.723, 1.7928, 1.863, 1.9331, 2.0035, 2.0749],
+      "15 min": [0.1723, 0.1775, 0.1844, 0.1946, 0.2111, 0.237, 0.2717, 0.3107, 0.3547, 0.4056, 0.4642, 0.5301, 0.6022, 0.6799, 0.7623, 0.8496, 0.9408, 1.0347, 1.1312, 1.2299, 1.3298, 1.4298, 1.527, 1.6199, 1.7077, 1.7905, 1.8698, 1.9461, 2.0201, 2.0915, 2.1603, 2.2272, 2.294, 2.3622, 2.4286, 2.4921, 2.5569]
+    },
+    "densitometry": "Diffuse visual"
+  },
+  "gaps": ["Sharpness", "Spectral sensitivity", "Curves printed in the sheet for other developers", "Halation"],
+  "sources": {
+    "sheet": {
+      "title": "VERICHROME Pan Film technical data, F-7",
+      "publisher": "Kodak",
+      "url": "https://125px.com/docs/film/kodak/f7-Verichrome.pdf",
+      "date": "2002-12",
+      "accessed": "2026-12-28",
+      "note": "A copy of Kodak's sheet on another site."
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensitometry": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "D-76, small tank, 20 C. Traced from the vector chart in the PDF, calibrated on its own tick labels."
+    }
+  }
+}
