@@ -1,0 +1,82 @@
+{
+  "name": "Z50II",
+  "maker": "nikon",
+  "sensor": {
+    "technology": "CMOS",
+    "photosites": [
+      5568,
+      3712
+    ],
+    "width_mm": 23.5,
+    "height_mm": 15.7,
+    "pitch_um": 4.22
+  },
+  "exposure_index": {
+    "min": 100,
+    "max": 25600
+  },
+  "mounts": [
+    "z"
+  ],
+  "weight_kg": 0.495,
+  "modes": [
+    {
+      "id": "full-stills",
+      "name": "Full sensor, stills",
+      "photosites": [
+        5568,
+        3712
+      ],
+      "width_mm": 23.5,
+      "height_mm": 15.7,
+      "recorded": [
+        [
+          5568,
+          3712
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "specs": {
+      "title": "Z50II reference guide: specifications",
+      "publisher": "Nikon",
+      "url": "https://onlinemanual.nikonimglib.com/z50II/en/15-08.html",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "specs",
+      "grade": "published",
+      "note": "The largest still picture"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "exposure_index": {
+      "source": "specs",
+      "grade": "published",
+      "note": "For video in mode M, without the extended range"
+    },
+    "weight_kg": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Body only"
+    }
+  },
+  "gaps": [
+    "Areas read for 4K and Full HD video. 4K at 59.94 fps is only described as about 1.5 times narrower.",
+    "Dynamic range",
+    "N-Log curve and gamut",
+    "Shutter type",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ]
+}

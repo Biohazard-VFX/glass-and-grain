@@ -1,0 +1,209 @@
+{
+  "name": "Z8",
+  "maker": "nikon",
+  "sensor": {
+    "technology": "CMOS",
+    "photosites": [
+      8256,
+      5504
+    ],
+    "width_mm": 35.9,
+    "height_mm": 23.9,
+    "pitch_um": 4.35
+  },
+  "exposure_index": {
+    "min": 64,
+    "max": 25600
+  },
+  "mounts": [
+    "z"
+  ],
+  "weight_kg": 0.82,
+  "modes": [
+    {
+      "id": "full-stills",
+      "name": "Full sensor, stills",
+      "photosites": [
+        8256,
+        5504
+      ],
+      "width_mm": 35.9,
+      "height_mm": 23.9,
+      "recorded": [
+        [
+          8256,
+          5504
+        ]
+      ]
+    },
+    {
+      "id": "fx-16x9",
+      "name": "FX 16:9",
+      "photosites": [
+        8256,
+        4644
+      ],
+      "width_mm": 35.9,
+      "height_mm": 20.2,
+      "max_fps": 119.88,
+      "recorded": [
+        [
+          8256,
+          4644
+        ],
+        [
+          7680,
+          4320
+        ],
+        [
+          4128,
+          2322
+        ],
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "dx-16x9",
+      "name": "DX 16:9",
+      "photosites": [
+        5392,
+        3032
+      ],
+      "width_mm": 23.5,
+      "height_mm": 13.2,
+      "max_fps": 59.94,
+      "recorded": [
+        [
+          5392,
+          3032
+        ],
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "crop-2.3x-16x9",
+      "name": "2.3x 16:9",
+      "photosites": [
+        3840,
+        2160
+      ],
+      "width_mm": 16.7,
+      "height_mm": 9.4,
+      "max_fps": 119.88,
+      "recorded": [
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "specs": {
+      "title": "Z8 reference guide: specifications",
+      "publisher": "Nikon",
+      "url": "https://onlinemanual.nikonimglib.com/z8/en/specifications_384.html",
+      "accessed": "2026-12-28"
+    },
+    "areas": {
+      "title": "Z8 reference guide: video image area options",
+      "publisher": "Nikon",
+      "url": "https://onlinemanual.nikonimglib.com/z8/en/video_image_area_options_42.html",
+      "accessed": "2026-12-28"
+    },
+    "frames": {
+      "title": "Z8 reference guide: video frame size and rate options",
+      "publisher": "Nikon",
+      "url": "https://onlinemanual.nikonimglib.com/z8/en/video_frame_size_and_rate_options_41.html",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "specs",
+      "grade": "published",
+      "note": "The largest still picture"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "exposure_index": {
+      "source": "specs",
+      "grade": "published",
+      "note": "For video in mode M, without the extended range"
+    },
+    "weight_kg": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Body only"
+    },
+    "modes.fx-16x9": {
+      "source": "frames",
+      "grade": "published",
+      "note": "The fastest rate is for 4128 x 2322, 3840 x 2160 and 1920 x 1080. 8256 x 4644 reaches 59.94 fps and 7680 x 4320 reaches 29.97 fps."
+    },
+    "modes.fx-16x9.width_mm": {
+      "source": "areas",
+      "grade": "published"
+    },
+    "modes.fx-16x9.height_mm": {
+      "source": "areas",
+      "grade": "published"
+    },
+    "modes.dx-16x9": {
+      "source": "frames",
+      "grade": "published"
+    },
+    "modes.dx-16x9.width_mm": {
+      "source": "areas",
+      "grade": "published"
+    },
+    "modes.dx-16x9.height_mm": {
+      "source": "areas",
+      "grade": "published"
+    },
+    "modes.crop-2.3x-16x9": {
+      "source": "frames",
+      "grade": "published"
+    },
+    "modes.crop-2.3x-16x9.width_mm": {
+      "source": "areas",
+      "grade": "published"
+    },
+    "modes.crop-2.3x-16x9.height_mm": {
+      "source": "areas",
+      "grade": "published"
+    }
+  },
+  "gaps": [
+    "Dynamic range",
+    "N-Log curve and gamut",
+    "Shutter type",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ]
+}
