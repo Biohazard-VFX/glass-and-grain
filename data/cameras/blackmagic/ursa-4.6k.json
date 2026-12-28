@@ -1,0 +1,78 @@
+{
+  "name": "URSA 4.6K",
+  "maker": "blackmagic",
+  "sensor": {
+    "photosites": [
+      4608,
+      2592
+    ],
+    "width_mm": 25.34,
+    "height_mm": 14.25,
+    "pitch_um": 5.5
+  },
+  "dynamic_range_stops": 15,
+  "mounts": [
+    "ef",
+    "pl"
+  ],
+  "modes": [
+    {
+      "id": "4.6k",
+      "name": "4.6K",
+      "photosites": [
+        4608,
+        2592
+      ],
+      "width_mm": 25.34,
+      "height_mm": 14.25,
+      "recorded": [
+        [
+          4608,
+          2592
+        ]
+      ]
+    }
+  ],
+  "gaps": [
+    "Areas read by the smaller modes, and frame rates",
+    "Film curve and gamut from Blackmagic itself",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names",
+    "Weight",
+    "Shutter type"
+  ],
+  "sources": {
+    "specs": {
+      "title": "URSA technical specifications, archived 10 January 2017",
+      "publisher": "Blackmagic Design",
+      "url": "https://web.archive.org/web/20170110090719/https://www.blackmagicdesign.com/products/blackmagicursa/techspecs",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "specs",
+      "grade": "published",
+      "note": "The largest mode"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "mounts": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Sold in two versions"
+    },
+    "modes": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Modes are the sensor areas the camera reads. Pictures scaled from the same area are listed together, and frame rates are for the largest one."
+    }
+  }
+}

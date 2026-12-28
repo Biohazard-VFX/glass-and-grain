@@ -1,0 +1,81 @@
+{
+  "name": "Cinema Camera 2.5K",
+  "maker": "blackmagic",
+  "sensor": {
+    "photosites": [
+      2400,
+      1350
+    ],
+    "width_mm": 15.81,
+    "height_mm": 8.88,
+    "pitch_um": 6.59
+  },
+  "dynamic_range_stops": 13,
+  "mounts": [
+    "ef",
+    "mft",
+    "pl"
+  ],
+  "modes": [
+    {
+      "id": "2.5k",
+      "name": "2.5K RAW",
+      "photosites": [
+        2400,
+        1350
+      ],
+      "width_mm": 15.81,
+      "height_mm": 8.88,
+      "max_fps": 30,
+      "recorded": [
+        [
+          2400,
+          1350
+        ]
+      ]
+    }
+  ],
+  "gaps": [
+    "Area read for HD recording",
+    "Film curve and gamut from Blackmagic itself",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names",
+    "Weight",
+    "Shutter type"
+  ],
+  "sources": {
+    "specs": {
+      "title": "Cinema Camera and Production Camera technical specifications, archived 16 April 2016",
+      "publisher": "Blackmagic Design",
+      "url": "https://web.archive.org/web/20160416064859/https://www.blackmagicdesign.com/products/cinemacameras/techspecs",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "specs",
+      "grade": "published",
+      "disputed": true,
+      "note": "The size of the RAW picture. Specifications from 2012 to 2014 print 2432 x 1366 for the same 15.81 x 8.88 mm."
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "mounts": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Sold in three versions with fixed mounts. The Micro Four Thirds one is passive."
+    },
+    "modes": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Modes are the sensor areas the camera reads. Pictures scaled from the same area are listed together, and frame rates are for the largest one."
+    }
+  }
+}

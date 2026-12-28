@@ -1,0 +1,26 @@
+{
+  "name": "Micro Four Thirds",
+  "maker": "panasonic",
+  "flange_mm": 20,
+  "sources": {
+    "paper": {
+      "title": "AG-AF100 white paper: flange back distance of various mounts",
+      "publisher": "Panasonic",
+      "url": "https://www.csportal.panasonic-la.com/descargaspla/pla/herramientasventas/AF100_White_Paper_English_Ver1.0.20101201.pdf",
+      "date": "2010-12-01",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "paper",
+      "grade": "published",
+      "disputed": true,
+      "note": "Panasonic prints \"approx. 20\". 19.25 mm is widely quoted, but no maker document that prints it has been found."
+    }
+  },
+  "gaps": [
+    "Exact flange distance",
+    "Throat diameter"
+  ]
+}
