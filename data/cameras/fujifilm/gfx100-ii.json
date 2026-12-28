@@ -1,0 +1,441 @@
+{
+  "name": "GFX100 II",
+  "maker": "fujifilm",
+  "sensor": {
+    "photosites": [
+      11648,
+      8736
+    ],
+    "width_mm": 43.8,
+    "height_mm": 32.9,
+    "pitch_um": 3.76
+  },
+  "mounts": [],
+  "weight_kg": 0.867,
+  "modes": [
+    {
+      "id": "full-stills",
+      "name": "Full sensor, stills",
+      "photosites": [
+        11648,
+        8736
+      ],
+      "width_mm": 43.8,
+      "height_mm": 32.9,
+      "recorded": [
+        [
+          11648,
+          8736
+        ]
+      ]
+    },
+    {
+      "id": "gf-16x9",
+      "name": "GF 16:9",
+      "photosites": [
+        11648,
+        6552
+      ],
+      "width_mm": 43.8,
+      "height_mm": 24.64,
+      "max_fps": 59.94,
+      "recorded": [
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "gf-17x9",
+      "name": "GF 17:9",
+      "photosites": [
+        11648,
+        6142
+      ],
+      "width_mm": 43.8,
+      "height_mm": 23.1,
+      "max_fps": 59.94,
+      "recorded": [
+        [
+          4096,
+          2160
+        ],
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "cine-5.8k-2.35x1",
+      "name": "5.8K 2.35:1",
+      "photosites": [
+        11648,
+        4952
+      ],
+      "width_mm": 43.8,
+      "height_mm": 18.62,
+      "max_fps": 29.97,
+      "recorded": [
+        [
+          5824,
+          2476
+        ]
+      ]
+    },
+    {
+      "id": "5.4k-17x9",
+      "name": "5.4K 17:9",
+      "photosites": [
+        10880,
+        5736
+      ],
+      "width_mm": 40.91,
+      "height_mm": 21.57,
+      "max_fps": 29.97,
+      "recorded": [
+        [
+          5440,
+          2868
+        ]
+      ]
+    },
+    {
+      "id": "premista-16x9",
+      "name": "Premista 16:9",
+      "photosites": [
+        10785,
+        6067
+      ],
+      "width_mm": 40.55,
+      "height_mm": 22.81,
+      "max_fps": 59.94,
+      "recorded": [
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "premista-17x9",
+      "name": "Premista 17:9",
+      "photosites": [
+        10785,
+        5687
+      ],
+      "width_mm": 40.55,
+      "height_mm": 21.38,
+      "max_fps": 59.94,
+      "recorded": [
+        [
+          4096,
+          2160
+        ],
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "35mm-3x2",
+      "name": "35mm 3:2",
+      "photosites": [
+        9552,
+        6368
+      ],
+      "width_mm": 35.92,
+      "height_mm": 23.95,
+      "max_fps": 24,
+      "recorded": [
+        [
+          4776,
+          3184
+        ]
+      ]
+    },
+    {
+      "id": "35mm-16x9",
+      "name": "35mm 16:9",
+      "photosites": [
+        9552,
+        5376
+      ],
+      "width_mm": 35.92,
+      "height_mm": 20.22,
+      "max_fps": 29.97,
+      "recorded": [
+        [
+          4776,
+          2688
+        ],
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "35mm-17x9",
+      "name": "35mm 17:9",
+      "photosites": [
+        9552,
+        5037
+      ],
+      "width_mm": 35.92,
+      "height_mm": 18.94,
+      "max_fps": 59.94,
+      "recorded": [
+        [
+          4096,
+          2160
+        ],
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "anamorphic-1.38x1",
+      "name": "Anamorphic 1.38:1",
+      "photosites": [
+        9328,
+        6760
+      ],
+      "width_mm": 35.08,
+      "height_mm": 25.42,
+      "max_fps": 24,
+      "recorded": [
+        [
+          8192,
+          2968
+        ],
+        [
+          4664,
+          3380
+        ]
+      ],
+      "squeeze": 2
+    },
+    {
+      "id": "8k-17x9",
+      "name": "8K 17:9",
+      "photosites": [
+        8192,
+        4320
+      ],
+      "width_mm": 30.8,
+      "height_mm": 16.24,
+      "max_fps": 24,
+      "recorded": [
+        [
+          8192,
+          4320
+        ]
+      ]
+    },
+    {
+      "id": "8k-16x9",
+      "name": "8K 16:9",
+      "photosites": [
+        7680,
+        4320
+      ],
+      "width_mm": 28.88,
+      "height_mm": 16.24,
+      "max_fps": 29.97,
+      "recorded": [
+        [
+          7680,
+          4320
+        ]
+      ]
+    }
+  ],
+  "gaps": [
+    "Mounts: the Fujifilm G mount is not in this catalog yet",
+    "Dynamic range",
+    "Shutter type",
+    "Film curve and gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ],
+  "sources": {
+    "specs": {
+      "title": "GFX100 II specifications",
+      "publisher": "Fujifilm",
+      "url": "https://www.fujifilm-x.com/global/products/cameras/gfx100-ii/specifications/",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "specs",
+      "grade": "published",
+      "note": "The largest still picture"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "weight_kg": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Without viewfinder, battery and card"
+    },
+    "modes": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Fujifilm prints a crop factor for each mode, to two decimals. It applies to the width. These are with digital stabilization off, which otherwise crops 1.1x. Frame rates are for the largest picture recorded from each area."
+    },
+    "modes.gf-16x9.photosites": {
+      "grade": "derived",
+      "note": "From the printed 1.00x crop and the shape of the picture. The crop is rounded, so this can be off by about 1%."
+    },
+    "modes.gf-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.gf-17x9.photosites": {
+      "grade": "derived",
+      "note": "From the printed 1.00x crop and the shape of the picture. The crop is rounded, so this can be off by about 1%."
+    },
+    "modes.gf-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.cine-5.8k-2.35x1.photosites": {
+      "grade": "derived",
+      "note": "Twice the recorded size, which matches the printed 1x crop"
+    },
+    "modes.cine-5.8k-2.35x1.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.5.4k-17x9.photosites": {
+      "grade": "derived",
+      "note": "Twice the recorded size, which matches the printed 1.07x crop"
+    },
+    "modes.5.4k-17x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.5.4k-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.premista-16x9.photosites": {
+      "grade": "derived",
+      "note": "From the printed 1.08x crop and the shape of the picture. The crop is rounded, so this can be off by about 1%."
+    },
+    "modes.premista-16x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.premista-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.premista-17x9.photosites": {
+      "grade": "derived",
+      "note": "From the printed 1.08x crop and the shape of the picture. The crop is rounded, so this can be off by about 1%."
+    },
+    "modes.premista-17x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.premista-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.35mm-3x2.photosites": {
+      "grade": "derived",
+      "note": "Twice the recorded size, which matches the printed 1.21x crop"
+    },
+    "modes.35mm-3x2.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.35mm-3x2.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.35mm-16x9.photosites": {
+      "grade": "derived",
+      "note": "Twice the recorded size, which matches the printed 1.21x crop"
+    },
+    "modes.35mm-16x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.35mm-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.35mm-17x9.photosites": {
+      "grade": "derived",
+      "note": "From the printed 1.21x crop and the shape of the picture. The crop is rounded, so this can be off by about 1%."
+    },
+    "modes.35mm-17x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.35mm-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.anamorphic-1.38x1.squeeze": {
+      "source": "specs",
+      "grade": "derived",
+      "note": "The 8192 x 2968 picture from this area is the 4664 x 3380 one desqueezed 2x."
+    },
+    "modes.anamorphic-1.38x1.photosites": {
+      "grade": "derived",
+      "note": "Twice the recorded size, which matches the printed 1.24x crop"
+    },
+    "modes.anamorphic-1.38x1.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.anamorphic-1.38x1.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.8k-17x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.8k-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.8k-16x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.8k-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    }
+  }
+}

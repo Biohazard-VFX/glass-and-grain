@@ -1,0 +1,315 @@
+{
+  "name": "X-T5",
+  "maker": "fujifilm",
+  "sensor": {
+    "photosites": [
+      7728,
+      5152
+    ],
+    "width_mm": 23.5,
+    "height_mm": 15.7,
+    "pitch_um": 3.04
+  },
+  "mounts": [],
+  "weight_kg": 0.476,
+  "modes": [
+    {
+      "id": "full-stills",
+      "name": "Full sensor, stills",
+      "photosites": [
+        7728,
+        5152
+      ],
+      "width_mm": 23.5,
+      "height_mm": 15.7,
+      "recorded": [
+        [
+          7728,
+          5152
+        ]
+      ]
+    },
+    {
+      "id": "full-16x9",
+      "name": "16:9, full width",
+      "photosites": [
+        7728,
+        4347
+      ],
+      "width_mm": 23.5,
+      "height_mm": 13.22,
+      "max_fps": 29.97,
+      "recorded": [
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "full-17x9",
+      "name": "17:9, full width",
+      "photosites": [
+        7728,
+        4075
+      ],
+      "width_mm": 23.5,
+      "height_mm": 12.39,
+      "max_fps": 29.97,
+      "recorded": [
+        [
+          4096,
+          2160
+        ],
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "4k-60-16x9",
+      "name": "50 and 60 fps 16:9",
+      "photosites": [
+        6779,
+        3813
+      ],
+      "width_mm": 20.61,
+      "height_mm": 11.59,
+      "max_fps": 59.94,
+      "recorded": [
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "4k-60-17x9",
+      "name": "50 and 60 fps 17:9",
+      "photosites": [
+        6779,
+        3575
+      ],
+      "width_mm": 20.61,
+      "height_mm": 10.87,
+      "max_fps": 59.94,
+      "recorded": [
+        [
+          4096,
+          2160
+        ],
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "6.2k-16x9",
+      "name": "6.2K 16:9, and 4K HQ",
+      "photosites": [
+        6240,
+        3510
+      ],
+      "width_mm": 18.98,
+      "height_mm": 10.67,
+      "max_fps": 29.97,
+      "recorded": [
+        [
+          6240,
+          3510
+        ],
+        [
+          3840,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "4k-hq-17x9",
+      "name": "4K HQ 17:9",
+      "photosites": [
+        6283,
+        3313
+      ],
+      "width_mm": 19.11,
+      "height_mm": 10.07,
+      "max_fps": 29.97,
+      "recorded": [
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "high-speed-hd-16x9",
+      "name": "High speed Full HD 16:9",
+      "photosites": [
+        6283,
+        3534
+      ],
+      "width_mm": 19.11,
+      "height_mm": 10.75,
+      "max_fps": 240,
+      "recorded": [
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "high-speed-hd-17x9",
+      "name": "High speed Full HD 17:9",
+      "photosites": [
+        6283,
+        3313
+      ],
+      "width_mm": 19.11,
+      "height_mm": 10.07,
+      "max_fps": 240,
+      "recorded": [
+        [
+          2048,
+          1080
+        ]
+      ]
+    }
+  ],
+  "gaps": [
+    "Mounts: the Fujifilm X mount is not in this catalog yet",
+    "Dynamic range",
+    "Shutter type",
+    "Film curve and gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ],
+  "sources": {
+    "specs": {
+      "title": "X-T5 specifications",
+      "publisher": "Fujifilm",
+      "url": "https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "specs",
+      "grade": "published",
+      "note": "The largest still picture"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "weight_kg": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Without battery and card"
+    },
+    "modes": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Fujifilm prints a crop factor for each mode, to two decimals. It applies to the width. These are with digital stabilization off, which otherwise crops 1.1x. Frame rates are for the largest picture recorded from each area."
+    },
+    "modes.full-16x9.photosites": {
+      "grade": "derived",
+      "note": "From the printed 1.00x crop and the shape of the picture. The crop is rounded, so this can be off by about 1%."
+    },
+    "modes.full-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.full-17x9.photosites": {
+      "grade": "derived",
+      "note": "From the printed 1.00x crop and the shape of the picture. The crop is rounded, so this can be off by about 1%."
+    },
+    "modes.full-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.4k-60-16x9.photosites": {
+      "grade": "derived",
+      "note": "From the printed 1.14x crop and the shape of the picture. The crop is rounded, so this can be off by about 1%."
+    },
+    "modes.4k-60-16x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.4k-60-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.4k-60-17x9.photosites": {
+      "grade": "derived",
+      "note": "From the printed 1.14x crop and the shape of the picture. The crop is rounded, so this can be off by about 1%."
+    },
+    "modes.4k-60-17x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.4k-60-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.6.2k-16x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.6.2k-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.4k-hq-17x9.photosites": {
+      "grade": "derived",
+      "note": "From the printed 1.23x crop and the shape of the picture. The crop is rounded, so this can be off by about 1%."
+    },
+    "modes.4k-hq-17x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.4k-hq-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.high-speed-hd-16x9.photosites": {
+      "grade": "derived",
+      "note": "From the printed 1.23x crop and the shape of the picture. The crop is rounded, so this can be off by about 1%."
+    },
+    "modes.high-speed-hd-16x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.high-speed-hd-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.high-speed-hd-17x9.photosites": {
+      "grade": "derived",
+      "note": "From the printed 1.23x crop and the shape of the picture. The crop is rounded, so this can be off by about 1%."
+    },
+    "modes.high-speed-hd-17x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    },
+    "modes.high-speed-hd-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the pitch"
+    }
+  }
+}
