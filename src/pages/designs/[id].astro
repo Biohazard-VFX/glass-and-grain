@@ -70,7 +70,7 @@ const grid = [
       {!d.petzval_compatible && (
         <p class="note">Not Petzval compatible. The table printed in the patent does not come to a focus.</p>
       )}
-      {d.evidence.focal_mm.disputed && <p class="note">Nominal and traced focal lengths differ by more than 1%.</p>}
+      {d.evidence.focal_mm?.disputed && <p class="note">Nominal and traced focal lengths differ by more than 1%.</p>}
     </section>
     <figure>
       <h2>Distortion{d.zoom && ` at ${d.focal_mm} mm`}</h2>

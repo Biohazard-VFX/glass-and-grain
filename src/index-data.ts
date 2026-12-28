@@ -31,6 +31,8 @@ const span = (l: { focal_mm: number; focal_tele_mm?: number }) =>
   l.focal_tele_mm ? `${l.focal_mm}–${mm(l.focal_tele_mm)}` : mm(l.focal_mm);
 /** One decimal, as engraved, or two when the maker prints two. */
 export const tStop = (t: number) => `T${t.toFixed(Number.isInteger(Number((t * 10).toFixed(6))) ? 1 : 2)}`;
+/** Grams for the lightest lenses, which two decimals of a kilogram would round away. */
+export const weight = (kg: number) => (kg < 0.1 ? `${Math.round(kg * 1000)} g` : `${kg.toFixed(2)} kg`);
 const stop = (l: { t_stop?: number; f_stop?: number }) =>
   l.t_stop ? tStop(l.t_stop) : l.f_stop ? `f/${l.f_stop}` : "";
 const deg = (n: number) => `${n}°`;
@@ -85,7 +87,7 @@ export const groups: Group[] = [
           s.mounts.join(" / ").toUpperCase() || dash,
           l.close_focus_mm ? `${(l.close_focus_mm / 1000).toFixed(3)} m` : dash,
           l.front_diameter_mm ? mm(l.front_diameter_mm) : dash,
-          l.weight_kg ? `${l.weight_kg.toFixed(2)} kg` : dash,
+          l.weight_kg ? weight(l.weight_kg) : dash,
         ],
         brief: [span(l), stop(l)],
       })),

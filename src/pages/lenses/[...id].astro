@@ -4,7 +4,7 @@ import Record from "../../components/Record.astro";
 import Illumination from "../../components/Illumination.astro";
 import Frame from "../../components/Frame.astro";
 import { cameras, formats, lenses, maker } from "../../catalog";
-import { tStop } from "../../index-data";
+import { tStop, weight } from "../../index-data";
 export const getStaticPaths = () => lenses.map((s) => ({ params: { id: s.id }, props: { s } }));
 const { s } = Astro.props;
 const first = s.lenses[0];
@@ -43,7 +43,7 @@ const specs = s.lenses.map((l) => {
       ["Filter thread", l.filter],
       ["Front diameter", l.front_diameter_mm && `${l.front_diameter_mm} mm`],
       ["Length", l.length_mm && `${l.length_mm} mm`],
-      ["Weight", l.weight_kg && `${l.weight_kg.toFixed(2)} kg`],
+      ["Weight", l.weight_kg && weight(l.weight_kg)],
       ...(angle
         ? [
             ["Angle of view", angle.format],
@@ -55,6 +55,9 @@ const specs = s.lenses.map((l) => {
     ].filter(([, v]) => v),
   };
 });
+/** Some sets hold two lenses of one focal length, so their buttons need the full name. */
+const twin = (l: (typeof s.lenses)[number]) =>
+  s.lenses.some((o) => o !== l && o.focal_mm === l.focal_mm && o.focal_tele_mm === l.focal_tele_mm);
 ---
 
 <Record record={s} kind="lenses" title={`${maker(s.maker)} ${s.name}`}>
@@ -62,11 +65,11 @@ const specs = s.lenses.map((l) => {
     Check coverage <Icon name="external" />
   </a>
   <section data-id={s.id} data-series={JSON.stringify(specs)} data-squeeze={s.squeeze}>
-    <nav class:list={["focals", { zooms: s.lenses.some((l) => l.focal_tele_mm) }]} aria-label="Focal lengths">
+    <nav class:list={["focals", { wide: s.lenses.some((l) => l.focal_tele_mm || twin(l)) }]} aria-label="Focal lengths">
       <span class="label">mm</span>
       {s.lenses.map((l) => (
         <a href={`#${l.id}`} data-length={l.id} aria-label={l.name}>
-          {l.focal_tele_mm ? `${l.focal_mm}–${l.focal_tele_mm}` : l.focal_mm}
+          {twin(l) ? l.name.replace(/ mm$/, "") : l.focal_tele_mm ? `${l.focal_mm}–${l.focal_tele_mm}` : l.focal_mm}
         </a>
       ))}
     </nav>
@@ -166,7 +169,7 @@ const specs = s.lenses.map((l) => {
             <td data-label="Min. focus">{l.close_focus_mm && `${(l.close_focus_mm / 1000).toFixed(3)} m`}</td>
             <td data-label="Front Ø">{l.front_diameter_mm && `${l.front_diameter_mm} mm`}</td>
             <td data-label="Length">{l.length_mm && `${l.length_mm} mm`}</td>
-            <td data-label="Weight">{l.weight_kg && `${l.weight_kg.toFixed(2)} kg`}</td>
+            <td data-label="Weight">{l.weight_kg && weight(l.weight_kg)}</td>
           </tr>
         ))}
       </tbody>
@@ -305,7 +308,7 @@ const specs = s.lenses.map((l) => {
       min-height: 44px;
       max-width: 60px;
     }
-    .focals.zooms a {
+    .focals.wide a {
       flex: 0 0 auto;
       max-width: none;
     }

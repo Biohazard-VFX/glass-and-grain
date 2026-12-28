@@ -1,0 +1,185 @@
+{
+  "name": "35 mm Cine Primes (1976)",
+  "maker": "angenieux",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [],
+  "lenses": [
+    {
+      "id": "r62-14.5",
+      "name": "R62 14.5 mm",
+      "focal_mm": 14.5,
+      "t_stop": 3.8,
+      "f_stop": 3.5,
+      "t_closed": 16,
+      "image_circle_mm": 27,
+      "weight_kg": 0.075,
+      "angle_of_view": {
+        "format": "Object angular field",
+        "diagonal": 85
+      }
+    },
+    {
+      "id": "r2-18.5",
+      "name": "R2 18.5 mm",
+      "focal_mm": 18.5,
+      "t_stop": 2.4,
+      "f_stop": 2.2,
+      "t_closed": 16,
+      "image_circle_mm": 27,
+      "filter": "M39 x 0.5",
+      "weight_kg": 0.06,
+      "angle_of_view": {
+        "format": "Object angular field",
+        "diagonal": 71
+      }
+    },
+    {
+      "id": "r2-24",
+      "name": "R2 24 mm",
+      "focal_mm": 24,
+      "t_stop": 2.4,
+      "f_stop": 2.2,
+      "t_closed": 22,
+      "image_circle_mm": 31,
+      "filter": "M45.5 x 0.5",
+      "weight_kg": 0.07,
+      "angle_of_view": {
+        "format": "Object angular field",
+        "diagonal": 60
+      }
+    },
+    {
+      "id": "s2-28",
+      "name": "S2 28 mm",
+      "focal_mm": 28,
+      "t_stop": 1.9,
+      "f_stop": 1.8,
+      "t_closed": 16,
+      "image_circle_mm": 28,
+      "filter": "M28 x 0.5",
+      "weight_kg": 0.045,
+      "angle_of_view": {
+        "format": "Object angular field",
+        "diagonal": 51
+      }
+    },
+    {
+      "id": "s2-32",
+      "name": "S2 32 mm",
+      "focal_mm": 32,
+      "t_stop": 1.9,
+      "f_stop": 1.8,
+      "t_closed": 16,
+      "image_circle_mm": 28,
+      "filter": "M30 x 0.5",
+      "weight_kg": 0.05,
+      "angle_of_view": {
+        "format": "Object angular field",
+        "diagonal": 45
+      }
+    },
+    {
+      "id": "s2-40",
+      "name": "S2 40 mm",
+      "focal_mm": 40,
+      "t_stop": 1.9,
+      "f_stop": 1.8,
+      "t_closed": 16,
+      "image_circle_mm": 30,
+      "filter": "M34 x 0.5",
+      "weight_kg": 0.07,
+      "angle_of_view": {
+        "format": "Object angular field",
+        "diagonal": 37
+      }
+    },
+    {
+      "id": "s2-50",
+      "name": "S2 50 mm",
+      "focal_mm": 50,
+      "t_stop": 2,
+      "f_stop": 1.8,
+      "t_closed": 16,
+      "image_circle_mm": 30,
+      "filter": "M34 x 0.5",
+      "weight_kg": 0.09,
+      "angle_of_view": {
+        "format": "Object angular field",
+        "diagonal": 29
+      }
+    },
+    {
+      "id": "m1-50",
+      "name": "M1 50 mm",
+      "focal_mm": 50,
+      "t_stop": 1.1,
+      "f_stop": 0.95,
+      "t_closed": 22,
+      "image_circle_mm": 27,
+      "filter": "M66.5 x 0.5",
+      "weight_kg": 0.56,
+      "angle_of_view": {
+        "format": "Object angular field",
+        "diagonal": 29
+      }
+    },
+    {
+      "id": "s3-75",
+      "name": "S3 75 mm",
+      "focal_mm": 75,
+      "t_stop": 2,
+      "f_stop": 1.8,
+      "t_closed": 22,
+      "image_circle_mm": 43.2,
+      "filter": "M49.5 x 0.5",
+      "weight_kg": 0.23,
+      "angle_of_view": {
+        "format": "Object angular field",
+        "diagonal": 21
+      }
+    },
+    {
+      "id": "s3-100",
+      "name": "S3 100 mm",
+      "focal_mm": 100,
+      "t_stop": 2.2,
+      "f_stop": 2,
+      "t_closed": 22,
+      "image_circle_mm": 43.2,
+      "filter": "M57.5 x 0.75",
+      "weight_kg": 0.42,
+      "angle_of_view": {
+        "format": "Object angular field",
+        "diagonal": 15
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Lenses for motion-pictures, FAD 6002, December 1976",
+      "publisher": "Angénieux",
+      "url": "https://www.pacificrimcamera.com/rl/01069/01069.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Close focus is from the film plane."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "notes": "As sold in 1976, in a neutral mount to be fitted to a camera. The brochure gives each length from the film plane, not from the mount.",
+  "gaps": [
+    "Close focus",
+    "Length to the mount flange",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
