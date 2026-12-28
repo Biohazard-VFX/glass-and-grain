@@ -1,0 +1,135 @@
+{
+  "name": "Speed Panchro Series II",
+  "maker": "cooke",
+  "use": "cinema",
+  "covered_area_mm": [
+    24.89,
+    18.36
+  ],
+  "squeeze": 1,
+  "mounts": [],
+  "lenses": [
+    {
+      "id": "18",
+      "name": "18 mm",
+      "focal_mm": 18,
+      "f_stop": 1.7,
+      "angle_of_view": {
+        "format": "35 mm silent frame",
+        "horizontal": 69.3,
+        "vertical": 54.0,
+        "diagonal": 80.0
+      }
+    },
+    {
+      "id": "25",
+      "name": "25 mm",
+      "focal_mm": 25,
+      "f_stop": 1.8,
+      "angle_of_view": {
+        "format": "35 mm silent frame",
+        "horizontal": 52.9,
+        "vertical": 40.4,
+        "diagonal": 62.0
+      }
+    },
+    {
+      "id": "32",
+      "name": "32 mm",
+      "focal_mm": 32,
+      "f_stop": 2,
+      "angle_of_view": {
+        "format": "35 mm silent frame",
+        "horizontal": 42.5,
+        "vertical": 32.0,
+        "diagonal": 51.6
+      }
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "f_stop": 2,
+      "angle_of_view": {
+        "format": "35 mm silent frame",
+        "horizontal": 34.6,
+        "vertical": 25.9,
+        "diagonal": 42.2
+      }
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "f_stop": 2,
+      "angle_of_view": {
+        "format": "35 mm silent frame",
+        "horizontal": 28.0,
+        "vertical": 20.8,
+        "diagonal": 34.4
+      }
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "f_stop": 2,
+      "angle_of_view": {
+        "format": "35 mm silent frame",
+        "horizontal": 18.8,
+        "vertical": 14.0,
+        "diagonal": 23.4
+      }
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "f_stop": 2.5,
+      "angle_of_view": {
+        "format": "35 mm silent frame",
+        "horizontal": 14.2,
+        "vertical": 10.5,
+        "diagonal": 17.6
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Cooke Speed Panchro Series II, Motion Picture Leaflet LEN.45",
+      "publisher": "Cooke Optics",
+      "url": "https://www.pacificrimcamera.com/rl/02112/02112.pdf",
+      "accessed": "2026-12-27"
+    },
+    "book": {
+      "title": "A Cooke Look Back, in the Cooke Book, January 2013, p. 6",
+      "publisher": "Film and Digital Times",
+      "url": "https://www.fdtimes.com/wp-content/uploads/2013/01/Cooke-Book-2013-FDTimes.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "covered_area_mm": {
+      "source": "book",
+      "grade": "published",
+      "note": "The leaflet's angles work out to the same frame. The 100 mm also covers the horizontal double frame, or VistaVision."
+    }
+  },
+  "notes": "Sold as bare optical units and mounted for each camera, so no mount or barrel size is given. All close to f/22. The leaflet is undated.",
+  "gaps": [
+    "T-stops",
+    "Close focus",
+    "Barrel sizes and weights",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
