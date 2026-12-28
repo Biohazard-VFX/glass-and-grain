@@ -1,0 +1,52 @@
+{
+  "name": "PORTRA 160NC",
+  "maker": "kodak",
+  "codes": [],
+  "kind": "colour negative",
+  "process": "C-41",
+  "exposure_index": {
+    "daylight": 160
+  },
+  "sensitometry": {
+    "axis": "log exposure",
+    "exposure": [-3.1, -3.0, -2.9, -2.8, -2.7, -2.6, -2.5, -2.4, -2.3, -2.2, -2.1, -2.0, -1.9, -1.8, -1.7, -1.6, -1.5, -1.4, -1.3, -1.2, -1.1, -1.0, -0.9, -0.8, -0.7, -0.6, -0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+    "density": {
+      "red": [0.2316, 0.233, 0.2357, 0.2396, 0.2434, 0.2462, 0.2531, 0.2667, 0.2873, 0.3192, 0.3602, 0.4121, 0.4653, 0.5158, 0.5655, 0.6169, 0.6684, 0.7207, 0.7731, 0.8258, 0.8785, 0.932, 0.9866, 1.041, 1.0953, 1.15, 1.2047, 1.2604, 1.316, 1.372, 1.428, 1.4846, 1.5413, 1.5982, 1.6551, 1.7124, 1.7697, 1.8269, 1.8843, 1.9425, 1.9955],
+      "green": [0.6566, 0.658, 0.6608, 0.6647, 0.6684, 0.6723, 0.6796, 0.696, 0.7203, 0.7549, 0.7983, 0.8517, 0.9089, 0.9649, 1.0208, 1.0761, 1.1314, 1.1871, 1.2427, 1.298, 1.3533, 1.4086, 1.4639, 1.5189, 1.5739, 1.6298, 1.6844, 1.7394, 1.7943, 1.849, 1.9037, 1.9584, 2.013, 2.0673, 2.1216, 2.1764, 2.231, 2.285, 2.3391, 2.3933, 2.4427],
+      "blue": [0.8721, 0.8785, 0.8836, 0.8862, 0.892, 0.9041, 0.9247, 0.961, 1.0062, 1.0601, 1.12, 1.1822, 1.2458, 1.3083, 1.3707, 1.4332, 1.4958, 1.5593, 1.6228, 1.6859, 1.7489, 1.8121, 1.8752, 1.9387, 2.0022, 2.066, 2.1298, 2.1939, 2.258, 2.3218, 2.3857, 2.4507, 2.5145, 2.5786, 2.6428, 2.7072, 2.7717, 2.8367, 2.9018, 2.9673, 3.0268]
+    },
+    "densitometry": "Status M"
+  },
+  "spectral": {
+    "nm": [375, 380, 385, 390, 395, 400, 405, 410, 415, 420, 425, 430, 435, 440, 445, 450, 455, 460, 465, 470, 475, 480, 485, 490, 495, 500, 505, 510, 515, 520, 525, 530, 535, 540, 545, 550, 555, 560, 565, 570, 575, 580, 585, 590, 595, 600, 605, 610, 615, 620, 625, 630, 635, 640, 645, 650, 655],
+    "cyan_forming": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.0094, 0.0589, 0.1305, 0.2272, 0.312, 0.3692, 0.3939, 0.3738, 0.3344, 0.2786, 0.2909, 0.423, 0.608, 0.7349, 0.8417, 0.9626, 1.1462, 1.4811, 1.7098, 1.8073, 1.8847, 1.941, 2.0151, 2.0846, 2.132, 2.1668, 2.1875, 2.1778, 2.1364, 2.0013, 1.709, 1.3056, 0.8894, 0.462],
+    "magenta_forming": [null, null, 0.8012, 1.0039, 1.0969, 1.1172, 1.0721, 1.0269, 0.9798, 0.9203, 0.8686, 0.8223, 0.7623, 0.7335, 0.7276, 0.729, 0.7485, 0.7608, 0.761, 0.8369, 1.0268, 1.234, 1.4082, 1.502, 1.5715, 1.6241, 1.6568, 1.706, 1.7676, 1.8242, 1.8879, 1.9506, 1.9984, 2.0432, 2.0429, 1.9998, 1.9735, 1.9563, 1.8821, 1.7736, 1.5873, 1.1815, 0.6588, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+    "yellow_forming": [1.2015, 1.4083, 1.6945, 1.9419, 2.0916, 2.1474, 2.165, 2.1747, 2.1384, 2.1197, 2.1431, 2.1598, 2.1661, 2.1586, 2.1347, 2.1594, 2.2321, 2.3087, 2.369, 2.3144, 2.0095, 1.5002, 1.0282, 0.7428, 0.5217, 0.2867, 0.073, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]
+  },
+  "gaps": ["Sharpness: the chart does not say which curve is which layer", "Dye density by layer", "Granularity: the sheet gives only a Print Grain Index", "Halation"],
+  "sources": {
+    "sheet": {
+      "title": "PORTRA 160NC, 160VC, 400NC, 400VC and 800 Films technical data, E-4040",
+      "publisher": "Kodak Alaris",
+      "url": "https://imaging.kodakalaris.com/sites/default/files/files/resources/KODAK-PROFESSIONAL-PORTRA160nc160vc400nv400vc800.pdf",
+      "date": "2009-02",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensitometry": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its own tick labels. The chart prints a reference log exposure of -1.14."
+    },
+    "spectral": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its own tick labels."
+    }
+  }
+}

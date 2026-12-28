@@ -1,0 +1,42 @@
+{
+  "name": "ROYAL GOLD 25",
+  "maker": "kodak",
+  "codes": [],
+  "kind": "colour negative",
+  "process": "C-41",
+  "exposure_index": {
+    "daylight": 25
+  },
+  "sensitometry": {
+    "axis": "log exposure",
+    "exposure": [-2.0, -1.9, -1.8, -1.7, -1.6, -1.5, -1.4, -1.3, -1.2, -1.1, -1.0, -0.9, -0.8, -0.7, -0.6, -0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6],
+    "density": {
+      "red": [0.2642, 0.2675, 0.2732, 0.2814, 0.2933, 0.3105, 0.3368, 0.376, 0.4239, 0.474, 0.5262, 0.5822, 0.6402, 0.697, 0.7534, 0.8112, 0.8696, 0.9263, 0.9826, 1.0407, 1.0989, 1.1557, 1.2121, 1.2699, 1.3282, 1.3851, 1.4413, 1.499, 1.5539, 1.601, 1.6392, 1.6696, 1.6943, 1.7158, 1.7334, 1.7475, 1.7588],
+      "green": [0.6241, 0.6276, 0.6346, 0.6459, 0.6622, 0.6843, 0.7145, 0.7555, 0.805, 0.8582, 0.915, 0.9762, 1.0391, 1.1007, 1.1609, 1.2208, 1.2818, 1.3446, 1.408, 1.4698, 1.5311, 1.594, 1.6573, 1.7189, 1.7792, 1.8391, 1.9, 1.9625, 2.0214, 2.0705, 2.11, 2.1434, 2.1713, 2.1949, 2.2146, 2.2317, 2.2475],
+      "blue": [0.912, 0.9128, 0.9152, 0.9218, 0.9356, 0.9592, 0.9947, 1.0441, 1.103, 1.1661, 1.2306, 1.2955, 1.3615, 1.4295, 1.4988, 1.5687, 1.6385, 1.7082, 1.7781, 1.8479, 1.9176, 1.9874, 2.0572, 2.127, 2.1968, 2.2666, 2.3365, 2.4057, 2.47, 2.5242, 2.5686, 2.6069, 2.6399, 2.6683, 2.6916, 2.7108, 2.727]
+    },
+    "densitometry": "Status M"
+  },
+  "gaps": ["Sharpness: not in the sheet", "Spectral sensitivity: the chart could not be traced", "Dye density by layer", "Granularity: the sheet gives only a Print Grain Index", "Halation"],
+  "sources": {
+    "sheet": {
+      "title": "ROYAL GOLD 25 Film technical data, E-40",
+      "publisher": "Kodak",
+      "url": "https://125px.com/docs/film/kodak/e40-1996_12.pdf",
+      "date": "1996-12",
+      "accessed": "2026-12-28",
+      "note": "A copy of Kodak's sheet on another site."
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensitometry": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its own tick labels."
+    }
+  }
+}
