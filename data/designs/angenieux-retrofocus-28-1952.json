@@ -1,0 +1,139 @@
+{
+  "name": "Retrofocus 28 mm f/3.5",
+  "maker": "angenieux",
+  "use": "photo",
+  "year": 1952,
+  "inventors": [
+    "Pierre Angénieux"
+  ],
+  "patent": {
+    "number": "US 2,696,758",
+    "example": "The one example",
+    "filed": "23 March 1953, priority France 29 May 1952"
+  },
+  "resembles": "Angénieux Retrofocus R11 28 mm f/3.5",
+  "type": "Retrofocus wide angle, six elements",
+  "focal_mm": 28,
+  "f_number": 3.5,
+  "field_deg": 75,
+  "printed": {
+    "focal": 100,
+    "back_focus": 135.08
+  },
+  "stop": {
+    "after": 8,
+    "fraction": 0.56
+  },
+  "surfaces": [
+    {
+      "radius": 341.16,
+      "thickness": 20.96,
+      "n": 1.6751,
+      "v": 32.3
+    },
+    {
+      "radius": 2877.39,
+      "thickness": 1.06
+    },
+    {
+      "radius": 350.66,
+      "thickness": 5.24,
+      "n": 1.6204,
+      "v": 60.2
+    },
+    {
+      "radius": 66.65,
+      "thickness": 111.46
+    },
+    {
+      "radius": 135.69,
+      "thickness": 15.72,
+      "n": 1.6204,
+      "v": 60.2
+    },
+    {
+      "radius": -323.65,
+      "thickness": 0.53
+    },
+    {
+      "radius": 72.7,
+      "thickness": 15.33,
+      "n": 1.6204,
+      "v": 60.2
+    },
+    {
+      "radius": 197.31,
+      "thickness": 9.78
+    },
+    {
+      "radius": -83.71,
+      "thickness": 2.22,
+      "n": 1.6287,
+      "v": 35.3
+    },
+    {
+      "radius": 64.93,
+      "thickness": 7.03
+    },
+    {
+      "radius": 323.65,
+      "thickness": 8.9,
+      "n": 1.6204,
+      "v": 60.2
+    },
+    {
+      "radius": -54.08
+    }
+  ],
+  "gaps": [
+    "Coatings",
+    "Clear radii: worked out from the field and aperture"
+  ],
+  "sources": {
+    "patent": {
+      "title": "US 2,696,758: Wide-angle photographic objective",
+      "publisher": "Pierre Angénieux",
+      "url": "https://patents.google.com/patent/US2696758A/en",
+      "date": "1954-12-14",
+      "accessed": "2026-12-28"
+    },
+    "sheet": {
+      "title": "P. Angénieux lenses for 35 mm cameras, brochure",
+      "publisher": "Angénieux",
+      "url": "https://www.pacificrimcamera.com/rl/01286/01286.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "patent",
+      "grade": "patent"
+    },
+    "focal_mm": {
+      "source": "sheet",
+      "grade": "derived",
+      "disputed": true,
+      "note": "The size this record is scaled to. The patent prints a focal length of 100, but its own table traces to 101.0."
+    },
+    "f_number": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The patent gives no aperture."
+    },
+    "field_deg": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The patent gives no field."
+    },
+    "resembles": {
+      "source": "sheet",
+      "grade": "estimated",
+      "note": "The patent does not name a product. All twelve surfaces lie within the lines of Angénieux's drawing of this lens, and the back focus is 37.62 mm against its 37.60 mm. The glass is 55.5 mm long, where Angénieux gives 56.07 mm."
+    },
+    "stop": {
+      "source": "sheet",
+      "grade": "estimated",
+      "note": "Measured on Angénieux's section drawing"
+    }
+  }
+}

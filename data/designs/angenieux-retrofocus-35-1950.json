@@ -3,7 +3,9 @@
   "maker": "angenieux",
   "use": "photo",
   "year": 1950,
-  "inventors": ["Pierre Angénieux"],
+  "inventors": [
+    "Pierre Angénieux"
+  ],
   "patent": {
     "number": "US 2,649,022",
     "example": "Table I",
@@ -23,19 +25,66 @@
     "fraction": 0.5
   },
   "surfaces": [
-    { "radius": 180.48, "thickness": 6.33, "n": 1.6145, "v": 59.8 },
-    { "radius": 84.06, "thickness": 93.18 },
-    { "radius": 114.4, "thickness": 9.12, "n": 1.6243, "v": 46.8 },
-    { "radius": -415.25, "thickness": 0.51 },
-    { "radius": 69.18, "thickness": 17.22, "n": 1.6226, "v": 53.0 },
-    { "radius": 237.45, "thickness": 9.12 },
-    { "radius": -93.48, "thickness": 4.3, "n": 1.6141, "v": 37.0 },
-    { "radius": 50.54, "thickness": 10.13 },
-    { "radius": 404.42, "thickness": 2.28, "n": 1.6287, "v": 35.3 },
-    { "radius": 38.74, "thickness": 16.2, "n": 1.6391, "v": 55.8 },
-    { "radius": -55.2 }
+    {
+      "radius": 180.48,
+      "thickness": 6.33,
+      "n": 1.6145,
+      "v": 59.8
+    },
+    {
+      "radius": 84.06,
+      "thickness": 93.18
+    },
+    {
+      "radius": 114.4,
+      "thickness": 9.12,
+      "n": 1.6243,
+      "v": 46.8
+    },
+    {
+      "radius": -415.25,
+      "thickness": 0.51
+    },
+    {
+      "radius": 69.18,
+      "thickness": 17.22,
+      "n": 1.6226,
+      "v": 53.0
+    },
+    {
+      "radius": 237.45,
+      "thickness": 9.12
+    },
+    {
+      "radius": -93.48,
+      "thickness": 4.3,
+      "n": 1.6141,
+      "v": 37.0
+    },
+    {
+      "radius": 50.54,
+      "thickness": 10.13
+    },
+    {
+      "radius": 404.42,
+      "thickness": 2.28,
+      "n": 1.6287,
+      "v": 35.3
+    },
+    {
+      "radius": 38.74,
+      "thickness": 16.2,
+      "n": 1.6391,
+      "v": 55.8
+    },
+    {
+      "radius": -55.2
+    }
   ],
-  "gaps": ["Coatings", "Clear radii: worked out from the field and aperture"],
+  "gaps": [
+    "Coatings",
+    "Clear radii: worked out from the field and aperture"
+  ],
   "sources": {
     "patent": {
       "title": "US 2,649,022: Wide-angle photographic objective lens assembly",
@@ -43,14 +92,28 @@
       "url": "https://patents.google.com/patent/US2649022A/en",
       "date": "1953-08-18",
       "accessed": "2026-12-26"
+    },
+    "sheet": {
+      "title": "P. Angénieux lenses for 35 mm cameras, brochure",
+      "publisher": "Angénieux",
+      "url": "https://www.pacificrimcamera.com/rl/01286/01286.pdf",
+      "accessed": "2026-12-28"
     }
   },
   "evidence": {
-    "*": { "source": "patent", "grade": "patent" },
-    "focal_mm": { "grade": "derived", "note": "The size this record is scaled to. The patent prints a focal length of 100, but its own table traces to 101.1.", "disputed": true },
+    "*": {
+      "source": "patent",
+      "grade": "patent"
+    },
+    "focal_mm": {
+      "grade": "derived",
+      "note": "The size this record is scaled to. The patent prints a focal length of 100, but its own table traces to 101.1.",
+      "disputed": true
+    },
     "resembles": {
+      "source": "sheet",
       "grade": "estimated",
-      "note": "Judged from the maker, date and shape. The patent does not name a product."
+      "note": "Judged from the maker, date and shape. The patent does not name a product. Angénieux gives the R1 38.90 mm of back focus and 60.80 mm of glass, and this table has 37.2 mm and 58.9 mm, so the lens on sale was a little different."
     },
     "stop": {
       "grade": "estimated",
