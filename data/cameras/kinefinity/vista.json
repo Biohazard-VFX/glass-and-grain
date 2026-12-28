@@ -1,0 +1,529 @@
+{
+  "name": "VISTA",
+  "maker": "kinefinity",
+  "sensor": {
+    "shutter": "rolling",
+    "photosites": [
+      6016,
+      3984
+    ],
+    "width_mm": 36,
+    "height_mm": 24,
+    "pitch_um": 5.98
+  },
+  "dynamic_range_stops": 14,
+  "mounts": [
+    "pl",
+    "e",
+    "ef"
+  ],
+  "weight_kg": 0.61,
+  "modes": [
+    {
+      "id": "6k-og",
+      "name": "6K OG",
+      "photosites": [
+        6016,
+        3984
+      ],
+      "width_mm": 36,
+      "height_mm": 24,
+      "max_fps": 39,
+      "recorded": [
+        [
+          6016,
+          3984
+        ]
+      ]
+    },
+    {
+      "id": "6k-17x9",
+      "name": "6K 17:9",
+      "photosites": [
+        6016,
+        3172
+      ],
+      "width_mm": 36,
+      "height_mm": 19.1,
+      "max_fps": 50,
+      "recorded": [
+        [
+          6016,
+          3172
+        ],
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "6k-2.4x1",
+      "name": "6K 2.4:1",
+      "photosites": [
+        6016,
+        2520
+      ],
+      "width_mm": 36,
+      "height_mm": 15.2,
+      "max_fps": 60,
+      "recorded": [
+        [
+          6016,
+          2520
+        ]
+      ]
+    },
+    {
+      "id": "5.7k-3x2",
+      "name": "5.7K 3:2",
+      "photosites": [
+        5760,
+        3700
+      ],
+      "width_mm": 34.5,
+      "height_mm": 22.3,
+      "max_fps": 42,
+      "recorded": [
+        [
+          5760,
+          3700
+        ],
+        [
+          3840,
+          2464
+        ]
+      ]
+    },
+    {
+      "id": "6k-uhd",
+      "name": "6K UHD",
+      "photosites": [
+        5760,
+        3240
+      ],
+      "width_mm": 34.5,
+      "height_mm": 19.5,
+      "max_fps": 48,
+      "recorded": [
+        [
+          5760,
+          3240
+        ],
+        [
+          3840,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "5.7k-2.4x1",
+      "name": "5.7K 2.4:1",
+      "photosites": [
+        5760,
+        2400
+      ],
+      "width_mm": 34.5,
+      "height_mm": 14.4,
+      "max_fps": 60,
+      "recorded": [
+        [
+          5760,
+          2400
+        ]
+      ]
+    },
+    {
+      "id": "5k-4x3",
+      "name": "5K 4:3",
+      "photosites": [
+        5120,
+        3700
+      ],
+      "width_mm": 30.6,
+      "height_mm": 22.3,
+      "max_fps": 42,
+      "recorded": [
+        [
+          5120,
+          3700
+        ]
+      ]
+    },
+    {
+      "id": "5k-dci",
+      "name": "5K DCI",
+      "photosites": [
+        5120,
+        2700
+      ],
+      "width_mm": 30.6,
+      "height_mm": 16.2,
+      "max_fps": 58,
+      "recorded": [
+        [
+          5120,
+          2700
+        ]
+      ]
+    },
+    {
+      "id": "5k-2.4x1",
+      "name": "5K 2.4:1",
+      "photosites": [
+        5120,
+        2160
+      ],
+      "width_mm": 30.6,
+      "height_mm": 12.9,
+      "max_fps": 72,
+      "recorded": [
+        [
+          5120,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "4.6k-6x5",
+      "name": "4.6K 6:5",
+      "photosites": [
+        4608,
+        3700
+      ],
+      "width_mm": 27.6,
+      "height_mm": 22.3,
+      "max_fps": 42,
+      "recorded": [
+        [
+          4608,
+          3700
+        ]
+      ]
+    },
+    {
+      "id": "4k-6x5",
+      "name": "4K 6:5",
+      "photosites": [
+        4096,
+        3432
+      ],
+      "width_mm": 24.5,
+      "height_mm": 20.5,
+      "max_fps": 58,
+      "recorded": [
+        [
+          4096,
+          3432
+        ]
+      ]
+    },
+    {
+      "id": "4k-4x3",
+      "name": "4K 4:3",
+      "photosites": [
+        4096,
+        3072
+      ],
+      "width_mm": 24.5,
+      "height_mm": 18.4,
+      "max_fps": 65,
+      "recorded": [
+        [
+          4096,
+          3072
+        ]
+      ]
+    },
+    {
+      "id": "4k-3x2",
+      "name": "4K 3:2",
+      "photosites": [
+        4096,
+        2700
+      ],
+      "width_mm": 24.5,
+      "height_mm": 16.1,
+      "max_fps": 74,
+      "recorded": [
+        [
+          4096,
+          2700
+        ]
+      ]
+    },
+    {
+      "id": "4k-dci",
+      "name": "4K DCI",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 24.5,
+      "height_mm": 12.9,
+      "max_fps": 92,
+      "recorded": [
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "4k-2.4x1",
+      "name": "4K 2.4:1",
+      "photosites": [
+        4096,
+        1600
+      ],
+      "width_mm": 24.5,
+      "height_mm": 9.6,
+      "max_fps": 120,
+      "recorded": [
+        [
+          4096,
+          1600
+        ]
+      ]
+    },
+    {
+      "id": "4k-uhd",
+      "name": "4K UHD",
+      "photosites": [
+        3840,
+        2160
+      ],
+      "width_mm": 23,
+      "height_mm": 12.9,
+      "max_fps": 92,
+      "recorded": [
+        [
+          3840,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "3.8k-2.4x1",
+      "name": "3.8K 2.4:1",
+      "photosites": [
+        3840,
+        1600
+      ],
+      "width_mm": 23,
+      "height_mm": 9.6,
+      "max_fps": 120,
+      "recorded": [
+        [
+          3840,
+          1600
+        ]
+      ]
+    },
+    {
+      "id": "3.7k-4x3",
+      "name": "3.7K 4:3",
+      "photosites": [
+        3712,
+        2700
+      ],
+      "width_mm": 22.2,
+      "height_mm": 16.1,
+      "max_fps": 74,
+      "recorded": [
+        [
+          3712,
+          2700
+        ]
+      ]
+    },
+    {
+      "id": "3.3k-6x5",
+      "name": "3.3K 6:5",
+      "photosites": [
+        3328,
+        2700
+      ],
+      "width_mm": 19.9,
+      "height_mm": 16.1,
+      "max_fps": 74,
+      "recorded": [
+        [
+          3328,
+          2700
+        ]
+      ]
+    },
+    {
+      "id": "3k-dci",
+      "name": "3K DCI",
+      "photosites": [
+        3072,
+        1620
+      ],
+      "width_mm": 18.4,
+      "height_mm": 9.7,
+      "max_fps": 120,
+      "recorded": [
+        [
+          3072,
+          1620
+        ]
+      ]
+    },
+    {
+      "id": "3k-2.4x1",
+      "name": "3K 2.4:1",
+      "photosites": [
+        3072,
+        1200
+      ],
+      "width_mm": 18.4,
+      "height_mm": 7.2,
+      "max_fps": 162,
+      "recorded": [
+        [
+          3072,
+          1200
+        ]
+      ]
+    },
+    {
+      "id": "3k-hd",
+      "name": "3K HD",
+      "photosites": [
+        2944,
+        1620
+      ],
+      "width_mm": 17.6,
+      "height_mm": 9.7,
+      "max_fps": 120,
+      "recorded": [
+        [
+          2944,
+          1620
+        ]
+      ]
+    },
+    {
+      "id": "3k-hd-2.4x1",
+      "name": "3K HD 2.4:1",
+      "photosites": [
+        2944,
+        1200
+      ],
+      "width_mm": 17.6,
+      "height_mm": 7.2,
+      "max_fps": 162,
+      "recorded": [
+        [
+          2944,
+          1200
+        ]
+      ]
+    },
+    {
+      "id": "2k-dci",
+      "name": "2K DCI",
+      "photosites": [
+        2048,
+        1080
+      ],
+      "width_mm": 12.3,
+      "height_mm": 6.5,
+      "max_fps": 178,
+      "recorded": [
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "2k-2.4x1",
+      "name": "2K 2.4:1",
+      "photosites": [
+        2048,
+        860
+      ],
+      "width_mm": 12.3,
+      "height_mm": 5.1,
+      "max_fps": 200,
+      "recorded": [
+        [
+          2048,
+          860
+        ]
+      ]
+    },
+    {
+      "id": "2k-fhd",
+      "name": "2K FHD",
+      "photosites": [
+        1920,
+        1080
+      ],
+      "width_mm": 11.5,
+      "height_mm": 6.5,
+      "max_fps": 178,
+      "recorded": [
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "1.9k-2.4x1",
+      "name": "1.9K 2.4:1",
+      "photosites": [
+        1920,
+        800
+      ],
+      "width_mm": 11.5,
+      "height_mm": 4.8,
+      "max_fps": 200,
+      "recorded": [
+        [
+          1920,
+          800
+        ]
+      ]
+    }
+  ],
+  "notes": "Pictures scaled down from the same sensor area are listed together, and frame rates are for the largest one.",
+  "gaps": [
+    "Film curve and gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ],
+  "sources": {
+    "sheet": {
+      "title": "VISTA specifications",
+      "publisher": "Kinefinity",
+      "url": "https://kinefinity.com/products/vista/specs",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "mounts": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Sold with an active PL, active E or KineMOUNT front. EF is through an adapter on the KineMOUNT."
+    },
+    "weight_kg": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "KineMOUNT body without battery"
+    }
+  }
+}

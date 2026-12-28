@@ -1,0 +1,126 @@
+{
+  "name": "E2-F6 Mark II",
+  "maker": "z-cam",
+  "sensor": {
+    "photosites": [
+      6064,
+      4040
+    ],
+    "width_mm": 35.9,
+    "height_mm": 24,
+    "pitch_um": 5.92
+  },
+  "exposure_index": {
+    "base": [
+      400,
+      1250
+    ]
+  },
+  "dynamic_range_stops": 15,
+  "mounts": [
+    "ef"
+  ],
+  "weight_kg": 1.21,
+  "modes": [
+    {
+      "id": "open-gate",
+      "name": "Open gate",
+      "photosites": [
+        6064,
+        4040
+      ],
+      "width_mm": 35.9,
+      "height_mm": 24,
+      "max_fps": 30,
+      "recorded": [
+        [
+          6064,
+          4040
+        ]
+      ]
+    },
+    {
+      "id": "c6k",
+      "name": "C6K",
+      "photosites": [
+        6064,
+        3196
+      ],
+      "width_mm": 35.9,
+      "height_mm": 18.92,
+      "max_fps": 48,
+      "recorded": [
+        [
+          6064,
+          3196
+        ]
+      ]
+    },
+    {
+      "id": "6k-2.4x1",
+      "name": "6K 2.4:1",
+      "photosites": [
+        6064,
+        2560
+      ],
+      "width_mm": 35.9,
+      "height_mm": 15.16,
+      "max_fps": 60,
+      "recorded": [
+        [
+          6064,
+          2560
+        ]
+      ]
+    }
+  ],
+  "gaps": [
+    "Areas read for 6K 16:9 and every smaller picture size",
+    "Shutter type",
+    "Film curve and gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ],
+  "sources": {
+    "sheet": {
+      "title": "E2 Mark II series user manual, draft v1.0",
+      "publisher": "Z CAM",
+      "url": "https://www.z-cam.com/wp-content/uploads/2025/11/Z-CAM-E2-Mark-II-series-_-User-Manual-Draft-V1.0.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "sensor.photosites": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The open gate picture"
+    },
+    "modes.c6k.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.92 um pitch"
+    },
+    "modes.6k-2.4x1.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.92 um pitch"
+    },
+    "mounts": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Interchangeable with optional PL, LPL and M mounts"
+    },
+    "weight_kg": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "With the EF mount"
+    }
+  }
+}

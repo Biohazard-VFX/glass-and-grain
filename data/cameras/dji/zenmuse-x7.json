@@ -1,0 +1,255 @@
+{
+  "name": "Zenmuse X7",
+  "maker": "dji",
+  "sensor": {
+    "photosites": [
+      6016,
+      4019
+    ],
+    "width_mm": 23.5,
+    "height_mm": 15.7,
+    "pitch_um": 3.91
+  },
+  "mounts": [],
+  "weight_kg": 0.449,
+  "modes": [
+    {
+      "id": "6k-17x9",
+      "name": "6K 17:9",
+      "photosites": [
+        6016,
+        3200
+      ],
+      "width_mm": 23.5,
+      "height_mm": 12.5,
+      "max_fps": 30,
+      "recorded": [
+        [
+          6016,
+          3200
+        ],
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "6k-16x9",
+      "name": "6K 16:9",
+      "photosites": [
+        5760,
+        3240
+      ],
+      "width_mm": 22.5,
+      "height_mm": 12.7,
+      "max_fps": 30,
+      "recorded": [
+        [
+          5760,
+          3240
+        ],
+        [
+          3840,
+          2160
+        ],
+        [
+          2720,
+          1530
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "5.4k-17x9",
+      "name": "5.4K 17:9",
+      "photosites": [
+        5440,
+        2880
+      ],
+      "width_mm": 21.3,
+      "height_mm": 11.3,
+      "max_fps": 24,
+      "recorded": [
+        [
+          5440,
+          2880
+        ]
+      ]
+    },
+    {
+      "id": "5.3k-2.44x1",
+      "name": "5.3K 2.44:1",
+      "photosites": [
+        5280,
+        2160
+      ],
+      "width_mm": 20.6,
+      "height_mm": 8.4,
+      "max_fps": 48,
+      "recorded": [
+        [
+          5280,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "5.1k-16x9",
+      "name": "5.1K 16:9",
+      "photosites": [
+        5120,
+        2880
+      ],
+      "width_mm": 20,
+      "height_mm": 11.3,
+      "max_fps": 24,
+      "recorded": [
+        [
+          5120,
+          2880
+        ]
+      ]
+    },
+    {
+      "id": "4k-17x9",
+      "name": "4K 17:9",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 16,
+      "height_mm": 8.4,
+      "max_fps": 48,
+      "recorded": [
+        [
+          4096,
+          2160
+        ],
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "3.9k-17x9",
+      "name": "3.9K 17:9",
+      "photosites": [
+        3944,
+        2088
+      ],
+      "width_mm": 15.4,
+      "height_mm": 8.2,
+      "max_fps": 59.94,
+      "recorded": [
+        [
+          3944,
+          2088
+        ],
+        [
+          4096,
+          2160
+        ],
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "3.8k-16x9",
+      "name": "3.8K 16:9",
+      "photosites": [
+        3840,
+        2160
+      ],
+      "width_mm": 15,
+      "height_mm": 8.4,
+      "max_fps": 48,
+      "recorded": [
+        [
+          3840,
+          2160
+        ],
+        [
+          2704,
+          1520
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "3.7k-16x9",
+      "name": "3.7K 16:9",
+      "photosites": [
+        3712,
+        2088
+      ],
+      "width_mm": 14.5,
+      "height_mm": 8.2,
+      "max_fps": 59.94,
+      "recorded": [
+        [
+          3712,
+          2088
+        ],
+        [
+          3840,
+          2160
+        ],
+        [
+          2720,
+          1530
+        ],
+        [
+          2704,
+          1520
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "gaps": [
+    "Mounts: takes DJI DL lenses, a mount not in this catalog",
+    "Photosites read for 2.44:1 from the full width",
+    "Shutter type",
+    "Dynamic range",
+    "Film curve and gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Zenmuse X7 user manual v1.4, pp. 19-22",
+      "publisher": "DJI",
+      "url": "https://dl.djicdn.com/downloads/zenmuse+x7/20180718/Zenmuse+X7+User+Manual+EN+v1.4.pdf",
+      "date": "2018-07",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "sensor.photosites": {
+      "grade": "derived",
+      "note": "6016 across comes from the widest video mode. The rows are the printed height over the same pitch."
+    }
+  }
+}

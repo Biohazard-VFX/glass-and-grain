@@ -1,0 +1,364 @@
+{
+  "name": "MAVO Edge 6K",
+  "maker": "kinefinity",
+  "sensor": {
+    "photosites": [
+      6016,
+      3984
+    ],
+    "width_mm": 36,
+    "height_mm": 24,
+    "pitch_um": 5.98
+  },
+  "exposure_index": {
+    "base": [
+      800,
+      5120
+    ]
+  },
+  "dynamic_range_stops": 14,
+  "mounts": [
+    "pl",
+    "lpl",
+    "ef",
+    "e"
+  ],
+  "modes": [
+    {
+      "id": "ff-6k-3x2-og",
+      "name": "FF 6K 3:2 OG",
+      "photosites": [
+        6016,
+        3984
+      ],
+      "width_mm": 36,
+      "height_mm": 24,
+      "max_fps": 48,
+      "recorded": [
+        [
+          6016,
+          3984
+        ]
+      ]
+    },
+    {
+      "id": "ff-6k-17x9",
+      "name": "FF 6K 17:9",
+      "photosites": [
+        6016,
+        3172
+      ],
+      "width_mm": 36,
+      "height_mm": 19.1,
+      "max_fps": 60,
+      "recorded": [
+        [
+          6016,
+          3172
+        ]
+      ]
+    },
+    {
+      "id": "ff-6k-wide",
+      "name": "FF 6K Wide",
+      "photosites": [
+        6016,
+        2520
+      ],
+      "width_mm": 36,
+      "height_mm": 15.2,
+      "max_fps": 75,
+      "recorded": [
+        [
+          6016,
+          2520
+        ]
+      ]
+    },
+    {
+      "id": "ff-6k-hd",
+      "name": "FF 6K HD",
+      "photosites": [
+        5760,
+        3240
+      ],
+      "width_mm": 34.5,
+      "height_mm": 19.4,
+      "max_fps": 58,
+      "recorded": [
+        [
+          5760,
+          3240
+        ],
+        [
+          3840,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "ff-6k-hd-wide",
+      "name": "FF 6K HD Wide",
+      "photosites": [
+        5760,
+        2400
+      ],
+      "width_mm": 34.5,
+      "height_mm": 14.4,
+      "max_fps": 75,
+      "recorded": [
+        [
+          5760,
+          2400
+        ],
+        [
+          3840,
+          1600
+        ]
+      ]
+    },
+    {
+      "id": "ff-5k-4x3",
+      "name": "FF 5K 4:3",
+      "photosites": [
+        5376,
+        3984
+      ],
+      "width_mm": 32,
+      "height_mm": 23.8,
+      "max_fps": 48,
+      "recorded": [
+        [
+          5376,
+          3984
+        ]
+      ]
+    },
+    {
+      "id": "ff-5k-dci",
+      "name": "FF 5K DCI",
+      "photosites": [
+        5120,
+        2704
+      ],
+      "width_mm": 30.6,
+      "height_mm": 16.2,
+      "max_fps": 70,
+      "recorded": [
+        [
+          5120,
+          2704
+        ]
+      ]
+    },
+    {
+      "id": "ff-5k-wide",
+      "name": "FF 5K Wide",
+      "photosites": [
+        5120,
+        2160
+      ],
+      "width_mm": 30.6,
+      "height_mm": 12.9,
+      "max_fps": 86,
+      "recorded": [
+        [
+          5120,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "ff-5k-6x5",
+      "name": "FF 5K 6:5",
+      "photosites": [
+        4864,
+        3984
+      ],
+      "width_mm": 29.1,
+      "height_mm": 23.8,
+      "max_fps": 48,
+      "recorded": [
+        [
+          4864,
+          3984
+        ]
+      ]
+    },
+    {
+      "id": "s35-4k-6x5",
+      "name": "S35 4K 6:5",
+      "photosites": [
+        4096,
+        3432
+      ],
+      "width_mm": 24.5,
+      "height_mm": 20.5,
+      "max_fps": 70,
+      "recorded": [
+        [
+          4096,
+          3432
+        ]
+      ]
+    },
+    {
+      "id": "s35-4k-4x3",
+      "name": "S35 4K 4:3",
+      "photosites": [
+        4096,
+        3072
+      ],
+      "width_mm": 24.5,
+      "height_mm": 18.4,
+      "max_fps": 80,
+      "recorded": [
+        [
+          4096,
+          3072
+        ]
+      ]
+    },
+    {
+      "id": "s35-4k-dci",
+      "name": "S35 4K DCI",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 24.5,
+      "height_mm": 12.9,
+      "max_fps": 112,
+      "recorded": [
+        [
+          4096,
+          2160
+        ],
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "s35-4k-2.4x1",
+      "name": "S35 4K 2.4:1",
+      "photosites": [
+        4096,
+        1720
+      ],
+      "width_mm": 24.5,
+      "height_mm": 10.3,
+      "max_fps": 140,
+      "recorded": [
+        [
+          4096,
+          1720
+        ],
+        [
+          2048,
+          860
+        ]
+      ]
+    },
+    {
+      "id": "s35-4k-hd",
+      "name": "S35 4K HD",
+      "photosites": [
+        3840,
+        2160
+      ],
+      "width_mm": 23,
+      "height_mm": 12.9,
+      "max_fps": 112,
+      "recorded": [
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "s35-4k-hd-2.4x1",
+      "name": "S35 4K HD 2.4:1",
+      "photosites": [
+        3840,
+        1600
+      ],
+      "width_mm": 23,
+      "height_mm": 9.6,
+      "max_fps": 150,
+      "recorded": [
+        [
+          3840,
+          1600
+        ],
+        [
+          1920,
+          800
+        ]
+      ]
+    },
+    {
+      "id": "s35-3k-1x1",
+      "name": "S35 3K 1:1",
+      "photosites": [
+        3072,
+        3072
+      ],
+      "width_mm": 18.4,
+      "height_mm": 18.4,
+      "max_fps": 80,
+      "recorded": [
+        [
+          3072,
+          3072
+        ]
+      ]
+    }
+  ],
+  "notes": "Pictures scaled down from the same sensor area are listed together, and frame rates are for the largest one.",
+  "gaps": [
+    "Photosites read for FF 4K HD 3:2, FF 3K HD 3:2, FF 3K HD, FF 3K HD Wide",
+    "Weight",
+    "Shutter type",
+    "Film curve and gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ],
+  "sources": {
+    "sheet": {
+      "title": "MAVO Edge 6K operation manual, KineOS 7.0, p. 44",
+      "publisher": "Kinefinity",
+      "url": "https://www.syntex.cz/media/document/45265/1123257.pdf",
+      "date": "2022",
+      "accessed": "2026-12-28",
+      "note": "A copy of the maker's document on another site."
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "mounts": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Through solid adapters on the native KineMOUNT"
+    },
+    "dynamic_range_stops": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Printed as more than 14 stops"
+    }
+  }
+}

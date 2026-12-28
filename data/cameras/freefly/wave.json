@@ -1,0 +1,66 @@
+{
+  "name": "Wave",
+  "maker": "freefly",
+  "sensor": {
+    "shutter": "global",
+    "photosites": [
+      4096,
+      3072
+    ],
+    "width_mm": 22.53,
+    "height_mm": 16.9,
+    "pitch_um": 5.5
+  },
+  "mounts": [],
+  "weight_kg": 0.716,
+  "modes": [
+    {
+      "id": "4k",
+      "name": "4K",
+      "photosites": [
+        4096,
+        2176
+      ],
+      "width_mm": 22.53,
+      "height_mm": 11.97,
+      "max_fps": 422,
+      "recorded": [
+        [
+          4096,
+          2176
+        ]
+      ]
+    }
+  ],
+  "gaps": [
+    "Area read for 2K at 1461 fps",
+    "Mounts",
+    "Dynamic range",
+    "Film curve and gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Wave specifications",
+      "publisher": "Freefly",
+      "url": "https://freeflysystems.com/wave/specs",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "modes.4k.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.5 um pitch"
+    }
+  }
+}

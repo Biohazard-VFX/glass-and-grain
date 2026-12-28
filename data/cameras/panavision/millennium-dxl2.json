@@ -1,0 +1,87 @@
+{
+  "name": "Millennium DXL2",
+  "maker": "panavision",
+  "sensor": {
+    "photosites": [
+      8192,
+      4320
+    ],
+    "width_mm": 40.96,
+    "height_mm": 21.6,
+    "pitch_um": 5
+  },
+  "dynamic_range_stops": 16,
+  "mounts": [],
+  "weight_kg": 4.54,
+  "modes": [
+    {
+      "id": "8k-full-frame",
+      "name": "8K full frame",
+      "photosites": [
+        8192,
+        4320
+      ],
+      "width_mm": 40.96,
+      "height_mm": 21.6,
+      "max_fps": 60,
+      "recorded": [
+        [
+          8192,
+          4320
+        ]
+      ]
+    },
+    {
+      "id": "8k-2.4x1",
+      "name": "8K 2.4:1",
+      "photosites": [
+        8192,
+        3456
+      ],
+      "width_mm": 40.96,
+      "height_mm": 17.28,
+      "max_fps": 75,
+      "recorded": [
+        [
+          8192,
+          3456
+        ]
+      ]
+    }
+  ],
+  "gaps": [
+    "Mounts",
+    "Shutter type",
+    "Film curve and gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Millennium DXL2 operation guide, pp. 131-133",
+      "publisher": "Panavision",
+      "url": "https://www.panavision.com/docs/default-source/downloads/panavision_dxl2_manual_v1_0.pdf?sfvrsn=f883da2d_7",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "modes.8k-2.4x1.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5 um pitch"
+    },
+    "weight_kg": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Printed as 10 lb"
+    }
+  }
+}
