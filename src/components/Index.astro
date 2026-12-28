@@ -194,6 +194,7 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
           ))}
         </tbody>
       </table>
+      <button class="btn next" hidden></button>
       {!category && (
         <a class="more label" href={`/${g.key}/`} hidden>
           View all {g.entries.length} {g.label.toLowerCase()} <Icon name="next" />
@@ -223,6 +224,11 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
   }
   .more:hover {
     color: var(--active);
+  }
+  .next {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
   }
   .finder {
     display: flex;
@@ -687,6 +693,10 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
     const range = rangeRoot && focalRange(rangeRoot, url.searchParams, filter);
     const clear = document.querySelector<HTMLButtonElement>("#reset")!;
     let visible: HTMLTableRowElement[] = [];
+    // Long lists show one page of rows, and a button adds the next. The URL keeps the count for Back.
+    const page = 60;
+    let room = Math.max(page, Number(url.searchParams.get("show")) || 0);
+    let matches = 0;
     let current: HTMLTableRowElement | undefined;
     function light(row?: HTMLTableRowElement) {
       current?.classList.remove("lit");
@@ -696,6 +706,7 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
     function filter() {
       const test = matcher(q.value.replace(/(\d)\s+mm\b/gi, "$1mm").replace(/(\d)\s*[×x]\s*(\d)/g, "$1x$2"));
       visible = [];
+      matches = 0;
       for (const s of sections) {
         const active = [...(s.querySelectorAll("tbody tr") as NodeListOf<HTMLTableRowElement>)].filter((r) => {
           r.hidden =
@@ -713,13 +724,18 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
           more && !range?.active && !q.value && selects.every((f) => !f.value) && !s.querySelector("[aria-sort]");
         const cap = s.dataset.group === "designs" ? 6 : 5;
         if (more) more.hidden = !compact || active.length <= cap;
-        if (compact) active.splice(cap).forEach((row) => (row.hidden = true));
+        matches += active.length;
+        const next = s.querySelector<HTMLButtonElement>(".next")!;
+        next.hidden = !!compact || active.length <= room;
+        next.textContent = `Show ${Math.min(page, active.length - room)} more of ${active.length}`;
+        active.splice(compact ? cap : room).forEach((row) => (row.hidden = true));
         visible.push(...active);
       }
       document.getElementById("none")!.hidden = visible.length !== 0;
-      document.getElementById("found")!.textContent = `${visible.length} results`;
+      document.getElementById("found")!.textContent = `${matches} results`;
       clear.hidden = !range?.active && ![q, ...selects].some((f) => f.value);
       for (const f of [q, ...selects]) f.value ? url.searchParams.set(f.id, f.value) : url.searchParams.delete(f.id);
+      room > page ? url.searchParams.set("show", String(room)) : url.searchParams.delete("show");
       history.replaceState(history.state, "", url);
       light(visible[0]);
     }
@@ -731,15 +747,26 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
     for (const b of document.querySelectorAll("[data-clear],#reset"))
       b.addEventListener("click", () => {
         for (const f of [q, ...selects]) url.searchParams.delete(f.id);
+        room = page;
         range?.reset();
         sync();
         q.focus();
       });
     for (const f of [q, ...selects])
       f.addEventListener("input", () => {
+        room = page;
         filter();
         window.scrollTo(0, 0);
       });
+    for (const s of sections)
+      s.querySelector<HTMLButtonElement>(".next")!.onclick = () => {
+        const last = [...s.querySelectorAll<HTMLTableRowElement>("tbody tr:not([hidden])")].at(-1);
+        room += page;
+        filter();
+        let row = last?.nextElementSibling as HTMLTableRowElement | null;
+        while (row?.hidden) row = row.nextElementSibling as HTMLTableRowElement | null;
+        row?.querySelector("a")?.focus({ preventScroll: true });
+      };
     for (const row of document.querySelectorAll<HTMLTableRowElement>(".index tbody tr")) {
       row.addEventListener("pointermove", (e) => {
         if (e.pointerType === "mouse" && current !== row) light(row);
