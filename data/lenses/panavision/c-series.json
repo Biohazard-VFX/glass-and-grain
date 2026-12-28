@@ -1,0 +1,138 @@
+{
+  "name": "C Series",
+  "maker": "panavision",
+  "use": "cinema",
+  "squeeze": 2,
+  "mounts": [],
+  "lenses": [
+    {
+      "id": "35-t2.3",
+      "name": "35 mm T2.3",
+      "focal_mm": 35,
+      "t_stop": 2.3,
+      "close_focus_mm": 833,
+      "length_mm": 152.4,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.4
+    },
+    {
+      "id": "35-t3",
+      "name": "35 mm T3",
+      "focal_mm": 35,
+      "t_stop": 3,
+      "close_focus_mm": 1219,
+      "length_mm": 134.6,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.2
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 2.8,
+      "close_focus_mm": 762,
+      "length_mm": 116.8,
+      "front_diameter_mm": 95.3,
+      "weight_kg": 1.7
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 2.3,
+      "close_focus_mm": 762,
+      "length_mm": 147.3,
+      "front_diameter_mm": 95.3,
+      "weight_kg": 2.4
+    },
+    {
+      "id": "60",
+      "name": "60 mm",
+      "focal_mm": 60,
+      "t_stop": 2.8,
+      "close_focus_mm": 500,
+      "length_mm": 155.7,
+      "front_diameter_mm": 95.3,
+      "weight_kg": 1.8
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 2.5,
+      "close_focus_mm": 1372,
+      "length_mm": 142.2,
+      "front_diameter_mm": 84.1,
+      "weight_kg": 1.6
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 2.8,
+      "close_focus_mm": 1372,
+      "length_mm": 198.1,
+      "front_diameter_mm": 95.2,
+      "weight_kg": 2.1
+    },
+    {
+      "id": "150",
+      "name": "150 mm",
+      "focal_mm": 150,
+      "t_stop": 3.5,
+      "close_focus_mm": 1524,
+      "length_mm": 256.5,
+      "front_diameter_mm": 95.3,
+      "weight_kg": 3.1
+    },
+    {
+      "id": "180",
+      "name": "180 mm",
+      "focal_mm": 180,
+      "t_stop": 2.8,
+      "close_focus_mm": 2134,
+      "length_mm": 315,
+      "front_diameter_mm": 95.3,
+      "weight_kg": 3.6
+    }
+  ],
+  "sources": {
+    "page": {
+      "title": "C Series specifications",
+      "publisher": "Panavision",
+      "url": "https://www.panavision.com/camera-and-optics/optics/product-detail/c-c-series",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "page",
+      "grade": "published",
+      "note": "Panavision does not say where close focus is measured from."
+    },
+    "squeeze": {
+      "grade": "estimated",
+      "note": "Panavision calls these anamorphic without printing the ratio. 2x is the usual ratio of 35 mm anamorphic lenses."
+    },
+    "lenses.75.front_diameter_mm": {
+      "source": "page",
+      "grade": "published",
+      "disputed": true,
+      "note": "Panavision prints 73.7 mm and 3.31 in, which do not match. This is the in figure."
+    },
+    "lenses.100.front_diameter_mm": {
+      "source": "page",
+      "grade": "published",
+      "disputed": true,
+      "note": "Panavision prints 73.7 mm and 3.75 in, which do not match. This is the in figure."
+    }
+  },
+  "notes": "Introduced in 1968.",
+  "gaps": [
+    "Image circle",
+    "Mounts",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

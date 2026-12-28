@@ -1,0 +1,148 @@
+{
+  "name": "Primo Artiste",
+  "maker": "panavision",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [],
+  "lenses": [
+    {
+      "id": "27",
+      "name": "27 mm",
+      "focal_mm": 27,
+      "t_stop": 1.8,
+      "close_focus_mm": 356,
+      "length_mm": 185.4,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.4
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 1.8,
+      "close_focus_mm": 356,
+      "length_mm": 172.7,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.1
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 1.8,
+      "close_focus_mm": 356,
+      "length_mm": 172.7,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.1
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 1.8,
+      "close_focus_mm": 406,
+      "length_mm": 180.3,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.3
+    },
+    {
+      "id": "65",
+      "name": "65 mm",
+      "focal_mm": 65,
+      "t_stop": 1.8,
+      "close_focus_mm": 508,
+      "length_mm": 172.7,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.3
+    },
+    {
+      "id": "80",
+      "name": "80 mm",
+      "focal_mm": 80,
+      "t_stop": 1.8,
+      "close_focus_mm": 610,
+      "length_mm": 172.7,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.2
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 1.8,
+      "close_focus_mm": 762,
+      "length_mm": 172.7,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.3
+    },
+    {
+      "id": "125",
+      "name": "125 mm",
+      "focal_mm": 125,
+      "t_stop": 1.8,
+      "close_focus_mm": 914,
+      "length_mm": 180.3,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.2
+    },
+    {
+      "id": "150",
+      "name": "150 mm",
+      "focal_mm": 150,
+      "t_stop": 1.8,
+      "close_focus_mm": 1219,
+      "length_mm": 180.3,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.6
+    },
+    {
+      "id": "200",
+      "name": "200 mm",
+      "focal_mm": 200,
+      "t_stop": 2.6,
+      "close_focus_mm": 1219,
+      "length_mm": 200.7,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.5
+    },
+    {
+      "id": "250",
+      "name": "250 mm",
+      "focal_mm": 250,
+      "t_stop": 2.6,
+      "close_focus_mm": 1219,
+      "length_mm": 215.9,
+      "front_diameter_mm": 113,
+      "weight_kg": 3.1
+    }
+  ],
+  "sources": {
+    "page": {
+      "title": "Primo Artiste specifications",
+      "publisher": "Panavision",
+      "url": "https://www.panavision.com/camera-and-optics/optics/product-detail/4pa-primo-artiste",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "page",
+      "grade": "published",
+      "note": "Panavision does not say where close focus is measured from."
+    },
+    "lenses.80.close_focus_mm": {
+      "source": "page",
+      "grade": "published",
+      "disputed": true,
+      "note": "Panavision prints 70 cm and 24 in, which do not match. This is the in figure."
+    }
+  },
+  "notes": "For large-format cameras with Panavision’s SP70 mount.",
+  "gaps": [
+    "Image circle",
+    "Mounts",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

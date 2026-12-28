@@ -1,0 +1,151 @@
+{
+  "name": "Panaspeed",
+  "maker": "panavision",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [],
+  "lenses": [
+    {
+      "id": "17",
+      "name": "17 mm",
+      "focal_mm": 17,
+      "t_stop": 1.4,
+      "close_focus_mm": 432,
+      "length_mm": 182.9,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.8
+    },
+    {
+      "id": "21",
+      "name": "21 mm",
+      "focal_mm": 21,
+      "t_stop": 1.4,
+      "close_focus_mm": 356,
+      "length_mm": 167.6,
+      "front_diameter_mm": 113
+    },
+    {
+      "id": "24",
+      "name": "24 mm",
+      "focal_mm": 24,
+      "t_stop": 1.4,
+      "close_focus_mm": 356,
+      "length_mm": 152.4,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.3
+    },
+    {
+      "id": "29",
+      "name": "29 mm",
+      "focal_mm": 29,
+      "t_stop": 1.4,
+      "close_focus_mm": 381,
+      "length_mm": 149.9,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.3
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 1.4,
+      "close_focus_mm": 406,
+      "length_mm": 144.8,
+      "front_diameter_mm": 113,
+      "weight_kg": 2
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 1.4,
+      "close_focus_mm": 406,
+      "length_mm": 144.8,
+      "front_diameter_mm": 113,
+      "weight_kg": 2
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 1.4,
+      "close_focus_mm": 483,
+      "length_mm": 144.8,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.2
+    },
+    {
+      "id": "65",
+      "name": "65 mm",
+      "focal_mm": 65,
+      "t_stop": 1.4,
+      "close_focus_mm": 610,
+      "length_mm": 144.8,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.2
+    },
+    {
+      "id": "80",
+      "name": "80 mm",
+      "focal_mm": 80,
+      "t_stop": 1.4,
+      "close_focus_mm": 940,
+      "length_mm": 139.7,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.2
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 1.4,
+      "close_focus_mm": 1067,
+      "length_mm": 149.9,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.3
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135,
+      "t_stop": 1.4,
+      "close_focus_mm": 1219,
+      "length_mm": 175.3,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.8
+    },
+    {
+      "id": "180",
+      "name": "180 mm",
+      "focal_mm": 180,
+      "t_stop": 1.9,
+      "close_focus_mm": 1067,
+      "length_mm": 149.9,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.3
+    }
+  ],
+  "sources": {
+    "page": {
+      "title": "Panaspeed specifications",
+      "publisher": "Panavision",
+      "url": "https://www.panavision.com/camera-and-optics/optics/product-detail/ps-panaspeed",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "page",
+      "grade": "published",
+      "note": "Panavision does not say where close focus is measured from."
+    }
+  },
+  "notes": "For 35 mm and large-format cameras.",
+  "gaps": [
+    "Image circle",
+    "Mounts",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

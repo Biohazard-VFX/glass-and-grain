@@ -1,0 +1,105 @@
+{
+  "name": "PVintage",
+  "maker": "panavision",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [],
+  "lenses": [
+    {
+      "id": "14",
+      "name": "14 mm",
+      "focal_mm": 14,
+      "t_stop": 1.9,
+      "close_focus_mm": 610,
+      "front_diameter_mm": 112.7
+    },
+    {
+      "id": "17",
+      "name": "17 mm",
+      "focal_mm": 17,
+      "t_stop": 1.9,
+      "close_focus_mm": 610,
+      "front_diameter_mm": 112.7
+    },
+    {
+      "id": "24",
+      "name": "24 mm",
+      "focal_mm": 24,
+      "t_stop": 1.2,
+      "close_focus_mm": 610,
+      "front_diameter_mm": 112.7
+    },
+    {
+      "id": "29",
+      "name": "29 mm",
+      "focal_mm": 29,
+      "t_stop": 1.2,
+      "close_focus_mm": 710,
+      "front_diameter_mm": 112.7
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 1.6,
+      "close_focus_mm": 610,
+      "front_diameter_mm": 112.7
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 1.3,
+      "close_focus_mm": 610,
+      "front_diameter_mm": 112.7
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 1,
+      "close_focus_mm": 610,
+      "front_diameter_mm": 112.7
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 1.6,
+      "close_focus_mm": 610,
+      "front_diameter_mm": 112.7
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 1.6,
+      "close_focus_mm": 1220,
+      "front_diameter_mm": 112.7
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "PVintage Series specifications",
+      "publisher": "Panavision",
+      "url": "https://web.archive.org/web/20140404112937/http://www.panavision.com:80/sites/default/files/docs/documentLibrary/PVintage%20Specs.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Panavision does not say where close focus is measured from."
+    }
+  },
+  "notes": "Ultra Speed lenses from 1976 onwards in new housings, for 35 mm film and digital cameras.",
+  "gaps": [
+    "Image circle",
+    "Length and weight",
+    "Mounts",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

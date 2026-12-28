@@ -1,0 +1,110 @@
+{
+  "name": "65 Vintage",
+  "maker": "panavision",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [],
+  "lenses": [
+    {
+      "id": "24",
+      "name": "24 mm",
+      "focal_mm": 24,
+      "t_stop": 1.4,
+      "front_diameter_mm": 113
+    },
+    {
+      "id": "29",
+      "name": "29 mm",
+      "focal_mm": 29,
+      "t_stop": 1.4,
+      "front_diameter_mm": 113
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 1.4,
+      "front_diameter_mm": 113
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 2,
+      "front_diameter_mm": 113
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 1.4,
+      "front_diameter_mm": 113
+    },
+    {
+      "id": "65",
+      "name": "65 mm",
+      "focal_mm": 65,
+      "t_stop": 1.4,
+      "front_diameter_mm": 113
+    },
+    {
+      "id": "80",
+      "name": "80 mm",
+      "focal_mm": 80,
+      "t_stop": 1.4,
+      "front_diameter_mm": 113
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 1.4,
+      "front_diameter_mm": 113
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135,
+      "t_stop": 1.8,
+      "front_diameter_mm": 113
+    },
+    {
+      "id": "180",
+      "name": "180 mm",
+      "focal_mm": 180,
+      "t_stop": 2,
+      "front_diameter_mm": 113
+    },
+    {
+      "id": "300",
+      "name": "300 mm",
+      "focal_mm": 300,
+      "t_stop": 2.8,
+      "front_diameter_mm": 113
+    }
+  ],
+  "sources": {
+    "page": {
+      "title": "65 Vintage specifications",
+      "publisher": "Panavision",
+      "url": "https://www.panavision.com/camera-and-optics/optics/product-detail/v65-65-vintage",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "page",
+      "grade": "published",
+      "note": "Panavision does not say where close focus is measured from."
+    }
+  },
+  "notes": "For large-format sensors.",
+  "gaps": [
+    "Image circle",
+    "Close focus, length and weight",
+    "Mounts",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "name": "T Series",
+  "maker": "panavision",
+  "use": "cinema",
+  "squeeze": 2,
+  "mounts": [],
+  "lenses": [
+    {
+      "id": "28",
+      "name": "28 mm",
+      "focal_mm": 28,
+      "t_stop": 2.3,
+      "close_focus_mm": 610,
+      "length_mm": 139.7,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.7
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 2.3,
+      "close_focus_mm": 610,
+      "length_mm": 162.6,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.9
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 2.3,
+      "close_focus_mm": 457,
+      "length_mm": 154.9,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.7
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 2.3,
+      "close_focus_mm": 610,
+      "length_mm": 170.2,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.7
+    },
+    {
+      "id": "60",
+      "name": "60 mm",
+      "focal_mm": 60,
+      "t_stop": 2.3,
+      "close_focus_mm": 457,
+      "length_mm": 157.5,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.2
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 2.3,
+      "close_focus_mm": 610,
+      "length_mm": 177.8,
+      "front_diameter_mm": 113,
+      "weight_kg": 2
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 2.3,
+      "close_focus_mm": 610,
+      "length_mm": 195.6,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.1
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135,
+      "t_stop": 2.3,
+      "close_focus_mm": 838,
+      "length_mm": 254,
+      "front_diameter_mm": 113,
+      "weight_kg": 3.2
+    },
+    {
+      "id": "150",
+      "name": "150 mm",
+      "focal_mm": 150,
+      "t_stop": 3.1,
+      "close_focus_mm": 1067,
+      "length_mm": 269.2,
+      "front_diameter_mm": 113,
+      "weight_kg": 3.5
+    },
+    {
+      "id": "180",
+      "name": "180 mm",
+      "focal_mm": 180,
+      "t_stop": 2.8,
+      "close_focus_mm": 1067,
+      "length_mm": 284.5,
+      "front_diameter_mm": 113,
+      "weight_kg": 3.5
+    }
+  ],
+  "sources": {
+    "page": {
+      "title": "T Series specifications",
+      "publisher": "Panavision",
+      "url": "https://www.panavision.com/camera-and-optics/optics/product-detail/t-t-series",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "page",
+      "grade": "published",
+      "note": "Panavision does not say where close focus is measured from."
+    },
+    "squeeze": {
+      "grade": "estimated",
+      "note": "Panavision calls these anamorphic without printing the ratio. 2x is the usual ratio of 35 mm anamorphic lenses."
+    }
+  },
+  "gaps": [
+    "Image circle",
+    "Mounts",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
