@@ -1,0 +1,153 @@
+{
+  "name": "EOS R3",
+  "maker": "canon",
+  "sensor": {
+    "photosites": [
+      6000,
+      4000
+    ],
+    "width_mm": 36,
+    "height_mm": 24,
+    "pitch_um": 6
+  },
+  "mounts": [
+    "rf"
+  ],
+  "weight_kg": 0.822,
+  "modes": [
+    {
+      "id": "full-stills",
+      "name": "Full sensor, stills",
+      "photosites": [
+        6000,
+        4000
+      ],
+      "width_mm": 36,
+      "height_mm": 24,
+      "recorded": [
+        [
+          6000,
+          4000
+        ]
+      ]
+    },
+    {
+      "id": "6k-17x9",
+      "name": "6K 17:9 RAW",
+      "photosites": [
+        6000,
+        3164
+      ],
+      "width_mm": 36,
+      "height_mm": 18.98,
+      "max_fps": 59.94,
+      "recorded": [
+        [
+          6000,
+          3164
+        ]
+      ]
+    },
+    {
+      "id": "uhd-16x9",
+      "name": "4K UHD, 94% of the width",
+      "photosites": [
+        5625,
+        3164
+      ],
+      "width_mm": 33.75,
+      "height_mm": 18.98,
+      "max_fps": 119.9,
+      "recorded": [
+        [
+          3840,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "full-hd-16x9",
+      "name": "Full HD, full width",
+      "photosites": [
+        6000,
+        3375
+      ],
+      "width_mm": 36,
+      "height_mm": 20.25,
+      "max_fps": 240,
+      "recorded": [
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "gaps": [
+    "Area read for 4K DCI",
+    "Shape of the 4K movie crop, printed as 62% of the width",
+    "Shutter type",
+    "Dynamic range",
+    "Film curve and gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ],
+  "sources": {
+    "specs": {
+      "title": "EOS R3 specifications",
+      "publisher": "Canon Europe",
+      "url": "https://www.canon-europe.com/cameras/eos-r3/specifications/",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "specs",
+      "grade": "published",
+      "note": "The largest still picture"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "weight_kg": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Body only"
+    },
+    "modes": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Frame rates are for the largest picture in each mode. Canon prints: 4K UHD is 94% horizontal coverage of the image area, Full HD is 100%, 4K movie cropping mode is 62% of the horizontal area."
+    },
+    "modes.6k-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the sensor size over its photosites"
+    },
+    "modes.uhd-16x9.photosites": {
+      "grade": "derived",
+      "note": "From the 94% of the width Canon prints, rounded, and the shape of the picture"
+    },
+    "modes.uhd-16x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the sensor size over its photosites"
+    },
+    "modes.uhd-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the sensor size over its photosites"
+    },
+    "modes.full-hd-16x9.photosites": {
+      "grade": "derived",
+      "note": "From the 100% of the width Canon prints, rounded, and the shape of the picture"
+    },
+    "modes.full-hd-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the sensor size over its photosites"
+    }
+  }
+}
