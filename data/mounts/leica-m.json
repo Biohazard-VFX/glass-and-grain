@@ -1,0 +1,19 @@
+{
+  "name": "Leica M",
+  "maker": "leica",
+  "flange_mm": 27.8,
+  "sources": {
+    "blog": {
+      "title": "Looking back to move forward",
+      "publisher": "Leica",
+      "url": "https://web.archive.org/web/20190823205531/https://www.leica-camera.blog/2017/01/18/looking-back-move-forward/",
+      "date": "2017-01-18",
+      "accessed": "2026-12-28",
+      "note": "Archived copy. An interview about the M10 on Leica's own blog"
+    }
+  },
+  "evidence": {
+    "*": { "source": "blog", "grade": "published" }
+  },
+  "gaps": ["Inner diameter"]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Canon FD",
+  "maker": "canon",
+  "flange_mm": 42,
+  "diameter_mm": 48,
+  "sources": {
+    "museum": {
+      "title": "Canon Camera Museum: F-1",
+      "publisher": "Canon",
+      "url": "https://global.canon/en/c-museum/product/film78.html",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": { "source": "museum", "grade": "published" }
+  }
+}

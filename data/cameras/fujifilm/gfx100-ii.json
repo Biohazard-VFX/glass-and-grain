@@ -10,7 +10,9 @@
     "height_mm": 32.9,
     "pitch_um": 3.76
   },
-  "mounts": [],
+  "mounts": [
+    "fujifilm-g"
+  ],
   "weight_kg": 0.867,
   "modes": [
     {
@@ -268,7 +270,6 @@
     }
   ],
   "gaps": [
-    "Mounts: the Fujifilm G mount is not in this catalog yet",
     "Dynamic range",
     "Shutter type",
     "Film curve and gamut",

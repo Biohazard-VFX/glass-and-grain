@@ -3,7 +3,7 @@ import Icon from "~/src/components/Icon.astro";
 import Record from "../../components/Record.astro";
 import Illumination from "../../components/Illumination.astro";
 import Frame from "../../components/Frame.astro";
-import { cameras, formats, lenses, maker, measurements, plural } from "../../catalog";
+import { cameras, formats, lenses, maker, measurements, mountNames, plural } from "../../catalog";
 import { tStop, weight } from "../../index-data";
 export const getStaticPaths = () => lenses.map((s) => ({ params: { id: s.id }, props: { s } }));
 const { s } = Astro.props;
@@ -29,7 +29,7 @@ const specs = s.lenses.map((l) => {
         "Aperture",
         l.t_stop ? `T${l.t_stop}${l.t_closed ? " – T" + l.t_closed : ""}` : l.f_stop ? `f/${l.f_stop}` : null,
       ],
-      ["Mount", s.mounts.join(" / ").toUpperCase()],
+      ["Mount", mountNames(s.mounts)],
       ["Projection", s.squeeze > 1 ? `Anamorphic ${s.squeeze}×` : "Spherical"],
       [
         "Minimum focus",

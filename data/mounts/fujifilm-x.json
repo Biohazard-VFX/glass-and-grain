@@ -1,0 +1,17 @@
+{
+  "name": "Fujifilm X",
+  "maker": "fujifilm",
+  "flange_mm": 17.7,
+  "sources": {
+    "page": {
+      "title": "One lens one story #6",
+      "publisher": "Fujifilm",
+      "url": "https://www.fujifilm-x.com/en-us/stories/one-lens-one-story-6/",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": { "source": "page", "grade": "published" }
+  },
+  "gaps": ["Inner diameter"]
+}
