@@ -1,0 +1,124 @@
+{
+  "name": "Xenon FF-Prime",
+  "maker": "schneider",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [
+    "pl",
+    "ef",
+    "e"
+  ],
+  "lenses": [
+    {
+      "id": "18",
+      "name": "18 mm",
+      "focal_mm": 18,
+      "t_stop": 2.4,
+      "t_closed": 22,
+      "close_focus_mm": 460,
+      "front_diameter_mm": 100,
+      "weight_kg": 1.53,
+      "filter": "M 95 x 1 mm"
+    },
+    {
+      "id": "25",
+      "name": "25 mm",
+      "focal_mm": 25,
+      "t_stop": 2.1,
+      "t_closed": 22,
+      "close_focus_mm": 300,
+      "front_diameter_mm": 100,
+      "weight_kg": 1.23,
+      "filter": "M 95 x 1 mm"
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 2.1,
+      "t_closed": 22,
+      "close_focus_mm": 350,
+      "front_diameter_mm": 100,
+      "weight_kg": 1.16,
+      "filter": "M 95 x 1 mm"
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 2.1,
+      "t_closed": 22,
+      "close_focus_mm": 500,
+      "front_diameter_mm": 100,
+      "weight_kg": 1.19,
+      "filter": "M 95 x 1 mm"
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 2.1,
+      "t_closed": 22,
+      "close_focus_mm": 750,
+      "front_diameter_mm": 100,
+      "weight_kg": 1.18,
+      "filter": "M 95 x 1 mm"
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 2.1,
+      "t_closed": 22,
+      "close_focus_mm": 1000,
+      "front_diameter_mm": 100,
+      "weight_kg": 1.19,
+      "filter": "M 95 x 1 mm"
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135,
+      "t_stop": 2.1,
+      "t_closed": 22,
+      "close_focus_mm": 1000,
+      "front_diameter_mm": 100,
+      "weight_kg": 1.46,
+      "filter": "M 95 x 1 mm"
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "XENON FF-Primes lens line-up",
+      "publisher": "Schneider-Kreuznach",
+      "url": "https://schneiderkreuznach.com/application/files/9715/1013/6187/cine-optics-ffp-lens-line-up-camera-compatability.pdf",
+      "date": "2017-08",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The sheet does not say where close focus is measured from."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.18.close_focus_mm": {
+      "source": "sheet",
+      "grade": "published",
+      "disputed": true,
+      "note": "Schneider prints 0.46 m and 16 in, which is 0.41 m."
+    }
+  },
+  "notes": "For formats up to full frame. Interchangeable mounts, also sold for Nikon F.",
+  "gaps": [
+    "Image circle",
+    "Length",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

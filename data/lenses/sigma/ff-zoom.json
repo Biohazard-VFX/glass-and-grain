@@ -1,0 +1,57 @@
+{
+  "name": "FF Zoom",
+  "maker": "sigma",
+  "use": "cinema",
+  "image_circle_mm": 43.3,
+  "squeeze": 1,
+  "mounts": [
+    "pl",
+    "ef",
+    "e"
+  ],
+  "lenses": [
+    {
+      "id": "24-35",
+      "name": "24-35 mm",
+      "focal_mm": 24,
+      "focal_tele_mm": 35,
+      "t_stop": 2.2,
+      "t_closed": 16,
+      "close_focus_mm": 280,
+      "filter": "M82 x 0.75",
+      "magnification": 0.227,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm, wide end",
+        "horizontal": 73.7
+      },
+      "length_mm": 122.7,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.5
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "SIGMA CINE spec sheet, August 2023",
+      "publisher": "SIGMA",
+      "url": "https://www.sigma-global.com/en/cine-lenses/download/SIGMA%20CINE%20spec%20sheet_EN_2023.pdf",
+      "date": "2023-08",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Close focus is from the image plane. Length is from the front of the lens to the mount flange. Weight is without the support foot."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

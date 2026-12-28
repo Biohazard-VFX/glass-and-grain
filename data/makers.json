@@ -82,5 +82,37 @@
   "panavision": {
     "name": "Panavision",
     "url": "https://www.panavision.com"
+  },
+  "dzofilm": {
+    "name": "DZOFILM",
+    "url": "https://www.dzofilm.com"
+  },
+  "nisi": {
+    "name": "NiSi",
+    "url": "https://www.nisioptics.com"
+  },
+  "irix": {
+    "name": "Irix",
+    "url": "https://irixlens.com"
+  },
+  "sirui": {
+    "name": "SIRUI",
+    "url": "https://www.sirui.com"
+  },
+  "vantage": {
+    "name": "Vantage",
+    "url": "https://www.vantagefilm.com"
+  },
+  "ps-technik": {
+    "name": "P+S Technik",
+    "url": "https://www.pstechnik.de"
+  },
+  "servicevision": {
+    "name": "ServiceVision",
+    "url": "https://www.servicevision.es"
+  },
+  "tribe7": {
+    "name": "Tribe7",
+    "url": "https://www.blackwing7.com"
   }
 }

@@ -1,0 +1,61 @@
+{
+  "name": "Anamorphic/i Zoom",
+  "maker": "cooke",
+  "use": "cinema",
+  "image_circle_mm": 33.54,
+  "squeeze": 2,
+  "mounts": [],
+  "close_focus_from": "front",
+  "lenses": [
+    {
+      "id": "35-140",
+      "name": "35-140 mm",
+      "focal_mm": 35,
+      "focal_tele_mm": 140,
+      "t_stop": 3.1,
+      "t_closed": 22,
+      "close_focus_mm": 720,
+      "length_mm": 425,
+      "front_diameter_mm": 136,
+      "weight_kg": 10.3
+    },
+    {
+      "id": "45-450",
+      "name": "45-450 mm",
+      "focal_mm": 45,
+      "focal_tele_mm": 450,
+      "t_stop": 4.5,
+      "t_closed": 22,
+      "close_focus_mm": 1194,
+      "length_mm": 537,
+      "front_diameter_mm": 136
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Cooke lens specifications brochure, 2020",
+      "publisher": "Cooke",
+      "url": "https://www.cookeoptics.com/wp-content/uploads/2021/11/Cooke-Lens-Specs-Brochure.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Close focus is from the front of the lens."
+    },
+    "squeeze": {
+      "source": "sheet",
+      "grade": "published"
+    }
+  },
+  "notes": "The 35-140 mm is also sold in an SF version with other coatings and the same figures.",
+  "gaps": [
+    "Mounts",
+    "Weight of 45-450 mm",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "name": "Super Baltar, rehoused",
+  "maker": "ps-technik",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [
+    "pl"
+  ],
+  "lenses": [
+    {
+      "id": "20",
+      "name": "20 mm",
+      "focal_mm": 20,
+      "t_stop": 2.4,
+      "t_closed": 22,
+      "length_mm": 90,
+      "front_diameter_mm": 100,
+      "weight_kg": 1.2
+    },
+    {
+      "id": "25",
+      "name": "25 mm",
+      "focal_mm": 25,
+      "t_stop": 2.3,
+      "t_closed": 22,
+      "length_mm": 130,
+      "front_diameter_mm": 100,
+      "weight_kg": 1.75
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 2.4,
+      "t_closed": 22,
+      "length_mm": 115,
+      "front_diameter_mm": 100,
+      "weight_kg": 1.05
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 2.3,
+      "t_closed": 22,
+      "length_mm": 120,
+      "front_diameter_mm": 100,
+      "weight_kg": 0.98
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 2.3,
+      "t_closed": 22,
+      "length_mm": 130,
+      "front_diameter_mm": 100,
+      "weight_kg": 1.1
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 2.4,
+      "t_closed": 22,
+      "length_mm": 160,
+      "front_diameter_mm": 100,
+      "weight_kg": 1.9
+    },
+    {
+      "id": "100-baltar",
+      "name": "100 mm Baltar",
+      "focal_mm": 100,
+      "t_closed": 22,
+      "length_mm": 160,
+      "f_stop": 2.3
+    },
+    {
+      "id": "152",
+      "name": "152 mm",
+      "focal_mm": 152,
+      "t_stop": 2.4,
+      "t_closed": 22,
+      "length_mm": 160,
+      "front_diameter_mm": 100
+    },
+    {
+      "id": "152-baltar",
+      "name": "152 mm Baltar",
+      "focal_mm": 152,
+      "t_closed": 22,
+      "length_mm": 160,
+      "f_stop": 2.8
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Super Baltar lens rehousing: technical specifications",
+      "publisher": "P+S Technik",
+      "url": "https://www.pstechnik.de/tpl/download/Brochure_PS-Rehousing_SuperBaltars_1411_web.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "notes": "Bausch & Lomb Super Baltar and Baltar lenses in new housings by P+S Technik. The largest image diagonal is given as under 32 mm.",
+  "gaps": [
+    "Image circle",
+    "Close focus: the sheet’s metric and imperial figures do not agree",
+    "Front diameter of 100 mm Baltar, 152 mm Baltar",
+    "Weight of 100 mm Baltar, 152 mm, 152 mm Baltar",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

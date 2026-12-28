@@ -1,0 +1,170 @@
+{
+  "name": "Vantage One T1",
+  "maker": "vantage",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [
+    "pl"
+  ],
+  "lenses": [
+    {
+      "id": "14.5",
+      "name": "14.5 mm",
+      "focal_mm": 14.5,
+      "t_stop": 1,
+      "close_focus_mm": 250,
+      "weight_kg": 2.2,
+      "angle_of_view": {
+        "format": "Super 35",
+        "horizontal": 80
+      }
+    },
+    {
+      "id": "17.5",
+      "name": "17.5 mm",
+      "focal_mm": 17.5,
+      "t_stop": 1,
+      "close_focus_mm": 250,
+      "weight_kg": 1.9,
+      "angle_of_view": {
+        "format": "Super 35",
+        "horizontal": 71.5
+      }
+    },
+    {
+      "id": "21",
+      "name": "21 mm",
+      "focal_mm": 21,
+      "t_stop": 1,
+      "close_focus_mm": 250,
+      "weight_kg": 1.8,
+      "angle_of_view": {
+        "format": "Super 35",
+        "horizontal": 62.2
+      }
+    },
+    {
+      "id": "25",
+      "name": "25 mm",
+      "focal_mm": 25,
+      "t_stop": 1,
+      "close_focus_mm": 250,
+      "weight_kg": 1.6,
+      "angle_of_view": {
+        "format": "Super 35",
+        "horizontal": 53.6
+      }
+    },
+    {
+      "id": "32",
+      "name": "32 mm",
+      "focal_mm": 32,
+      "t_stop": 1,
+      "close_focus_mm": 250,
+      "weight_kg": 1.5,
+      "angle_of_view": {
+        "format": "Super 35",
+        "horizontal": 43.5
+      }
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 1,
+      "close_focus_mm": 340,
+      "weight_kg": 1.5,
+      "angle_of_view": {
+        "format": "Super 35",
+        "horizontal": 34.9
+      }
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 1,
+      "close_focus_mm": 340,
+      "weight_kg": 1.6,
+      "angle_of_view": {
+        "format": "Super 35",
+        "horizontal": 28
+      }
+    },
+    {
+      "id": "65",
+      "name": "65 mm",
+      "focal_mm": 65,
+      "t_stop": 1,
+      "close_focus_mm": 340,
+      "weight_kg": 1.6,
+      "angle_of_view": {
+        "format": "Super 35",
+        "horizontal": 21.5
+      }
+    },
+    {
+      "id": "90",
+      "name": "90 mm",
+      "focal_mm": 90,
+      "t_stop": 1,
+      "close_focus_mm": 500,
+      "weight_kg": 2,
+      "angle_of_view": {
+        "format": "Super 35",
+        "horizontal": 17.2
+      }
+    },
+    {
+      "id": "120",
+      "name": "120 mm",
+      "focal_mm": 120,
+      "t_stop": 1,
+      "close_focus_mm": 750,
+      "weight_kg": 2.8,
+      "angle_of_view": {
+        "format": "Super 35",
+        "horizontal": 11.9
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "VANTAGE ONE lenses: product information",
+      "publisher": "Vantage",
+      "url": "https://www.vantagefilm.com/file/edee/downloads/optics/1x-spherical-lenses-made-by-hawk/vantage-one-t1-product-info.pdf",
+      "accessed": "2026-12-28"
+    },
+    "table": {
+      "title": "VANTAGE lens table, 2023: complete overview",
+      "publisher": "Vantage",
+      "url": "https://www.vantagefilm.com/file/edee/downloads/rentals/vantage-lens-table-2.pdf",
+      "date": "2023",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The sheet does not say where close focus is measured from."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "mounts": {
+      "source": "table",
+      "grade": "published",
+      "note": "The table says PL unless stated otherwise."
+    }
+  },
+  "gaps": [
+    "Image circle",
+    "Length",
+    "Front diameter",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

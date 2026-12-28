@@ -1,0 +1,118 @@
+{
+  "name": "Scorpio-Lens Anamorphic 2x",
+  "maker": "servicevision",
+  "use": "cinema",
+  "squeeze": 2,
+  "mounts": [
+    "pl"
+  ],
+  "lenses": [
+    {
+      "id": "20",
+      "name": "20 mm",
+      "focal_mm": 20,
+      "t_stop": 2.8,
+      "close_focus_mm": 400,
+      "front_diameter_mm": 95,
+      "weight_kg": 2.45
+    },
+    {
+      "id": "25",
+      "name": "25 mm",
+      "focal_mm": 25,
+      "t_stop": 2.2,
+      "close_focus_mm": 450,
+      "front_diameter_mm": 95,
+      "weight_kg": 2.4
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 2.2,
+      "close_focus_mm": 450,
+      "front_diameter_mm": 95,
+      "weight_kg": 2.05
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 2.2,
+      "close_focus_mm": 500,
+      "front_diameter_mm": 95,
+      "weight_kg": 2.1
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 2.2,
+      "close_focus_mm": 550,
+      "front_diameter_mm": 95,
+      "weight_kg": 2.05
+    },
+    {
+      "id": "60",
+      "name": "60 mm",
+      "focal_mm": 60,
+      "t_stop": 2.8,
+      "close_focus_mm": 300,
+      "front_diameter_mm": 95,
+      "weight_kg": 2.6
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 2.2,
+      "close_focus_mm": 750,
+      "front_diameter_mm": 95,
+      "weight_kg": 2.15
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 2.2,
+      "close_focus_mm": 1000,
+      "front_diameter_mm": 95,
+      "weight_kg": 2.2
+    },
+    {
+      "id": "150",
+      "name": "150 mm",
+      "focal_mm": 150,
+      "t_stop": 2.8,
+      "close_focus_mm": 1000,
+      "front_diameter_mm": 95,
+      "weight_kg": 2.4
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Scorpio-Lens Anamorphic 2x",
+      "publisher": "ServiceVision",
+      "url": "https://www.servicevision.es/en/product/cameras-en/lenses-en/objetivos-y-juegos-pl-full-frame-en/scorpio-lens-anamorphic-2x/",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The sheet does not say where close focus is measured from."
+    },
+    "squeeze": {
+      "source": "sheet",
+      "grade": "published"
+    }
+  },
+  "gaps": [
+    "Image circle",
+    "Length",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

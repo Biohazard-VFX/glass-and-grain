@@ -1,0 +1,89 @@
+{
+  "name": "Venus",
+  "maker": "sirui",
+  "use": "cinema",
+  "squeeze": 1.6,
+  "mounts": [
+    "rf",
+    "l",
+    "e",
+    "z"
+  ],
+  "lenses": [
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 2.9,
+      "t_closed": 16,
+      "close_focus_mm": 900,
+      "filter": "M82 × 0.75"
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 2.9,
+      "t_closed": 16,
+      "close_focus_mm": 750,
+      "filter": "M82 × 0.75"
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 2.9,
+      "t_closed": 16,
+      "close_focus_mm": 850,
+      "filter": "M82 × 0.75"
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 2.9,
+      "t_closed": 16,
+      "close_focus_mm": 900,
+      "filter": "M82 × 0.75"
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135,
+      "t_stop": 2.9,
+      "t_closed": 16,
+      "close_focus_mm": 900,
+      "filter": "M58 × 0.75"
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "SIRUI lens specification table",
+      "publisher": "SIRUI",
+      "url": "https://store.sirui.com/pages/lens-spec-table",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The sheet does not say where close focus is measured from."
+    },
+    "squeeze": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "1.8x for the 135 mm"
+    }
+  },
+  "notes": "For full frame cameras. The 135 mm has a 1.8x squeeze.",
+  "gaps": [
+    "Image circle",
+    "Length",
+    "Front diameter",
+    "Weight",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

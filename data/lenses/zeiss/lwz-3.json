@@ -1,0 +1,61 @@
+{
+  "name": "Lightweight Zoom LWZ.3",
+  "maker": "zeiss",
+  "use": "cinema",
+  "image_circle_mm": 31.1,
+  "squeeze": 1,
+  "mounts": [
+    "pl",
+    "ef",
+    "e",
+    "mft"
+  ],
+  "lenses": [
+    {
+      "id": "21-100",
+      "name": "21-100 mm",
+      "focal_mm": 21,
+      "focal_tele_mm": 100,
+      "t_stop": 2.9,
+      "t_closed": 22,
+      "close_focus_mm": 800,
+      "length_mm": 226,
+      "weight_kg": 2,
+      "angle_of_view": {
+        "format": "Super 35, 24.9 x 18.7 mm, wide end",
+        "horizontal": 61
+      },
+      "front_diameter_mm": 114
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "ZEISS Lightweight Zoom LWZ.3 brochure",
+      "publisher": "ZEISS",
+      "url": "https://www.zeiss.co.uk/content/dam/pno/downloads/cine-lenses/brochures/brochure-zeiss-lightweight-zoom-lwz-3.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Close focus is from the image plane. Length is from the front of the lens to the mount flange."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.21-100.t_stop": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The brochure names the lens T2.9-3.9."
+    }
+  },
+  "notes": "Interchangeable mounts. Also sold for Nikon F.",
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

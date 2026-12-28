@@ -1,0 +1,93 @@
+{
+  "name": "Jupiter",
+  "maker": "sirui",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [
+    "pl",
+    "ef"
+  ],
+  "lenses": [
+    {
+      "id": "24",
+      "name": "24 mm",
+      "focal_mm": 24,
+      "t_stop": 2,
+      "t_closed": 22,
+      "close_focus_mm": 240,
+      "length_mm": 103.7,
+      "weight_kg": 1.247,
+      "filter": "M92 × 0.75",
+      "macro": true
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 2,
+      "t_closed": 22,
+      "close_focus_mm": 240,
+      "length_mm": 109.3,
+      "weight_kg": 1.154,
+      "filter": "M92 × 0.75",
+      "macro": true
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 2,
+      "t_closed": 22,
+      "close_focus_mm": 240,
+      "length_mm": 115.2,
+      "weight_kg": 1.066,
+      "filter": "M92 × 0.75",
+      "macro": true
+    },
+    {
+      "id": "28-85",
+      "name": "28-85 mm",
+      "focal_mm": 28,
+      "focal_tele_mm": 85,
+      "t_stop": 3.2,
+      "t_closed": 22,
+      "close_focus_mm": 700,
+      "length_mm": 215,
+      "weight_kg": 2.52,
+      "filter": "M67 × 0.75"
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "SIRUI lens specification table",
+      "publisher": "SIRUI",
+      "url": "https://store.sirui.com/pages/lens-spec-table",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The sheet does not say where close focus is measured from."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.24.t_stop": {
+      "source": "sheet",
+      "grade": "published",
+      "disputed": true,
+      "note": "SIRUI names this lens 24mm T2 and prints a range of T3.2 to T22 in the same column."
+    }
+  },
+  "notes": "For full frame cameras. Length and weight are for the PL mount.",
+  "gaps": [
+    "Image circle",
+    "Front diameter",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

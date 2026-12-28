@@ -1,0 +1,138 @@
+{
+  "name": "Ensō",
+  "maker": "arri",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [
+    "lpl"
+  ],
+  "lenses": [
+    {
+      "id": "10.5",
+      "name": "10.5 mm",
+      "focal_mm": 10.5,
+      "t_stop": 2.8,
+      "front_diameter_mm": 156
+    },
+    {
+      "id": "14",
+      "name": "14 mm",
+      "focal_mm": 14,
+      "t_stop": 2.5,
+      "front_diameter_mm": 156
+    },
+    {
+      "id": "18",
+      "name": "18 mm",
+      "focal_mm": 18,
+      "t_stop": 2.1,
+      "front_diameter_mm": 95
+    },
+    {
+      "id": "21",
+      "name": "21 mm",
+      "focal_mm": 21,
+      "t_stop": 2.1,
+      "front_diameter_mm": 95
+    },
+    {
+      "id": "24",
+      "name": "24 mm",
+      "focal_mm": 24,
+      "t_stop": 2.1,
+      "front_diameter_mm": 95
+    },
+    {
+      "id": "28",
+      "name": "28 mm",
+      "focal_mm": 28,
+      "t_stop": 2.1,
+      "front_diameter_mm": 95
+    },
+    {
+      "id": "32",
+      "name": "32 mm",
+      "focal_mm": 32,
+      "t_stop": 2.1,
+      "front_diameter_mm": 95
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 2.1,
+      "front_diameter_mm": 95
+    },
+    {
+      "id": "47",
+      "name": "47 mm",
+      "focal_mm": 47,
+      "t_stop": 2.1,
+      "front_diameter_mm": 95
+    },
+    {
+      "id": "58",
+      "name": "58 mm",
+      "focal_mm": 58,
+      "t_stop": 2.1,
+      "front_diameter_mm": 95
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 2.1,
+      "front_diameter_mm": 95
+    },
+    {
+      "id": "105",
+      "name": "105 mm",
+      "focal_mm": 105,
+      "t_stop": 2.1,
+      "front_diameter_mm": 95
+    },
+    {
+      "id": "150",
+      "name": "150 mm",
+      "focal_mm": 150,
+      "t_stop": 2.5,
+      "front_diameter_mm": 95
+    },
+    {
+      "id": "250",
+      "name": "250 mm",
+      "focal_mm": 250,
+      "t_stop": 2.8,
+      "front_diameter_mm": 114
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "ARRI Ensō lenses, primes: configuration overview 3.1.6",
+      "publisher": "ARRI",
+      "url": "https://www.arri.com/resource/blob/386428/edf59fe3cabf4ad5d538c375529dcf1b/3-1-6-arri-ens%C5%8D-lenses-data.pdf",
+      "date": "2026-02",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "notes": "For large format and Super 35. The 250 mm takes extenders that make it a 360 mm T4.0 or a 500 mm T5.8.",
+  "gaps": [
+    "Image circle",
+    "Length",
+    "Weight",
+    "Close focus",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

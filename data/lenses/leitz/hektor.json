@@ -1,0 +1,165 @@
+{
+  "name": "HEKTOR",
+  "maker": "leitz",
+  "use": "cinema",
+  "image_circle_mm": 47.8,
+  "squeeze": 1,
+  "mounts": [
+    "l",
+    "e",
+    "z",
+    "rf"
+  ],
+  "lenses": [
+    {
+      "id": "18",
+      "name": "18 mm",
+      "focal_mm": 18,
+      "t_stop": 2.1,
+      "close_focus_mm": 220,
+      "length_mm": 88.2,
+      "front_diameter_mm": 80,
+      "weight_kg": 0.84,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "diagonal": 101.4
+      }
+    },
+    {
+      "id": "25",
+      "name": "25 mm",
+      "focal_mm": 25,
+      "t_stop": 2.1,
+      "close_focus_mm": 300,
+      "length_mm": 88.2,
+      "front_diameter_mm": 80,
+      "weight_kg": 0.77,
+      "filter": "M77mm x 0.75 screw-in",
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "diagonal": 79.8
+      }
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 2.1,
+      "close_focus_mm": 350,
+      "length_mm": 88.2,
+      "front_diameter_mm": 80,
+      "weight_kg": 0.71,
+      "filter": "M77mm x 0.75 screw-in",
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "diagonal": 63.2
+      }
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 2.1,
+      "close_focus_mm": 500,
+      "length_mm": 88.2,
+      "front_diameter_mm": 80,
+      "weight_kg": 0.66,
+      "filter": "M77mm x 0.75 screw-in",
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "diagonal": 44.6
+      }
+    },
+    {
+      "id": "73",
+      "name": "73 mm",
+      "focal_mm": 73,
+      "t_stop": 2.1,
+      "close_focus_mm": 750,
+      "length_mm": 88.2,
+      "front_diameter_mm": 80,
+      "weight_kg": 0.72,
+      "filter": "M77mm x 0.75 screw-in",
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "diagonal": 33.1
+      }
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 2.1,
+      "close_focus_mm": 850,
+      "length_mm": 123,
+      "front_diameter_mm": 80,
+      "weight_kg": 0.97,
+      "filter": "M77mm x 0.75 screw-in",
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "diagonal": 24.7
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "HEKTOR technical specifications",
+      "publisher": "Leitz Cine",
+      "url": "https://www.leitz-cine.com/product/hektor",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The sheet does not say where close focus is measured from."
+    },
+    "lenses.18.angle_of_view": {
+      "source": "sheet",
+      "grade": "published",
+      "disputed": true,
+      "note": "Printed as the horizontal angle. A full frame picture has this angle across its diagonal, so it is recorded as diagonal."
+    },
+    "lenses.25.angle_of_view": {
+      "source": "sheet",
+      "grade": "published",
+      "disputed": true,
+      "note": "Printed as the horizontal angle. A full frame picture has this angle across its diagonal, so it is recorded as diagonal."
+    },
+    "lenses.35.angle_of_view": {
+      "source": "sheet",
+      "grade": "published",
+      "disputed": true,
+      "note": "Printed as the horizontal angle. A full frame picture has this angle across its diagonal, so it is recorded as diagonal."
+    },
+    "lenses.50.angle_of_view": {
+      "source": "sheet",
+      "grade": "published",
+      "disputed": true,
+      "note": "Printed as the horizontal angle. A full frame picture has this angle across its diagonal, so it is recorded as diagonal."
+    },
+    "lenses.73.angle_of_view": {
+      "source": "sheet",
+      "grade": "published",
+      "disputed": true,
+      "note": "Printed as the horizontal angle. A full frame picture has this angle across its diagonal, so it is recorded as diagonal."
+    },
+    "lenses.100.angle_of_view": {
+      "source": "sheet",
+      "grade": "published",
+      "disputed": true,
+      "note": "Printed as the horizontal angle. A full frame picture has this angle across its diagonal, so it is recorded as diagonal."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "notes": "Interchangeable mounts for mirrorless cameras.",
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

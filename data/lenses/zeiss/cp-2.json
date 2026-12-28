@@ -1,0 +1,247 @@
+{
+  "name": "Compact Prime CP.2",
+  "maker": "zeiss",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [
+    "pl",
+    "ef",
+    "e",
+    "mft"
+  ],
+  "lenses": [
+    {
+      "id": "15",
+      "name": "15 mm",
+      "focal_mm": 15,
+      "t_stop": 2.9,
+      "t_closed": 22,
+      "close_focus_mm": 300,
+      "length_mm": 86,
+      "front_diameter_mm": 114,
+      "weight_kg": 0.9,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 100
+      }
+    },
+    {
+      "id": "18",
+      "name": "18 mm",
+      "focal_mm": 18,
+      "t_stop": 3.6,
+      "t_closed": 22,
+      "close_focus_mm": 300,
+      "length_mm": 80,
+      "front_diameter_mm": 114,
+      "weight_kg": 0.9
+    },
+    {
+      "id": "21",
+      "name": "21 mm",
+      "focal_mm": 21,
+      "t_stop": 2.9,
+      "t_closed": 22,
+      "close_focus_mm": 240,
+      "length_mm": 80,
+      "front_diameter_mm": 114,
+      "weight_kg": 1,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 81
+      }
+    },
+    {
+      "id": "25",
+      "name": "25 mm",
+      "focal_mm": 25,
+      "t_stop": 2.1,
+      "t_closed": 22,
+      "close_focus_mm": 260,
+      "length_mm": 80,
+      "front_diameter_mm": 114,
+      "weight_kg": 0.9,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 72
+      }
+    },
+    {
+      "id": "28",
+      "name": "28 mm",
+      "focal_mm": 28,
+      "t_stop": 2.1,
+      "t_closed": 22,
+      "close_focus_mm": 240,
+      "length_mm": 80,
+      "front_diameter_mm": 114,
+      "weight_kg": 1,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 65
+      }
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 2.1,
+      "t_closed": 22,
+      "close_focus_mm": 300,
+      "length_mm": 80,
+      "front_diameter_mm": 114,
+      "weight_kg": 1,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 54
+      }
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 2.1,
+      "t_closed": 22,
+      "close_focus_mm": 450,
+      "length_mm": 80,
+      "front_diameter_mm": 114,
+      "weight_kg": 0.9,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 40
+      }
+    },
+    {
+      "id": "85",
+      "name": "85 mm",
+      "focal_mm": 85,
+      "t_stop": 2.1,
+      "t_closed": 22,
+      "close_focus_mm": 1000,
+      "length_mm": 80,
+      "front_diameter_mm": 114,
+      "weight_kg": 0.9,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 24
+      }
+    },
+    {
+      "id": "100",
+      "name": "100 mm CF",
+      "focal_mm": 100,
+      "t_stop": 2.1,
+      "t_closed": 22,
+      "close_focus_mm": 700,
+      "length_mm": 132,
+      "front_diameter_mm": 114,
+      "weight_kg": 1.5,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 20
+      }
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135,
+      "t_stop": 2.1,
+      "t_closed": 22,
+      "close_focus_mm": 1000,
+      "length_mm": 149,
+      "front_diameter_mm": 114,
+      "weight_kg": 1.6,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 15
+      }
+    },
+    {
+      "id": "50-macro",
+      "name": "50 mm Macro",
+      "focal_mm": 50,
+      "t_stop": 2.1,
+      "t_closed": 22,
+      "close_focus_mm": 240,
+      "length_mm": 132,
+      "front_diameter_mm": 134,
+      "weight_kg": 1.4,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 40
+      },
+      "macro": true
+    },
+    {
+      "id": "35-super-speed",
+      "name": "35 mm Super Speed",
+      "focal_mm": 35,
+      "t_stop": 1.5,
+      "t_closed": 22,
+      "close_focus_mm": 300,
+      "length_mm": 91,
+      "front_diameter_mm": 114,
+      "weight_kg": 1.1,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 54
+      }
+    },
+    {
+      "id": "50-super-speed",
+      "name": "50 mm Super Speed",
+      "focal_mm": 50,
+      "t_stop": 1.5,
+      "t_closed": 22,
+      "close_focus_mm": 450,
+      "length_mm": 80,
+      "front_diameter_mm": 114,
+      "weight_kg": 0.9,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 40
+      }
+    },
+    {
+      "id": "85-super-speed",
+      "name": "85 mm Super Speed",
+      "focal_mm": 85,
+      "t_stop": 1.5,
+      "t_closed": 22,
+      "close_focus_mm": 1000,
+      "length_mm": 80,
+      "front_diameter_mm": 114,
+      "weight_kg": 0.9,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 24
+      }
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "ZEISS Compact Prime and Zoom lenses brochure",
+      "publisher": "ZEISS",
+      "url": "https://teltec.de/media/pdf/87/cd/c0/broschure_compact_prime_and_zoom_lenses.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Close focus is from the image plane. Length is from the front of the lens to the mount flange."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "notes": "Interchangeable mounts. Also sold for Nikon F.",
+  "gaps": [
+    "Image circle",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

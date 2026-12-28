@@ -1,0 +1,68 @@
+{
+  "name": "Tango Zoom",
+  "maker": "dzofilm",
+  "use": "cinema",
+  "image_circle_mm": 31.5,
+  "squeeze": 1,
+  "mounts": [
+    "pl",
+    "ef"
+  ],
+  "lenses": [
+    {
+      "id": "18-90",
+      "name": "18-90 mm",
+      "focal_mm": 18,
+      "focal_tele_mm": 90,
+      "t_stop": 2.9,
+      "t_closed": 22,
+      "close_focus_mm": 700,
+      "length_mm": 249.1,
+      "front_diameter_mm": 114,
+      "weight_kg": 3.539,
+      "filter": "M105"
+    },
+    {
+      "id": "65-280",
+      "name": "65-280 mm",
+      "focal_mm": 65,
+      "focal_tele_mm": 280,
+      "t_stop": 2.9,
+      "t_closed": 22,
+      "close_focus_mm": 1100,
+      "length_mm": 267.1,
+      "front_diameter_mm": 114,
+      "weight_kg": 3.962,
+      "filter": "M105"
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "DZOFILM Tango Zoom brochure",
+      "publisher": "DZOFILM",
+      "url": "https://offload-assets.framercoder.com/689046c9-6715-4224-91fe-38575c77a6c2/983523e6-2b69-488a-9e7c-6f0b5f40ed95_DZOFILM_Tango_Zoom_Brochures_EN.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Close focus is from the sensor plane. Length is from the front of the lens to the mount flange. Length is for the PL mount."
+    },
+    "lenses.65-280.t_stop": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "T4 at the long end"
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
