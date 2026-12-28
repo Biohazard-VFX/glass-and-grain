@@ -1,0 +1,41 @@
+{
+  "name": "Agfapan APX 100",
+  "maker": "agfa",
+  "codes": [],
+  "kind": "black and white negative",
+  "process": "Black and white",
+  "exposure_index": {
+    "daylight": 100
+  },
+  "rms_granularity": 9,
+  "sensitometry": {
+    "axis": "log exposure",
+    "exposure": [-3.9, -3.8, -3.7, -3.6, -3.5, -3.4, -3.3, -3.2, -3.1, -3.0, -2.9, -2.8, -2.7, -2.6, -2.5, -2.4, -2.3, -2.2, -2.1, -2.0, -1.9, -1.8, -1.7, -1.6, -1.5, -1.4, -1.3, -1.2, -1.1, -1.0, -0.9, -0.8, -0.7, -0.6, -0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0],
+    "density": {
+      "visual": [0.3255, 0.3264, 0.3278, 0.3292, 0.3308, 0.3324, 0.3341, 0.3357, 0.3372, 0.3385, 0.3406, 0.3464, 0.3566, 0.3705, 0.3878, 0.41, 0.436, 0.4662, 0.5009, 0.5433, 0.5932, 0.6459, 0.7058, 0.7681, 0.8339, 0.9034, 0.9749, 1.0493, 1.1265, 1.2063, 1.2869, 1.3671, 1.4436, 1.5182, 1.5905, 1.6593, 1.7255, 1.7899, 1.8536, 1.9185, 1.9818, 2.0428, 2.0992, 2.1512, 2.2005, 2.2468, 2.2893, 2.3294, 2.367, 2.4021, 2.4331, 2.4617, 2.4883, 2.5132, 2.5356, 2.5562, 2.5751, 2.5912, 2.6046, 2.6153]
+    },
+    "densitometry": "Visual"
+  },
+  "gaps": ["Sharpness by layer: the sheet charts one visual curve", "Spectral sensitivity: charted, not recorded yet", "Developer and time of the characteristic curve", "Halation"],
+  "sources": {
+    "sheet": {
+      "title": "Agfa Professional Films technical data, F-PF-E4",
+      "publisher": "Agfa-Gevaert",
+      "url": "https://125px.com/docs/unsorted/agfa/F-PF-E4_en.pdf",
+      "date": "2003-07",
+      "accessed": "2026-12-28",
+      "note": "A copy of Agfa's sheet on another site."
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensitometry": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its own tick labels."
+    }
+  }
+}
