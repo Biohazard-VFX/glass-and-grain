@@ -1,0 +1,32 @@
+{
+  "name": "Rollei RPX 100",
+  "maker": "rollei",
+  "codes": [],
+  "kind": "black and white negative",
+  "process": "Black and white",
+  "exposure_index": {
+    "daylight": 100
+  },
+  "rms_granularity": 7,
+  "gaps": ["Characteristic curve: not in the sheet", "Spectral sensitivity: the sheet has a coarse chart, not recorded yet", "Sharpness", "Halation"],
+  "sources": {
+    "sheet": {
+      "title": "Rollei RPX 100 data sheet, R210701",
+      "publisher": "Hans O. Mahn",
+      "url": "https://www.rolleianalog.com/wp-content/uploads/2021/07/RPX100_Data-Sheet_EN_R210701.pdf",
+      "date": "2021-07",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "rms_granularity": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The sheet does not say how it was measured."
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Retropan 320 Soft",
+  "maker": "foma",
+  "codes": [],
+  "kind": "black and white negative",
+  "process": "Retro Special Developer",
+  "exposure_index": {
+    "daylight": 320
+  },
+  "sensitometry": {
+    "axis": "relative log exposure",
+    "exposure": [-3.1, -3.0, -2.9, -2.8, -2.7, -2.6, -2.5, -2.4, -2.3, -2.2, -2.1, -2.0, -1.9, -1.8, -1.7, -1.6, -1.5, -1.4, -1.3, -1.2, -1.1, -1.0, -0.9, -0.8, -0.7, -0.6, -0.5, -0.4, -0.3, -0.2, -0.1, 0.0],
+    "density": {
+      "3 min": [0.295, 0.353, 0.413, 0.474, 0.534, 0.59, 0.642, 0.691, 0.734, 0.774, 0.81, 0.842, 0.872, 0.904, 0.939, 0.976, 1.018, 1.063, 1.113, 1.168, 1.226, 1.286, 1.346, 1.404, 1.458, 1.508, 1.554, 1.597, 1.638, 1.679, 1.719, null],
+      "5 min": [0.406, 0.475, 0.545, 0.606, 0.661, 0.707, 0.749, 0.79, 0.83, 0.871, 0.911, 0.953, 0.996, 1.041, 1.088, 1.14, 1.196, 1.256, 1.318, 1.382, 1.446, 1.509, 1.569, 1.627, 1.682, 1.732, 1.779, 1.821, 1.86, 1.894, 1.925, 1.953],
+      "8 min": [0.446, 0.513, 0.583, 0.643, 0.696, 0.746, 0.794, 0.839, 0.884, 0.928, 0.971, 1.015, 1.058, 1.106, 1.159, 1.218, 1.282, 1.349, 1.419, 1.49, 1.562, 1.633, 1.702, 1.768, 1.831, 1.89, 1.943, 1.992, 2.036, 2.074, 2.106, 2.133]
+    },
+    "densitometry": "Not stated"
+  },
+  "gaps": ["Spectral sensitivity: charted, not recorded yet", "Granularity", "Sharpness", "Halation"],
+  "sources": {
+    "sheet": {
+      "title": "Retropan 320 Soft data sheet",
+      "publisher": "FOMA BOHEMIA",
+      "url": "https://www.foma.cz/en/retropan320",
+      "date": "2019-09",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensitometry": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Retro Special Developer at 20 C. Traced from the vector chart in the PDF, calibrated on its drawn grid. Exposure follows the spacing of the lines at -2 and -1. The label -3 is printed at the edge of the chart, which that spacing puts at -3.2."
+    }
+  }
+}

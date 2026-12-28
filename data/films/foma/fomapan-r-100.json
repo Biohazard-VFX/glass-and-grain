@@ -1,0 +1,45 @@
+{
+  "name": "Fomapan R 100",
+  "maker": "foma",
+  "codes": [],
+  "kind": "black and white reversal",
+  "process": "R-100",
+  "exposure_index": {
+    "daylight": 100
+  },
+  "rms_granularity": 13,
+  "sensitometry": {
+    "axis": "relative log exposure",
+    "exposure": [-0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9],
+    "density": {
+      "visual": [2.708, 2.684, 2.65, 2.606, 2.552, 2.487, 2.409, 2.312, 2.186, 2.041, 1.883, 1.715, 1.541, 1.364, 1.19, 1.02, 0.86, 0.716, 0.6, 0.509, 0.434, 0.372, 0.321, 0.277, 0.241, 0.209, 0.181, 0.157, 0.136, 0.117, 0.101]
+    },
+    "densitometry": "Not stated"
+  },
+  "gaps": ["Spectral sensitivity: charted, not recorded yet", "Sharpness", "Halation"],
+  "sources": {
+    "sheet": {
+      "title": "Fomapan R 100 data sheet",
+      "publisher": "FOMA BOHEMIA",
+      "url": "https://www.foma.cz/en/fomapan-R-100",
+      "date": "2025-01",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "rms_granularity": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Measured at a gamma of 1.1. The sheet does not give the aperture."
+    },
+    "sensitometry": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its drawn grid."
+    }
+  }
+}
