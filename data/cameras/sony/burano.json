@@ -1,0 +1,376 @@
+{
+  "name": "BURANO",
+  "maker": "sony",
+  "sensor": {
+    "technology": "CMOS",
+    "photosites": [
+      8632,
+      4856
+    ],
+    "width_mm": 35.9,
+    "height_mm": 20.2,
+    "pitch_um": 4.16
+  },
+  "exposure_index": {
+    "base": [
+      800,
+      3200
+    ]
+  },
+  "dynamic_range_stops": 16,
+  "mounts": [
+    "pl"
+  ],
+  "weight_kg": 2.9,
+  "colour": [
+    "sony/s-gamut3-s-log3",
+    "sony/s-gamut3cine-s-log3"
+  ],
+  "modes": [
+    {
+      "id": "ff-8.6k-16x9",
+      "name": "FF 8.6K 16:9",
+      "photosites": [
+        8632,
+        4856
+      ],
+      "width_mm": 35.9,
+      "height_mm": 20.2,
+      "max_fps": 30,
+      "recorded": [
+        [
+          8632,
+          4856
+        ],
+        [
+          7680,
+          4320
+        ]
+      ]
+    },
+    {
+      "id": "ff-8.6k-17x9",
+      "name": "FF 8.6K 17:9",
+      "photosites": [
+        8632,
+        4552
+      ],
+      "width_mm": 35.9,
+      "height_mm": 18.9,
+      "max_fps": 30,
+      "recorded": [
+        [
+          8632,
+          4552
+        ],
+        [
+          8192,
+          4320
+        ]
+      ]
+    },
+    {
+      "id": "ff-5.8k-6x5",
+      "name": "FF 5.8K 6:5",
+      "photosites": [
+        5819,
+        4857
+      ],
+      "width_mm": 24.2,
+      "height_mm": 20.2,
+      "max_fps": 30
+    },
+    {
+      "id": "ffc-6k-16x9",
+      "name": "FFc 6K 16:9",
+      "photosites": [
+        8079,
+        4544
+      ],
+      "width_mm": 33.6,
+      "height_mm": 18.9,
+      "max_fps": 60,
+      "recorded": [
+        [
+          6052,
+          3404
+        ],
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "ffc-6k-17x9",
+      "name": "FFc 6K 17:9",
+      "photosites": [
+        8079,
+        4256
+      ],
+      "width_mm": 33.6,
+      "height_mm": 17.7,
+      "max_fps": 60,
+      "recorded": [
+        [
+          6052,
+          3192
+        ],
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "ffc-3.8k-16x9",
+      "name": "FFc 3.8K 16:9",
+      "photosites": [
+        7694,
+        4328
+      ],
+      "width_mm": 32.0,
+      "height_mm": 18.0,
+      "max_fps": 120,
+      "recorded": [
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "s35-5.8k-16x9",
+      "name": "S35 5.8K 16:9",
+      "photosites": [
+        5760,
+        3240
+      ],
+      "width_mm": 24.0,
+      "height_mm": 13.5,
+      "max_fps": 60,
+      "recorded": [
+        [
+          5760,
+          3240
+        ],
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "s35-5.8k-17x9",
+      "name": "S35 5.8K 17:9",
+      "photosites": [
+        5760,
+        3036
+      ],
+      "width_mm": 24.0,
+      "height_mm": 12.6,
+      "max_fps": 60,
+      "recorded": [
+        [
+          5760,
+          3036
+        ],
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "s35-4.3k-4x3",
+      "name": "S35 4.3K 4:3",
+      "photosites": [
+        5675,
+        4256
+      ],
+      "width_mm": 23.6,
+      "height_mm": 17.7,
+      "max_fps": 60,
+      "recorded": [
+        [
+          4256,
+          3192
+        ]
+      ]
+    },
+    {
+      "id": "s35-1.9k-16x9",
+      "name": "S35 1.9K 16:9",
+      "photosites": [
+        5760,
+        3240
+      ],
+      "width_mm": 24.0,
+      "height_mm": 13.5,
+      "max_fps": 240,
+      "recorded": [
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "s35c-4k-17x9",
+      "name": "S35c 4K 17:9",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 17.0,
+      "height_mm": 9.0,
+      "max_fps": 120,
+      "recorded": [
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "s35c-3.8k-16x9",
+      "name": "S35c 3.8K 16:9",
+      "photosites": [
+        3840,
+        2160
+      ],
+      "width_mm": 16.0,
+      "height_mm": 9.0,
+      "max_fps": 120,
+      "recorded": [
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "manual": {
+      "title": "BURANO MPC-2610 operating instructions, firmware 3.0: effective picture size, slow and quick motion, specifications",
+      "publisher": "Sony",
+      "url": "https://www.sony.com/electronics/support/res/manuals/5056/e3fd8db3224c8fac7a717358298feca7/50560981M.pdf",
+      "date": "2026-05",
+      "accessed": "2026-12-28"
+    },
+    "page": {
+      "title": "BURANO product page: sensor modes",
+      "publisher": "Sony",
+      "url": "https://pro.sony/ue_US/products/digital-cinema-cameras/burano",
+      "accessed": "2026-12-28"
+    },
+    "summary": {
+      "title": "Technical Summary for S-Gamut3.Cine/S-Log3 and S-Gamut3/S-Log3",
+      "publisher": "Sony",
+      "url": "https://pro.sony/s3/cms-static-content/uploadfile/06/1237494271406.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "manual",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "grade": "derived",
+      "note": "The largest width and height of any mode"
+    },
+    "sensor.width_mm": {
+      "grade": "derived",
+      "note": "The largest width of any mode"
+    },
+    "sensor.height_mm": {
+      "grade": "derived",
+      "note": "The largest height of any mode. Sony prints the whole imager as 35.9 x 24.0 mm, but no video mode uses the full height."
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Mode width over photosites"
+    },
+    "colour": {
+      "source": "summary",
+      "grade": "published"
+    },
+    "weight_kg": {
+      "source": "manual",
+      "grade": "published",
+      "note": "With the PL mount adapter. 2.4 kg without it."
+    },
+    "modes": {
+      "source": "page",
+      "grade": "published",
+      "note": "The operating instructions print the same sizes, the rates and the XAVC pictures for every mode."
+    },
+    "modes.ff-5.8k-6x5": {
+      "source": "manual",
+      "grade": "published",
+      "note": "Added in firmware 3.0"
+    },
+    "modes.s35c-3.8k-16x9": {
+      "source": "manual",
+      "grade": "published",
+      "note": "Added in firmware 3.0"
+    },
+    "modes.ff-5.8k-6x5.photosites": {
+      "grade": "derived",
+      "note": "The printed size over the 4.16 um pitch of the 8.6K modes, good to about 12 photosites. Sony prints no pixel count for this mode."
+    },
+    "modes.ffc-6k-16x9.photosites": {
+      "grade": "derived",
+      "note": "The printed size over the 4.16 um pitch of the 8.6K modes, good to about 12 photosites. The 6052 x 3404 picture is scaled down from this area."
+    },
+    "modes.ffc-6k-17x9.photosites": {
+      "grade": "derived",
+      "note": "The printed size over the 4.16 um pitch of the 8.6K modes, good to about 12 photosites. The 6052 x 3192 picture is scaled down from this area."
+    },
+    "modes.ffc-3.8k-16x9.photosites": {
+      "grade": "derived",
+      "note": "The printed size over the 4.16 um pitch of the 8.6K modes, good to about 12 photosites. The 3840 x 2160 picture is scaled down from this area."
+    },
+    "modes.s35-4.3k-4x3.photosites": {
+      "grade": "derived",
+      "note": "The printed size over the 4.16 um pitch of the 8.6K modes, good to about 12 photosites. The 4256 x 3192 picture is scaled down from this area."
+    },
+    "modes.s35-1.9k-16x9.photosites": {
+      "grade": "derived",
+      "note": "The same area as S35 5.8K 16:9. The picture is scaled from it."
+    },
+    "modes.s35-1.9k-16x9.max_fps": {
+      "source": "manual",
+      "grade": "published",
+      "note": "In Slow & Quick Motion"
+    },
+    "modes.s35c-3.8k-16x9.photosites": {
+      "grade": "derived",
+      "note": "The recorded picture. The printed size gives the same pitch as the 8.6K modes, so it isn't scaled."
+    }
+  },
+  "notes": "Modes are for firmware 3.0, released in May 2026. The PL mount adapter comes off to show a lever-lock E mount.",
+  "gaps": [
+    "Recorded picture size of FF 5.8K 6:5",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ]
+}
