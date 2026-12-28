@@ -1,0 +1,316 @@
+{
+  "name": "PYXIS 6K",
+  "maker": "blackmagic",
+  "sensor": {
+    "photosites": [
+      6048,
+      4032
+    ],
+    "width_mm": 36,
+    "height_mm": 24,
+    "pitch_um": 5.94
+  },
+  "exposure_index": {
+    "base": [
+      400,
+      3200
+    ]
+  },
+  "dynamic_range_stops": 13,
+  "mounts": [
+    "pl",
+    "ef"
+  ],
+  "modes": [
+    {
+      "id": "open-gate-3x2",
+      "name": "Open gate 3:2",
+      "photosites": [
+        6048,
+        4032
+      ],
+      "width_mm": 35.93,
+      "height_mm": 23.95,
+      "max_fps": 36,
+      "recorded": [
+        [
+          6048,
+          4032
+        ]
+      ]
+    },
+    {
+      "id": "anamorphic-6x5",
+      "name": "Anamorphic 6:5",
+      "photosites": [
+        4832,
+        4032
+      ],
+      "width_mm": 28.7,
+      "height_mm": 23.95,
+      "max_fps": 36,
+      "recorded": [
+        [
+          4832,
+          4032
+        ]
+      ]
+    },
+    {
+      "id": "6k-17x9",
+      "name": "6K 17:9",
+      "photosites": [
+        6048,
+        3200
+      ],
+      "width_mm": 35.93,
+      "height_mm": 19.01,
+      "max_fps": 48,
+      "recorded": [
+        [
+          6048,
+          3200
+        ]
+      ]
+    },
+    {
+      "id": "6k-16x9",
+      "name": "6K 16:9",
+      "photosites": [
+        6048,
+        3408
+      ],
+      "width_mm": 35.93,
+      "height_mm": 20.24,
+      "max_fps": 46,
+      "recorded": [
+        [
+          6048,
+          3408
+        ]
+      ]
+    },
+    {
+      "id": "6k-2.4x1",
+      "name": "6K 2.4:1",
+      "photosites": [
+        6048,
+        2520
+      ],
+      "width_mm": 35.93,
+      "height_mm": 14.97,
+      "max_fps": 60,
+      "recorded": [
+        [
+          6048,
+          2520
+        ]
+      ]
+    },
+    {
+      "id": "super-35-4x3",
+      "name": "Super 35 4:3",
+      "photosites": [
+        4096,
+        3072
+      ],
+      "width_mm": 24.33,
+      "height_mm": 18.25,
+      "max_fps": 50,
+      "recorded": [
+        [
+          4096,
+          3072
+        ]
+      ]
+    },
+    {
+      "id": "4k-17x9",
+      "name": "4K 17:9",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 24.33,
+      "height_mm": 12.83,
+      "max_fps": 60,
+      "recorded": [
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "4k-16x9",
+      "name": "4K 16:9",
+      "photosites": [
+        4096,
+        2304
+      ],
+      "width_mm": 24.33,
+      "height_mm": 13.69,
+      "max_fps": 60,
+      "recorded": [
+        [
+          4096,
+          2304
+        ]
+      ]
+    },
+    {
+      "id": "super-16-16x9",
+      "name": "Super 16 16:9",
+      "photosites": [
+        2112,
+        1184
+      ],
+      "width_mm": 12.55,
+      "height_mm": 7.03,
+      "max_fps": 100,
+      "recorded": [
+        [
+          2112,
+          1184
+        ]
+      ]
+    },
+    {
+      "id": "1080-hd",
+      "name": "1080 HD",
+      "photosites": [
+        1920,
+        1080
+      ],
+      "width_mm": 11.4,
+      "height_mm": 6.42,
+      "max_fps": 120,
+      "recorded": [
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "specs": {
+      "title": "Blackmagic PYXIS technical specifications, 6K models",
+      "publisher": "Blackmagic Design",
+      "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+      "accessed": "2026-12-28"
+    },
+    "manual": {
+      "title": "Blackmagic PYXIS installation and operation manual, p. 22",
+      "publisher": "Blackmagic Design",
+      "url": "https://documents.blackmagicdesign.com/UserManuals/BlackmagicPYXISManual.pdf",
+      "date": "2026-08",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes": {
+      "source": "manual",
+      "grade": "published",
+      "note": "Every mode but open gate is printed as a window of the sensor."
+    },
+    "mounts": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Sold in three versions with fixed PL, locking EF or L mounts. The L mount has no record here yet."
+    },
+    "modes.open-gate-3x2.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.94 um pitch"
+    },
+    "modes.open-gate-3x2.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.94 um pitch"
+    },
+    "modes.anamorphic-6x5.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.94 um pitch"
+    },
+    "modes.anamorphic-6x5.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.94 um pitch"
+    },
+    "modes.6k-17x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.94 um pitch"
+    },
+    "modes.6k-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.94 um pitch"
+    },
+    "modes.6k-16x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.94 um pitch"
+    },
+    "modes.6k-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.94 um pitch"
+    },
+    "modes.6k-2.4x1.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.94 um pitch"
+    },
+    "modes.6k-2.4x1.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.94 um pitch"
+    },
+    "modes.super-35-4x3.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.94 um pitch"
+    },
+    "modes.super-35-4x3.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.94 um pitch"
+    },
+    "modes.4k-17x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.94 um pitch"
+    },
+    "modes.4k-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.94 um pitch"
+    },
+    "modes.4k-16x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.94 um pitch"
+    },
+    "modes.4k-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.94 um pitch"
+    },
+    "modes.super-16-16x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.94 um pitch"
+    },
+    "modes.super-16-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.94 um pitch"
+    },
+    "modes.1080-hd.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.94 um pitch"
+    },
+    "modes.1080-hd.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the 5.94 um pitch"
+    }
+  },
+  "gaps": [
+    "Weight",
+    "Colour filter pattern",
+    "L mount version",
+    "Film Gen 5 curve and gamut from Blackmagic itself",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ]
+}
