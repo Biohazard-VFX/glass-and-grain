@@ -1,0 +1,28 @@
+{
+  "name": "Super Speed T1.3 for 16 mm",
+  "maker": "zeiss",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [],
+  "lenses": [
+    { "id": "9.5", "name": "9.5 mm", "focal_mm": 9.5, "t_stop": 1.3 },
+    { "id": "12", "name": "12 mm", "focal_mm": 12, "t_stop": 1.3 },
+    { "id": "16", "name": "16 mm", "focal_mm": 16, "t_stop": 1.3 },
+    { "id": "25", "name": "25 mm", "focal_mm": 25, "t_stop": 1.3 },
+    { "id": "50", "name": "50 mm", "focal_mm": 50, "t_stop": 1.3 }
+  ],
+  "sources": {
+    "catalog": {
+      "title": "Arriflex product catalog, 1993, p. 10",
+      "publisher": "ARRI",
+      "url": "https://www.pacificrimcamera.com/rl/00887/00887.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": { "source": "catalog", "grade": "published" },
+    "squeeze": { "grade": "derived", "note": "Spherical lenses" }
+  },
+  "notes": "As sold by ARRI in 1993. The catalog says each Zeiss lens is designed for either 16 mm or 35 mm film, so the 25 and 50 mm here are not the 35 mm lenses of the same length.",
+  "gaps": ["Mount", "Close focus", "Barrel sizes and weights", "Image circle", "Entrance pupils", "Distortion and shading by focus and stop", "Breathing"]
+}

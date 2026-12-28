@@ -1,0 +1,47 @@
+{
+  "name": "Standard T2.1",
+  "maker": "zeiss",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [],
+  "lenses": [
+    { "id": "10", "name": "10 mm", "focal_mm": 10, "t_stop": 2.1 },
+    { "id": "12", "name": "12 mm", "focal_mm": 12, "t_stop": 2.1 },
+    { "id": "14", "name": "14 mm", "focal_mm": 14, "t_stop": 2 },
+    { "id": "16", "name": "16 mm", "focal_mm": 16, "t_stop": 2.1 },
+    { "id": "20", "name": "20 mm", "focal_mm": 20, "t_stop": 2.1 },
+    { "id": "24", "name": "24 mm", "focal_mm": 24, "t_stop": 2.1 },
+    { "id": "28", "name": "28 mm", "focal_mm": 28, "t_stop": 2.1 },
+    { "id": "32", "name": "32 mm", "focal_mm": 32, "t_stop": 2.1 },
+    { "id": "40", "name": "40 mm", "focal_mm": 40, "t_stop": 2.1 },
+    { "id": "50", "name": "50 mm", "focal_mm": 50, "t_stop": 2.1 },
+    { "id": "60-macro", "name": "60 mm Macro", "focal_mm": 60, "t_stop": 3, "macro": true },
+    { "id": "85", "name": "85 mm", "focal_mm": 85, "t_stop": 2.1 },
+    { "id": "100", "name": "100 mm", "focal_mm": 100, "t_stop": 2.1 },
+    { "id": "135", "name": "135 mm", "focal_mm": 135, "t_stop": 2.1 },
+    { "id": "180", "name": "180 mm", "focal_mm": 180, "t_stop": 3 },
+    { "id": "300", "name": "300 mm", "focal_mm": 300, "t_stop": 3 }
+  ],
+  "sources": {
+    "catalog": {
+      "title": "Arriflex product catalog, 1993, p. 10",
+      "publisher": "ARRI",
+      "url": "https://www.pacificrimcamera.com/rl/00887/00887.pdf",
+      "accessed": "2026-12-27"
+    },
+    "prices": {
+      "title": "Arriflex 35mm camera price list, May 1995, p. 8",
+      "publisher": "ARRI",
+      "url": "https://www.pacificrimcamera.com/rl/01048/01048.pdf",
+      "accessed": "2026-12-27"
+    }
+  },
+  "evidence": {
+    "*": { "source": "catalog", "grade": "published" },
+    "squeeze": { "grade": "derived", "note": "Spherical lenses" },
+    "lenses.10": { "source": "prices", "grade": "published", "note": "In the 1995 price list but not the 1993 catalog" },
+    "lenses.14.t_stop": { "source": "catalog", "grade": "published", "disputed": true, "note": "T2.0 in the 1993 catalog and T2.1 in the 1995 price list" }
+  },
+  "notes": "Often called Standard Speeds. ARRI lists them as Zeiss Standards, for 35 mm film. The 1993 catalog offers the 300 mm with a 2x Mutar extender.",
+  "gaps": ["Mount", "Close focus", "Barrel sizes and weights", "Image circle", "Entrance pupils", "Distortion and shading by focus and stop", "Breathing"]
+}
