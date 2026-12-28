@@ -41,9 +41,9 @@ export function check(c: Catalog): string[] {
     if (new Set(r.modes.map((m) => m.id)).size !== r.modes.length) say("two modes share an id");
     for (const m of r.modes) {
       if (m.width_mm > r.sensor.width_mm * 1.005 || m.height_mm > r.sensor.height_mm * 1.005) say(`${m.id} is larger than the sensor`);
-      // Photosites are square, so both sides must give the same pitch.
+      // Photosites are square, so both sides must give the same pitch. Some makers round to 0.1 mm, which matters on small modes.
       const [x, y] = [m.width_mm / m.photosites[0], m.height_mm / m.photosites[1]];
-      if (off(x, y) > 0.012) say(`${m.id}: width gives a pitch of ${(x * 1000).toFixed(3)} um and height ${(y * 1000).toFixed(3)} um`);
+      if (off(x, y) > Math.max(0.012, 0.05 / m.width_mm + 0.05 / m.height_mm)) say(`${m.id}: width gives a pitch of ${(x * 1000).toFixed(3)} um and height ${(y * 1000).toFixed(3)} um`);
     }
   }
 
