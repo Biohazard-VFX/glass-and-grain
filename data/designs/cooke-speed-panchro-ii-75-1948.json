@@ -1,0 +1,130 @@
+{
+  "name": "Speed Panchro Series II 75 mm f/1.86",
+  "maker": "cooke",
+  "use": "cinema",
+  "year": 1948,
+  "inventors": [
+    "Gordon Henry Cook"
+  ],
+  "patent": {
+    "number": "US 2,502,509",
+    "example": "Example II",
+    "filed": "27 December 1948"
+  },
+  "resembles": "Cooke Speed Panchro Series II 75 mm f/2",
+  "type": "Modified Gauss, six elements in four groups",
+  "focal_mm": 75,
+  "f_number": 1.86,
+  "field_deg": 23.4,
+  "printed": {
+    "focal": 1
+  },
+  "stop": {
+    "after": 7,
+    "fraction": 0.5
+  },
+  "surfaces": [
+    {
+      "radius": 0.7572,
+      "thickness": 0.0992,
+      "n": 1.6909,
+      "v": 54.9
+    },
+    {
+      "radius": 2.8338,
+      "thickness": 0.002
+    },
+    {
+      "radius": 0.4839,
+      "thickness": 0.1339,
+      "n": 1.6909,
+      "v": 54.9
+    },
+    {
+      "radius": -2.8338,
+      "thickness": 0.0496,
+      "n": 1.6227,
+      "v": 36.0
+    },
+    {
+      "radius": 0.7572,
+      "thickness": 0.0397
+    },
+    {
+      "radius": -2.8338,
+      "thickness": 0.0397,
+      "n": 1.6535,
+      "v": 33.5
+    },
+    {
+      "radius": 0.3171,
+      "thickness": 0.119
+    },
+    {
+      "radius": 0.9099,
+      "thickness": 0.1488,
+      "n": 1.6909,
+      "v": 54.9
+    },
+    {
+      "radius": -0.2782,
+      "thickness": 0.0471,
+      "n": 1.589,
+      "v": 61.4
+    },
+    {
+      "radius": -1.1049
+    }
+  ],
+  "notes": "Cooke's website names this patent for the 25 mm Series II. Its leaflet gives that lens nine elements and 26.8 mm of back focus, and this design has six and 14.2 mm at that size.",
+  "gaps": [
+    "Coatings",
+    "Clear radii: worked out from the field and aperture"
+  ],
+  "sources": {
+    "patent": {
+      "title": "US 2,502,509: Wide aperture corrected optical objectives",
+      "publisher": "Taylor, Taylor & Hobson",
+      "url": "https://patents.google.com/patent/US2502509A/en",
+      "date": "1950-04-04",
+      "accessed": "2026-12-27"
+    },
+    "sheet": {
+      "title": "Cooke Speed Panchro Series II, Motion Picture Leaflet LEN.45",
+      "publisher": "Cooke Optics",
+      "url": "https://www.pacificrimcamera.com/rl/02112/02112.pdf",
+      "accessed": "2026-12-27"
+    },
+    "cooke": {
+      "title": "Classic Cookes: 25mm T2.2 Cooke Speed Panchro Series II",
+      "publisher": "Cooke Optics",
+      "accessed": "2026-12-27",
+      "url": "https://cookeoptics.com/news-and-events/classic-cookes-25mm-t2-2-cooke-speed-panchro-series-ii-s2-serial-592911-in-production-from-1953-u-s-patent-2502509/"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "patent",
+      "grade": "patent"
+    },
+    "focal_mm": {
+      "source": "sheet",
+      "grade": "derived",
+      "note": "The size this record is scaled to"
+    },
+    "field_deg": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The patent gives no field. This is the 75 mm on the silent frame."
+    },
+    "resembles": {
+      "source": "cooke",
+      "grade": "estimated",
+      "note": "Cooke names this patent for the Series II. Scaled to 75 mm, it has the leaflet's six elements in four groups and its back focus to within 0.12 mm. The front principal point is 0.32 mm off, so it may be a close relative. The lens itself is left without a design."
+    },
+    "stop": {
+      "grade": "estimated",
+      "note": "The patent does not place the diaphragm. The middle of the central air space is assumed."
+    }
+  }
+}
