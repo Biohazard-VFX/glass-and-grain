@@ -1,0 +1,133 @@
+{
+  "name": "PXW-FS7 II",
+  "maker": "sony",
+  "sensor": {
+    "technology": "CMOS",
+    "photosites": [
+      4096,
+      2160
+    ],
+    "width_mm": 24.0,
+    "height_mm": 12.7,
+    "pitch_um": 5.86
+  },
+  "mounts": [
+    "e"
+  ],
+  "weight_kg": 2.0,
+  "modes": [
+    {
+      "id": "s35-17x9",
+      "name": "Super 35 17:9",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 24.0,
+      "height_mm": 12.7,
+      "max_fps": 59.94,
+      "recorded": [
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "s35-16x9",
+      "name": "Super 35 16:9",
+      "photosites": [
+        3840,
+        2160
+      ],
+      "width_mm": 22.5,
+      "height_mm": 12.7,
+      "max_fps": 59.94,
+      "recorded": [
+        [
+          3840,
+          2160
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "manual": {
+      "title": "PXW-FS7M2 operating instructions (Japanese), PDF page 108",
+      "publisher": "Sony",
+      "url": "https://www.sony.jp/professional/support/manual_pdf/c_c/PXW-FS7M2_OM_4690048031.pdf",
+      "accessed": "2026-12-28"
+    },
+    "areas": {
+      "title": "FX9 Firmware Version 2: Scan Modes, Deep Dive",
+      "publisher": "Sony Cine",
+      "url": "https://sony-cinematography.com/articles/fx9-firmware-version-2-scan-modes-deep-dive/",
+      "accessed": "2026-12-28",
+      "note": "The first figure gives the PXW-FS7M2 sensor size at 17:9"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "manual",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "manual",
+      "grade": "derived",
+      "note": "The 17:9 picture size. The manual gives 8.8 million effective pixels at 17:9, which matches it."
+    },
+    "sensor.width_mm": {
+      "source": "areas",
+      "grade": "published"
+    },
+    "sensor.height_mm": {
+      "source": "areas",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "weight_kg": {
+      "source": "manual",
+      "grade": "published",
+      "note": "Body only"
+    },
+    "modes.s35-17x9.photosites": {
+      "source": "manual",
+      "grade": "derived",
+      "note": "The picture size. It matches the 8.8 million effective pixels printed for 17:9."
+    },
+    "modes.s35-16x9.photosites": {
+      "source": "manual",
+      "grade": "derived",
+      "note": "The picture size. It matches the 8.3 million effective pixels printed for 16:9."
+    },
+    "modes.s35-17x9.width_mm": {
+      "source": "areas",
+      "grade": "published"
+    },
+    "modes.s35-17x9.height_mm": {
+      "source": "areas",
+      "grade": "published"
+    },
+    "modes.s35-16x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the sensor size over its photosites"
+    },
+    "modes.s35-16x9.height_mm": {
+      "source": "areas",
+      "grade": "published"
+    }
+  },
+  "gaps": [
+    "Areas read for 2K and Full HD video",
+    "Dynamic range",
+    "Exposure index",
+    "Film curve and gamut",
+    "Shutter type",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ]
+}

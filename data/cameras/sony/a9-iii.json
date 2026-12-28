@@ -1,0 +1,90 @@
+{
+  "name": "a9 III",
+  "maker": "sony",
+  "sensor": {
+    "technology": "CMOS",
+    "photosites": [
+      6000,
+      4000
+    ],
+    "width_mm": 35.6,
+    "height_mm": 23.8,
+    "pitch_um": 5.93
+  },
+  "exposure_index": {
+    "min": 250,
+    "max": 25600
+  },
+  "mounts": [
+    "e"
+  ],
+  "weight_kg": 0.703,
+  "colour": [
+    "sony/s-gamut3-s-log3",
+    "sony/s-gamut3cine-s-log3"
+  ],
+  "modes": [
+    {
+      "id": "full-stills",
+      "name": "Full sensor, stills",
+      "photosites": [
+        6000,
+        4000
+      ],
+      "width_mm": 35.6,
+      "height_mm": 23.8,
+      "recorded": [
+        [
+          6000,
+          4000
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "guide": {
+      "title": "ILCE-9M3 help guide, PDF pages 262, 305 and 663 to 666",
+      "publisher": "Sony",
+      "url": "https://helpguide.sony.net/ilc/2380/v1/en/print.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "guide",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "guide",
+      "grade": "published",
+      "note": "The largest 3:2 still picture"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "exposure_index": {
+      "source": "guide",
+      "grade": "published",
+      "note": "For movies, without the extended range"
+    },
+    "weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "note": "With battery and memory card"
+    },
+    "colour": {
+      "source": "guide",
+      "grade": "published",
+      "note": "Both gamuts are offered with S-Log3."
+    }
+  },
+  "gaps": [
+    "Areas read for 4K and Full HD video",
+    "Dynamic range",
+    "Shutter type",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ]
+}

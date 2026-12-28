@@ -1,0 +1,181 @@
+{
+  "name": "PXW-FX9",
+  "maker": "sony",
+  "sensor": {
+    "technology": "CMOS",
+    "photosites": [
+      6008,
+      3168
+    ],
+    "width_mm": 35.7,
+    "height_mm": 18.8,
+    "pitch_um": 5.94
+  },
+  "exposure_index": {
+    "base": [
+      800,
+      4000
+    ]
+  },
+  "dynamic_range_stops": 15,
+  "mounts": [
+    "e"
+  ],
+  "weight_kg": 2.0,
+  "modes": [
+    {
+      "id": "ff-6k-17x9",
+      "name": "FF 6K 17:9",
+      "photosites": [
+        6008,
+        3168
+      ],
+      "width_mm": 35.7,
+      "height_mm": 18.8,
+      "max_fps": 30,
+      "recorded": [
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "ff-crop-5k-17x9",
+      "name": "FF crop 5K 17:9",
+      "photosites": [
+        5008,
+        2640
+      ],
+      "width_mm": 29.76,
+      "height_mm": 15.67,
+      "max_fps": 60,
+      "recorded": [
+        [
+          4096,
+          2160
+        ]
+      ]
+    },
+    {
+      "id": "s35-4k-17x9",
+      "name": "S35 4K 17:9",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 24.34,
+      "height_mm": 12.82,
+      "max_fps": 60,
+      "recorded": [
+        [
+          4096,
+          2160
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "PXW-FX9 specifications (Japanese), page 1",
+      "publisher": "Sony",
+      "url": "https://www.sony.jp/products/catalog/SPC_PXW-FX9.pdf",
+      "accessed": "2026-12-28"
+    },
+    "areas": {
+      "title": "Is FX9 a large-format or a Super35 camera?",
+      "publisher": "Sony Cine",
+      "url": "https://sony-cinematography.com/faqs/is-fx9-a-large-format-or-a-super35-camera/",
+      "accessed": "2026-12-28",
+      "note": "The imager scan mode diagram"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensor": {
+      "source": "areas",
+      "grade": "published",
+      "note": "The FF 6K area at 17:9"
+    },
+    "sensor.technology": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "exposure_index": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "In Cine EI mode"
+    },
+    "dynamic_range_stops": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Sony prints 15+."
+    },
+    "weight_kg": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Body only"
+    },
+    "modes": {
+      "source": "areas",
+      "grade": "published"
+    },
+    "modes.ff-6k-17x9.max_fps": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "modes.ff-6k-17x9.recorded": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "modes.ff-crop-5k-17x9.max_fps": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "modes.ff-crop-5k-17x9.recorded": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "modes.s35-4k-17x9.max_fps": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "modes.s35-4k-17x9.recorded": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "modes.ff-crop-5k-17x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the sensor size over its photosites"
+    },
+    "modes.ff-crop-5k-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the sensor size over its photosites"
+    },
+    "modes.s35-4k-17x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the sensor size over its photosites"
+    },
+    "modes.s35-4k-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the sensor size over its photosites"
+    }
+  },
+  "notes": "The camera also records 3840 x 2160 and 1920 x 1080 from the 16:9 part of each area.",
+  "gaps": [
+    "Photosites of the 16:9 areas",
+    "Areas read in FF 2K and S35 2K",
+    "Film curve and gamut",
+    "Shutter type",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "name": "a7R V",
+  "maker": "sony",
+  "sensor": {
+    "technology": "CMOS",
+    "photosites": [
+      9504,
+      6336
+    ],
+    "width_mm": 35.7,
+    "height_mm": 23.8,
+    "pitch_um": 3.76
+  },
+  "exposure_index": {
+    "min": 100,
+    "max": 32000
+  },
+  "mounts": [
+    "e"
+  ],
+  "weight_kg": 0.723,
+  "colour": [
+    "sony/s-gamut3-s-log3",
+    "sony/s-gamut3cine-s-log3"
+  ],
+  "modes": [
+    {
+      "id": "full-stills",
+      "name": "Full sensor, stills",
+      "photosites": [
+        9504,
+        6336
+      ],
+      "width_mm": 35.7,
+      "height_mm": 23.8,
+      "recorded": [
+        [
+          9504,
+          6336
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "guide": {
+      "title": "ILCE-7RM5 help guide, PDF pages 224, 255 and 581 to 583",
+      "publisher": "Sony",
+      "url": "https://helpguide.sony.net/ilc/2230/v1/en/print.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "guide",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "guide",
+      "grade": "published",
+      "note": "The largest 3:2 still picture"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "exposure_index": {
+      "source": "guide",
+      "grade": "published",
+      "note": "For movies, without the extended range"
+    },
+    "weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "note": "With battery and memory card"
+    },
+    "colour": {
+      "source": "guide",
+      "grade": "published",
+      "note": "Both gamuts are offered with S-Log3."
+    }
+  },
+  "gaps": [
+    "Areas read for 8K, 4K and Full HD video. 8K and full-frame 4K at 60 fps are only described as about 1.2 times narrower.",
+    "Dynamic range",
+    "Shutter type",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ]
+}
