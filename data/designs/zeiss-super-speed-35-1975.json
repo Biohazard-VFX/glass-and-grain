@@ -3,14 +3,17 @@
   "maker": "zeiss",
   "use": "cinema",
   "year": 1975,
-  "inventors": ["Erhard Glatzel", "Heinz Zajadatz"],
+  "inventors": [
+    "Erhard Glatzel",
+    "Heinz Zajadatz"
+  ],
   "patent": {
     "number": "US 4,089,591",
     "example": "Example 5, Fig. 5",
     "filed": "1976, priority Germany 22 March 1975"
   },
-  "resembles": "ZEISS Super Speed 35 mm T1.3",
-  "type": "Gauss derivative, eight elements, one asphere",
+  "resembles": "ZEISS Super Speed 35 mm T1.4",
+  "type": "Gauss derivative, eight elements in six groups, one asphere",
   "focal_mm": 35,
   "f_number": 1.24,
   "field_deg": 45.5,
@@ -21,26 +24,89 @@
   },
   "stop": {
     "after": 7,
-    "fraction": 0.5
+    "fraction": 0.685
   },
   "surfaces": [
-    { "radius": 7.76825, "thickness": 0.07029, "n": 1.61772, "v": 49.78 },
-    { "radius": 1.0587, "thickness": 0.606421 },
-    { "radius": 1.52799, "thickness": 0.26462, "n": 1.78831, "v": 47.37 },
-    { "radius": -4.18431, "thickness": 0.002756 },
-    { "radius": 0.98508, "thickness": 0.239812, "n": 1.78831, "v": 47.37 },
-    { "radius": -14.21809, "thickness": 0.210869, "n": 1.71736, "v": 29.52 },
-    { "radius": 0.85922, "thickness": 0.204805 },
-    { "radius": -51.95926, "thickness": 0.052373, "n": 1.54814, "v": 45.75, "even": [-1.1482254] },
-    { "radius": 0.90368, "thickness": 0.162631 },
-    { "radius": -0.82289, "thickness": 0.041347, "n": 1.7618, "v": 26.95 },
-    { "radius": 0.95715, "thickness": 0.206734, "n": 1.78831, "v": 47.37 },
-    { "radius": -0.81701, "thickness": 0.002756 },
-    { "radius": 1.46318, "thickness": 0.121284, "n": 1.78831, "v": 47.37 },
-    { "radius": -2.14293 }
+    {
+      "radius": 7.76825,
+      "thickness": 0.07029,
+      "n": 1.61772,
+      "v": 49.78
+    },
+    {
+      "radius": 1.0587,
+      "thickness": 0.606421
+    },
+    {
+      "radius": 1.52799,
+      "thickness": 0.26462,
+      "n": 1.78831,
+      "v": 47.37
+    },
+    {
+      "radius": -4.18431,
+      "thickness": 0.002756
+    },
+    {
+      "radius": 0.98508,
+      "thickness": 0.239812,
+      "n": 1.78831,
+      "v": 47.37
+    },
+    {
+      "radius": -14.21809,
+      "thickness": 0.210869,
+      "n": 1.71736,
+      "v": 29.52
+    },
+    {
+      "radius": 0.85922,
+      "thickness": 0.204805
+    },
+    {
+      "radius": -51.95926,
+      "thickness": 0.052373,
+      "n": 1.54814,
+      "v": 45.75,
+      "even": [
+        -1.1482254
+      ]
+    },
+    {
+      "radius": 0.90368,
+      "thickness": 0.162631
+    },
+    {
+      "radius": -0.82289,
+      "thickness": 0.041347,
+      "n": 1.7618,
+      "v": 26.95
+    },
+    {
+      "radius": 0.95715,
+      "thickness": 0.206734,
+      "n": 1.78831,
+      "v": 47.37
+    },
+    {
+      "radius": -0.81701,
+      "thickness": 0.002756
+    },
+    {
+      "radius": 1.46318,
+      "thickness": 0.121284,
+      "n": 1.78831,
+      "v": 47.37
+    },
+    {
+      "radius": -2.14293
+    }
   ],
   "notes": "The table prints the front of the fourth lens as R4 = -51.95926 with an aspheric term of -1.1482254, for a focal length of 1.",
-  "gaps": ["Coatings", "Clear radii: worked out from the field and aperture"],
+  "gaps": [
+    "Coatings",
+    "Clear radii: worked out from the field and aperture"
+  ],
   "sources": {
     "patent": {
       "title": "US 4,089,591: Extremely high speed objective",
@@ -48,19 +114,38 @@
       "url": "https://patents.google.com/patent/US4089591A/en",
       "date": "1978-05-16",
       "accessed": "2026-12-26"
+    },
+    "sheet": {
+      "title": "New \"Super Speed\" Zeiss lenses, technical data sheet 637AF375",
+      "publisher": "ARRI",
+      "url": "https://www.pacificrimcamera.com/rl/01386/01386.pdf",
+      "accessed": "2026-12-27"
     }
   },
   "evidence": {
-    "*": { "source": "patent", "grade": "patent" },
-    "focal_mm": { "grade": "derived", "note": "The size this record is scaled to" },
+    "*": {
+      "source": "patent",
+      "grade": "patent"
+    },
+    "focal_mm": {
+      "grade": "derived",
+      "note": "The size this record is scaled to"
+    },
     "resembles": {
+      "source": "sheet",
       "grade": "estimated",
-      "note": "Judged from the maker, date and shape. The patent does not name a product."
+      "note": "The patent does not name a product. The eight elements, six groups, one asphere and 45 degree field match ARRI's data sheet, and the surfaces lie within 0.18 mm rms of its section drawing. The next closest example is 0.61 mm off."
     },
     "stop": {
-      "source": "patent",
+      "source": "sheet",
       "grade": "estimated",
-      "note": "The patent marks which air space holds the diaphragm but not where in it. The middle is assumed."
+      "note": "Measured on ARRI's section drawing"
+    },
+    "lens": {
+      "source": "sheet",
+      "grade": "estimated",
+      "note": "The patent does not name a product. The eight elements, six groups, one asphere and 45 degree field match ARRI's data sheet, and the surfaces lie within 0.18 mm rms of its section drawing. The next closest example is 0.61 mm off."
     }
-  }
+  },
+  "lens": "zeiss/super-speed-t1-4/35"
 }

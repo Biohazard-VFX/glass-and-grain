@@ -1,5 +1,5 @@
 {
-  "name": "Super Speed 25 mm f/1.24",
+  "name": "Super Speed 25 mm f/1.23",
   "maker": "zeiss",
   "use": "cinema",
   "year": 1976,
@@ -8,122 +8,122 @@
   ],
   "patent": {
     "number": "US 4,136,931",
-    "example": "Example 6, Fig. 1",
-    "filed": "2 December 1976"
+    "example": "Example 8, Fig. 1",
+    "filed": "2 December 1976, priority Germany 6 December 1975"
   },
-  "resembles": "ZEISS Super Speed 25 mm T1.3",
-  "type": "Retrofocus wide angle, ten elements, one asphere",
+  "resembles": "ZEISS Super Speed 25 mm T1.4",
+  "type": "Retrofocus wide angle, ten elements in nine groups, one asphere",
   "focal_mm": 25,
-  "f_number": 1.24,
+  "f_number": 1.23,
   "field_deg": 60,
   "printed": {
     "focal": 1,
-    "back_focus": 1.04162,
+    "back_focus": 1.02697,
     "line": "d"
   },
   "stop": {
-    "after": 12,
-    "fraction": 0.5
+    "after": 10,
+    "fraction": 0.84
   },
   "surfaces": [
     {
-      "radius": 2.37259,
-      "thickness": 0.082227,
+      "radius": 2.52595,
+      "thickness": 0.128446,
       "n": 1.68273,
       "v": 44.51
     },
     {
-      "radius": 1.0522,
-      "thickness": 0.323144
+      "radius": 1.09628,
+      "thickness": 0.315556
     },
     {
-      "radius": 5.42735,
-      "thickness": 0.115655,
+      "radius": 6.34487,
+      "thickness": 0.119628,
       "n": 1.65016,
       "v": 39.14
     },
     {
-      "radius": 1.49703,
-      "thickness": 0.478375
+      "radius": 1.41026,
+      "thickness": 0.488096
     },
     {
-      "radius": 1.96776,
-      "thickness": 0.266661,
+      "radius": 2.00645,
+      "thickness": 0.230053,
       "n": 1.744,
       "v": 44.77
     },
     {
-      "radius": -9.79152,
-      "thickness": 0.096059
+      "radius": -10.056,
+      "thickness": 0.084353
     },
     {
-      "radius": 7.89031,
-      "thickness": 0.190582,
+      "radius": 9.3578,
+      "thickness": 0.173307,
       "n": 1.713,
       "v": 53.85
     },
     {
-      "radius": -2.90218,
-      "thickness": 0.003074
+      "radius": -2.81386,
+      "thickness": 0.003068
     },
     {
-      "radius": 0.86642,
-      "thickness": 0.161764,
+      "radius": 0.88344,
+      "thickness": 0.195929,
       "n": 1.717,
       "v": 47.99
     },
     {
-      "radius": 1.00774,
-      "thickness": 0.330828
+      "radius": 1.02017,
+      "thickness": 0.337795
     },
     {
-      "radius": 5.70604,
-      "thickness": 0.059557,
+      "radius": 5.69393,
+      "thickness": 0.062498,
       "n": 1.54814,
       "v": 45.75,
       "conic": -1,
       "even": [
-        -0.3425317
+        -0.38418157
       ]
     },
     {
-      "radius": 0.90465,
-      "thickness": 0.24937
+      "radius": 0.95622,
+      "thickness": 0.233887
     },
     {
-      "radius": -0.8298,
-      "thickness": 0.041498,
+      "radius": -0.90273,
+      "thickness": 0.047161,
       "n": 1.84666,
       "v": 23.82
     },
     {
-      "radius": 2.54792,
-      "thickness": 0.255134,
+      "radius": 2.14068,
+      "thickness": 0.253442,
       "n": 1.78831,
       "v": 47.37
     },
     {
-      "radius": -1.03717,
-      "thickness": 0.003842
+      "radius": -1.11219,
+      "thickness": 0.002301
     },
     {
-      "radius": 9.51371,
-      "thickness": 0.139478,
+      "radius": 10.4996,
+      "thickness": 0.137648,
       "n": 1.713,
       "v": 53.85
     },
     {
-      "radius": -1.77821,
-      "thickness": 0.003074
+      "radius": -1.78824,
+      "thickness": 0.0023
     },
     {
-      "radius": 3.05211,
-      "thickness": 0.139862,
+      "radius": 3.34428,
+      "thickness": 0.134965,
       "n": 1.7335,
       "v": 51.65
     },
     {
-      "radius": -4.40528
+      "radius": -3.80673
     }
   ],
   "sources": {
@@ -133,9 +133,15 @@
       "url": "https://patents.google.com/patent/US4136931A/en",
       "date": "1979-01-30",
       "accessed": "2026-12-27"
+    },
+    "sheet": {
+      "title": "New \"Super Speed\" Zeiss lenses, technical data sheet 637AF375",
+      "publisher": "ARRI",
+      "url": "https://www.pacificrimcamera.com/rl/01386/01386.pdf",
+      "accessed": "2026-12-27"
     }
   },
-  "notes": "The patent has eight examples, all for a 60 to 62 degree field at about f/1.25. This one traces to its printed focal length and back focus.",
+  "notes": "The claims print this table again with the rear radius of the sixth lens as 1.84666, which is its refractive index. The table in the description is used. It comes to a focus 26.0 mm behind the last surface, where the patent prints 25.7 mm.",
   "gaps": [
     "Coatings",
     "Clear radii: worked out from the field and aperture"
@@ -150,13 +156,20 @@
       "note": "The size this record is scaled to"
     },
     "resembles": {
+      "source": "sheet",
       "grade": "estimated",
-      "note": "Judged from the maker, date, speed and field. The patent does not name a product or say which example was built."
+      "note": "The patent does not name a product. The ten elements, nine groups, one asphere and 60 degree field match ARRI's data sheet, and the surfaces lie within 0.15 mm rms of its section drawing. The next closest example is 0.41 mm off."
     },
     "stop": {
-      "source": "patent",
+      "source": "sheet",
       "grade": "estimated",
-      "note": "The patent marks which air space holds the diaphragm but not where in it. The middle is assumed."
+      "note": "Measured on ARRI's section drawing"
+    },
+    "lens": {
+      "source": "sheet",
+      "grade": "estimated",
+      "note": "The patent does not name a product. The ten elements, nine groups, one asphere and 60 degree field match ARRI's data sheet, and the surfaces lie within 0.15 mm rms of its section drawing. The next closest example is 0.41 mm off."
     }
-  }
+  },
+  "lens": "zeiss/super-speed-t1-4/25"
 }
