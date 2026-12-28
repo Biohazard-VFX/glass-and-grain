@@ -25,7 +25,7 @@ Start at [`/api/v1/index.json`](https://glassandgrain.dev/api/v1/index.json), or
 npx skills add Biohazard-VFX/glass-and-grain --skill glass-and-grain
 ```
 
-**Plugins.** [Setup and downloads](https://glassandgrain.dev/use/#agents) for Claude Code, ChatGPT and Hermes Agent. The [portable plugin](plugins/glass-and-grain) pairs the skill with the read-only MCP server.
+**Plugins.** [Setup and downloads](https://glassandgrain.dev/use/#agents) for Claude Code, ChatGPT and Hermes Agent. Biohazard VFX publishes the [portable plugin](plugins/glass-and-grain) and operates the read-only MCP server and public JSON API. The skill uses either route only when you ask for Glass and Grain or have chosen it for the task.
 
 **MCP server.** Connect directly:
 
