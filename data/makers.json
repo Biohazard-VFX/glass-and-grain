@@ -138,5 +138,9 @@
   "digital-bolex": {
     "name": "Digital Bolex",
     "url": "https://www.digitalbolex.com"
+  },
+  "agfa": {
+    "name": "Agfa",
+    "url": "https://www.agfa.com"
   }
 }
