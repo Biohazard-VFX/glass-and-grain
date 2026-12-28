@@ -1,0 +1,172 @@
+{
+  "name": "Z5II",
+  "maker": "nikon",
+  "sensor": {
+    "technology": "CMOS",
+    "photosites": [
+      6048,
+      4032
+    ],
+    "width_mm": 35.9,
+    "height_mm": 23.9,
+    "pitch_um": 5.94
+  },
+  "exposure_index": {
+    "min": 100,
+    "max": 51200
+  },
+  "mounts": [
+    "z"
+  ],
+  "weight_kg": 0.62,
+  "modes": [
+    {
+      "id": "full-stills",
+      "name": "Full sensor, stills",
+      "photosites": [
+        6048,
+        4032
+      ],
+      "width_mm": 35.9,
+      "height_mm": 23.9,
+      "recorded": [
+        [
+          6048,
+          4032
+        ]
+      ]
+    },
+    {
+      "id": "fx-16x9",
+      "name": "FX 16:9",
+      "photosites": [
+        6048,
+        3402
+      ],
+      "width_mm": 35.9,
+      "height_mm": 20.2,
+      "max_fps": 119.88,
+      "recorded": [
+        [
+          4032,
+          2268
+        ],
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "dx-16x9",
+      "name": "DX 16:9",
+      "photosites": [
+        3984,
+        2240
+      ],
+      "width_mm": 23.7,
+      "height_mm": 13.3,
+      "max_fps": 59.94,
+      "recorded": [
+        [
+          3984,
+          2240
+        ],
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "specs": {
+      "title": "Z5II reference guide: specifications",
+      "publisher": "Nikon",
+      "url": "https://onlinemanual.nikonimglib.com/z5II/en/specifications_379.html",
+      "accessed": "2026-12-28"
+    },
+    "areas": {
+      "title": "Z5II reference guide: video image area options",
+      "publisher": "Nikon",
+      "url": "https://onlinemanual.nikonimglib.com/z5II/en/video_image_area_options_47.html",
+      "accessed": "2026-12-28"
+    },
+    "frames": {
+      "title": "Z5II reference guide: video frame size and rate options",
+      "publisher": "Nikon",
+      "url": "https://onlinemanual.nikonimglib.com/z5II/en/video_frame_size_and_rate_options_45.html",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "specs",
+      "grade": "published",
+      "note": "The largest still picture"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "exposure_index": {
+      "source": "specs",
+      "grade": "published",
+      "note": "For video in mode M, without the extended range"
+    },
+    "weight_kg": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Body only"
+    },
+    "modes.fx-16x9": {
+      "source": "frames",
+      "grade": "published",
+      "note": "The fastest rate is for 1920 x 1080. The larger sizes reach 29.97 fps, because 3840 x 2160 at 59.94 and 50 fps always uses DX."
+    },
+    "modes.fx-16x9.width_mm": {
+      "source": "areas",
+      "grade": "published"
+    },
+    "modes.fx-16x9.height_mm": {
+      "source": "areas",
+      "grade": "published"
+    },
+    "modes.dx-16x9": {
+      "source": "frames",
+      "grade": "published"
+    },
+    "modes.dx-16x9.width_mm": {
+      "source": "areas",
+      "grade": "published"
+    },
+    "modes.dx-16x9.height_mm": {
+      "source": "areas",
+      "grade": "published"
+    },
+    "modes.fx-16x9.photosites": {
+      "grade": "derived",
+      "note": "Full width of the sensor at 16:9. Nikon prints the size in mm but not in pixels."
+    }
+  },
+  "gaps": [
+    "Dynamic range",
+    "N-Log curve and gamut",
+    "Shutter type",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ]
+}
