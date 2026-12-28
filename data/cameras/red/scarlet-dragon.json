@@ -1,0 +1,348 @@
+{
+  "name": "SCARLET DRAGON 6K",
+  "maker": "red",
+  "sensor": {
+    "technology": "CMOS",
+    "photosites": [
+      6144,
+      3160
+    ],
+    "width_mm": 30.7,
+    "height_mm": 15.8,
+    "pitch_um": 5
+  },
+  "dynamic_range_stops": 16.5,
+  "mounts": [
+    "pl",
+    "ef"
+  ],
+  "weight_kg": 2.27,
+  "modes": [
+    {
+      "id": "6k-ff",
+      "name": "6K FF",
+      "photosites": [
+        6144,
+        3160
+      ],
+      "width_mm": 30.72,
+      "height_mm": 15.8,
+      "max_fps": 12
+    },
+    {
+      "id": "6k-3x2",
+      "name": "6K 3:2",
+      "photosites": [
+        4752,
+        3160
+      ],
+      "width_mm": 23.76,
+      "height_mm": 15.8
+    },
+    {
+      "id": "6k-6x5",
+      "name": "6K 6:5",
+      "photosites": [
+        3792,
+        3160
+      ],
+      "width_mm": 18.96,
+      "height_mm": 15.8
+    },
+    {
+      "id": "5k-ff",
+      "name": "5K FF",
+      "photosites": [
+        5120,
+        2700
+      ],
+      "width_mm": 25.6,
+      "height_mm": 13.5,
+      "max_fps": 48
+    },
+    {
+      "id": "5k-2x1",
+      "name": "5K 2:1",
+      "photosites": [
+        5120,
+        2560
+      ],
+      "width_mm": 25.6,
+      "height_mm": 12.8
+    },
+    {
+      "id": "5k-2.4x1",
+      "name": "5K 2.4:1",
+      "photosites": [
+        5120,
+        2160
+      ],
+      "width_mm": 25.6,
+      "height_mm": 10.8,
+      "max_fps": 60
+    },
+    {
+      "id": "5k-16x9",
+      "name": "5K 16:9",
+      "photosites": [
+        4800,
+        2700
+      ],
+      "width_mm": 24,
+      "height_mm": 13.5
+    },
+    {
+      "id": "5k-6x5",
+      "name": "5K 6:5",
+      "photosites": [
+        3240,
+        2700
+      ],
+      "width_mm": 16.2,
+      "height_mm": 13.5
+    },
+    {
+      "id": "4k-ff",
+      "name": "4K FF",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 20.48,
+      "height_mm": 10.8,
+      "max_fps": 60
+    },
+    {
+      "id": "4k-2x1",
+      "name": "4K 2:1",
+      "photosites": [
+        4096,
+        2048
+      ],
+      "width_mm": 20.48,
+      "height_mm": 10.24
+    },
+    {
+      "id": "4k-2.4x1",
+      "name": "4K 2.4:1",
+      "photosites": [
+        4096,
+        1728
+      ],
+      "width_mm": 20.48,
+      "height_mm": 8.64,
+      "max_fps": 75
+    },
+    {
+      "id": "4k-16x9",
+      "name": "4K 16:9",
+      "photosites": [
+        3840,
+        2160
+      ],
+      "width_mm": 19.2,
+      "height_mm": 10.8
+    },
+    {
+      "id": "4k-6x5",
+      "name": "4K 6:5",
+      "photosites": [
+        2592,
+        2160
+      ],
+      "width_mm": 12.96,
+      "height_mm": 10.8
+    },
+    {
+      "id": "3k-ff",
+      "name": "3K FF",
+      "photosites": [
+        3072,
+        1620
+      ],
+      "width_mm": 15.36,
+      "height_mm": 8.1,
+      "max_fps": 75
+    },
+    {
+      "id": "3k-2x1",
+      "name": "3K 2:1",
+      "photosites": [
+        3072,
+        1536
+      ],
+      "width_mm": 15.36,
+      "height_mm": 7.68
+    },
+    {
+      "id": "3k-2.4x1",
+      "name": "3K 2.4:1",
+      "photosites": [
+        3072,
+        1296
+      ],
+      "width_mm": 15.36,
+      "height_mm": 6.48,
+      "max_fps": 100
+    },
+    {
+      "id": "3k-16x9",
+      "name": "3K 16:9",
+      "photosites": [
+        2880,
+        1620
+      ],
+      "width_mm": 14.4,
+      "height_mm": 8.1
+    },
+    {
+      "id": "3k-6x5",
+      "name": "3K 6:5",
+      "photosites": [
+        1944,
+        1620
+      ],
+      "width_mm": 9.72,
+      "height_mm": 8.1
+    },
+    {
+      "id": "2k-ff",
+      "name": "2K FF",
+      "photosites": [
+        2048,
+        1080
+      ],
+      "width_mm": 10.24,
+      "height_mm": 5.4,
+      "max_fps": 120
+    },
+    {
+      "id": "2k-2x1",
+      "name": "2K 2:1",
+      "photosites": [
+        2048,
+        1024
+      ],
+      "width_mm": 10.24,
+      "height_mm": 5.12
+    },
+    {
+      "id": "2k-2.4x1",
+      "name": "2K 2.4:1",
+      "photosites": [
+        2048,
+        864
+      ],
+      "width_mm": 10.24,
+      "height_mm": 4.32,
+      "max_fps": 150
+    },
+    {
+      "id": "2k-16x9",
+      "name": "2K 16:9",
+      "photosites": [
+        1920,
+        1080
+      ],
+      "width_mm": 9.6,
+      "height_mm": 5.4
+    },
+    {
+      "id": "2k-6x5",
+      "name": "2K 6:5",
+      "photosites": [
+        1296,
+        1080
+      ],
+      "width_mm": 6.48,
+      "height_mm": 5.4
+    }
+  ],
+  "sources": {
+    "specs": {
+      "title": "SCARLET DRAGON 6K technical specifications",
+      "publisher": "RED",
+      "url": "https://docs.red.com/955-0156/EPICSCARLETOperationGuide/en-us/Content/A_TechSpecs/Specs_SCARLET_DRAGON.htm",
+      "accessed": "2026-12-28"
+    },
+    "formats": {
+      "title": "SCARLET DRAGON 6K operation guide: sensor formats",
+      "publisher": "RED",
+      "url": "https://docs.red.com/955-0156/EPICSCARLETOperationGuide/en-us/Content/5_Advanced_Menus/1_Settings/Project/FormatScarletDragon.htm",
+      "accessed": "2026-12-28"
+    },
+    "guide": {
+      "title": "EPIC/SCARLET operation guide",
+      "publisher": "RED",
+      "url": "https://docs.red.com/955-0020/955-0020_v6.3%20Rev-AF%20%20%20RED%20PS%2C%20EPIC%20SCARLET%20Operation%20Guide.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes": {
+      "source": "formats",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "weight_kg": {
+      "source": "specs",
+      "grade": "derived",
+      "note": "From 5 lb, BRAIN only"
+    },
+    "mounts": {
+      "source": "guide",
+      "grade": "published",
+      "note": "Interchangeable. RED also sold Nikon F and Leica M mounts."
+    },
+    "modes.6k-ff.max_fps": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Burst mode only"
+    },
+    "modes.5k-ff.max_fps": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes.5k-2.4x1.max_fps": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes.4k-ff.max_fps": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes.4k-2.4x1.max_fps": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes.3k-ff.max_fps": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes.3k-2.4x1.max_fps": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes.2k-ff.max_fps": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes.2k-2.4x1.max_fps": {
+      "source": "specs",
+      "grade": "published"
+    }
+  },
+  "gaps": [
+    "Spectral sensitivity",
+    "Metadata names",
+    "Shutter type",
+    "Colour space and log curve"
+  ]
+}

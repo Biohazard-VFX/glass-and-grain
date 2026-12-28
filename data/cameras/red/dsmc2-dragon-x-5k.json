@@ -1,0 +1,738 @@
+{
+  "name": "DSMC2 DRAGON-X 5K S35",
+  "maker": "red",
+  "sensor": {
+    "technology": "CMOS",
+    "photosites": [
+      5120,
+      2700
+    ],
+    "width_mm": 25.6,
+    "height_mm": 13.5,
+    "pitch_um": 5
+  },
+  "dynamic_range_stops": 16.5,
+  "mounts": [
+    "pl",
+    "ef"
+  ],
+  "weight_kg": 1.52,
+  "colour": [
+    "red/log3g10"
+  ],
+  "modes": [
+    {
+      "id": "5k-ff",
+      "name": "5K FF",
+      "photosites": [
+        5120,
+        2700
+      ],
+      "width_mm": 25.6,
+      "height_mm": 13.5,
+      "max_fps": 96
+    },
+    {
+      "id": "5k-2x1",
+      "name": "5K 2:1",
+      "photosites": [
+        5120,
+        2560
+      ],
+      "width_mm": 25.6,
+      "height_mm": 12.8
+    },
+    {
+      "id": "5k-2.4x1",
+      "name": "5K 2.4:1",
+      "photosites": [
+        5120,
+        2160
+      ],
+      "width_mm": 25.6,
+      "height_mm": 10.8,
+      "max_fps": 120
+    },
+    {
+      "id": "5k-16x9",
+      "name": "5K 16:9",
+      "photosites": [
+        4800,
+        2700
+      ],
+      "width_mm": 24,
+      "height_mm": 13.5
+    },
+    {
+      "id": "5k-6x5",
+      "name": "5K 6:5",
+      "photosites": [
+        3240,
+        2700
+      ],
+      "width_mm": 16.2,
+      "height_mm": 13.5
+    },
+    {
+      "id": "5k-4x1",
+      "name": "5K 4:1",
+      "photosites": [
+        5120,
+        1280
+      ],
+      "width_mm": 25.6,
+      "height_mm": 6.4
+    },
+    {
+      "id": "5k-8x1",
+      "name": "5K 8:1",
+      "photosites": [
+        5120,
+        640
+      ],
+      "width_mm": 25.6,
+      "height_mm": 3.2
+    },
+    {
+      "id": "4.5k-ff",
+      "name": "4.5K FF",
+      "photosites": [
+        4608,
+        2412
+      ],
+      "width_mm": 23.04,
+      "height_mm": 12.06
+    },
+    {
+      "id": "4.5k-2x1",
+      "name": "4.5K 2:1",
+      "photosites": [
+        4608,
+        2304
+      ],
+      "width_mm": 23.04,
+      "height_mm": 11.52
+    },
+    {
+      "id": "4.5k-2.4x1",
+      "name": "4.5K 2.4:1",
+      "photosites": [
+        4608,
+        1944
+      ],
+      "width_mm": 23.04,
+      "height_mm": 9.72
+    },
+    {
+      "id": "4.5k-16x9",
+      "name": "4.5K 16:9",
+      "photosites": [
+        4224,
+        2376
+      ],
+      "width_mm": 21.12,
+      "height_mm": 11.88
+    },
+    {
+      "id": "4.5k-3x2",
+      "name": "4.5K 3:2",
+      "photosites": [
+        4080,
+        2700
+      ],
+      "width_mm": 20.4,
+      "height_mm": 13.5
+    },
+    {
+      "id": "4.5k-4x1",
+      "name": "4.5K 4:1",
+      "photosites": [
+        4608,
+        1152
+      ],
+      "width_mm": 23.04,
+      "height_mm": 5.76
+    },
+    {
+      "id": "4.5k-8x1",
+      "name": "4.5K 8:1",
+      "photosites": [
+        4608,
+        576
+      ],
+      "width_mm": 23.04,
+      "height_mm": 2.88
+    },
+    {
+      "id": "4k-ff",
+      "name": "4K FF",
+      "photosites": [
+        4096,
+        2160
+      ],
+      "width_mm": 20.48,
+      "height_mm": 10.8,
+      "max_fps": 120
+    },
+    {
+      "id": "4k-2x1",
+      "name": "4K 2:1",
+      "photosites": [
+        4096,
+        2048
+      ],
+      "width_mm": 20.48,
+      "height_mm": 10.24
+    },
+    {
+      "id": "4k-2.4x1",
+      "name": "4K 2.4:1",
+      "photosites": [
+        4096,
+        1728
+      ],
+      "width_mm": 20.48,
+      "height_mm": 8.64,
+      "max_fps": 150
+    },
+    {
+      "id": "4k-16x9",
+      "name": "4K 16:9",
+      "photosites": [
+        3840,
+        2160
+      ],
+      "width_mm": 19.2,
+      "height_mm": 10.8
+    },
+    {
+      "id": "4k-6x5",
+      "name": "4K 6:5",
+      "photosites": [
+        2592,
+        2160
+      ],
+      "width_mm": 12.96,
+      "height_mm": 10.8
+    },
+    {
+      "id": "4k-3x2",
+      "name": "4K 3:2",
+      "photosites": [
+        3840,
+        2560
+      ],
+      "width_mm": 19.2,
+      "height_mm": 12.8
+    },
+    {
+      "id": "4k-4x3",
+      "name": "4K 4:3",
+      "photosites": [
+        3600,
+        2700
+      ],
+      "width_mm": 18,
+      "height_mm": 13.5
+    },
+    {
+      "id": "4k-5x4",
+      "name": "4K 5:4",
+      "photosites": [
+        3360,
+        2700
+      ],
+      "width_mm": 16.8,
+      "height_mm": 13.5
+    },
+    {
+      "id": "4k-4x1",
+      "name": "4K 4:1",
+      "photosites": [
+        4096,
+        1024
+      ],
+      "width_mm": 20.48,
+      "height_mm": 5.12
+    },
+    {
+      "id": "4k-8x1",
+      "name": "4K 8:1",
+      "photosites": [
+        4096,
+        512
+      ],
+      "width_mm": 20.48,
+      "height_mm": 2.56
+    },
+    {
+      "id": "3.5k-ff",
+      "name": "3.5K FF",
+      "photosites": [
+        3584,
+        1876
+      ],
+      "width_mm": 17.92,
+      "height_mm": 9.38
+    },
+    {
+      "id": "3.5k-2x1",
+      "name": "3.5K 2:1",
+      "photosites": [
+        3584,
+        1792
+      ],
+      "width_mm": 17.92,
+      "height_mm": 8.96
+    },
+    {
+      "id": "3.5k-2.4x1",
+      "name": "3.5K 2.4:1",
+      "photosites": [
+        3584,
+        1512
+      ],
+      "width_mm": 17.92,
+      "height_mm": 7.56
+    },
+    {
+      "id": "3.5k-16x9",
+      "name": "3.5K 16:9",
+      "photosites": [
+        3456,
+        1944
+      ],
+      "width_mm": 17.28,
+      "height_mm": 9.72
+    },
+    {
+      "id": "3.5k-3x2",
+      "name": "3.5K 3:2",
+      "photosites": [
+        3360,
+        2240
+      ],
+      "width_mm": 16.8,
+      "height_mm": 11.2
+    },
+    {
+      "id": "3.5k-4x3",
+      "name": "3.5K 4:3",
+      "photosites": [
+        3360,
+        2520
+      ],
+      "width_mm": 16.8,
+      "height_mm": 12.6
+    },
+    {
+      "id": "3.5k-5x4",
+      "name": "3.5K 5:4",
+      "photosites": [
+        3360,
+        2688
+      ],
+      "width_mm": 16.8,
+      "height_mm": 13.44
+    },
+    {
+      "id": "3.5k-4x1",
+      "name": "3.5K 4:1",
+      "photosites": [
+        3584,
+        896
+      ],
+      "width_mm": 17.92,
+      "height_mm": 4.48
+    },
+    {
+      "id": "3.5k-8x1",
+      "name": "3.5K 8:1",
+      "photosites": [
+        3584,
+        448
+      ],
+      "width_mm": 17.92,
+      "height_mm": 2.24
+    },
+    {
+      "id": "3k-ff",
+      "name": "3K FF",
+      "photosites": [
+        3072,
+        1620
+      ],
+      "width_mm": 15.36,
+      "height_mm": 8.1,
+      "max_fps": 150
+    },
+    {
+      "id": "3k-2x1",
+      "name": "3K 2:1",
+      "photosites": [
+        3072,
+        1536
+      ],
+      "width_mm": 15.36,
+      "height_mm": 7.68
+    },
+    {
+      "id": "3k-2.4x1",
+      "name": "3K 2.4:1",
+      "photosites": [
+        3072,
+        1296
+      ],
+      "width_mm": 15.36,
+      "height_mm": 6.48,
+      "max_fps": 200
+    },
+    {
+      "id": "3k-16x9",
+      "name": "3K 16:9",
+      "photosites": [
+        2880,
+        1620
+      ],
+      "width_mm": 14.4,
+      "height_mm": 8.1
+    },
+    {
+      "id": "3k-6x5",
+      "name": "3K 6:5",
+      "photosites": [
+        1944,
+        1620
+      ],
+      "width_mm": 9.72,
+      "height_mm": 8.1
+    },
+    {
+      "id": "3k-3x2",
+      "name": "3K 3:2",
+      "photosites": [
+        2880,
+        1920
+      ],
+      "width_mm": 14.4,
+      "height_mm": 9.6
+    },
+    {
+      "id": "3k-4x3",
+      "name": "3K 4:3",
+      "photosites": [
+        2880,
+        2160
+      ],
+      "width_mm": 14.4,
+      "height_mm": 10.8
+    },
+    {
+      "id": "3k-5x4",
+      "name": "3K 5:4",
+      "photosites": [
+        2880,
+        2304
+      ],
+      "width_mm": 14.4,
+      "height_mm": 11.52
+    },
+    {
+      "id": "3k-4x1",
+      "name": "3K 4:1",
+      "photosites": [
+        3072,
+        768
+      ],
+      "width_mm": 15.36,
+      "height_mm": 3.84
+    },
+    {
+      "id": "3k-8x1",
+      "name": "3K 8:1",
+      "photosites": [
+        3072,
+        384
+      ],
+      "width_mm": 15.36,
+      "height_mm": 1.92
+    },
+    {
+      "id": "2.5k-ff",
+      "name": "2.5K FF",
+      "photosites": [
+        2560,
+        1340
+      ],
+      "width_mm": 12.8,
+      "height_mm": 6.7
+    },
+    {
+      "id": "2.5k-2x1",
+      "name": "2.5K 2:1",
+      "photosites": [
+        2560,
+        1280
+      ],
+      "width_mm": 12.8,
+      "height_mm": 6.4
+    },
+    {
+      "id": "2.5k-2.4x1",
+      "name": "2.5K 2.4:1",
+      "photosites": [
+        2560,
+        1080
+      ],
+      "width_mm": 12.8,
+      "height_mm": 5.4
+    },
+    {
+      "id": "2.5k-16x9",
+      "name": "2.5K 16:9",
+      "photosites": [
+        2304,
+        1296
+      ],
+      "width_mm": 11.52,
+      "height_mm": 6.48
+    },
+    {
+      "id": "2.5k-3x2",
+      "name": "2.5K 3:2",
+      "photosites": [
+        2400,
+        1600
+      ],
+      "width_mm": 12,
+      "height_mm": 8
+    },
+    {
+      "id": "2.5k-4x3",
+      "name": "2.5K 4:3",
+      "photosites": [
+        2400,
+        1800
+      ],
+      "width_mm": 12,
+      "height_mm": 9
+    },
+    {
+      "id": "2.5k-5x4",
+      "name": "2.5K 5:4",
+      "photosites": [
+        2400,
+        1920
+      ],
+      "width_mm": 12,
+      "height_mm": 9.6
+    },
+    {
+      "id": "2.5k-4x1",
+      "name": "2.5K 4:1",
+      "photosites": [
+        2560,
+        640
+      ],
+      "width_mm": 12.8,
+      "height_mm": 3.2
+    },
+    {
+      "id": "2.5k-8x1",
+      "name": "2.5K 8:1",
+      "photosites": [
+        2560,
+        320
+      ],
+      "width_mm": 12.8,
+      "height_mm": 1.6
+    },
+    {
+      "id": "2k-ff",
+      "name": "2K FF",
+      "photosites": [
+        2048,
+        1080
+      ],
+      "width_mm": 10.24,
+      "height_mm": 5.4,
+      "max_fps": 240
+    },
+    {
+      "id": "2k-2x1",
+      "name": "2K 2:1",
+      "photosites": [
+        2048,
+        1024
+      ],
+      "width_mm": 10.24,
+      "height_mm": 5.12
+    },
+    {
+      "id": "2k-2.4x1",
+      "name": "2K 2.4:1",
+      "photosites": [
+        2048,
+        864
+      ],
+      "width_mm": 10.24,
+      "height_mm": 4.32,
+      "max_fps": 300
+    },
+    {
+      "id": "2k-16x9",
+      "name": "2K 16:9",
+      "photosites": [
+        1920,
+        1080
+      ],
+      "width_mm": 9.6,
+      "height_mm": 5.4
+    },
+    {
+      "id": "2k-3x2",
+      "name": "2K 3:2",
+      "photosites": [
+        1920,
+        1280
+      ],
+      "width_mm": 9.6,
+      "height_mm": 6.4
+    },
+    {
+      "id": "2k-4x3",
+      "name": "2K 4:3",
+      "photosites": [
+        1920,
+        1440
+      ],
+      "width_mm": 9.6,
+      "height_mm": 7.2
+    },
+    {
+      "id": "2k-5x4",
+      "name": "2K 5:4",
+      "photosites": [
+        1920,
+        1536
+      ],
+      "width_mm": 9.6,
+      "height_mm": 7.68
+    },
+    {
+      "id": "2k-6x5",
+      "name": "2K 6:5",
+      "photosites": [
+        1296,
+        1080
+      ],
+      "width_mm": 6.48,
+      "height_mm": 5.4
+    },
+    {
+      "id": "2k-4x1",
+      "name": "2K 4:1",
+      "photosites": [
+        2048,
+        512
+      ],
+      "width_mm": 10.24,
+      "height_mm": 2.56
+    },
+    {
+      "id": "2k-8x1",
+      "name": "2K 8:1",
+      "photosites": [
+        2048,
+        256
+      ],
+      "width_mm": 10.24,
+      "height_mm": 1.28
+    }
+  ],
+  "sources": {
+    "specs": {
+      "title": "DSMC2 DRAGON-X 5K S35 technical specifications",
+      "publisher": "RED",
+      "url": "https://docs.red.com/955-0182/DSMC2DRAGONXOperationGuide/Content/A_TechSpecs/Specs_DSMC2_DRAGONX.htm",
+      "accessed": "2026-12-28"
+    },
+    "formats": {
+      "title": "DSMC2 DRAGON-X 5K S35 operation guide: sensor formats",
+      "publisher": "RED",
+      "url": "https://docs.red.com/955-0182/DSMC2DRAGONXOperationGuide/Content/5_Advanced_Menus/1_Settings/Project/FormatScarletWDragon.htm",
+      "accessed": "2026-12-28"
+    },
+    "guide": {
+      "title": "DSMC2 DRAGON-X 5K S35 operation guide",
+      "publisher": "RED",
+      "url": "https://docs.red.com/955-0181/DSMC2_DRAGON-X_Operation_Guide_v7_1.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes": {
+      "source": "formats",
+      "grade": "published"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "weight_kg": {
+      "source": "specs",
+      "grade": "derived",
+      "note": "From 3.35 lb, BRAIN with Integrated Media Bay"
+    },
+    "mounts": {
+      "source": "guide",
+      "grade": "published",
+      "note": "Interchangeable. RED also sold Nikon F and Leica M mounts."
+    },
+    "colour": {
+      "source": "guide",
+      "grade": "published"
+    },
+    "modes.5k-ff.max_fps": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes.5k-2.4x1.max_fps": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes.4k-ff.max_fps": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes.4k-2.4x1.max_fps": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes.3k-ff.max_fps": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes.3k-2.4x1.max_fps": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes.2k-ff.max_fps": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "modes.2k-2.4x1.max_fps": {
+      "source": "specs",
+      "grade": "published"
+    }
+  },
+  "gaps": [
+    "Spectral sensitivity",
+    "Metadata names",
+    "Shutter type"
+  ]
+}
