@@ -1,0 +1,202 @@
+{
+  "name": "EOS R5 Mark II",
+  "maker": "canon",
+  "sensor": {
+    "photosites": [
+      8192,
+      5464
+    ],
+    "width_mm": 36,
+    "height_mm": 24,
+    "pitch_um": 4.39
+  },
+  "mounts": [
+    "rf"
+  ],
+  "weight_kg": 0.656,
+  "modes": [
+    {
+      "id": "full-stills",
+      "name": "Full sensor, stills",
+      "photosites": [
+        8192,
+        5464
+      ],
+      "width_mm": 36,
+      "height_mm": 24,
+      "recorded": [
+        [
+          8192,
+          5464
+        ]
+      ]
+    },
+    {
+      "id": "8k-17x9",
+      "name": "8K 17:9, full width",
+      "photosites": [
+        8192,
+        4320
+      ],
+      "width_mm": 36,
+      "height_mm": 18.98,
+      "max_fps": 59.94,
+      "recorded": [
+        [
+          8192,
+          4320
+        ],
+        [
+          4096,
+          2160
+        ],
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "8k-uhd-16x9",
+      "name": "8K UHD 16:9",
+      "photosites": [
+        7680,
+        4320
+      ],
+      "width_mm": 33.75,
+      "height_mm": 18.98,
+      "max_fps": 29.97,
+      "recorded": [
+        [
+          7680,
+          4320
+        ],
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "crop-17x9",
+      "name": "Movie crop 17:9",
+      "photosites": [
+        5088,
+        2684
+      ],
+      "width_mm": 22.36,
+      "height_mm": 11.79,
+      "recorded": [
+        [
+          4096,
+          2160
+        ],
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "crop-16x9",
+      "name": "Movie crop 16:9",
+      "photosites": [
+        4760,
+        2678
+      ],
+      "width_mm": 20.92,
+      "height_mm": 11.76,
+      "recorded": [
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "gaps": [
+    "Shutter type",
+    "Dynamic range",
+    "Film curve and gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ],
+  "sources": {
+    "specs": {
+      "title": "EOS R5 Mark II specifications",
+      "publisher": "Canon Europe",
+      "url": "https://www.canon-europe.com/cameras/eos-r5-mark-ii/specifications/",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "sensor.photosites": {
+      "source": "specs",
+      "grade": "published",
+      "note": "The largest still picture"
+    },
+    "sensor.pitch_um": {
+      "grade": "derived",
+      "note": "Width over photosites"
+    },
+    "weight_kg": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Body only"
+    },
+    "modes": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Frame rates are for the largest picture in each mode. Canon prints: 8K UHD 4K UHD and Full HD are 94% horizontal coverage of the image area, RAW, SRAW, 8K DCI, 4K DCI and 2K DCI are 100%, DCI movie cropping mode is 62.1% and UHD/HD movie cropping mode is 58.1% of the horizontal area."
+    },
+    "modes.8k-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the sensor size over its photosites"
+    },
+    "modes.8k-uhd-16x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the sensor size over its photosites"
+    },
+    "modes.8k-uhd-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the sensor size over its photosites"
+    },
+    "modes.crop-17x9.photosites": {
+      "grade": "derived",
+      "note": "From the 62.1% of the width Canon prints, rounded, and the shape of the picture"
+    },
+    "modes.crop-17x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the sensor size over its photosites"
+    },
+    "modes.crop-17x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the sensor size over its photosites"
+    },
+    "modes.crop-16x9.photosites": {
+      "grade": "derived",
+      "note": "From the 58.1% of the width Canon prints, rounded, and the shape of the picture"
+    },
+    "modes.crop-16x9.width_mm": {
+      "grade": "derived",
+      "note": "Photosites times the sensor size over its photosites"
+    },
+    "modes.crop-16x9.height_mm": {
+      "grade": "derived",
+      "note": "Photosites times the sensor size over its photosites"
+    }
+  }
+}
