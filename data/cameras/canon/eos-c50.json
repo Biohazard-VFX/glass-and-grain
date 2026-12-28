@@ -1,0 +1,231 @@
+{
+  "name": "EOS C50",
+  "maker": "canon",
+  "sensor": {
+    "technology": "CMOS",
+    "filter": "Bayer",
+    "photosites": [
+      6968,
+      4646
+    ],
+    "width_mm": 35.9,
+    "height_mm": 23.9,
+    "pitch_um": 5.16
+  },
+  "exposure_index": {
+    "base": [
+      800,
+      6400
+    ]
+  },
+  "dynamic_range_stops": 15,
+  "mounts": [
+    "rf"
+  ],
+  "weight_kg": 0.67,
+  "modes": [
+    {
+      "id": "full-frame-3x2",
+      "name": "Full frame 3:2",
+      "photosites": [
+        6968,
+        4646
+      ],
+      "width_mm": 35.9,
+      "height_mm": 23.9,
+      "max_fps": 30,
+      "recorded": [
+        [
+          6960,
+          4640
+        ],
+        [
+          6912,
+          4608
+        ]
+      ]
+    },
+    {
+      "id": "full-frame-17x9",
+      "name": "Full frame 17:9",
+      "photosites": [
+        6968,
+        3678
+      ],
+      "width_mm": 35.9,
+      "height_mm": 18.9,
+      "max_fps": 120,
+      "recorded": [
+        [
+          6960,
+          3672
+        ],
+        [
+          4096,
+          2160
+        ],
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "full-frame-16x9",
+      "name": "Full frame 16:9",
+      "photosites": [
+        6534,
+        3678
+      ],
+      "width_mm": 33.6,
+      "height_mm": 18.9,
+      "max_fps": 120,
+      "recorded": [
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "super-35-crop-17x9",
+      "name": "Super 35 crop 17:9",
+      "photosites": [
+        5044,
+        2662
+      ],
+      "width_mm": 26.0,
+      "height_mm": 13.7,
+      "max_fps": 60,
+      "recorded": [
+        [
+          5036,
+          2656
+        ],
+        [
+          4096,
+          2160
+        ],
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "super-35-crop-16x9",
+      "name": "Super 35 crop 16:9",
+      "photosites": [
+        4730,
+        2662
+      ],
+      "width_mm": 24.4,
+      "height_mm": 13.7,
+      "max_fps": 60,
+      "recorded": [
+        [
+          3840,
+          2160
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "super-16-crop-17x9",
+      "name": "Super 16 crop 17:9",
+      "photosites": [
+        2532,
+        1338
+      ],
+      "width_mm": 13.0,
+      "height_mm": 6.9,
+      "max_fps": 150,
+      "recorded": [
+        [
+          2524,
+          1332
+        ],
+        [
+          2048,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "super-16-crop-16x9",
+      "name": "Super 16 crop 16:9",
+      "photosites": [
+        2374,
+        1338
+      ],
+      "width_mm": 12.2,
+      "height_mm": 6.9,
+      "max_fps": 150,
+      "recorded": [
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "specs": {
+      "title": "EOS C50 specifications",
+      "publisher": "Canon",
+      "url": "https://www.usa.canon.com/support/p/eos-c50",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "specs",
+      "grade": "published"
+    },
+    "weight_kg": {
+      "source": "specs",
+      "grade": "published",
+      "note": "Camera body only"
+    },
+    "exposure_index": {
+      "source": "specs",
+      "grade": "published",
+      "note": "In Canon Log 2 and Canon Log 3"
+    },
+    "dynamic_range_stops": {
+      "source": "specs",
+      "grade": "published",
+      "note": "In Canon Log 2 at ISO 800. Canon prints 15+ for full frame and 16 for the Super 35 crop."
+    },
+    "modes.full-frame-3x2": {
+      "source": "specs",
+      "grade": "published",
+      "note": "The 6912 x 4608 picture uses 35.7 x 23.8 mm of this area."
+    },
+    "modes.full-frame-17x9.max_fps": {
+      "source": "specs",
+      "grade": "published",
+      "note": "For 4096 x 2160. The 2048 x 1080 picture reaches 180 fps from a smaller area."
+    },
+    "modes.full-frame-16x9.max_fps": {
+      "source": "specs",
+      "grade": "published",
+      "note": "For 3840 x 2160. The 1920 x 1080 picture reaches 180 fps from a smaller area."
+    }
+  },
+  "notes": "The sensor size is the largest video area. Canon's EOS C50 tech sheet says that full frame 2K at 120 to 180 fps crops the angle of view by about 12 percent, so the full frame rates here are for 4K. Canon's PL-RF and EF-EOS R adapters take PL and EF lenses.",
+  "gaps": [
+    "Area read at 120 to 180 fps in 2K",
+    "Canon Log 2, Log 3 and Cinema Gamut",
+    "Readout time per mode",
+    "Spectral sensitivity",
+    "Metadata names"
+  ]
+}
