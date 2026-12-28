@@ -1,0 +1,166 @@
+{
+  "name": "Horizon Anamorphic",
+  "maker": "zeiss",
+  "use": "cinema",
+  "covered_area_mm": [
+    36,
+    24
+  ],
+  "squeeze": 2,
+  "mounts": [
+    "lpl"
+  ],
+  "lenses": [
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 2.3,
+      "t_closed": 22,
+      "close_focus_mm": 790,
+      "length_mm": 199,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.42,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 93,
+        "vertical": 39
+      }
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 2.3,
+      "t_closed": 22,
+      "close_focus_mm": 740,
+      "length_mm": 199,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.42,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 82,
+        "vertical": 32
+      }
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 2.3,
+      "t_closed": 22,
+      "close_focus_mm": 800,
+      "length_mm": 199,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.57,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 72,
+        "vertical": 27
+      }
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 2.3,
+      "t_closed": 22,
+      "close_focus_mm": 990,
+      "length_mm": 199,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.7,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 52,
+        "vertical": 18
+      }
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 2.3,
+      "t_closed": 22,
+      "close_focus_mm": 1180,
+      "length_mm": 262,
+      "front_diameter_mm": 114,
+      "weight_kg": 3.25,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 41,
+        "vertical": 14
+      }
+    },
+    {
+      "id": "150",
+      "name": "150 mm",
+      "focal_mm": 150,
+      "t_stop": 2.3,
+      "t_closed": 22,
+      "close_focus_mm": 1600,
+      "length_mm": 262,
+      "front_diameter_mm": 114,
+      "weight_kg": 3.1,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 27,
+        "vertical": 9
+      }
+    },
+    {
+      "id": "200",
+      "name": "200 mm",
+      "focal_mm": 200,
+      "t_stop": 2.9,
+      "t_closed": 22,
+      "close_focus_mm": 2220,
+      "length_mm": 262,
+      "front_diameter_mm": 114,
+      "weight_kg": 3.25,
+      "angle_of_view": {
+        "format": "Full frame, 36 x 24 mm",
+        "horizontal": 21,
+        "vertical": 7
+      }
+    }
+  ],
+  "sources": {
+    "page": {
+      "title": "ZEISS Horizon Anamorphic lenses: technical data",
+      "publisher": "ZEISS",
+      "url": "https://www.zeiss.com/photonics-and-optics/en/cinematography/lenses/horizon-anamorphic-lenses.html",
+      "accessed": "2026-12-28"
+    },
+    "news": {
+      "title": "ZEISS Horizon Anamorphic announcement",
+      "publisher": "ZEISS",
+      "url": "https://www.zeiss.com/photonics-and-optics/en/home/content/newsroom/news-overview/2026/horizon-anamorphic.html",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "page",
+      "grade": "published",
+      "note": "Close focus is from the image plane. Length is from the front of the lens to the LPL mount."
+    },
+    "covered_area_mm": {
+      "source": "page",
+      "grade": "published",
+      "note": "ZEISS calls the lenses full frame and prints their angles for 36 x 24 mm. It gives no image circle."
+    },
+    "mounts": {
+      "source": "news",
+      "grade": "published"
+    }
+  },
+  "notes": "Focus and iris motors are built in. ZEISS planned to ship the 40, 50 and 75 mm in September 2026 and the others in 2026 and 2027.",
+  "gaps": [
+    "Image circle",
+    "Entrance pupils",
+    "Filter size",
+    "Squeeze by focus distance",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
