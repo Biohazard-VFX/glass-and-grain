@@ -9,6 +9,10 @@ const s = c.sensor,
   ei = c.exposure_index;
 const logs = (c.colour ?? []).map((id) => colour.find((k) => k.id === id)!);
 const name = `${maker(c.maker)} ${c.name}`;
+// Long mode lists open on one resolution. "8K 2.4:1" belongs to 8K.
+const resolution = (mode: string) => mode.match(/[\d.]+K/)?.[0] ?? "Other";
+const resolutions = [...new Set(c.modes.map((m) => resolution(m.name)))];
+const long = c.modes.length > 16 && resolutions.length > 1;
 ---
 
 <Record record={c} kind="cameras" title={name}>
@@ -68,7 +72,19 @@ const name = `${maker(c.maker)} ${c.name}`;
       </section>
     </div>
     <section class="block panel">
-      <h2>Recording modes</h2>
+      <div class="spread">
+        <h2>Recording modes</h2>
+        {long && (
+          <label class="field resolution">
+            <select data-resolutions aria-label="Resolution">
+              {resolutions.map((r) => (
+                <option value={r}>{`${r} (${c.modes.filter((m) => resolution(m.name) === r).length})`}</option>
+              ))}
+              <option value="">{`All modes (${c.modes.length})`}</option>
+            </select>
+          </label>
+        )}
+      </div>
       <table class="data stack">
         <thead>
           <tr>
@@ -82,7 +98,7 @@ const name = `${maker(c.maker)} ${c.name}`;
         </thead>
         <tbody>
           {c.modes.map((m) => (
-            <tr data-mode={m.id}>
+            <tr data-mode={m.id} data-group={resolution(m.name)}>
               <th>
                 <button>
                   {m.name}
@@ -209,6 +225,9 @@ const name = `${maker(c.maker)} ${c.name}`;
   .tools {
     align-items: end;
   }
+  .resolution {
+    width: 11em;
+  }
   .field input {
     width: 9em;
   }
@@ -272,6 +291,13 @@ const name = `${maker(c.maker)} ${c.name}`;
     const focal = $<HTMLInputElement>("[data-focal]");
     const app = $<HTMLSelectElement>("[data-app]");
     const code = $("[data-code]");
+    const group = root.querySelector<HTMLSelectElement>("[data-resolutions]");
+    const rows = root.querySelectorAll<HTMLTableRowElement>("[data-mode]");
+    let current = "";
+
+    function filter() {
+      for (const r of rows) r.hidden = !!group?.value && r.dataset.group !== group.value;
+    }
 
     function write() {
       const m = modes.find((q) => q.id === pick.value)!;
@@ -299,7 +325,14 @@ const name = `${maker(c.maker)} ${c.name}`;
         : `${m.name} · ${v.horizontal.toFixed(1)}° H × ${v.vertical.toFixed(1)}° V${m.squeeze ? ` · ${m.squeeze}× desqueeze` : ""}`;
       for(const a of document.querySelectorAll<HTMLAnchorElement>('[data-compare],.utilities a[href^="/compare/"]')) a.href =
         `/compare/?camera=${root.dataset.camera}@${m.id}${valid ? `&mm=${f}` : ""}`;
-      root.querySelectorAll<HTMLTableRowElement>("[data-mode]").forEach((r) => {
+      if (group && m.id !== current) {
+        const row = [...rows].find((r) => r.dataset.mode === m.id)!;
+        if (group.value) group.value = row.dataset.group!;
+        syncPicker(group);
+        filter();
+      }
+      current = m.id;
+      rows.forEach((r) => {
         r.classList.toggle("selected", r.dataset.mode === m.id);
         r.querySelector("button")!.setAttribute("aria-pressed", String(r.dataset.mode === m.id));
       });
@@ -307,7 +340,7 @@ const name = `${maker(c.maker)} ${c.name}`;
       u.searchParams.set("mode", m.id);
       history.replaceState(history.state, "", u);
     }
-    for (const r of root.querySelectorAll<HTMLTableRowElement>("[data-mode]"))
+    for (const r of rows)
       r.onclick = () => {
         pick.value = r.dataset.mode!;
         write();
@@ -315,6 +348,7 @@ const name = `${maker(c.maker)} ${c.name}`;
         pick.parentElement!.scrollIntoView({ block: "center" });
       };
     pick.value = modes.find((m) => m.id === new URL(location.href).searchParams.get("mode"))?.id ?? modes[0].id;
+    group?.addEventListener("input", filter);
     root.addEventListener("input", write);
     write();
   });
