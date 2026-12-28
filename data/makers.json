@@ -142,5 +142,13 @@
   "agfa": {
     "name": "Agfa",
     "url": "https://www.agfa.com"
+  },
+  "foma": {
+    "name": "Foma",
+    "url": "https://www.foma.cz"
+  },
+  "rollei": {
+    "name": "Rollei",
+    "url": "https://www.rolleianalog.com"
   }
 }

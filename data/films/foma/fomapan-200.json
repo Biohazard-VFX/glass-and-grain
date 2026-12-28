@@ -1,0 +1,32 @@
+{
+  "name": "Fomapan 200 Creative",
+  "maker": "foma",
+  "codes": [],
+  "kind": "black and white negative",
+  "process": "Black and white",
+  "exposure_index": {
+    "daylight": 200
+  },
+  "rms_granularity": 14,
+  "gaps": ["Characteristic curve: Foma prints the same drawing for Fomapan 100, 200 and 400 with different development times, so it isn't data for this film", "Spectral sensitivity: charted, not recorded yet", "Sharpness", "Halation"],
+  "sources": {
+    "sheet": {
+      "title": "Fomapan 200 Creative data sheet",
+      "publisher": "FOMA BOHEMIA",
+      "url": "https://fomaobchod.cz/inshop/files/11335/F_pan_200.pdf?timestamp=20250619110409",
+      "date": "2022-05",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "rms_granularity": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "In Microphen at 20 C, developed to a gamma of 0.6 and measured at a density of 1.0. The sheet does not give the aperture."
+    }
+  }
+}

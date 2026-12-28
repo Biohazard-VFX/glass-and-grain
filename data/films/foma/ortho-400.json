@@ -1,0 +1,32 @@
+{
+  "name": "Foma Ortho 400",
+  "maker": "foma",
+  "codes": [],
+  "kind": "black and white negative",
+  "process": "Black and white",
+  "exposure_index": {
+    "daylight": 400
+  },
+  "rms_granularity": 17.5,
+  "gaps": ["Characteristic curve: parts of the chart are the drawing Foma prints for Fomapan 100, 200 and 400", "Spectral sensitivity: charted, not recorded yet", "Sharpness", "Halation"],
+  "sources": {
+    "sheet": {
+      "title": "Foma Ortho 400 data sheet",
+      "publisher": "FOMA BOHEMIA",
+      "url": "https://fomaobchod.cz/inshop/files/14744/F_Ortho_400.pdf?timestamp=20250527090518",
+      "date": "2025-01",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "rms_granularity": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "In Microphen at 20 C, developed to a gamma of 0.6 and measured at a density of 1.0. The sheet does not give the aperture."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Fomapan 100 Classic",
+  "maker": "foma",
+  "codes": [],
+  "kind": "black and white negative",
+  "process": "Black and white",
+  "exposure_index": {
+    "daylight": 100
+  },
+  "rms_granularity": 13.5,
+  "gaps": ["Characteristic curve: Foma prints the same drawing for Fomapan 100, 200 and 400 with different development times, so it isn't data for this film", "Spectral sensitivity: charted, not recorded yet", "Sharpness", "Halation"],
+  "sources": {
+    "sheet": {
+      "title": "Fomapan 100 Classic data sheet",
+      "publisher": "FOMA BOHEMIA",
+      "url": "https://www.foma.cz/en/fomapan-100",
+      "date": "2022-05",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    },
+    "rms_granularity": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "In Microphen at 20 C, developed to a gamma of 0.6 and measured at a density of 1.0. The sheet does not give the aperture."
+    }
+  }
+}
