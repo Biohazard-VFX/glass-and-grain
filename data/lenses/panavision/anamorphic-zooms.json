@@ -1,0 +1,99 @@
+{
+  "name": "Anamorphic Zooms",
+  "maker": "panavision",
+  "use": "cinema",
+  "squeeze": 2,
+  "mounts": [],
+  "lenses": [
+    {
+      "id": "37-85",
+      "name": "37-85 mm",
+      "focal_mm": 37,
+      "focal_tele_mm": 85,
+      "t_stop": 2.8,
+      "close_focus_mm": 838,
+      "length_mm": 325.1,
+      "weight_kg": 6.3
+    },
+    {
+      "id": "40-80",
+      "name": "40-80 mm",
+      "focal_mm": 40,
+      "focal_tele_mm": 80,
+      "t_stop": 2.8,
+      "close_focus_mm": 991,
+      "length_mm": 266.7,
+      "weight_kg": 4.7
+    },
+    {
+      "id": "42-425",
+      "name": "42-425 mm",
+      "focal_mm": 42,
+      "focal_tele_mm": 425,
+      "t_stop": 4.5,
+      "close_focus_mm": 1219,
+      "length_mm": 416.6,
+      "front_diameter_mm": 126.5,
+      "weight_kg": 8.3
+    },
+    {
+      "id": "48-550",
+      "name": "48-550 mm",
+      "focal_mm": 48,
+      "focal_tele_mm": 550,
+      "t_stop": 4.5,
+      "close_focus_mm": 1245,
+      "length_mm": 374.7,
+      "front_diameter_mm": 150.8,
+      "weight_kg": 9.1
+    },
+    {
+      "id": "70-200",
+      "name": "70-200 mm",
+      "focal_mm": 70,
+      "focal_tele_mm": 200,
+      "t_stop": 3.5,
+      "close_focus_mm": 1753,
+      "length_mm": 391.2,
+      "weight_kg": 5.8
+    },
+    {
+      "id": "270-840",
+      "name": "270-840 mm",
+      "focal_mm": 270,
+      "focal_tele_mm": 840,
+      "t_stop": 4.5,
+      "close_focus_mm": 2616,
+      "length_mm": 505,
+      "front_diameter_mm": 171.5,
+      "weight_kg": 11.4
+    }
+  ],
+  "sources": {
+    "page": {
+      "title": "Anamorphic Zooms specifications",
+      "publisher": "Panavision",
+      "url": "https://www.panavision.com/camera-and-optics/optics/product-detail/anaz-anamorphic-zooms",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "page",
+      "grade": "published",
+      "note": "Panavision does not say where close focus is measured from."
+    },
+    "squeeze": {
+      "source": "page",
+      "grade": "published"
+    }
+  },
+  "notes": "The 37-85, 40-80 and 70-200 mm have rectangular fronts, so no front diameter is given.",
+  "gaps": [
+    "Image circle",
+    "Mounts",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

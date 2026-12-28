@@ -1,0 +1,201 @@
+{
+  "name": "Primo",
+  "maker": "panavision",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [],
+  "lenses": [
+    {
+      "id": "10",
+      "name": "10 mm",
+      "focal_mm": 10,
+      "t_stop": 1.9,
+      "close_focus_mm": 610,
+      "length_mm": 142.2,
+      "front_diameter_mm": 116.3,
+      "weight_kg": 3
+    },
+    {
+      "id": "14.5",
+      "name": "14.5 mm",
+      "focal_mm": 14.5,
+      "t_stop": 1.9,
+      "close_focus_mm": 610,
+      "length_mm": 111.8,
+      "front_diameter_mm": 113,
+      "weight_kg": 1.7
+    },
+    {
+      "id": "17.5",
+      "name": "17.5 mm",
+      "focal_mm": 17.5,
+      "t_stop": 1.9,
+      "close_focus_mm": 610,
+      "length_mm": 106.7,
+      "front_diameter_mm": 113,
+      "weight_kg": 1.5
+    },
+    {
+      "id": "21",
+      "name": "21 mm",
+      "focal_mm": 21,
+      "t_stop": 1.9,
+      "close_focus_mm": 610,
+      "length_mm": 134.6,
+      "front_diameter_mm": 113,
+      "weight_kg": 1.8
+    },
+    {
+      "id": "24",
+      "name": "24 mm",
+      "focal_mm": 24,
+      "t_stop": 1.8,
+      "close_focus_mm": 279
+    },
+    {
+      "id": "27",
+      "name": "27 mm",
+      "focal_mm": 27,
+      "t_stop": 1.9,
+      "close_focus_mm": 610,
+      "length_mm": 157.5,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.4
+    },
+    {
+      "id": "30",
+      "name": "30 mm",
+      "focal_mm": 30,
+      "t_stop": 1.8,
+      "close_focus_mm": 254
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 1.9,
+      "close_focus_mm": 610,
+      "length_mm": 157.5,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.4
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 1.9,
+      "close_focus_mm": 610,
+      "length_mm": 116.8,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.1
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 1.9,
+      "close_focus_mm": 610,
+      "length_mm": 152.4,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.7
+    },
+    {
+      "id": "65",
+      "name": "65 mm",
+      "focal_mm": 65,
+      "t_stop": 1.8,
+      "close_focus_mm": 610,
+      "length_mm": 132.1,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.4
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 1.9,
+      "close_focus_mm": 914,
+      "length_mm": 129.5,
+      "front_diameter_mm": 113,
+      "weight_kg": 1.6
+    },
+    {
+      "id": "85",
+      "name": "85 mm",
+      "focal_mm": 85,
+      "t_stop": 1.8,
+      "close_focus_mm": 610,
+      "length_mm": 149.6,
+      "front_diameter_mm": 113,
+      "weight_kg": 1.5
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 1.9,
+      "close_focus_mm": 914,
+      "length_mm": 134.6,
+      "front_diameter_mm": 113,
+      "weight_kg": 1.8
+    },
+    {
+      "id": "125",
+      "name": "125 mm",
+      "focal_mm": 125,
+      "t_stop": 1.8,
+      "close_focus_mm": 660,
+      "front_diameter_mm": 113
+    },
+    {
+      "id": "150",
+      "name": "150 mm",
+      "focal_mm": 150,
+      "t_stop": 1.9,
+      "close_focus_mm": 1543,
+      "front_diameter_mm": 113,
+      "weight_kg": 3.4
+    }
+  ],
+  "sources": {
+    "page": {
+      "title": "Primo specifications",
+      "publisher": "Panavision",
+      "url": "https://www.panavision.com/camera-and-optics/optics/product-detail/sl-primo",
+      "accessed": "2026-12-28"
+    },
+    "sheet": {
+      "title": "Primo prime lenses, June 2006",
+      "publisher": "Panavision",
+      "url": "https://web.archive.org/web/20130617211003/http://www.panavision.com:80/sites/default/files/docs/documentLibrary/Primo%20Prime%20Lenses.pdf",
+      "date": "2006-06",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "page",
+      "grade": "published",
+      "note": "Panavision does not say where close focus is measured from."
+    },
+    "lenses.24": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Not on the current page. Close focus printed as 11 in."
+    },
+    "lenses.30": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Not on the current page. Close focus printed as 10 in."
+    }
+  },
+  "notes": "For 35 mm film and Super 35 sensors.",
+  "gaps": [
+    "Image circle",
+    "Length of the 150 mm: the page prints 3.3 cm, which is too short for a 3.4 kg lens",
+    "Mounts",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

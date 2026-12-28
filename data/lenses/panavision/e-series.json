@@ -1,0 +1,129 @@
+{
+  "name": "E Series",
+  "maker": "panavision",
+  "use": "cinema",
+  "squeeze": 2,
+  "mounts": [],
+  "lenses": [
+    {
+      "id": "28",
+      "name": "28 mm",
+      "focal_mm": 28,
+      "t_stop": 2.3,
+      "close_focus_mm": 1219,
+      "length_mm": 203.2,
+      "front_diameter_mm": 158,
+      "weight_kg": 4.9
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 2
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 2,
+      "close_focus_mm": 1219,
+      "length_mm": 172.7,
+      "front_diameter_mm": 125.4,
+      "weight_kg": 3.2
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 2,
+      "close_focus_mm": 1219,
+      "length_mm": 185.7,
+      "front_diameter_mm": 125.4,
+      "weight_kg": 3.4
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 2,
+      "close_focus_mm": 1524,
+      "length_mm": 190.5,
+      "front_diameter_mm": 95.3,
+      "weight_kg": 2.5
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 2.3,
+      "close_focus_mm": 1524,
+      "length_mm": 213.4,
+      "front_diameter_mm": 113,
+      "weight_kg": 2.7
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135,
+      "t_stop": 2.8,
+      "close_focus_mm": 1143,
+      "length_mm": 264.2,
+      "front_diameter_mm": 113,
+      "weight_kg": 3.2
+    },
+    {
+      "id": "180",
+      "name": "180 mm",
+      "focal_mm": 180,
+      "t_stop": 2.8,
+      "close_focus_mm": 1372,
+      "length_mm": 289.6,
+      "front_diameter_mm": 113,
+      "weight_kg": 3.9
+    }
+  ],
+  "sources": {
+    "page": {
+      "title": "E Series specifications",
+      "publisher": "Panavision",
+      "url": "https://www.panavision.com/camera-and-optics/optics/product-detail/e-e-series",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "page",
+      "grade": "published",
+      "note": "Panavision does not say where close focus is measured from."
+    },
+    "squeeze": {
+      "grade": "estimated",
+      "note": "Panavision calls these anamorphic without printing the ratio. 2x is the usual ratio of 35 mm anamorphic lenses."
+    },
+    "lenses.28.length_mm": {
+      "source": "page",
+      "grade": "published",
+      "disputed": true,
+      "note": "Panavision prints 243.84 cm and 8 in, which do not match. This is the in figure."
+    },
+    "lenses.35.t_stop": {
+      "source": "page",
+      "grade": "published",
+      "note": "Panavision prints T2-2.3, as copies of this lens differ. Close focus, size and weight differ too and are left out."
+    },
+    "lenses.135.length_mm": {
+      "source": "page",
+      "grade": "published",
+      "disputed": true,
+      "note": "Panavision prints 26.92 cm and 10.4 in, which do not match. This is the in figure."
+    }
+  },
+  "notes": "Introduced in the 1980s. The 28 mm is marked as limited quantity.",
+  "gaps": [
+    "Image circle",
+    "Mounts",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

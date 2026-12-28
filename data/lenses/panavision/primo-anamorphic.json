@@ -1,0 +1,85 @@
+{
+  "name": "Primo Anamorphic",
+  "maker": "panavision",
+  "use": "cinema",
+  "squeeze": 2,
+  "mounts": [],
+  "lenses": [
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 2,
+      "close_focus_mm": 1067,
+      "length_mm": 292.1,
+      "front_diameter_mm": 150.8,
+      "weight_kg": 6.2
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 2,
+      "close_focus_mm": 1067,
+      "length_mm": 294.6,
+      "front_diameter_mm": 150.8,
+      "weight_kg": 6.6
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 2,
+      "close_focus_mm": 1067,
+      "length_mm": 332.7,
+      "front_diameter_mm": 150.8,
+      "weight_kg": 6.9
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 2,
+      "close_focus_mm": 1372,
+      "length_mm": 241.3,
+      "front_diameter_mm": 126.2,
+      "weight_kg": 4.7
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 2,
+      "close_focus_mm": 1372,
+      "length_mm": 266.7,
+      "front_diameter_mm": 126.2,
+      "weight_kg": 5.5
+    }
+  ],
+  "sources": {
+    "page": {
+      "title": "Primo Anamorphic specifications",
+      "publisher": "Panavision",
+      "url": "https://www.panavision.com/camera-and-optics/optics/product-detail/al-primo-anamorphic",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "page",
+      "grade": "published",
+      "note": "Panavision does not say where close focus is measured from."
+    },
+    "squeeze": {
+      "grade": "estimated",
+      "note": "Panavision calls these anamorphic without printing the ratio. 2x is the usual ratio of 35 mm anamorphic lenses."
+    }
+  },
+  "gaps": [
+    "Image circle",
+    "Mounts",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

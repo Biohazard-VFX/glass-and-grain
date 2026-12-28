@@ -1,0 +1,122 @@
+{
+  "name": "Primo V",
+  "maker": "panavision",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [],
+  "lenses": [
+    {
+      "id": "14.5",
+      "name": "14.5 mm",
+      "focal_mm": 14.5,
+      "t_stop": 1.9,
+      "close_focus_mm": 610,
+      "length_mm": 112,
+      "front_diameter_mm": 112.8,
+      "weight_kg": 1.8
+    },
+    {
+      "id": "17.5",
+      "name": "17.5 mm",
+      "focal_mm": 17.5,
+      "t_stop": 1.9,
+      "close_focus_mm": 610,
+      "length_mm": 105,
+      "front_diameter_mm": 112.8,
+      "weight_kg": 1.5
+    },
+    {
+      "id": "21",
+      "name": "21 mm",
+      "focal_mm": 21,
+      "t_stop": 1.9,
+      "close_focus_mm": 610,
+      "length_mm": 133,
+      "front_diameter_mm": 112.8,
+      "weight_kg": 2
+    },
+    {
+      "id": "27",
+      "name": "27 mm",
+      "focal_mm": 27,
+      "t_stop": 1.9,
+      "close_focus_mm": 610,
+      "length_mm": 157,
+      "front_diameter_mm": 112.8,
+      "weight_kg": 2.5
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 1.9,
+      "close_focus_mm": 610,
+      "length_mm": 155,
+      "front_diameter_mm": 112.8,
+      "weight_kg": 2.4
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 1.9,
+      "close_focus_mm": 610,
+      "length_mm": 154,
+      "front_diameter_mm": 112.8,
+      "weight_kg": 2.4
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 1.9,
+      "close_focus_mm": 610,
+      "length_mm": 186,
+      "front_diameter_mm": 112.8,
+      "weight_kg": 2.9
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 1.9,
+      "close_focus_mm": 610,
+      "length_mm": 133,
+      "front_diameter_mm": 112.8,
+      "weight_kg": 1.7
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 1.9,
+      "close_focus_mm": 610,
+      "length_mm": 132,
+      "front_diameter_mm": 112.8,
+      "weight_kg": 1.8
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Primo V Series specifications",
+      "publisher": "Panavision",
+      "url": "https://web.archive.org/web/20140407001459/http://www.panavision.com:80/sites/default/files/docs/documentLibrary/Primo%20V%20Specs.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Length is from the flange to the front, at infinity. Panavision does not say where close focus is measured from."
+    }
+  },
+  "notes": "Primo primes adapted for digital cameras.",
+  "gaps": [
+    "Image circle",
+    "Mounts",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

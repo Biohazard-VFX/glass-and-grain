@@ -78,5 +78,9 @@
   "panasonic": {
     "name": "Panasonic",
     "url": "https://www.panasonic.com"
+  },
+  "panavision": {
+    "name": "Panavision",
+    "url": "https://www.panavision.com"
   }
 }

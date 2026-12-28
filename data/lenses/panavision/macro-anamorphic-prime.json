@@ -1,0 +1,85 @@
+{
+  "name": "Macro Anamorphic Prime",
+  "maker": "panavision",
+  "use": "cinema",
+  "squeeze": 2,
+  "mounts": [],
+  "lenses": [
+    {
+      "id": "55",
+      "name": "55 mm",
+      "focal_mm": 55,
+      "t_stop": 2.5,
+      "close_focus_mm": 254,
+      "length_mm": 154.7,
+      "front_diameter_mm": 93.7,
+      "weight_kg": 2.7
+    },
+    {
+      "id": "90",
+      "name": "90 mm",
+      "focal_mm": 90,
+      "t_stop": 4.3,
+      "close_focus_mm": 432,
+      "length_mm": 109.2,
+      "front_diameter_mm": 108,
+      "weight_kg": 1.4
+    },
+    {
+      "id": "150",
+      "name": "150 mm",
+      "focal_mm": 150,
+      "t_stop": 3.2,
+      "close_focus_mm": 432,
+      "length_mm": 188,
+      "front_diameter_mm": 111.1,
+      "weight_kg": 2.8
+    },
+    {
+      "id": "200",
+      "name": "200 mm",
+      "focal_mm": 200,
+      "t_stop": 3.2,
+      "close_focus_mm": 457,
+      "length_mm": 188,
+      "front_diameter_mm": 111.1,
+      "weight_kg": 2.6
+    },
+    {
+      "id": "250",
+      "name": "250 mm",
+      "focal_mm": 250,
+      "t_stop": 3.2,
+      "close_focus_mm": 737,
+      "length_mm": 188,
+      "front_diameter_mm": 111.1,
+      "weight_kg": 2.7
+    }
+  ],
+  "sources": {
+    "page": {
+      "title": "Macro Anamorphic Prime specifications",
+      "publisher": "Panavision",
+      "url": "https://www.panavision.com/camera-and-optics/optics/product-detail/map-macro-anamorphic-primes",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "page",
+      "grade": "published",
+      "note": "Panavision does not say where close focus is measured from."
+    },
+    "squeeze": {
+      "grade": "estimated",
+      "note": "Panavision calls these anamorphic without printing the ratio. 2x is the usual ratio of 35 mm anamorphic lenses."
+    }
+  },
+  "gaps": [
+    "Image circle",
+    "Mounts",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

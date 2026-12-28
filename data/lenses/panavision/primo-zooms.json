@@ -1,0 +1,104 @@
+{
+  "name": "Primo Zooms",
+  "maker": "panavision",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [],
+  "lenses": [
+    {
+      "id": "14.5-50",
+      "name": "14.5-50 mm",
+      "focal_mm": 14.5,
+      "focal_tele_mm": 50,
+      "t_stop": 2.2,
+      "weight_kg": 4.3,
+      "macro": true
+    },
+    {
+      "id": "17.5-75",
+      "name": "17.5-75 mm",
+      "focal_mm": 17.5,
+      "focal_tele_mm": 75,
+      "t_stop": 2.3,
+      "close_focus_mm": 762
+    },
+    {
+      "id": "24-275",
+      "name": "24-275 mm",
+      "focal_mm": 24,
+      "focal_tele_mm": 275,
+      "t_stop": 2.8,
+      "close_focus_mm": 1219
+    },
+    {
+      "id": "135-420",
+      "name": "135-420 mm",
+      "focal_mm": 135,
+      "focal_tele_mm": 420,
+      "t_stop": 2.8,
+      "close_focus_mm": 2438
+    }
+  ],
+  "sources": {
+    "pmz": {
+      "title": "Primo Macro Zoom",
+      "publisher": "Panavision",
+      "url": "https://web.archive.org/web/20130805042415/http://www.panavision.com:80/sites/default/files/docs/documentLibrary/Primo%20Macro%20Zoom%20PMZ.pdf",
+      "accessed": "2026-12-28"
+    },
+    "slz4": {
+      "title": "Primo 4:1 Zoom",
+      "publisher": "Panavision",
+      "url": "https://web.archive.org/web/20130805042323/http://www.panavision.com:80/sites/default/files/docs/documentLibrary/Primo%204-1%20Zoom%20SLZ.pdf",
+      "accessed": "2026-12-28"
+    },
+    "slz11": {
+      "title": "Primo 11:1 Zoom",
+      "publisher": "Panavision",
+      "url": "https://web.archive.org/web/20130805042259/http://www.panavision.com:80/sites/default/files/docs/documentLibrary/Primo%2011-1%20Zoom%20SLZ11.pdf",
+      "accessed": "2026-12-28"
+    },
+    "slz3": {
+      "title": "Primo 3:1 Zoom",
+      "publisher": "Panavision",
+      "url": "https://web.archive.org/web/20130805042518/http://www.panavision.com:80/sites/default/files/docs/documentLibrary/Primo%203-1_0.PDF",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "slz4",
+      "grade": "published",
+      "note": "Panavision does not say where close focus is measured from."
+    },
+    "lenses.14.5-50": {
+      "source": "pmz",
+      "grade": "published"
+    },
+    "lenses.17.5-75": {
+      "source": "slz4",
+      "grade": "published",
+      "note": "Close focus printed as 2.5 ft"
+    },
+    "lenses.24-275": {
+      "source": "slz11",
+      "grade": "published",
+      "note": "Close focus printed as 4 ft"
+    },
+    "lenses.135-420": {
+      "source": "slz3",
+      "grade": "published",
+      "note": "Close focus printed as 8 ft"
+    }
+  },
+  "notes": "The 14.5-50 mm macro zoom focuses to 60 mm from its front element.",
+  "gaps": [
+    "Image circle",
+    "Length and front diameter",
+    "Weight of all but the 14.5-50 mm",
+    "Mounts",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
