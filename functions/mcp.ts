@@ -22,7 +22,7 @@ const tools = [
   {
     name: "get_record",
     title: "Get a full record",
-    description: "Read camera modes, lens specifications, optical prescriptions or film curves by catalog ID. Includes source links and flags for estimated or disputed values.",
+    description: "Read camera modes, lens specifications, optical prescriptions, film curves or measurements of one physical lens by catalog ID. A lens lists the ids of its measured copies. Includes source links and flags for estimated or disputed values.",
     inputSchema: { type: "object", properties: { id }, required: ["id"] },
     annotations: readOnly,
   },
@@ -63,7 +63,7 @@ async function run(name: string, a: Arguments, c: Catalog, env: Env): Promise<un
   }
   if (name === "get_record") {
     const key = wanted(a, "id");
-    for (const kind of ["cameras", "lenses", "designs", "films", "formats", "mounts", "colour"] as const) {
+    for (const kind of ["cameras", "lenses", "designs", "films", "formats", "mounts", "colour", "measurements"] as const) {
       const hit = (c[kind] as { id: string }[]).find((r) => r.id === key);
       if (hit) return { kind, ...hit };
     }
@@ -71,7 +71,8 @@ async function run(name: string, a: Arguments, c: Catalog, env: Env): Promise<un
     const lens = series?.lenses.find((l) => `${series.id}/${l.id}` === key);
     if (series && lens) {
       const { lenses: _, ...set } = series;
-      return { kind: "lens", ...lens, id: key, series: set };
+      const measurements = c.measurements.filter((m) => m.lens === key).map((m) => m.id);
+      return { kind: "lens", ...lens, id: key, series: set, ...(measurements.length && { measurements }) };
     }
     throw new Mistake(`No record called ${key}. Use search to find its id.`);
   }

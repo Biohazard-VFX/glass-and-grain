@@ -20,6 +20,7 @@ The path of a file is its id. `data/cameras/arri/alexa-35.json` is `arri/alexa-3
 | `designs/` | One optical prescription from a patent |
 | `films/<maker>/` | One film stock and its curves |
 | `formats/`, `mounts/`, `colour/` | Film gates, lens mounts, log curves and gamuts |
+| `measurements/<maker>/` | Tests of one physical lens |
 
 The fields are in [`lib/schema.ts`](lib/schema.ts). The API serves them as [JSON Schema](https://glassandgrain.dev/api/v1/schema/cameras.json).
 
@@ -41,7 +42,7 @@ The fields are in [`lib/schema.ts`](lib/schema.ts). The API serves them as [JSON
    | --- | --- |
    | `published` | Printed by the maker |
    | `patent` | Printed in a patent |
-   | `measured` | Measured by you. Say how in the source. |
+   | `measured` | Measured on real equipment, with the method and instrument recorded |
    | `derived` | Calculated from other values in the record |
    | `estimated` | A reasoned guess. Say why in the note. |
 
@@ -76,4 +77,17 @@ A design is Petzval compatible when its table comes to a sharp focus at full ape
 
 ## Measurements
 
-We'd love lens grids, readout times, entrance pupils and image circles. Put the method, gear and date in the source, and link the footage if you can share it.
+Copies of one lens differ, and they change with age, service and tuning. So a test of a real lens gets its own file in `data/measurements/<maker>/`, linked to the lens. It never replaces the maker's figures, and it never speaks for other copies.
+
+It can hold focal length, true T-stop, close focus, entrance pupil, image circle, light loss, distortion and sharpness. Every file needs:
+
+- **The copy.** A made-up id that stays the same in every test of that lens, its mount, and whether it is original, serviced or modified. Leave out the serial number unless the owner wants it public, and never build the id from it.
+- **The setup.** How the lens was set up that day. If it is shimmed, recoated or serviced, the next test is a new file with a new setup. Keep the old one: before and after are both worth having.
+- **The method.** Who measured it, when, with what, and enough detail for someone else to repeat it.
+- **The settings.** Focus distance for every result and where it is measured from, the marked T-stop or f-number, the light, and the focal length of a zoom. For an anamorphic lens, also the direction across the picture.
+- **The uncertainty.** Plus or minus, at about 95 percent confidence. If you don't know it, say so in `gaps`. Don't guess.
+- **The raw data.** Link the charts, frames or readings in `sources`, so others can check your work.
+
+Record what you read, including a result that looks odd. If it is far from the engraving, check it, then mark it disputed and say why. Results worked out by software from a design aren't measurements. Ask the client or owner before you share tests made on a job, and leave the job out of the file. A test says how a lens measured. It doesn't mean anyone approved it or shot with it.
+
+Readout times and other camera tests don't have a file of their own yet. Open an issue if you have some.

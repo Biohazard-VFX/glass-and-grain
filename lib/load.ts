@@ -1,8 +1,8 @@
 /** Reads data/ and checks it. The path of a file is its id. */
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { petzvalCompatible } from "./petzval";
-import { type Camera, type Claim, type Colour, type Design, type Film, type Format, KINDS, type Kind, makers as makersSchema, type Mount, type Series } from "./schema";
+import { type Camera, type Claim, type Colour, type Design, type Film, type Format, KINDS, type Kind, type Measurement, makers as makersSchema, type Mount, type Series } from "./schema";
 
 /** Worked out on loading, so no file can claim it. */
 export type CatalogDesign = Design & { petzval_compatible: boolean };
@@ -18,6 +18,8 @@ export interface Catalog {
   formats: Format[];
   mounts: Mount[];
   colour: Colour[];
+  /** One physical lens each. They never change what the maker published. */
+  measurements: Measurement[];
 }
 
 const json = (path: string) => JSON.parse(readFileSync(path, "utf8"));
@@ -27,7 +29,8 @@ export function load(root = join(process.cwd(), "data")): { catalog: Catalog; pr
   const catalog: Record<string, unknown> = { makers: makersSchema.parse(json(join(root, "makers.json"))) };
   for (const kind of Object.keys(KINDS) as Kind[]) {
     const folder = join(root, kind);
-    const files = readdirSync(folder, { recursive: true }).map(String).filter((f) => f.endsWith(".json")).sort();
+    // Git keeps no empty folders, so a kind without records has none.
+    const files = !existsSync(folder) ? [] : readdirSync(folder, { recursive: true }).map(String).filter((f) => f.endsWith(".json")).sort();
     catalog[kind] = files.flatMap((file) => {
       const id = relative(folder, join(folder, file)).replace(/\\/g, "/").replace(/\.json$/, "");
       const parsed = KINDS[kind].safeParse(json(join(folder, file)));

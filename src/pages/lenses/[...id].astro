@@ -3,7 +3,7 @@ import Icon from "~/src/components/Icon.astro";
 import Record from "../../components/Record.astro";
 import Illumination from "../../components/Illumination.astro";
 import Frame from "../../components/Frame.astro";
-import { cameras, formats, lenses, maker } from "../../catalog";
+import { cameras, formats, lenses, maker, measurements, plural } from "../../catalog";
 import { tStop, weight } from "../../index-data";
 export const getStaticPaths = () => lenses.map((s) => ({ params: { id: s.id }, props: { s } }));
 const { s } = Astro.props;
@@ -56,6 +56,25 @@ const specs = s.lenses.map((l) => {
   };
 });
 /** Some sets hold two lenses of one focal length, so their buttons need the full name. */
+const copies = measurements.filter((m) => m.lens.startsWith(`${s.id}/`));
+const LABEL = { focal_length: "Focal length", transmission: "True T-stop", close_focus: "Close focus", entrance_pupil: "Entrance pupil", image_circle: "Image circle", illumination: "Light loss", distortion: "Distortion", mtf: "Sharpness" };
+const words = (id: string) => id.replaceAll("-", " ");
+type Result = (typeof measurements)[number]["results"][number];
+const UNIT = { illumination: " stops", distortion: "%", mtf: "%" };
+const reading = (q: Result) => {
+  const give = q.uncertainty ? ` ± ${q.uncertainty}` : "";
+  if ("value" in q) return q.quantity === "transmission" ? `T${q.value}${give}` : `${q.value}${give} mm`;
+  return `${plural(q.image_height_mm.length, "point")} to ${q.image_height_mm.at(-1)} mm${give && give + UNIT[q.quantity]}`;
+};
+const setting = (q: Result) =>
+  [
+    q.focal_mm && `${q.focal_mm} mm`,
+    q.t_stop ? `T${q.t_stop}` : q.f_stop && `f/${q.f_stop}`,
+    q.focus_mm === "infinity" ? "infinity" : `${q.focus_mm / 1000} m from ${q.focus_from === "front" ? "front" : "image plane"}`,
+    "azimuth_deg" in q && q.azimuth_deg !== undefined && `toward ${q.azimuth_deg}°`,
+    "cycles_per_mm" in q && `${q.cycles_per_mm} cycles/mm`,
+    q.nm ? `${q.nm} nm` : q.light,
+  ].filter(Boolean).join(", ");
 const twin = (l: (typeof s.lenses)[number]) =>
   s.lenses.some((o) => o !== l && o.focal_mm === l.focal_mm && o.focal_tele_mm === l.focal_tele_mm);
 ---
@@ -175,6 +194,41 @@ const twin = (l: (typeof s.lenses)[number]) =>
       </tbody>
     </table>
   </section>
+  {copies.length > 0 && (
+    <section class="block panel">
+      <h2>Measured copies</h2>
+      <p class="note">Each is one physical lens. Yours may differ.</p>
+      {copies.map((m) => (
+        <table class="data stack">
+          <caption>
+            <a href={`/api/v1/measurements/${m.id}.json`} data-astro-reload>
+              {s.lenses.find((l) => `${s.id}/${l.id}` === m.lens)!.name}, {m.specimen.label}, {words(m.specimen.setup)}
+            </a>
+            <span>
+              Measured by {m.measured.by}, {m.measured.date}, with {m.measured.instrument}
+              {m.specimen.state === "modified" && ". This copy is modified"}
+            </span>
+          </caption>
+          <thead>
+            <tr>
+              <th>Result</th>
+              <th>Measured</th>
+              <th>Lens set to</th>
+            </tr>
+          </thead>
+          <tbody>
+            {m.results.map((q) => (
+              <tr>
+                <th>{LABEL[q.quantity]}</th>
+                <td data-label="Measured">{reading(q)}</td>
+                <td data-label="Lens set to">{setting(q)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ))}
+    </section>
+  )}
 </Record>
 <style>
   .lens-tools {
@@ -281,6 +335,16 @@ const twin = (l: (typeof s.lenses)[number]) =>
     font-size: 22px;
     letter-spacing: -0.02em;
     margin-bottom: 5px;
+  }
+  caption {
+    text-align: left;
+    padding-block: 16px 8px;
+    font-size: 13px;
+  }
+  caption span {
+    display: block;
+    margin-top: 4px;
+    color: var(--soft);
   }
   .simulate {
     margin-bottom: 12px;

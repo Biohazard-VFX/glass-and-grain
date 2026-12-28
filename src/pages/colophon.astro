@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
-import { REPO, cameras, designs, films, formats, lenses, maker, mounts, colour, plural } from "../catalog";
+import { REPO, cameras, designs, films, formats, lenses, maker, measurements, mounts, colour, plural } from "../catalog";
 import type { Source } from "~/lib/schema";
 
 /** Sites other than the maker's that host a maker's document. */
@@ -26,7 +26,7 @@ const mirrors: Record<string, [name: string, url: string]> = {
 };
 
 const host = (s: Source) => new URL(s.url).host;
-const every = [cameras, lenses, designs, films, formats, mounts, colour].flatMap((kind) =>
+const every = [cameras, lenses, designs, films, formats, mounts, colour, measurements].flatMap((kind) =>
   kind.flatMap((r) => Object.values(r.sources) as Source[]),
 );
 const unique = [...new Map(every.map((s) => [s.url, s])).values()];
