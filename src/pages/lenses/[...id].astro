@@ -4,6 +4,7 @@ import Record from "../../components/Record.astro";
 import Illumination from "../../components/Illumination.astro";
 import Frame from "../../components/Frame.astro";
 import Simulation from "../../components/Simulation.astro";
+import Plot from "../../components/Plot.astro";
 import { cameras, formats, lenses, maker, measurements, mountNames, plural } from "../../catalog";
 import { stop, weight } from "../../index-data";
 export const getStaticPaths = () => lenses.map((s) => ({ params: { id: s.id }, props: { s } }));
@@ -80,6 +81,24 @@ const setting = (q: Result) =>
     "cycles_per_mm" in q && `${q.cycles_per_mm} cycles/mm`,
     q.nm ? `${q.nm} nm` : q.light,
   ].filter(Boolean).join(", ");
+type Curve = NonNullable<(typeof s.lenses)[number]["performance"]>[number];
+const mark = (q: Curve) => [q.focal_mm && `${q.focal_mm} mm`, q.t_stop ? `T${q.t_stop}` : q.f_stop && `f/${q.f_stop}`].filter(Boolean).join(", ");
+/** The charts for one lens. Sharpness shows the widest stop only, with coarse and fine detail. */
+const charts = (l: (typeof s.lenses)[number]) => {
+  const list = l.performance ?? [];
+  const light = list.filter((q) => q.quantity === "illumination"), bend = list.filter((q) => q.quantity === "distortion"), sharp = list.filter((q) => q.quantity === "mtf");
+  const reach = Math.ceil(Math.max(...list.map((q) => q.image_height_mm.at(-1)!)) / 5) * 5;
+  const most = Math.max(2, Math.ceil(Math.max(...bend.flatMap((q) => q.percent.map(Math.abs)))));
+  const open = sharp.filter((q) => mark(q) === mark(sharp[0]));
+  const detail = [open.find((q) => q.cycles_per_mm === 10), open.at(-1)].filter((q) => !!q);
+  const x = { label: "Distance from center, mm", range: [0, reach] as [number, number], ticks: Array.from({ length: reach / 5 + 1 }, (_, i) => i * 5) };
+  const percent = { range: [0, 100] as [number, number], ticks: [0, 20, 40, 60, 80, 100] };
+  return [
+    light.length && { title: "Vignetting", x, y: { label: "Light left, %", ...percent }, lines: light.map((q) => ({ name: mark(q), x: q.image_height_mm, y: q.percent })) },
+    bend.length && { title: "Distortion", x, y: { label: "Distortion, %", range: [-most, most] as [number, number], ticks: [-most, -most / 2, 0, most / 2, most] }, lines: bend.map((q) => ({ name: mark(q) || "Distortion", x: q.image_height_mm, y: q.percent })) },
+    sharp.length && { title: `Sharpness, ${mark(sharp[0])}`, x, y: { label: "Contrast, %", ...percent }, lines: detail.flatMap((q, i) => (["sagittal", "tangential"] as const).map((k) => ({ name: `${q.cycles_per_mm}/mm ${k}`, x: q.image_height_mm, y: q[k], dash: k === "tangential", tone: i ? ("signal" as const) : ("ink" as const) }))) },
+  ].filter((c) => !!c);
+};
 /** Some sets hold two lenses of one focal length, so their buttons need the full name. */
 const twin = (l: (typeof s.lenses)[number]) =>
   s.lenses.some((o) => o !== l && o.focal_mm === l.focal_mm && o.focal_tele_mm === l.focal_tele_mm);
@@ -171,6 +190,14 @@ const twin = (l: (typeof s.lenses)[number]) =>
         </dl>
       </div>
     </div>
+    {s.lenses.filter((l) => l.performance).map((l) => (
+      <div class="curves" data-curves={l.id} hidden={l !== first}>
+        {charts(l).map((c, i) => (
+          <Plot {...c} id={`${l.id.replace(/\./g, "-")}-curve-${i}`} height={320} />
+        ))}
+        <p class="note">Published by {maker(s.maker)}.</p>
+      </div>
+    ))}
   </section>
   <section class="block panel">
     <h2>Series specifications</h2>
@@ -353,6 +380,19 @@ const twin = (l: (typeof s.lenses)[number]) =>
     margin-top: 4px;
     color: var(--soft);
   }
+  .curves {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 36px;
+  }
+  .curves[hidden] {
+    display: none;
+  }
+  .curves .note {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
   .simulate {
     margin-bottom: 12px;
     color: var(--soft);
@@ -367,6 +407,9 @@ const twin = (l: (typeof s.lenses)[number]) =>
     font-size: 13px;
   }
   @media (max-width: 760px) {
+    .curves {
+      grid-template-columns: minmax(0, 1fr);
+    }
     .lens-layout {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -441,6 +484,7 @@ const twin = (l: (typeof s.lenses)[number]) =>
       root.querySelector("[data-lens]")!.textContent = l.name;
       const simulate = root.querySelector<HTMLElement>("[data-simulate]")!;
       simulate.hidden = !l.petzval;
+      for (const c of root.querySelectorAll<HTMLElement>("[data-curves]")) c.hidden = c.dataset.curves !== l.id;
       const rating = root.querySelector<HTMLElement>("[data-simulation]")!;
       rating.querySelector<HTMLElement>(".stars")!.dataset.stars = String(l.simulation.stars);
       rating.querySelector(".stars .sr")!.textContent = `${l.simulation.stars} of 3 stars`;

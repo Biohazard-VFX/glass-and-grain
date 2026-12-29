@@ -9,6 +9,8 @@ interface Line {
 }
 interface Props {
   title: string;
+  /** Needed when a page draws two charts with the same title. */
+  id?: string;
   lines: Line[];
   x: { label: string; range: [number, number]; ticks: number[]; log?: boolean };
   y: { label: string; range: [number, number]; ticks: number[]; log?: boolean };
@@ -36,7 +38,7 @@ const drawn = lines.map((l) => {
   });
   return { ...l, d };
 });
-const id = title.toLowerCase().replace(/[^a-z]+/g, "-");
+const id = Astro.props.id ?? title.toLowerCase().replace(/[^a-z]+/g, "-");
 const samples = lines[0].x.map((v, i) => [X(v), v, ...lines.map((l) => l.y[i])]);
 ---
 
@@ -60,7 +62,7 @@ const samples = lines[0].x.map((v, i) => [X(v), v, ...lines.map((l) => l.y[i])])
     </clipPath>
     <g clip-path={`url(#clip-${id})`}>
       {drawn.map((l, i) => (
-        <path d={l.d} class:list={["line", l.tone ?? "ink", "line" + i, { dash: l.dash }]} />
+        <path d={l.d} class:list={["line", l.tone ?? "ink", "line" + i, { dash: l.dash, solid: l.dash === false }]} />
       ))}
     </g>
     {x.ticks.map((t) => (
@@ -85,7 +87,7 @@ const samples = lines[0].x.map((v, i) => [X(v), v, ...lines.map((l) => l.y[i])])
     {lines.map((l, i) => (
       <span>
         <svg width="20" height="6" aria-hidden="true">
-          <path d="M0 3H20" class:list={["line", l.tone ?? "ink", "line" + i, { dash: l.dash }]} />
+          <path d="M0 3H20" class:list={["line", l.tone ?? "ink", "line" + i, { dash: l.dash, solid: l.dash === false }]} />
         </svg>
         {l.name} <b></b>
       </span>
@@ -152,6 +154,9 @@ const samples = lines[0].x.map((v, i) => [X(v), v, ...lines.map((l) => l.y[i])])
   }
   .line2 {
     stroke-dasharray: 2 2;
+  }
+  .solid {
+    stroke-dasharray: none;
   }
   .legend,
   .legend span {
