@@ -36,7 +36,7 @@ export function cameraStars(c: Camera, response: boolean): Simulation {
 
 export function filmStars(f: Film): Simulation {
   const mono = f.kind.startsWith("black and white");
-  const tone = !!(f.characteristic ?? f.sensitometry), spectral = !!f.spectral, dye = !!f.dye, sharp = !!f.mtf;
+  const tone = !!(f.characteristic ?? f.sensitometry), spectral = !!f.spectral, dye = !!f.dye?.dyes, sharp = !!f.mtf;
   const grain = !!(f.granularity ?? f.rms_granularity);
   const parts: Part[] = [["Tone curve", tone], ["Color sensitivity", spectral], ["Sharpness", sharp], ["Grain", grain], ...(mono ? [] : [["Dye colors", dye] as Part])];
   const all = parts.every(([, there]) => there);

@@ -164,8 +164,10 @@ export function check(c: Catalog): string[] {
       same("granularity density", r.granularity.log_exposure, r.granularity.density);
       same("granularity", r.granularity.log_exposure, r.granularity.sigma_d);
     }
-    if (r.spectral) (({ nm, ...rest }) => same("spectral", nm, rest))(r.spectral);
-    if (r.dye) (({ nm, ...rest }) => same("dye", nm, rest))(r.dye);
+    if (r.spectral) same("spectral", r.spectral.nm, "film" in r.spectral ? r.spectral.film : (({ nm: _, ...rest }) => rest)(r.spectral));
+    if (r.spectral && "film" in r.spectral !== r.kind.startsWith("black and white")) say("only black and white film has a single sensitivity curve");
+    if (r.dye) (({ nm, dyes, ...rest }) => same("dye", nm, { ...dyes, ...rest }))(r.dye);
+    if (r.dye && !r.dye.dyes && !r.dye.neutral) say("dye has no curve");
   }
 
   for (const r of c.colour) {

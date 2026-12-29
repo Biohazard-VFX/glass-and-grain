@@ -65,9 +65,10 @@ const SRGB = [[3.2406, -1.5372, -0.4986], [-0.9689, 1.8758, 0.0415], [0.0557, -0
 /** What a grey card looks like on the negative itself, by exposure, on an even white light. */
 export function negative(film: Film): { stop: number; colour: string }[] {
   const { characteristic: c, dye } = film;
-  if (!c || !dye) return [];
+  if (!c || !dye?.dyes) return [];
+  const { dyes, minimum } = dye;
   const base = c.density.red.map((_, i) => [c.density.red[i]! - c.density.red[0]!, c.density.green[i]! - c.density.green[0]!, c.density.blue[i]! - c.density.blue[0]!]);
-  const seen = dye.nm.map((nm, i) => ({ xyz: observer(nm), v: [dye.cyan[i], dye.magenta[i], dye.yellow[i]].map((q) => Math.max(0, q ?? 0)), least: dye.minimum[i] ?? 0 }));
+  const seen = dye.nm.map((nm, i) => ({ xyz: observer(nm), v: [dyes.cyan[i], dyes.magenta[i], dyes.yellow[i]].map((q) => Math.max(0, q ?? 0)), least: minimum?.[i] ?? 0 }));
   const white = seen.reduce((a, q) => a + q.xyz[1], 0);
   return c.stops.map((stop, i) => {
     const xyz = [0, 0, 0];

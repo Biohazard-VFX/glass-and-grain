@@ -28,7 +28,7 @@ describe("the checks catch", () => {
   test("a value without evidence", () => expect(broken((c) => delete c.cameras[0].evidence["*"])).toContain("has no evidence"));
   test("a published value without a source", () => expect(broken((c) => delete c.mounts[0].evidence["*"].source)).toContain("without a source"));
   test("a sensor size that doesn't fit its photosites", () => expect(broken((c) => (c.cameras[0].modes[0].height_mm -= 1))).toContain("gives a pitch"));
-  test("a curve of the wrong length", () => expect(broken((c) => c.films.find((f) => f.mtf)!.mtf!.percent.red.pop())).toContain("points for"));
+  test("a curve of the wrong length", () => expect(broken((c) => Object.values(c.films.find((f) => f.mtf)!.mtf!.percent)[0].pop())).toContain("points for"));
   const curve = (id: string, change: (k: any) => void) => broken((c) => change(c.colour.find((r) => r.id === id)!.curve));
   test("a log curve whose halves don't meet", () => expect(curve("arri/logc4", (k) => (k.cut += 0.05))).toContain("miss by"));
   test("a log curve whose pieces don't meet", () => expect(curve("canon/cinema-gamut-canon-log-3", (k) => (k.pieces[1].lift += 0.002))).toContain("miss by"));
@@ -213,6 +213,8 @@ describe("simulation stars", () => {
   test("a film loses a star with each kind of gap", () => {
     const full = structuredClone(catalog.films.find((f) => f.simulation.stars === 3)!);
     expect(filmStars({ ...full, dye: undefined }).stars).toBe(2);
+    // A grey patch and the base don't say what color each layer is.
+    expect(filmStars({ ...full, dye: { ...full.dye!, dyes: undefined } })).toMatchObject({ stars: 2, missing: ["Dye colors"] });
     expect(filmStars({ ...full, dye: undefined, spectral: undefined })).toMatchObject({ stars: 1, missing: ["Color sensitivity", "Dye colors"] });
   });
   test("a camera earns a star for its log curve and one for its measured response", () => {

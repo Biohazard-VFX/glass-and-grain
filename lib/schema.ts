@@ -192,9 +192,16 @@ export const film = z.strictObject({
     densitometry: z.string(),
   }).optional().describe("Density against exposure, for film that characteristic doesn't fit: print, reversal, black and white, and negatives charted against log exposure"),
   granularity: z.strictObject({ aperture_um: z.number(), log_exposure: z.array(z.number()).describe("Relative"), density: rgb(line), sigma_d: rgb(line) }).optional(),
-  mtf: z.strictObject({ cycles_per_mm: z.array(z.number()), percent: rgb(line) }).optional(),
-  spectral: z.strictObject({ nm: z.array(z.number()), cyan_forming: line, magenta_forming: line, yellow_forming: line }).optional().describe("Log sensitivity: reciprocal of the exposure in erg/cm2 for the stated density"),
-  dye: z.strictObject({ nm: z.array(z.number()), cyan: line, magenta: line, yellow: line, neutral: line, minimum: line }).optional().describe("Diffuse spectral density. The three dyes are normalised to a peak of 1."),
+  mtf: z.strictObject({
+    cycles_per_mm: z.array(z.number()),
+    percent: z.union([rgb(line), z.strictObject({ visual: line })]).describe("One curve per layer, or a single one for the whole film"),
+    square_wave: z.literal(true).optional().describe("Measured with bars instead of a sine pattern, which reads higher than a true MTF"),
+  }).optional(),
+  spectral: z.union([
+    z.strictObject({ nm: z.array(z.number()), cyan_forming: line, magenta_forming: line, yellow_forming: line }),
+    z.strictObject({ nm: z.array(z.number()), film: z.record(z.string(), line) }).describe("Black and white film: one curve per density above minimum, named by that density, or a single one named film"),
+  ]).optional().describe("Log sensitivity: reciprocal of the exposure in erg/cm2 for the stated density. The evidence note says so where a chart is only relative"),
+  dye: z.strictObject({ nm: z.array(z.number()), dyes: z.strictObject({ cyan: line, magenta: line, yellow: line }).optional(), neutral: line.optional(), minimum: line.optional() }).optional().describe("Diffuse spectral density. The evidence note says how the three dyes are normalised. Neutral is a grey patch, minimum is unexposed film"),
 });
 
 export const format = z.strictObject({ ...record, gauge: z.string(), perforations: z.number().optional(), width_mm: mm, height_mm: mm });

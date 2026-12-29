@@ -27,9 +27,25 @@ const steps = (from: number, to: number, by: number) =>
 const related = films.filter((q) => q.maker === f.maker && q.kind === f.kind);
 const coarse = g && Math.max(...Object.values(g.sigma_d).flatMap((c) => c.map((v) => v ?? 0))) > 0.05;
 /** Reversal films are slow enough for their log sensitivity to go below zero. */
-const low = f.spectral
-  ? Math.min(0, Math.floor(Math.min(...[f.spectral.cyan_forming, f.spectral.magenta_forming, f.spectral.yellow_forming].flatMap((c) => c.map((v) => v ?? 0)))))
-  : 0;
+const LAYERS = [
+  ["cyan_forming", "Cyan-forming", "red"],
+  ["magenta_forming", "Magenta-forming", "green"],
+  ["yellow_forming", "Yellow-forming", "blue"],
+] as const;
+const sensitivity = !f.spectral
+  ? []
+  : "film" in f.spectral
+    ? Object.entries(f.spectral.film).map(([k, y], i) => ({ name: k === "film" ? "Sensitivity" : `${k} above minimum`, x: f.spectral!.nm, y, dash: i > 0 }))
+    : LAYERS.map(([k, name, tone]) => ({ name, x: f.spectral!.nm, y: (f.spectral as Record<string, (number | null)[]>)[k], tone }));
+const low = Math.min(0, Math.floor(Math.min(...sensitivity.flatMap((l) => l.y.map((v) => v ?? 0)))));
+const high = Math.max(3.5, Math.ceil(Math.max(0, ...sensitivity.flatMap((l) => l.y.map((v) => v ?? 0)))));
+const { dyes, neutral, minimum } = f.dye ?? {};
+const density = [
+  ...(dyes ? ([["cyan", "Cyan", "red"], ["magenta", "Magenta", "green"], ["yellow", "Yellow", "blue"]] as const).map(([k, name, tone]) => ({ name, x: f.dye!.nm, y: dyes[k], tone })) : []),
+  ...(neutral ? [{ name: "Neutral", x: f.dye!.nm, y: neutral }] : []),
+  ...(minimum ? [{ name: "Base", x: f.dye!.nm, y: minimum, dash: true }] : []),
+];
+const deepest = Math.max(1.8, Math.ceil(5 * Math.max(0, ...density.flatMap((l) => l.y.map((v) => v ?? 0)))) / 5);
 const tones = { red: "red", green: "green", blue: "blue" } as const;
 ---
 
@@ -73,12 +89,8 @@ const tones = { red: "red", green: "green", blue: "blue" } as const;
         <Plot
           title="Spectral sensitivity"
           x={{ label: "Wavelength, nm", range: [350, 700], ticks: nm(f.spectral.nm) }}
-          y={{ label: "Log sensitivity", range: [low, 3.5], ticks: steps(low, 3, 1) }}
-          lines={[
-            { name: "Cyan-forming", x: f.spectral.nm, y: f.spectral.cyan_forming, tone: "red" },
-            { name: "Magenta-forming", x: f.spectral.nm, y: f.spectral.magenta_forming, tone: "green" },
-            { name: "Yellow-forming", x: f.spectral.nm, y: f.spectral.yellow_forming, tone: "blue" },
-          ]}
+          y={{ label: "Log sensitivity", range: [low, high], ticks: steps(low, Math.floor(high), 1) }}
+          lines={sensitivity}
         />
       )}
       {f.characteristic && (
@@ -132,25 +144,19 @@ const tones = { red: "red", green: "green", blue: "blue" } as const;
       )}
       {f.mtf && (
         <Plot
-          title="Modulation transfer"
+          title={f.mtf.square_wave ? "Contrast transfer" : "Modulation transfer"}
           x={{ label: "Cycles per mm", range: [2.5, 100], ticks: [2.5, 5, 10, 20, 50, 100], log: true }}
           y={{ label: "Response, percent", range: [10, 200], ticks: [10, 20, 50, 100, 200], log: true }}
-          lines={RGB.map(([k, name]) => ({ name, x: f.mtf!.cycles_per_mm, y: f.mtf!.percent[k], tone: k }))}
-          note={f.evidence.mtf?.disputed ? "Possible red/blue channel reversal in Kodak’s MTF chart." : undefined}
+          lines={"visual" in f.mtf.percent ? [{ name: "Whole film", x: f.mtf.cycles_per_mm, y: f.mtf.percent.visual }] : RGB.map(([k, name]) => ({ name, x: f.mtf!.cycles_per_mm, y: (f.mtf!.percent as Record<string, (number | null)[]>)[k], tone: k }))}
+          note={f.evidence.mtf?.disputed ? "Possible red/blue channel reversal in Kodak’s MTF chart." : f.mtf.square_wave && "Measured with bars, so it reads higher than a true MTF."}
         />
       )}
       {f.dye && (
         <Plot
-          title="Spectral dye density"
+          title={dyes ? "Spectral dye density" : "Spectral density"}
           x={{ label: "Wavelength, nm", range: [400, 800], ticks: nm(f.dye.nm) }}
-          y={{ label: "Diffuse density", range: [-0.1, 1.8], ticks: [0, 0.5, 1, 1.5] }}
-          lines={[
-            { name: "Cyan", x: f.dye.nm, y: f.dye.cyan, tone: "red" },
-            { name: "Magenta", x: f.dye.nm, y: f.dye.magenta, tone: "green" },
-            { name: "Yellow", x: f.dye.nm, y: f.dye.yellow, tone: "blue" },
-            { name: "Neutral", x: f.dye.nm, y: f.dye.neutral },
-            { name: "Base", x: f.dye.nm, y: f.dye.minimum, dash: true },
-          ]}
+          y={{ label: "Diffuse density", range: [-0.1, deepest], ticks: steps(0, Math.floor(2 * deepest) / 2, 0.5) }}
+          lines={density}
         />
       )}
     </div>
