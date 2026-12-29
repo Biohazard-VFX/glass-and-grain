@@ -1,0 +1,113 @@
+{
+  "name": "TS-E",
+  "maker": "canon",
+  "use": "photo",
+  "covered_area_mm": [
+    36,
+    24
+  ],
+  "squeeze": 1,
+  "mounts": [
+    "ef"
+  ],
+  "lenses": [
+    {
+      "id": "17-f4-l",
+      "name": "17 mm f/4 L",
+      "focal_mm": 17,
+      "f_stop": 4,
+      "f_closed": 22,
+      "close_focus_mm": 250,
+      "magnification": 0.14,
+      "length_mm": 106.7,
+      "max_diameter_mm": 88.9,
+      "weight_kg": 0.82
+    },
+    {
+      "id": "24-f3.5-l-ii",
+      "name": "24 mm f/3.5 L II",
+      "focal_mm": 24,
+      "f_stop": 3.5,
+      "f_closed": 22,
+      "close_focus_mm": 210,
+      "magnification": 0.34,
+      "length_mm": 106.9,
+      "max_diameter_mm": 88.5,
+      "filter": "82 mm",
+      "weight_kg": 0.78
+    },
+    {
+      "id": "50-f2.8-l-macro",
+      "name": "50 mm f/2.8 L Macro",
+      "focal_mm": 50,
+      "f_stop": 2.8,
+      "f_closed": 32,
+      "close_focus_mm": 273,
+      "magnification": 0.5,
+      "length_mm": 114.9,
+      "max_diameter_mm": 86.9,
+      "filter": "77 mm",
+      "weight_kg": 0.945,
+      "macro": true
+    },
+    {
+      "id": "90-f2.8-l-macro",
+      "name": "90 mm f/2.8 L Macro",
+      "focal_mm": 90,
+      "f_stop": 2.8,
+      "f_closed": 45,
+      "close_focus_mm": 390,
+      "magnification": 0.5,
+      "length_mm": 116.5,
+      "max_diameter_mm": 86.9,
+      "filter": "77 mm",
+      "weight_kg": 0.915,
+      "macro": true
+    },
+    {
+      "id": "135-f4-l-macro",
+      "name": "135 mm f/4 L Macro",
+      "focal_mm": 135,
+      "f_stop": 4,
+      "f_closed": 45,
+      "close_focus_mm": 486,
+      "magnification": 0.5,
+      "length_mm": 139.1,
+      "max_diameter_mm": 86.9,
+      "filter": "82 mm",
+      "weight_kg": 1.11,
+      "macro": true
+    }
+  ],
+  "sources": {
+    "catalog": {
+      "title": "The Eyes of EOS: Canon EF Lens Guide, 5th edition, PDF pages 27 and 28",
+      "publisher": "Canon",
+      "url": "https://asia.canon/media/document/2023/12/21/3ab66650d8174a24a51e4eaeab8d5cc9_Canon+EF+Lens+Catalogue+2023.pdf",
+      "date": "2023-11",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "catalog",
+      "grade": "published",
+      "note": "The document does not say where close focus or length is measured from. Smallest aperture is for cameras set to half stops, and a zoom's is at its wide end. A zoom's magnification is its largest at any focal length."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "covered_area_mm": {
+      "grade": "derived",
+      "note": "The picture area with no shift. The image circle is larger, to leave room for tilt and shift."
+    }
+  },
+  "gaps": [
+    "Image circle",
+    "Front diameter",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

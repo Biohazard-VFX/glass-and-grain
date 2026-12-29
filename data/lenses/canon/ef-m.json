@@ -1,0 +1,153 @@
+{
+  "name": "EF-M",
+  "maker": "canon",
+  "use": "photo",
+  "squeeze": 1,
+  "mounts": [
+    "ef-m"
+  ],
+  "lenses": [
+    {
+      "id": "22-f2-stm",
+      "name": "22 mm f/2 STM",
+      "focal_mm": 22,
+      "f_stop": 2,
+      "f_closed": 22,
+      "close_focus_mm": 150,
+      "magnification": 0.21,
+      "length_mm": 23.7,
+      "max_diameter_mm": 60.9,
+      "filter": "43 mm",
+      "weight_kg": 0.105
+    },
+    {
+      "id": "28-f3.5-macro-is-stm",
+      "name": "28 mm f/3.5 Macro IS STM",
+      "focal_mm": 28,
+      "f_stop": 3.5,
+      "f_closed": 22,
+      "close_focus_mm": 93,
+      "magnification": 1.2,
+      "length_mm": 45.5,
+      "max_diameter_mm": 60.9,
+      "weight_kg": 0.13,
+      "macro": true
+    },
+    {
+      "id": "32-f1.4-stm",
+      "name": "32 mm f/1.4 STM",
+      "focal_mm": 32,
+      "f_stop": 1.4,
+      "f_closed": 16,
+      "close_focus_mm": 230,
+      "magnification": 0.25,
+      "length_mm": 56.5,
+      "max_diameter_mm": 60.9,
+      "filter": "43 mm",
+      "weight_kg": 0.235
+    },
+    {
+      "id": "11-22-f4-5.6-is-stm",
+      "name": "11-22 mm f/4-5.6 IS STM",
+      "focal_mm": 11,
+      "focal_tele_mm": 22,
+      "f_stop": 4,
+      "f_stop_tele": 5.6,
+      "f_closed": 22,
+      "close_focus_mm": 150,
+      "magnification": 0.3,
+      "length_mm": 58.2,
+      "max_diameter_mm": 60.9,
+      "filter": "55 mm",
+      "weight_kg": 0.22
+    },
+    {
+      "id": "15-45-f3.5-6.3-is-stm",
+      "name": "15-45 mm f/3.5-6.3 IS STM",
+      "focal_mm": 15,
+      "focal_tele_mm": 45,
+      "f_stop": 3.5,
+      "f_stop_tele": 6.3,
+      "f_closed": 22,
+      "close_focus_mm": 250,
+      "magnification": 0.25,
+      "length_mm": 44.5,
+      "max_diameter_mm": 60.9,
+      "filter": "49 mm",
+      "weight_kg": 0.13
+    },
+    {
+      "id": "18-55-f3.5-5.6-is-stm",
+      "name": "18-55 mm f/3.5-5.6 IS STM",
+      "focal_mm": 18,
+      "focal_tele_mm": 55,
+      "f_stop": 3.5,
+      "f_stop_tele": 5.6,
+      "f_closed": 22,
+      "close_focus_mm": 250,
+      "magnification": 0.25,
+      "length_mm": 61,
+      "max_diameter_mm": 60.9,
+      "filter": "52 mm",
+      "weight_kg": 0.21
+    },
+    {
+      "id": "18-150-f3.5-6.3-is-stm",
+      "name": "18-150 mm f/3.5-6.3 IS STM",
+      "focal_mm": 18,
+      "focal_tele_mm": 150,
+      "f_stop": 3.5,
+      "f_stop_tele": 6.3,
+      "f_closed": 22,
+      "close_focus_mm": 250,
+      "magnification": 0.31,
+      "length_mm": 86.5,
+      "max_diameter_mm": 60.9,
+      "filter": "55 mm",
+      "weight_kg": 0.3
+    },
+    {
+      "id": "55-200-f4.5-6.3-is-stm",
+      "name": "55-200 mm f/4.5-6.3 IS STM",
+      "focal_mm": 55,
+      "focal_tele_mm": 200,
+      "f_stop": 4.5,
+      "f_stop_tele": 6.3,
+      "f_closed": 22,
+      "close_focus_mm": 1000,
+      "magnification": 0.21,
+      "length_mm": 86.5,
+      "max_diameter_mm": 60.9,
+      "filter": "52 mm",
+      "weight_kg": 0.26
+    }
+  ],
+  "sources": {
+    "catalog": {
+      "title": "The Eyes of EOS: Canon EF Lens Guide, 5th edition, PDF pages 27 and 28",
+      "publisher": "Canon",
+      "url": "https://asia.canon/media/document/2023/12/21/3ab66650d8174a24a51e4eaeab8d5cc9_Canon+EF+Lens+Catalogue+2023.pdf",
+      "date": "2023-11",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "catalog",
+      "grade": "published",
+      "note": "The document does not say where close focus or length is measured from. Smallest aperture is for cameras set to half stops, and a zoom's is at its wide end. A zoom's magnification is its largest at any focal length."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "gaps": [
+    "Covered area: the guide gives no size",
+    "Image circle",
+    "Front diameter",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

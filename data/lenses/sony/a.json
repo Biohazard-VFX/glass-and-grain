@@ -1,0 +1,338 @@
+{
+  "name": "A-mount",
+  "maker": "sony",
+  "use": "photo",
+  "covered_area_mm": [
+    36,
+    24
+  ],
+  "squeeze": 1,
+  "mounts": [
+    "sony-a"
+  ],
+  "lenses": [
+    {
+      "id": "16-f2.8-fisheye",
+      "name": "16 mm f/2.8 Fisheye",
+      "focal_mm": 16,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 200,
+      "magnification": 0.15,
+      "length_mm": 66.5,
+      "max_diameter_mm": 75,
+      "filter": "built-in",
+      "weight_kg": 0.4
+    },
+    {
+      "id": "20-f2.8",
+      "name": "20 mm f/2.8",
+      "focal_mm": 20,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 250,
+      "magnification": 0.13,
+      "length_mm": 53.5,
+      "max_diameter_mm": 78,
+      "filter": "72 mm",
+      "weight_kg": 0.285
+    },
+    {
+      "id": "24-f2-za-ssm",
+      "name": "Distagon T* 24 mm f/2 ZA SSM",
+      "focal_mm": 24,
+      "f_stop": 2,
+      "f_closed": 22,
+      "close_focus_mm": 190,
+      "magnification": 0.29,
+      "length_mm": 76,
+      "max_diameter_mm": 78,
+      "filter": "72 mm",
+      "weight_kg": 0.555
+    },
+    {
+      "id": "35-f1.4-g",
+      "name": "35 mm f/1.4 G",
+      "focal_mm": 35,
+      "f_stop": 1.4,
+      "f_closed": 22,
+      "close_focus_mm": 300,
+      "magnification": 0.2,
+      "length_mm": 76,
+      "max_diameter_mm": 69,
+      "filter": "55 mm",
+      "weight_kg": 0.51
+    },
+    {
+      "id": "50-f1.4-za-ssm",
+      "name": "Planar T* 50 mm f/1.4 ZA SSM",
+      "focal_mm": 50,
+      "f_stop": 1.4,
+      "f_closed": 22,
+      "close_focus_mm": 450,
+      "magnification": 0.14,
+      "length_mm": 71.5,
+      "max_diameter_mm": 81,
+      "filter": "72 mm",
+      "weight_kg": 0.518
+    },
+    {
+      "id": "50-f1.4",
+      "name": "50 mm f/1.4",
+      "focal_mm": 50,
+      "f_stop": 1.4,
+      "f_closed": 22,
+      "close_focus_mm": 450,
+      "magnification": 0.15,
+      "length_mm": 43,
+      "max_diameter_mm": 65.5,
+      "filter": "55 mm",
+      "weight_kg": 0.22
+    },
+    {
+      "id": "50-f2.8-macro",
+      "name": "50 mm f/2.8 Macro",
+      "focal_mm": 50,
+      "f_stop": 2.8,
+      "f_closed": 32,
+      "close_focus_mm": 200,
+      "magnification": 1,
+      "length_mm": 60,
+      "max_diameter_mm": 71.5,
+      "filter": "55 mm",
+      "weight_kg": 0.295,
+      "macro": true
+    },
+    {
+      "id": "85-f1.4-za",
+      "name": "Planar T* 85 mm f/1.4 ZA",
+      "focal_mm": 85,
+      "f_stop": 1.4,
+      "f_closed": 22,
+      "close_focus_mm": 850,
+      "magnification": 0.13,
+      "length_mm": 75,
+      "max_diameter_mm": 81,
+      "filter": "72 mm",
+      "weight_kg": 0.64
+    },
+    {
+      "id": "85-f2.8-sam",
+      "name": "85 mm f/2.8 SAM",
+      "focal_mm": 85,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 600,
+      "magnification": 0.2,
+      "length_mm": 52,
+      "max_diameter_mm": 70,
+      "filter": "55 mm",
+      "weight_kg": 0.175
+    },
+    {
+      "id": "100-f2.8-macro",
+      "name": "100 mm f/2.8 Macro",
+      "focal_mm": 100,
+      "f_stop": 2.8,
+      "f_closed": 32,
+      "close_focus_mm": 350,
+      "magnification": 1,
+      "length_mm": 98.5,
+      "max_diameter_mm": 75,
+      "filter": "55 mm",
+      "weight_kg": 0.505,
+      "macro": true
+    },
+    {
+      "id": "135-f1.8-za",
+      "name": "Sonnar T* 135 mm f/1.8 ZA",
+      "focal_mm": 135,
+      "f_stop": 1.8,
+      "f_closed": 22,
+      "close_focus_mm": 720,
+      "magnification": 0.25,
+      "length_mm": 114.5,
+      "max_diameter_mm": 88,
+      "filter": "77 mm",
+      "weight_kg": 0.995
+    },
+    {
+      "id": "135-f2.8-stf",
+      "name": "135 mm f/2.8 STF",
+      "focal_mm": 135,
+      "f_stop": 2.8,
+      "f_closed": 31,
+      "close_focus_mm": 870,
+      "magnification": 0.25,
+      "length_mm": 99,
+      "max_diameter_mm": 80,
+      "filter": "72 mm",
+      "weight_kg": 0.73,
+      "t_stop": 4.5,
+      "t_closed": 32
+    },
+    {
+      "id": "300-f2.8-g-ssm-ii",
+      "name": "300 mm f/2.8 G SSM II",
+      "focal_mm": 300,
+      "f_stop": 2.8,
+      "f_closed": 32,
+      "close_focus_mm": 2000,
+      "magnification": 0.18,
+      "length_mm": 242.5,
+      "max_diameter_mm": 122,
+      "filter": "42 mm drop-in",
+      "weight_kg": 2.34
+    },
+    {
+      "id": "500-f4-g-ssm",
+      "name": "500 mm f/4 G SSM",
+      "focal_mm": 500,
+      "f_stop": 4,
+      "f_closed": 32,
+      "close_focus_mm": 4000,
+      "magnification": 0.135,
+      "length_mm": 367.5,
+      "max_diameter_mm": 140,
+      "filter": "42 mm drop-in",
+      "weight_kg": 3.46
+    },
+    {
+      "id": "16-35-f2.8-za-ssm-ii",
+      "name": "Vario-Sonnar T* 16-35 mm f/2.8 ZA SSM II",
+      "focal_mm": 16,
+      "focal_tele_mm": 35,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 280,
+      "magnification": 0.24,
+      "length_mm": 114,
+      "max_diameter_mm": 83,
+      "filter": "77 mm",
+      "weight_kg": 0.872
+    },
+    {
+      "id": "24-70-f2.8-za-ssm-ii",
+      "name": "Vario-Sonnar T* 24-70 mm f/2.8 ZA SSM II",
+      "focal_mm": 24,
+      "focal_tele_mm": 70,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 340,
+      "magnification": 0.25,
+      "length_mm": 111,
+      "max_diameter_mm": 83,
+      "filter": "77 mm",
+      "weight_kg": 0.974
+    },
+    {
+      "id": "28-75-f2.8-sam",
+      "name": "28-75 mm f/2.8 SAM",
+      "focal_mm": 28,
+      "focal_tele_mm": 75,
+      "f_stop": 2.8,
+      "f_closed": 32,
+      "close_focus_mm": 380,
+      "magnification": 0.22,
+      "length_mm": 94,
+      "max_diameter_mm": 77.5,
+      "filter": "67 mm",
+      "weight_kg": 0.565
+    },
+    {
+      "id": "70-200-f2.8-g-ssm-ii",
+      "name": "70-200 mm f/2.8 G SSM II",
+      "focal_mm": 70,
+      "focal_tele_mm": 200,
+      "f_stop": 2.8,
+      "f_closed": 32,
+      "close_focus_mm": 1200,
+      "magnification": 0.21,
+      "length_mm": 196.5,
+      "max_diameter_mm": 87,
+      "filter": "77 mm",
+      "weight_kg": 1.34
+    },
+    {
+      "id": "70-300-f4.5-5.6-g-ssm-ii",
+      "name": "70-300 mm f/4.5-5.6 G SSM II",
+      "focal_mm": 70,
+      "focal_tele_mm": 300,
+      "f_stop": 4.5,
+      "f_stop_tele": 5.6,
+      "f_closed": 22,
+      "close_focus_mm": 1200,
+      "magnification": 0.25,
+      "length_mm": 135.5,
+      "max_diameter_mm": 82.5,
+      "filter": "62 mm",
+      "weight_kg": 0.75
+    },
+    {
+      "id": "70-400-f4-5.6-g-ssm-ii",
+      "name": "70-400 mm f/4-5.6 G SSM II",
+      "focal_mm": 70,
+      "focal_tele_mm": 400,
+      "f_stop": 4,
+      "f_stop_tele": 5.6,
+      "f_closed": 22,
+      "close_focus_mm": 1500,
+      "magnification": 0.27,
+      "length_mm": 196,
+      "max_diameter_mm": 94.5,
+      "filter": "77 mm",
+      "weight_kg": 1.5
+    },
+    {
+      "id": "75-300-f4.5-5.6",
+      "name": "75-300 mm f/4.5-5.6",
+      "focal_mm": 75,
+      "focal_tele_mm": 300,
+      "f_stop": 4.5,
+      "f_stop_tele": 5.6,
+      "f_closed": 32,
+      "close_focus_mm": 1500,
+      "magnification": 0.25,
+      "length_mm": 122,
+      "max_diameter_mm": 71,
+      "filter": "55 mm",
+      "weight_kg": 0.46
+    }
+  ],
+  "sources": {
+    "catalog": {
+      "title": "α A-mount camera and lens catalog, June 2019 (Japanese), PDF page 10",
+      "publisher": "Sony",
+      "url": "https://sony.jp/products/catalog/alpha_A-mount_sou.pdf",
+      "date": "2019-06",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "catalog",
+      "grade": "published",
+      "note": "The document does not say where close focus or length is measured from. A zoom's smallest aperture is at its wide end. Weight is without the tripod collar where one is sold with the lens."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "covered_area_mm": {
+      "grade": "derived",
+      "note": "The catalog says 35 mm full frame"
+    },
+    "lenses.135-f2.8-stf": {
+      "source": "catalog",
+      "grade": "published",
+      "note": "The catalog prints both f/2.8 to f/31 and T4.5 to T32. A filter inside darkens the edge of the aperture, so the two differ."
+    }
+  },
+  "gaps": [
+    "Image circle",
+    "Front diameter",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

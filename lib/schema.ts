@@ -171,7 +171,7 @@ export const film = z.strictObject({
 });
 
 export const format = z.strictObject({ ...record, gauge: z.string(), perforations: z.number().optional(), width_mm: mm, height_mm: mm });
-export const mount = z.strictObject({ ...record, flange_mm: mm, diameter_mm: mm.optional() });
+export const mount = z.strictObject({ ...record, flange_mm: mm.optional(), diameter_mm: mm.optional() });
 
 /** How the lens was set for one result. */
 const setting = {

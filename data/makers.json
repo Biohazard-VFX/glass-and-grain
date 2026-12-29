@@ -11,6 +11,7 @@
     "name": "RED",
     "url": "https://www.red.com"
   },
+  "minolta": { "name": "Minolta", "url": "https://www.konicaminolta.com" },
   "thypoch": { "name": "Thypoch", "url": "https://thypoch.com" },
   "tokina": {
     "name": "Tokina",
