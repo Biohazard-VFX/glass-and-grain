@@ -88,11 +88,12 @@ const field = {
   image_height_mm: z.array(z.number().min(0)).min(2).describe("Distance from the center of the picture on the sensor, in mm"),
   azimuth_deg: z.number().min(0).lt(360).optional().describe("Direction from the center: 0 is right, 90 is up, seen in the upright picture before desqueezing. Leave out only for readings averaged around the picture"),
 };
-/** A curve the maker prints for a lens. */
+/** A curve the maker prints for a lens. Makers often leave out the focus distance. */
+const printed = { ...setting, focus_mm: setting.focus_mm.optional().describe("Focus distance. Left out when the maker doesn't say") };
 const performance = z.discriminatedUnion("quantity", [
-  z.strictObject({ ...setting, quantity: z.literal("illumination"), ...field, percent: z.array(z.number()).describe("Light left against the center, in percent") }),
-  z.strictObject({ ...setting, quantity: z.literal("distortion"), ...field, percent: z.array(z.number()).describe("Positive is pincushion") }),
-  z.strictObject({ ...setting, quantity: z.literal("mtf"), cycles_per_mm: mm, ...field, sagittal: z.array(z.number()), tangential: z.array(z.number()).describe("Both in percent") }),
+  z.strictObject({ ...printed, quantity: z.literal("illumination"), ...field, percent: z.array(z.number()).describe("Light left against the center, in percent") }),
+  z.strictObject({ ...printed, quantity: z.literal("distortion"), ...field, percent: z.array(z.number()).describe("Positive is pincushion") }),
+  z.strictObject({ ...printed, quantity: z.literal("mtf"), cycles_per_mm: mm, ...field, sagittal: z.array(z.number()), tangential: z.array(z.number()).describe("Both in percent") }),
 ]);
 
 export const series = z.strictObject({
