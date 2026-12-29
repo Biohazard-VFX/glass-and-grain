@@ -1,0 +1,78 @@
+{
+  "name": "Cinema Gamut / Canon Log 3",
+  "maker": "canon",
+  "gamut": {
+    "name": "Cinema Gamut",
+    "red": [
+      0.74,
+      0.27
+    ],
+    "green": [
+      0.17,
+      1.14
+    ],
+    "blue": [
+      0.08,
+      -0.1
+    ],
+    "white": [
+      0.3127,
+      0.329
+    ]
+  },
+  "curve": {
+    "name": "Canon Log 3",
+    "pieces": [
+      {
+        "kind": "log",
+        "slope": -0.36726845,
+        "gain": -16.648055555555555,
+        "offset": 1,
+        "lift": 0.12783901
+      },
+      {
+        "kind": "line",
+        "from": -0.0126,
+        "from_signal": 0.097465473,
+        "slope": 2.1949775555555555,
+        "lift": 0.12512219
+      },
+      {
+        "kind": "log",
+        "from": 0.0126,
+        "from_signal": 0.15277891,
+        "slope": 0.36726845,
+        "gain": 16.648055555555555,
+        "offset": 1,
+        "lift": 0.12240537
+      }
+    ]
+  },
+  "sources": {
+    "paper": {
+      "title": "Canon Log gamma curves white paper, p. 8 and 9",
+      "publisher": "Canon",
+      "url": "https://s7d1.scene7.com/is/content/canon/canon-log-gamma-curves-white-paperpdf",
+      "date": "2018-11-01",
+      "accessed": "2026-12-28"
+    },
+    "gamut": {
+      "title": "Color gamut conversion for DCI-P3+ and Cinema Gamut",
+      "publisher": "Canon",
+      "url": "http://gdlp01.c-wss.com/gds/8/0200003438/01/colorgamutinfo-dim1102.pdf",
+      "date": "2013",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "gamut": {
+      "source": "gamut",
+      "grade": "published"
+    },
+    "curve": {
+      "source": "paper",
+      "grade": "published",
+      "note": "Canon gives x as reflection over 0.9. That factor is folded into the gain, the slope of the line and the starts here."
+    }
+  }
+}

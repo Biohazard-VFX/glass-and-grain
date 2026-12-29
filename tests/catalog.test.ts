@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { check } from "../lib/check";
+import { encode, pieceAt, pieces } from "../lib/curve";
 import { coverage, fieldOfView, fitsArea, rows, search } from "../lib/geometry";
 import { claimFor, load } from "../lib/load";
 import { measurement } from "../lib/schema";
@@ -27,7 +28,55 @@ describe("the checks catch", () => {
   test("a published value without a source", () => expect(broken((c) => delete c.mounts[0].evidence["*"].source)).toContain("without a source"));
   test("a sensor size that doesn't fit its photosites", () => expect(broken((c) => (c.cameras[0].modes[0].height_mm -= 1))).toContain("gives a pitch"));
   test("a curve of the wrong length", () => expect(broken((c) => c.films.find((f) => f.mtf)!.mtf!.percent.red.pop())).toContain("points for"));
-  test("a log curve whose halves don't meet", () => expect(broken((c) => (c.colour[0].curve.cut += 0.05))).toContain("miss by"));
+  const curve = (id: string, change: (k: any) => void) => broken((c) => change(c.colour.find((r) => r.id === id)!.curve));
+  test("a log curve whose halves don't meet", () => expect(curve("arri/logc4", (k) => (k.cut += 0.05))).toContain("miss by"));
+  test("a log curve whose pieces don't meet", () => expect(curve("canon/cinema-gamut-canon-log-3", (k) => (k.pieces[1].lift += 0.002))).toContain("miss by"));
+  test("pieces out of order", () => expect(curve("canon/cinema-gamut-canon-log-3", (k) => k.pieces.reverse())).toContain("must start above"));
+  test("a piece that falls", () => expect(curve("canon/cinema-gamut-canon-log-2", (k) => (k.pieces[0].gain *= -1))).toContain("doesn't rise"));
+  test("a printed way back that doesn't fit", () => expect(curve("nikon/n-log", (k) => (k.pieces[1].from_signal = 0.5))).toContain("starts at signal"));
+});
+
+/** 10-bit code values the makers print, by reflection. */
+const PRINTED: Record<string, [reflection: number, code: number][]> = {
+  "panasonic/v-gamut-v-log": [[0, 128], [0.18, 433], [0.9, 602]],
+  "fujifilm/f-gamut-f-log": [[0, 95], [0.18, 470], [0.9, 705]],
+  "fujifilm/f-gamut-f-log2": [[0, 95], [0.18, 400], [0.9, 570]],
+  "fujifilm/f-gamut-c-f-log2-c": [[0, 95], [0.18, 400], [0.9, 570]],
+  "canon/cinema-gamut-canon-log-2": [[0, 95], [0.18, 407], [0.9, 575], [7.2, 797], [14.4, 871], [57.6, 1020]],
+  "canon/cinema-gamut-canon-log-3": [[0, 128], [0.18, 351], [0.9, 577], [7.2, 908], [14.4, 1020]],
+};
+for (const [id, points] of Object.entries(PRINTED))
+  test(`${id} gives the maker's code values`, () => {
+    const k = catalog.colour.find((r) => r.id === id)!.curve;
+    for (const [x, code] of points) expect(Math.abs(encode(k, x) * 1023 - code)).toBeLessThanOrEqual(0.7);
+  });
+test("N-Log follows Nikon's formula on both sides of its join and stops at its darkest value", () => {
+  // The next test covers the join itself.
+  const k = catalog.colour.find((r) => r.id === "nikon/n-log")!.curve;
+  for (const x of [0, 0.01, 0.18, 0.3279]) expect(encode(k, x) * 1023).toBeCloseTo(650 * Math.cbrt(x + 0.0075), 6);
+  for (const x of [0.328, 0.9, 8]) expect(encode(k, x) * 1023).toBeCloseTo(150 * Math.log(x) + 619, 6);
+  expect(encode(k, -0.0075)).toBe(0);
+  expect(encode(k, -1)).toBe(0);
+});
+test("every curve uses the right piece at, below and above each join", () => {
+  for (const { curve: k } of catalog.colour) {
+    const list = pieces(k);
+    for (const [i, p] of list.entries()) {
+      if (i === 0) continue;
+      const at = p.from!;
+      expect(encode(k, at)).toBe(pieceAt(p, at));
+      expect(encode(k, at + 1e-9)).toBe(pieceAt(p, at + 1e-9));
+      expect(encode(k, at - 1e-9)).toBe(pieceAt(list[i - 1], at - 1e-9));
+      expect(encode(k, at - 0.001)).toBeLessThan(encode(k, at));
+      expect(encode(k, at + 0.001)).toBeGreaterThan(encode(k, at - 1e-9));
+    }
+  }
+});
+test("Canon's curves mirror around black", () => {
+  const at = (id: string, x: number) => encode(catalog.colour.find((r) => r.id === id)!.curve, x);
+  for (const x of [0.001, 0.05, 0.5]) expect(at("canon/cinema-gamut-canon-log-2", x) + at("canon/cinema-gamut-canon-log-2", -x)).toBeCloseTo(2 * 0.092864125, 9);
+  // Log 3 prints a different lift on each side, so it mirrors to Canon's rounding.
+  for (const x of [0.001, 0.05, 0.5]) expect(at("canon/cinema-gamut-canon-log-3", x) + at("canon/cinema-gamut-canon-log-3", -x)).toBeCloseTo(2 * 0.12512219, 6);
 });
 
 describe("measurements", () => {

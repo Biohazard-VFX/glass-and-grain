@@ -125,7 +125,7 @@
   },
   "gaps": [
     "Printed size for the Super 16 mode",
-    "Canon Log 2, Log 3 and Cinema Gamut",
+    "Gamut recorded with Canon Log 2 and Log 3",
     "Readout time per mode",
     "Spectral sensitivity",
     "Metadata names"

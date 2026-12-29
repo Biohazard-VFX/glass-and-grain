@@ -1,0 +1,66 @@
+{
+  "name": "N-Log",
+  "maker": "nikon",
+  "gamut": {
+    "name": "ITU-R BT.2020",
+    "red": [
+      0.708,
+      0.292
+    ],
+    "green": [
+      0.17,
+      0.797
+    ],
+    "blue": [
+      0.131,
+      0.046
+    ],
+    "white": [
+      0.3127,
+      0.329
+    ]
+  },
+  "curve": {
+    "name": "N-Log",
+    "darkest": -0.0075,
+    "pieces": [
+      {
+        "kind": "power",
+        "slope": 0.635386119257087,
+        "gain": 1,
+        "offset": 0.0075,
+        "power": 0.3333333333333333,
+        "lift": 0
+      },
+      {
+        "kind": "log",
+        "from": 0.328,
+        "from_signal": 0.4418377321603128,
+        "slope": 0.3376224476530859,
+        "gain": 1,
+        "offset": 0,
+        "lift": 0.6050830889540567
+      }
+    ]
+  },
+  "sources": {
+    "spec": {
+      "title": "N-Log Specification Document, version 1.0.0, pp. 4 and 5",
+      "publisher": "Nikon",
+      "url": "https://download.nikonimglib.com/archive5/x8yZX00KKy8505VK2Hn94bPDap74/N-Log_Specification_(En)01.pdf",
+      "date": "2018-09-01",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "spec",
+      "grade": "published"
+    },
+    "curve": {
+      "source": "spec",
+      "grade": "published",
+      "note": "Rearranged from the ten-bit form with a natural logarithm that Nikon prints."
+    }
+  }
+}

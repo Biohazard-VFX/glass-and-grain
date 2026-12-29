@@ -163,15 +163,21 @@
     "modes.dx-16x9.height_mm": {
       "source": "areas",
       "grade": "published"
+    },
+    "colour": {
+      "source": "specs",
+      "grade": "published"
     }
   },
   "gaps": [
     "Area read for 1920 x 1080 at 239.76 fps, which is slightly smaller than FX",
     "Dynamic range",
-    "N-Log curve and gamut",
     "Shutter type",
     "Readout time per mode",
     "Spectral sensitivity",
     "Metadata names"
+  ],
+  "colour": [
+    "nikon/n-log"
   ]
 }
