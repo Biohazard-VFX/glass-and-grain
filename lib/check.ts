@@ -53,6 +53,7 @@ export function check(c: Catalog): string[] {
     for (const m of r.mounts) if (!mounts.has(m)) say(`unknown mount ${m}`);
     if (new Set(r.lenses.map((l) => l.id)).size !== r.lenses.length) say("two lenses share an id");
     for (const l of r.lenses) {
+      if (l.focal_exact_mm && (l.focal_tele_mm || off(l.focal_exact_mm, l.focal_mm) > 0.08)) say(`${l.id}: focal_exact_mm is for a prime, and close to the focal length in its name`);
       if (l.t_closed && l.t_stop && l.t_closed <= l.t_stop) say(`${l.id}: closes to a wider stop than it opens`);
       if (l.f_closed && l.f_stop && l.f_closed <= (l.f_stop_tele ?? l.f_stop)) say(`${l.id}: closes to a wider stop than it opens`);
       if (l.t_stop && l.f_stop && l.t_stop < l.f_stop) say(`${l.id}: a T-stop can't beat its f-number`);

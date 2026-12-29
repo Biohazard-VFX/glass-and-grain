@@ -85,6 +85,7 @@ export const series = z.strictObject({
       name: z.string(),
       focal_mm: mm,
       focal_tele_mm: mm.optional().describe("Long end of a zoom"),
+      focal_exact_mm: mm.optional().describe("The focal length the maker's data sheet gives for a prime, when it is more exact than the one in the name"),
       t_stop: mm.optional(),
       f_stop: mm.optional(),
       f_stop_tele: mm.optional().describe("Widest stop at the long end of a zoom, when it is slower there"),

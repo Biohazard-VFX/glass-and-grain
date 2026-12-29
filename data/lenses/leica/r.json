@@ -1,0 +1,973 @@
+{
+  "name": "R",
+  "maker": "leica",
+  "use": "photo",
+  "covered_area_mm": [
+    36,
+    24
+  ],
+  "squeeze": 1,
+  "mounts": [
+    "leica-r"
+  ],
+  "lenses": [
+    {
+      "id": "super-elmarit-r-15-f2.8-asph",
+      "name": "Super-Elmarit-R 15 mm f/2.8 ASPH",
+      "focal_mm": 15,
+      "focal_exact_mm": 15,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 180,
+      "magnification": 0.189,
+      "length_mm": 85.3,
+      "max_diameter_mm": 83.5,
+      "filter": "built-in",
+      "weight_kg": 0.71
+    },
+    {
+      "id": "super-elmar-r-15-f3.5",
+      "name": "Super-Elmar-R 15 mm f/3.5",
+      "focal_mm": 15,
+      "f_stop": 3.5,
+      "f_closed": 22,
+      "close_focus_mm": 160,
+      "length_mm": 92.5,
+      "max_diameter_mm": 83.5,
+      "filter": "built-in",
+      "weight_kg": 0.91
+    },
+    {
+      "id": "fisheye-elmarit-r-16-f2.8",
+      "name": "Fisheye-Elmarit-R 16 mm f/2.8",
+      "focal_mm": 16,
+      "f_stop": 2.8,
+      "f_closed": 16,
+      "close_focus_mm": 300,
+      "length_mm": 60,
+      "max_diameter_mm": 71,
+      "filter": "built-in",
+      "weight_kg": 0.46
+    },
+    {
+      "id": "elmarit-r-19-f2.8",
+      "name": "Elmarit-R 19 mm f/2.8",
+      "focal_mm": 19,
+      "focal_exact_mm": 19.4,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 300,
+      "magnification": 0.091,
+      "length_mm": 60,
+      "max_diameter_mm": 71,
+      "filter": "built-in",
+      "weight_kg": 0.56
+    },
+    {
+      "id": "elmarit-r-24-f2.8",
+      "name": "Elmarit-R 24 mm f/2.8",
+      "focal_mm": 24,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 300,
+      "length_mm": 48.5,
+      "max_diameter_mm": 67,
+      "filter": "Series 8",
+      "weight_kg": 0.4
+    },
+    {
+      "id": "pc-super-angulon-r-28-f2.8",
+      "name": "PC-Super-Angulon-R 28 mm f/2.8",
+      "focal_mm": 28,
+      "focal_exact_mm": 29.2,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 280,
+      "magnification": 0.167,
+      "length_mm": 84,
+      "max_diameter_mm": 75,
+      "filter": "67 mm, special",
+      "weight_kg": 0.6
+    },
+    {
+      "id": "elmarit-r-28-f2.8",
+      "name": "Elmarit-R 28 mm f/2.8",
+      "focal_mm": 28,
+      "focal_exact_mm": 28.5,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 300,
+      "magnification": 0.125,
+      "length_mm": 48,
+      "max_diameter_mm": 67.5,
+      "filter": "55 mm",
+      "weight_kg": 0.435
+    },
+    {
+      "id": "summilux-r-35-f1.4",
+      "name": "Summilux-R 35 mm f/1.4",
+      "focal_mm": 35,
+      "focal_exact_mm": 35.9,
+      "f_stop": 1.4,
+      "f_closed": 16,
+      "close_focus_mm": 500,
+      "magnification": 0.091,
+      "length_mm": 76,
+      "max_diameter_mm": 75,
+      "filter": "67 mm",
+      "weight_kg": 0.69
+    },
+    {
+      "id": "summicron-r-35-f2",
+      "name": "Summicron-R 35 mm f/2",
+      "focal_mm": 35,
+      "focal_exact_mm": 35.2,
+      "f_stop": 2,
+      "f_closed": 16,
+      "close_focus_mm": 300,
+      "magnification": 0.167,
+      "length_mm": 54,
+      "max_diameter_mm": 66,
+      "filter": "55 mm",
+      "weight_kg": 0.43
+    },
+    {
+      "id": "summilux-r-50-f1.4",
+      "name": "Summilux-R 50 mm f/1.4",
+      "focal_mm": 50,
+      "focal_exact_mm": 52.3,
+      "f_stop": 1.4,
+      "f_closed": 16,
+      "close_focus_mm": 500,
+      "magnification": 0.135,
+      "length_mm": 51,
+      "max_diameter_mm": 70,
+      "filter": "60 mm",
+      "weight_kg": 0.49
+    },
+    {
+      "id": "summicron-r-50-f2",
+      "name": "Summicron-R 50 mm f/2",
+      "focal_mm": 50,
+      "focal_exact_mm": 52.5,
+      "f_stop": 2,
+      "f_closed": 16,
+      "close_focus_mm": 500,
+      "magnification": 0.133,
+      "length_mm": 41,
+      "max_diameter_mm": 66,
+      "filter": "55 mm",
+      "weight_kg": 0.29
+    },
+    {
+      "id": "macro-elmarit-r-60-f2.8",
+      "name": "Macro-Elmarit-R 60 mm f/2.8",
+      "focal_mm": 60,
+      "focal_exact_mm": 61.4,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 270,
+      "magnification": 0.5,
+      "macro": true,
+      "length_mm": 62.3,
+      "max_diameter_mm": 67.5,
+      "filter": "55 mm",
+      "weight_kg": 0.4
+    },
+    {
+      "id": "summilux-r-80-f1.4",
+      "name": "Summilux-R 80 mm f/1.4",
+      "focal_mm": 80,
+      "focal_exact_mm": 80.3,
+      "f_stop": 1.4,
+      "f_closed": 16,
+      "close_focus_mm": 800,
+      "magnification": 0.125,
+      "length_mm": 69,
+      "max_diameter_mm": 75,
+      "filter": "67 mm",
+      "weight_kg": 0.7
+    },
+    {
+      "id": "summicron-r-90-f2",
+      "name": "Summicron-R 90 mm f/2",
+      "focal_mm": 90,
+      "f_stop": 2,
+      "f_closed": 16,
+      "close_focus_mm": 700,
+      "length_mm": 61,
+      "max_diameter_mm": 69,
+      "filter": "55 mm",
+      "weight_kg": 0.52
+    },
+    {
+      "id": "apo-summicron-r-90-f2-asph",
+      "name": "Apo-Summicron-R 90 mm f/2 ASPH",
+      "focal_mm": 90,
+      "focal_exact_mm": 90.9,
+      "f_stop": 2,
+      "f_closed": 16,
+      "close_focus_mm": 700,
+      "magnification": 0.172,
+      "length_mm": 59,
+      "max_diameter_mm": 70,
+      "filter": "60 mm",
+      "weight_kg": 0.52
+    },
+    {
+      "id": "apo-macro-elmarit-r-100-f2.8",
+      "name": "Apo-Macro-Elmarit-R 100 mm f/2.8",
+      "focal_mm": 100,
+      "focal_exact_mm": 100,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 450,
+      "magnification": 0.5,
+      "macro": true,
+      "length_mm": 104.5,
+      "max_diameter_mm": 73,
+      "filter": "60 mm",
+      "weight_kg": 0.76
+    },
+    {
+      "id": "apo-summicron-r-180-f2",
+      "name": "Apo-Summicron-R 180 mm f/2",
+      "focal_mm": 180,
+      "focal_exact_mm": 179,
+      "f_stop": 2,
+      "f_closed": 16,
+      "close_focus_mm": 1500,
+      "magnification": 0.149,
+      "length_mm": 176,
+      "max_diameter_mm": 116,
+      "filter": "Series 6 drop-in",
+      "weight_kg": 2.5
+    },
+    {
+      "id": "apo-elmarit-r-180-f2.8",
+      "name": "Apo-Elmarit-R 180 mm f/2.8",
+      "focal_mm": 180,
+      "focal_exact_mm": 179,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 1500,
+      "magnification": 0.143,
+      "length_mm": 132,
+      "max_diameter_mm": 76,
+      "filter": "67 mm",
+      "weight_kg": 0.97
+    },
+    {
+      "id": "apo-telyt-r-280-f2.8-module",
+      "name": "Apo-Telyt-R 280 mm f/2.8 Module",
+      "focal_mm": 280,
+      "focal_exact_mm": 280,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 2000,
+      "magnification": 0.164,
+      "length_mm": 276,
+      "max_diameter_mm": 123,
+      "filter": "Series 6 drop-in",
+      "weight_kg": 3.6
+    },
+    {
+      "id": "apo-telyt-r-280-f4",
+      "name": "Apo-Telyt-R 280 mm f/4",
+      "focal_mm": 280,
+      "focal_exact_mm": 283,
+      "f_stop": 4,
+      "f_closed": 22,
+      "close_focus_mm": 1700,
+      "magnification": 0.2,
+      "length_mm": 208,
+      "max_diameter_mm": 90,
+      "filter": "77 mm or Series 5.5 drop-in",
+      "weight_kg": 1.875
+    },
+    {
+      "id": "apo-telyt-r-400-f2.8-module",
+      "name": "Apo-Telyt-R 400 mm f/2.8 Module",
+      "focal_mm": 400,
+      "focal_exact_mm": 397,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 3700,
+      "magnification": 0.116,
+      "length_mm": 344,
+      "max_diameter_mm": 157,
+      "filter": "Series 6 drop-in",
+      "weight_kg": 5.9
+    },
+    {
+      "id": "apo-telyt-r-400-f4-module",
+      "name": "Apo-Telyt-R 400 mm f/4 Module",
+      "focal_mm": 400,
+      "focal_exact_mm": 394,
+      "f_stop": 4,
+      "f_closed": 22,
+      "close_focus_mm": 2150,
+      "magnification": 0.217,
+      "length_mm": 314,
+      "max_diameter_mm": 123,
+      "filter": "Series 6 drop-in",
+      "weight_kg": 3.8
+    },
+    {
+      "id": "apo-telyt-r-560-f4-module",
+      "name": "Apo-Telyt-R 560 mm f/4 Module",
+      "focal_mm": 560,
+      "focal_exact_mm": 558,
+      "f_stop": 4,
+      "f_closed": 22,
+      "close_focus_mm": 3900,
+      "magnification": 0.156,
+      "length_mm": 382,
+      "max_diameter_mm": 157,
+      "filter": "Series 6 drop-in",
+      "weight_kg": 6.1
+    },
+    {
+      "id": "apo-telyt-r-560-f5.6-module",
+      "name": "Apo-Telyt-R 560 mm f/5.6 Module",
+      "focal_mm": 560,
+      "focal_exact_mm": 558,
+      "f_stop": 5.6,
+      "f_closed": 22,
+      "close_focus_mm": 2150,
+      "magnification": 0.323,
+      "length_mm": 374,
+      "max_diameter_mm": 123,
+      "filter": "Series 6 drop-in",
+      "weight_kg": 3.9
+    },
+    {
+      "id": "apo-telyt-r-800-f5.6-module",
+      "name": "Apo-Telyt-R 800 mm f/5.6 Module",
+      "focal_mm": 800,
+      "focal_exact_mm": 790,
+      "f_stop": 5.6,
+      "f_closed": 22,
+      "close_focus_mm": 3900,
+      "magnification": 0.222,
+      "length_mm": 442,
+      "max_diameter_mm": 157,
+      "filter": "Series 6 drop-in",
+      "weight_kg": 6.2
+    },
+    {
+      "id": "vario-elmar-r-21-35-f3.5-4-asph",
+      "name": "Vario-Elmar-R 21-35 mm f/3.5-4 ASPH",
+      "focal_mm": 21,
+      "focal_tele_mm": 35,
+      "f_stop": 3.5,
+      "f_stop_tele": 4,
+      "f_closed": 22,
+      "close_focus_mm": 500,
+      "magnification": 0.08,
+      "length_mm": 66.3,
+      "max_diameter_mm": 75,
+      "filter": "67 mm",
+      "weight_kg": 0.5
+    },
+    {
+      "id": "vario-elmar-r-28-70-f3.5-4.5",
+      "name": "Vario-Elmar-R 28-70 mm f/3.5-4.5",
+      "focal_mm": 28,
+      "focal_tele_mm": 70,
+      "f_stop": 3.5,
+      "f_stop_tele": 4.5,
+      "f_closed": 22,
+      "close_focus_mm": 500,
+      "length_mm": 76,
+      "max_diameter_mm": 70,
+      "filter": "60 mm",
+      "weight_kg": 0.45
+    },
+    {
+      "id": "vario-elmarit-r-28-90-f2.8-4.5-asph",
+      "name": "Vario-Elmarit-R 28-90 mm f/2.8-4.5 ASPH",
+      "focal_mm": 28,
+      "focal_tele_mm": 90,
+      "f_stop": 2.8,
+      "f_stop_tele": 4.5,
+      "f_closed": 22,
+      "magnification": 0.182,
+      "length_mm": 99,
+      "max_diameter_mm": 80,
+      "filter": "67 mm",
+      "weight_kg": 0.74,
+      "close_focus_mm": 600
+    },
+    {
+      "id": "vario-elmarit-r-35-70-f2.8-asph",
+      "name": "Vario-Elmarit-R 35-70 mm f/2.8 ASPH",
+      "focal_mm": 35,
+      "focal_tele_mm": 70,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 300,
+      "length_mm": 133,
+      "max_diameter_mm": 88,
+      "filter": "77 mm",
+      "weight_kg": 1.05
+    },
+    {
+      "id": "vario-elmar-r-35-70-f4",
+      "name": "Vario-Elmar-R 35-70 mm f/4",
+      "focal_mm": 35,
+      "focal_tele_mm": 70,
+      "f_stop": 4,
+      "f_closed": 22,
+      "close_focus_mm": 260,
+      "length_mm": 84,
+      "max_diameter_mm": 70,
+      "filter": "60 mm",
+      "weight_kg": 0.4
+    },
+    {
+      "id": "vario-apo-elmarit-r-70-180-f2.8",
+      "name": "Vario-Apo-Elmarit-R 70-180 mm f/2.8",
+      "focal_mm": 70,
+      "focal_tele_mm": 180,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 1700,
+      "magnification": 0.137,
+      "length_mm": 189.5,
+      "max_diameter_mm": 89,
+      "filter": "77 mm",
+      "weight_kg": 1.87
+    },
+    {
+      "id": "vario-elmar-r-80-200-f4",
+      "name": "Vario-Elmar-R 80-200 mm f/4",
+      "focal_mm": 80,
+      "focal_tele_mm": 200,
+      "f_stop": 4,
+      "f_closed": 22,
+      "close_focus_mm": 1100,
+      "magnification": 0.256,
+      "length_mm": 165,
+      "max_diameter_mm": 71,
+      "filter": "60 mm",
+      "weight_kg": 1.02
+    },
+    {
+      "id": "vario-elmar-r-105-280-f4.2",
+      "name": "Vario-Elmar-R 105-280 mm f/4.2",
+      "focal_mm": 105,
+      "focal_tele_mm": 280,
+      "f_stop": 4.2,
+      "f_closed": 22,
+      "close_focus_mm": 1700,
+      "length_mm": 238,
+      "max_diameter_mm": 89,
+      "filter": "77 mm",
+      "weight_kg": 1.95
+    }
+  ],
+  "sources": {
+    "table": {
+      "title": "Leica R-System: Lenses, PDF page 20",
+      "publisher": "Leica",
+      "url": "https://allphotolenses.com/public/files/pdfs/48d525618a2e606571e0c9fce3f2bbd6.pdf",
+      "date": "1999-04",
+      "accessed": "2026-12-28",
+      "note": "A copy on Allphotolenses"
+    },
+    "sheet-elmarit-r-19-f2.8": {
+      "title": "Leica R lens data sheet: Elmarit-R 19 mm f/2.8",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/Elmarit-R_19_mm_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-pc-super-angulon-r-28-f2.8": {
+      "title": "Leica R lens data sheet: PC-Super-Angulon-R 28 mm f/2.8",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/PC-Super-Angulon-R_28_mm_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-elmarit-r-28-f2.8": {
+      "title": "Leica R lens data sheet: Elmarit-R 28 mm f/2.8",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/Elmarit-R_28_mm_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-summilux-r-35-f1.4": {
+      "title": "Leica R lens data sheet: Summilux-R 35 mm f/1.4",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/Summilux-R_35_mm_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-summicron-r-35-f2": {
+      "title": "Leica R lens data sheet: Summicron-R 35 mm f/2",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/Summicron-R_35_mm_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-summilux-r-50-f1.4": {
+      "title": "Leica R lens data sheet: Summilux-R 50 mm f/1.4",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/Summilux-R_50_mm_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-summicron-r-50-f2": {
+      "title": "Leica R lens data sheet: Summicron-R 50 mm f/2",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/Summicron-R_50_mm_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-macro-elmarit-r-60-f2.8": {
+      "title": "Leica R lens data sheet: Macro-Elmarit-R 60 mm f/2.8",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/Macro-Elmarit-R_60_mm_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-summilux-r-80-f1.4": {
+      "title": "Leica R lens data sheet: Summilux-R 80 mm f/1.4",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/Summilux-R_80_mm_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-apo-macro-elmarit-r-100-f2.8": {
+      "title": "Leica R lens data sheet: Apo-Macro-Elmarit-R 100 mm f/2.8",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/Apo-Macro-Elmarit-R_100_mm_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-apo-summicron-r-180-f2": {
+      "title": "Leica R lens data sheet: Apo-Summicron-R 180 mm f/2",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/Apo-Summicron-R_180_mm_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-apo-elmarit-r-180-f2.8": {
+      "title": "Leica R lens data sheet: Apo-Elmarit-R 180 mm f/2.8",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/Apo-Elmarit-R_180_mm_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-apo-telyt-r-280-f4": {
+      "title": "Leica R lens data sheet: Apo-Telyt-R 280 mm f/4",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/Apo-Telyt-R_280_mm_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-apo-telyt-r-280-f2.8-module": {
+      "title": "Leica R lens data sheet: Apo-Telyt-R 280 mm f/2.8",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/APO-TELYT-R_280_mm_f2_8_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-apo-telyt-r-400-f2.8-module": {
+      "title": "Leica R lens data sheet: Apo-Telyt-R 400 mm f/2.8",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/APO-TELYT-R_400_mm_f2_8_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-apo-telyt-r-400-f4-module": {
+      "title": "Leica R lens data sheet: Apo-Telyt-R 400 mm f/4",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/APO-TELYT-R_400_mm_f4_0_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-apo-telyt-r-560-f4-module": {
+      "title": "Leica R lens data sheet: Apo-Telyt-R 560 mm f/4",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/APO-TELYT-R_560_mm_f4_0_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-apo-telyt-r-560-f5.6-module": {
+      "title": "Leica R lens data sheet: Apo-Telyt-R 560 mm f/5.6",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/APO-TELYT-R_560_mm_f5_6_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-apo-telyt-r-800-f5.6-module": {
+      "title": "Leica R lens data sheet: Apo-Telyt-R 800 mm f/5.6",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/APO-TELYT-R_800_mm_f5_6_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-vario-apo-elmarit-r-70-180-f2.8": {
+      "title": "Leica R lens data sheet: Vario-Apo-Elmarit-R 70-180 mm f/2.8",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/Vario-Apo-Elmarit-R_70-180_mm_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-vario-elmar-r-80-200-f4": {
+      "title": "Leica R lens data sheet: Vario-Elmar-R 80-200 mm f/4",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/Vario-Elmar-R_80-200_mm_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-apo-summicron-r-90-f2-asph": {
+      "title": "Leica R lens data sheet: Apo-Summicron-R 90 mm f/2 ASPH",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/Apo-Summicron-R_90_mm_ASPH_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-super-elmarit-r-15-f2.8-asph": {
+      "title": "Leica R lens data sheet: Super-Elmarit-R 15 mm f/2.8 ASPH",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/Super_Elmarit-R_15_mm_ASPH_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-vario-elmar-r-21-35-f3.5-4-asph": {
+      "title": "Leica R lens data sheet: Vario-Elmar-R 21-35 mm f/3.5-4 ASPH",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/Vario-Elmar-R_21-35_mm_ASPH_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-vario-elmarit-r-28-90-f2.8-4.5-asph": {
+      "title": "Leica R lens data sheet: Vario-Elmarit-R 28-90 mm f/2.8-4.5 ASPH",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/Vario-Elmarit-R_28-90_mm_ASPH_Technical_Data_en.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "brochure-28-90": {
+      "title": "Leica Vario-Elmarit-R 28-90 mm f/2.8-4.5 ASPH, product sheet",
+      "publisher": "Leica",
+      "url": "https://125px.com/docs/manuals/lenses/35mm/slr/leica_r/Vario-Elmarit-R_28-90_f_2.8_4.5_ASPH.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "table",
+      "grade": "published",
+      "note": "The brochure does not say where close focus or length is measured from."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "covered_area_mm": {
+      "grade": "derived",
+      "note": "Made for 35 mm film cameras"
+    },
+    "lenses.elmarit-r-19-f2.8.focal_exact_mm": {
+      "source": "sheet-elmarit-r-19-f2.8",
+      "grade": "published"
+    },
+    "lenses.elmarit-r-19-f2.8.magnification": {
+      "source": "sheet-elmarit-r-19-f2.8",
+      "grade": "published",
+      "note": "The sheet gives 1:11."
+    },
+    "lenses.pc-super-angulon-r-28-f2.8.focal_exact_mm": {
+      "source": "sheet-pc-super-angulon-r-28-f2.8",
+      "grade": "published"
+    },
+    "lenses.pc-super-angulon-r-28-f2.8.magnification": {
+      "source": "sheet-pc-super-angulon-r-28-f2.8",
+      "grade": "published",
+      "note": "The sheet gives 1:6."
+    },
+    "lenses.pc-super-angulon-r-28-f2.8.close_focus_mm": {
+      "source": "table",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's data sheet gives 0.3 m."
+    },
+    "lenses.elmarit-r-28-f2.8.focal_exact_mm": {
+      "source": "sheet-elmarit-r-28-f2.8",
+      "grade": "published"
+    },
+    "lenses.elmarit-r-28-f2.8.magnification": {
+      "source": "sheet-elmarit-r-28-f2.8",
+      "grade": "published",
+      "note": "The sheet gives 1:8."
+    },
+    "lenses.summilux-r-35-f1.4.focal_exact_mm": {
+      "source": "sheet-summilux-r-35-f1.4",
+      "grade": "published"
+    },
+    "lenses.summilux-r-35-f1.4.magnification": {
+      "source": "sheet-summilux-r-35-f1.4",
+      "grade": "published",
+      "note": "The sheet gives 1:11."
+    },
+    "lenses.summilux-r-35-f1.4.weight_kg": {
+      "source": "table",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's data sheet gives 685 g."
+    },
+    "lenses.summicron-r-35-f2.focal_exact_mm": {
+      "source": "sheet-summicron-r-35-f2",
+      "grade": "published"
+    },
+    "lenses.summicron-r-35-f2.magnification": {
+      "source": "sheet-summicron-r-35-f2",
+      "grade": "published",
+      "note": "The sheet gives 1:6."
+    },
+    "lenses.summilux-r-50-f1.4.focal_exact_mm": {
+      "source": "sheet-summilux-r-50-f1.4",
+      "grade": "published"
+    },
+    "lenses.summilux-r-50-f1.4.magnification": {
+      "source": "sheet-summilux-r-50-f1.4",
+      "grade": "published",
+      "note": "The sheet gives 1:7.4."
+    },
+    "lenses.summicron-r-50-f2.focal_exact_mm": {
+      "source": "sheet-summicron-r-50-f2",
+      "grade": "published"
+    },
+    "lenses.summicron-r-50-f2.magnification": {
+      "source": "sheet-summicron-r-50-f2",
+      "grade": "published",
+      "note": "The sheet gives 1:7.5."
+    },
+    "lenses.macro-elmarit-r-60-f2.8.focal_exact_mm": {
+      "source": "sheet-macro-elmarit-r-60-f2.8",
+      "grade": "published"
+    },
+    "lenses.macro-elmarit-r-60-f2.8.magnification": {
+      "source": "sheet-macro-elmarit-r-60-f2.8",
+      "grade": "published",
+      "note": "The sheet gives 1:2."
+    },
+    "lenses.summilux-r-80-f1.4.focal_exact_mm": {
+      "source": "sheet-summilux-r-80-f1.4",
+      "grade": "published"
+    },
+    "lenses.summilux-r-80-f1.4.magnification": {
+      "source": "sheet-summilux-r-80-f1.4",
+      "grade": "published",
+      "note": "The sheet gives 1:8."
+    },
+    "lenses.apo-macro-elmarit-r-100-f2.8.focal_exact_mm": {
+      "source": "sheet-apo-macro-elmarit-r-100-f2.8",
+      "grade": "published"
+    },
+    "lenses.apo-macro-elmarit-r-100-f2.8.magnification": {
+      "source": "sheet-apo-macro-elmarit-r-100-f2.8",
+      "grade": "published",
+      "note": "The sheet gives 1:2."
+    },
+    "lenses.apo-summicron-r-180-f2.focal_exact_mm": {
+      "source": "sheet-apo-summicron-r-180-f2",
+      "grade": "published"
+    },
+    "lenses.apo-summicron-r-180-f2.magnification": {
+      "source": "sheet-apo-summicron-r-180-f2",
+      "grade": "published",
+      "note": "The sheet gives 1:6.7."
+    },
+    "lenses.apo-elmarit-r-180-f2.8.focal_exact_mm": {
+      "source": "sheet-apo-elmarit-r-180-f2.8",
+      "grade": "published"
+    },
+    "lenses.apo-elmarit-r-180-f2.8.magnification": {
+      "source": "sheet-apo-elmarit-r-180-f2.8",
+      "grade": "published",
+      "note": "The sheet gives 1:7."
+    },
+    "lenses.apo-telyt-r-280-f4.focal_exact_mm": {
+      "source": "sheet-apo-telyt-r-280-f4",
+      "grade": "published"
+    },
+    "lenses.apo-telyt-r-280-f4.magnification": {
+      "source": "sheet-apo-telyt-r-280-f4",
+      "grade": "published",
+      "note": "The sheet gives 1:5."
+    },
+    "lenses.apo-telyt-r-280-f4.max_diameter_mm": {
+      "source": "table",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's data sheet gives 88 mm."
+    },
+    "lenses.apo-telyt-r-280-f2.8-module.focal_exact_mm": {
+      "source": "sheet-apo-telyt-r-280-f2.8-module",
+      "grade": "published"
+    },
+    "lenses.apo-telyt-r-280-f2.8-module.magnification": {
+      "source": "sheet-apo-telyt-r-280-f2.8-module",
+      "grade": "published",
+      "note": "The sheet gives 1:6.1."
+    },
+    "lenses.apo-telyt-r-280-f2.8-module.weight_kg": {
+      "source": "table",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's data sheet gives 3740 g."
+    },
+    "lenses.apo-telyt-r-280-f2.8-module.max_diameter_mm": {
+      "source": "table",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's data sheet gives 125 mm."
+    },
+    "lenses.apo-telyt-r-400-f2.8-module.focal_exact_mm": {
+      "source": "sheet-apo-telyt-r-400-f2.8-module",
+      "grade": "published"
+    },
+    "lenses.apo-telyt-r-400-f2.8-module.magnification": {
+      "source": "sheet-apo-telyt-r-400-f2.8-module",
+      "grade": "published",
+      "note": "The sheet gives 1:8.6."
+    },
+    "lenses.apo-telyt-r-400-f2.8-module.weight_kg": {
+      "source": "table",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's data sheet gives 6240 g."
+    },
+    "lenses.apo-telyt-r-400-f4-module.focal_exact_mm": {
+      "source": "sheet-apo-telyt-r-400-f4-module",
+      "grade": "published"
+    },
+    "lenses.apo-telyt-r-400-f4-module.magnification": {
+      "source": "sheet-apo-telyt-r-400-f4-module",
+      "grade": "published",
+      "note": "The sheet gives 1:4.6."
+    },
+    "lenses.apo-telyt-r-400-f4-module.weight_kg": {
+      "source": "table",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's data sheet gives 3860 g."
+    },
+    "lenses.apo-telyt-r-400-f4-module.max_diameter_mm": {
+      "source": "table",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's data sheet gives 125 mm."
+    },
+    "lenses.apo-telyt-r-560-f4-module.focal_exact_mm": {
+      "source": "sheet-apo-telyt-r-560-f4-module",
+      "grade": "published"
+    },
+    "lenses.apo-telyt-r-560-f4-module.magnification": {
+      "source": "sheet-apo-telyt-r-560-f4-module",
+      "grade": "published",
+      "note": "The sheet gives 1:6.4."
+    },
+    "lenses.apo-telyt-r-560-f4-module.weight_kg": {
+      "source": "table",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's data sheet gives 6360 g."
+    },
+    "lenses.apo-telyt-r-560-f4-module.close_focus_mm": {
+      "source": "table",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's data sheet gives 3.95 m."
+    },
+    "lenses.apo-telyt-r-560-f5.6-module.focal_exact_mm": {
+      "source": "sheet-apo-telyt-r-560-f5.6-module",
+      "grade": "published"
+    },
+    "lenses.apo-telyt-r-560-f5.6-module.magnification": {
+      "source": "sheet-apo-telyt-r-560-f5.6-module",
+      "grade": "published",
+      "note": "The sheet gives 1:3.1."
+    },
+    "lenses.apo-telyt-r-560-f5.6-module.weight_kg": {
+      "source": "table",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's data sheet gives 4050 g."
+    },
+    "lenses.apo-telyt-r-560-f5.6-module.max_diameter_mm": {
+      "source": "table",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's data sheet gives 125 mm."
+    },
+    "lenses.apo-telyt-r-800-f5.6-module.focal_exact_mm": {
+      "source": "sheet-apo-telyt-r-800-f5.6-module",
+      "grade": "published"
+    },
+    "lenses.apo-telyt-r-800-f5.6-module.magnification": {
+      "source": "sheet-apo-telyt-r-800-f5.6-module",
+      "grade": "published",
+      "note": "The sheet gives 1:4.5."
+    },
+    "lenses.apo-telyt-r-800-f5.6-module.weight_kg": {
+      "source": "table",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's data sheet gives 6550 g."
+    },
+    "lenses.vario-elmarit-r-35-70-f2.8-asph.close_focus_mm": {
+      "source": "table",
+      "grade": "published",
+      "note": "In macro. Otherwise 0.7 m."
+    },
+    "lenses.vario-elmar-r-35-70-f4.close_focus_mm": {
+      "source": "table",
+      "grade": "published",
+      "note": "In macro. Otherwise 0.6 m."
+    },
+    "lenses.vario-apo-elmarit-r-70-180-f2.8.magnification": {
+      "source": "sheet-vario-apo-elmarit-r-70-180-f2.8",
+      "grade": "published",
+      "note": "The sheet gives 1:7.3."
+    },
+    "lenses.vario-elmar-r-80-200-f4.magnification": {
+      "source": "sheet-vario-elmar-r-80-200-f4",
+      "grade": "published",
+      "note": "The sheet gives 1:3.9."
+    },
+    "lenses.apo-summicron-r-90-f2-asph": {
+      "source": "sheet-apo-summicron-r-90-f2-asph",
+      "grade": "published"
+    },
+    "lenses.super-elmarit-r-15-f2.8-asph": {
+      "source": "sheet-super-elmarit-r-15-f2.8-asph",
+      "grade": "published"
+    },
+    "lenses.vario-elmar-r-21-35-f3.5-4-asph": {
+      "source": "sheet-vario-elmar-r-21-35-f3.5-4-asph",
+      "grade": "published"
+    },
+    "lenses.vario-elmarit-r-28-90-f2.8-4.5-asph": {
+      "source": "sheet-vario-elmarit-r-28-90-f2.8-4.5-asph",
+      "grade": "published"
+    },
+    "lenses.vario-elmarit-r-28-90-f2.8-4.5-asph.close_focus_mm": {
+      "source": "brochure-28-90",
+      "grade": "published"
+    }
+  },
+  "gaps": [
+    "Entrance pupils from the film: Leica's sheets measure them from the front lens surface and don't say where that is",
+    "Image circle",
+    "Front diameter",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

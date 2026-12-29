@@ -1,0 +1,24 @@
+{
+  "name": "Leica R",
+  "maker": "leica",
+  "sources": {
+    "table": {
+      "title": "Leica R-System: Lenses, PDF page 20",
+      "publisher": "Leica",
+      "url": "https://allphotolenses.com/public/files/pdfs/48d525618a2e606571e0c9fce3f2bbd6.pdf",
+      "date": "1999-04",
+      "accessed": "2026-12-28",
+      "note": "A copy on Allphotolenses"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "table",
+      "grade": "published"
+    }
+  },
+  "gaps": [
+    "Flange distance",
+    "Inner diameter"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Contax/Yashica",
+  "maker": "contax",
+  "flange_mm": 45.5,
+  "sources": {
+    "sheets": {
+      "title": "Carl Zeiss data sheets for Contax and Yashica lenses",
+      "publisher": "Carl Zeiss",
+      "url": "https://www.pacificrimcamera.com/rl/04768/04768.pdf",
+      "accessed": "2026-12-28",
+      "note": "A scan in Pacific Rim Camera's reference library"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheets",
+      "grade": "published",
+      "note": "The drawings give 45.5 mm from the mount to the film."
+    }
+  },
+  "gaps": [
+    "Inner diameter"
+  ]
+}

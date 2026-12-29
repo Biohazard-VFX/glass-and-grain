@@ -1,0 +1,24 @@
+{
+  "name": "Contax 645",
+  "maker": "contax",
+  "flange_mm": 64,
+  "sources": {
+    "sheet": {
+      "title": "Carl Zeiss data sheet: Planar T* 2/80 for Contax 645",
+      "publisher": "Carl Zeiss",
+      "url": "https://125px.com/docs/manuals/lenses/medium_format/contax_645/Planar2_80mm_e.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The drawing gives 64 mm from the mount to the film."
+    }
+  },
+  "gaps": [
+    "Inner diameter"
+  ]
+}
