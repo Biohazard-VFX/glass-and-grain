@@ -190,6 +190,11 @@ describe("Petzval compatibility", () => {
 });
 
 describe("simulation stars", () => {
+  test("close-up sharpness alone doesn't earn a lens its sharpness", () => {
+    const lens = catalog.lenses.find((s) => s.id === "zeiss/contax-yashica")!.lenses.find((l) => l.id === "s-planar-60-f2.8")!;
+    expect(lens.performance!.some((q) => q.quantity === "mtf")).toBe(true);
+    expect(lens.simulation).toMatchObject({ stars: 1, missing: ["Sharpness", "Bokeh and flare"] });
+  });
   const master = catalog.lenses.find((s) => s.id === "arri/master-prime")!.lenses;
   const bare = structuredClone(master.find((l) => l.id === "75")!);
   const heights = { focus_mm: "infinity" as const, image_height_mm: [0, 10] };
