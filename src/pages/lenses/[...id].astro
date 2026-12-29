@@ -27,7 +27,7 @@ const specs = s.lenses.map((l) => {
     fields: [
       [
         "Aperture",
-        l.t_stop ? `T${l.t_stop}${l.t_closed ? " – T" + l.t_closed : ""}` : stop(l) || null,
+        l.t_stop ? `T${l.t_stop}${l.t_closed ? " – T" + l.t_closed : ""}` : l.f_closed ? `${stop(l)} to f/${l.f_closed}` : stop(l) || null,
       ],
       ["Mount", mountNames(s.mounts)],
       ["Projection", s.squeeze > 1 ? `Anamorphic ${s.squeeze}×` : "Spherical"],

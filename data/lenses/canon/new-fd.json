@@ -1,0 +1,826 @@
+{
+  "name": "New FD",
+  "maker": "canon",
+  "use": "photo",
+  "covered_area_mm": [
+    36,
+    24
+  ],
+  "squeeze": 1,
+  "mounts": [
+    "canon-fd"
+  ],
+  "lenses": [
+    {
+      "id": "7.5-f5.6-fisheye",
+      "name": "7.5 mm f/5.6 Fish-eye",
+      "focal_mm": 7.5,
+      "f_stop": 5.6,
+      "f_closed": 22,
+      "length_mm": 62,
+      "filter": "built-in",
+      "weight_kg": 0.365
+    },
+    {
+      "id": "15-f2.8-fisheye",
+      "name": "15 mm f/2.8 Fish-eye",
+      "focal_mm": 15,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 200,
+      "length_mm": 60.5,
+      "filter": "built-in",
+      "weight_kg": 0.46
+    },
+    {
+      "id": "14-f2.8-l",
+      "name": "14 mm f/2.8 L",
+      "focal_mm": 14,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 250,
+      "length_mm": 83.5,
+      "filter": "built-in filter holder",
+      "weight_kg": 0.49
+    },
+    {
+      "id": "17-f4",
+      "name": "17 mm f/4",
+      "focal_mm": 17,
+      "f_stop": 4,
+      "f_closed": 22,
+      "close_focus_mm": 250,
+      "length_mm": 56,
+      "filter": "72 mm",
+      "weight_kg": 0.36
+    },
+    {
+      "id": "20-f2.8",
+      "name": "20 mm f/2.8",
+      "focal_mm": 20,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 250,
+      "length_mm": 58,
+      "filter": "72 mm",
+      "weight_kg": 0.305
+    },
+    {
+      "id": "24-f1.4-l",
+      "name": "24 mm f/1.4 L",
+      "focal_mm": 24,
+      "f_stop": 1.4,
+      "f_closed": 16,
+      "close_focus_mm": 300,
+      "length_mm": 68,
+      "filter": "72 mm",
+      "weight_kg": 0.43
+    },
+    {
+      "id": "24-f2",
+      "name": "24 mm f/2",
+      "focal_mm": 24,
+      "f_stop": 2,
+      "f_closed": 22,
+      "close_focus_mm": 300,
+      "length_mm": 50.6,
+      "filter": "52 mm",
+      "weight_kg": 0.285
+    },
+    {
+      "id": "24-f2.8",
+      "name": "24 mm f/2.8",
+      "focal_mm": 24,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 300,
+      "length_mm": 43,
+      "filter": "52 mm",
+      "weight_kg": 0.24
+    },
+    {
+      "id": "28-f2",
+      "name": "28 mm f/2",
+      "focal_mm": 28,
+      "f_stop": 2,
+      "f_closed": 22,
+      "close_focus_mm": 300,
+      "length_mm": 47.2,
+      "filter": "52 mm",
+      "weight_kg": 0.265
+    },
+    {
+      "id": "28-f2.8",
+      "name": "28 mm f/2.8",
+      "focal_mm": 28,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 300,
+      "length_mm": 40,
+      "filter": "52 mm",
+      "weight_kg": 0.17
+    },
+    {
+      "id": "35-f2",
+      "name": "35 mm f/2",
+      "focal_mm": 35,
+      "f_stop": 2,
+      "f_closed": 22,
+      "close_focus_mm": 300,
+      "length_mm": 46,
+      "filter": "52 mm",
+      "weight_kg": 0.245
+    },
+    {
+      "id": "35-f2.8",
+      "name": "35 mm f/2.8",
+      "focal_mm": 35,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 350,
+      "length_mm": 40,
+      "filter": "52 mm",
+      "weight_kg": 0.165
+    },
+    {
+      "id": "ts-35-f2.8",
+      "name": "TS 35 mm f/2.8 S.S.C.",
+      "focal_mm": 35,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 300,
+      "length_mm": 74.5,
+      "filter": "58 mm",
+      "weight_kg": 0.55
+    },
+    {
+      "id": "50-f1.2-l",
+      "name": "50 mm f/1.2 L",
+      "focal_mm": 50,
+      "f_stop": 1.2,
+      "f_closed": 16,
+      "close_focus_mm": 500,
+      "length_mm": 50.5,
+      "filter": "52 mm",
+      "weight_kg": 0.38
+    },
+    {
+      "id": "50-f1.2",
+      "name": "50 mm f/1.2",
+      "focal_mm": 50,
+      "f_stop": 1.2,
+      "f_closed": 16,
+      "close_focus_mm": 500,
+      "length_mm": 45.6,
+      "filter": "52 mm",
+      "weight_kg": 0.315
+    },
+    {
+      "id": "50-f1.4",
+      "name": "50 mm f/1.4",
+      "focal_mm": 50,
+      "f_stop": 1.4,
+      "f_closed": 22,
+      "close_focus_mm": 450,
+      "length_mm": 41,
+      "filter": "52 mm",
+      "weight_kg": 0.235
+    },
+    {
+      "id": "50-f1.8",
+      "name": "50 mm f/1.8",
+      "focal_mm": 50,
+      "f_stop": 1.8,
+      "f_closed": 22,
+      "close_focus_mm": 600,
+      "length_mm": 35,
+      "filter": "52 mm",
+      "weight_kg": 0.17
+    },
+    {
+      "id": "50-f3.5-macro",
+      "name": "50 mm f/3.5 Macro",
+      "focal_mm": 50,
+      "f_stop": 3.5,
+      "f_closed": 32,
+      "close_focus_mm": 232,
+      "length_mm": 57,
+      "filter": "52 mm",
+      "weight_kg": 0.235
+    },
+    {
+      "id": "85-f1.2-l",
+      "name": "85 mm f/1.2 L",
+      "focal_mm": 85,
+      "f_stop": 1.2,
+      "f_closed": 16,
+      "close_focus_mm": 900,
+      "length_mm": 71,
+      "filter": "72 mm",
+      "weight_kg": 0.68
+    },
+    {
+      "id": "85-f1.8",
+      "name": "85 mm f/1.8",
+      "focal_mm": 85,
+      "f_stop": 1.8,
+      "f_closed": 22,
+      "close_focus_mm": 850,
+      "length_mm": 53.5,
+      "filter": "52 mm",
+      "weight_kg": 0.345
+    },
+    {
+      "id": "85-f2.8-soft-focus",
+      "name": "85 mm f/2.8 Soft Focus",
+      "focal_mm": 85,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 800,
+      "length_mm": 69.6,
+      "filter": "58 mm",
+      "weight_kg": 0.4
+    },
+    {
+      "id": "100-f2",
+      "name": "100 mm f/2",
+      "focal_mm": 100,
+      "f_stop": 2,
+      "f_closed": 32,
+      "close_focus_mm": 1000,
+      "length_mm": 70,
+      "filter": "52 mm",
+      "weight_kg": 0.445
+    },
+    {
+      "id": "100-f2.8",
+      "name": "100 mm f/2.8",
+      "focal_mm": 100,
+      "f_stop": 2.8,
+      "f_closed": 32,
+      "close_focus_mm": 1000,
+      "length_mm": 53.4,
+      "filter": "52 mm",
+      "weight_kg": 0.27
+    },
+    {
+      "id": "100-f4-macro",
+      "name": "100 mm f/4 Macro",
+      "focal_mm": 100,
+      "f_stop": 4,
+      "f_closed": 32,
+      "close_focus_mm": 450,
+      "length_mm": 95,
+      "filter": "52 mm",
+      "weight_kg": 0.455
+    },
+    {
+      "id": "135-f2",
+      "name": "135 mm f/2",
+      "focal_mm": 135,
+      "f_stop": 2,
+      "f_closed": 32,
+      "close_focus_mm": 1300,
+      "length_mm": 90.4,
+      "filter": "72 mm",
+      "weight_kg": 0.66
+    },
+    {
+      "id": "135-f2.8",
+      "name": "135 mm f/2.8",
+      "focal_mm": 135,
+      "f_stop": 2.8,
+      "f_closed": 32,
+      "close_focus_mm": 1300,
+      "length_mm": 78,
+      "filter": "52 mm",
+      "weight_kg": 0.395
+    },
+    {
+      "id": "135-f3.5",
+      "name": "135 mm f/3.5",
+      "focal_mm": 135,
+      "f_stop": 3.5,
+      "f_closed": 32,
+      "close_focus_mm": 1300,
+      "length_mm": 85,
+      "filter": "52 mm",
+      "weight_kg": 0.325
+    },
+    {
+      "id": "200-f2.8",
+      "name": "200 mm f/2.8",
+      "focal_mm": 200,
+      "f_stop": 2.8,
+      "f_closed": 32,
+      "close_focus_mm": 1500,
+      "length_mm": 134.2,
+      "filter": "72 mm",
+      "weight_kg": 0.7
+    },
+    {
+      "id": "200-f4",
+      "name": "200 mm f/4",
+      "focal_mm": 200,
+      "f_stop": 4,
+      "f_closed": 32,
+      "close_focus_mm": 1500,
+      "length_mm": 121.5,
+      "filter": "52 mm",
+      "weight_kg": 0.44
+    },
+    {
+      "id": "200-f4-macro",
+      "name": "200 mm f/4 Macro",
+      "focal_mm": 200,
+      "f_stop": 4,
+      "f_closed": 32,
+      "close_focus_mm": 580,
+      "length_mm": 182.4,
+      "filter": "58 mm",
+      "weight_kg": 0.78
+    },
+    {
+      "id": "300-f2.8-l",
+      "name": "300 mm f/2.8 L",
+      "focal_mm": 300,
+      "f_stop": 2.8,
+      "f_closed": 32,
+      "close_focus_mm": 3000,
+      "length_mm": 245,
+      "filter": "48 mm drop-in",
+      "weight_kg": 2.345
+    },
+    {
+      "id": "300-f4-l",
+      "name": "300 mm f/4 L",
+      "focal_mm": 300,
+      "f_stop": 4,
+      "f_closed": 32,
+      "close_focus_mm": 3000,
+      "length_mm": 207,
+      "filter": "34 mm drop-in",
+      "weight_kg": 1.07
+    },
+    {
+      "id": "300-f4",
+      "name": "300 mm f/4",
+      "focal_mm": 300,
+      "f_stop": 4,
+      "f_closed": 32,
+      "close_focus_mm": 3000,
+      "length_mm": 204,
+      "filter": "34 mm drop-in",
+      "weight_kg": 0.945
+    },
+    {
+      "id": "300-f5.6",
+      "name": "300 mm f/5.6",
+      "focal_mm": 300,
+      "f_stop": 5.6,
+      "f_closed": 32,
+      "close_focus_mm": 3000,
+      "length_mm": 198.5,
+      "filter": "58 mm",
+      "weight_kg": 0.635
+    },
+    {
+      "id": "400-f2.8-l",
+      "name": "400 mm f/2.8 L",
+      "focal_mm": 400,
+      "f_stop": 2.8,
+      "f_closed": 32,
+      "close_focus_mm": 4000,
+      "length_mm": 348,
+      "filter": "48 mm drop-in",
+      "weight_kg": 5.395
+    },
+    {
+      "id": "400-f4.5",
+      "name": "400 mm f/4.5",
+      "focal_mm": 400,
+      "f_stop": 4.5,
+      "f_closed": 32,
+      "close_focus_mm": 4000,
+      "length_mm": 287.5,
+      "filter": "34 mm drop-in",
+      "weight_kg": 1.28
+    },
+    {
+      "id": "500-f4.5-l",
+      "name": "500 mm f/4.5 L",
+      "focal_mm": 500,
+      "f_stop": 4.5,
+      "f_closed": 32,
+      "close_focus_mm": 5000,
+      "length_mm": 395,
+      "filter": "48 mm drop-in",
+      "weight_kg": 2.61
+    },
+    {
+      "id": "500-f8-reflex",
+      "name": "500 mm f/8 Reflex",
+      "focal_mm": 500,
+      "f_stop": 8,
+      "close_focus_mm": 4000,
+      "length_mm": 146,
+      "filter": "34 mm drop-in",
+      "weight_kg": 0.71
+    },
+    {
+      "id": "600-f4.5",
+      "name": "600 mm f/4.5",
+      "focal_mm": 600,
+      "f_stop": 4.5,
+      "f_closed": 32,
+      "close_focus_mm": 8000,
+      "length_mm": 462,
+      "filter": "48 mm drop-in",
+      "weight_kg": 3.8
+    },
+    {
+      "id": "800-f5.6-l",
+      "name": "800 mm f/5.6 L",
+      "focal_mm": 800,
+      "f_stop": 5.6,
+      "f_closed": 32,
+      "close_focus_mm": 14000,
+      "length_mm": 577,
+      "filter": "48 mm drop-in",
+      "weight_kg": 4.27
+    },
+    {
+      "id": "24-35-f3.5-l",
+      "name": "24-35 mm f/3.5 L",
+      "focal_mm": 24,
+      "focal_tele_mm": 35,
+      "f_stop": 3.5,
+      "f_closed": 22,
+      "close_focus_mm": 400,
+      "length_mm": 86.6,
+      "filter": "72 mm",
+      "weight_kg": 0.495
+    },
+    {
+      "id": "28-50-f3.5",
+      "name": "28-50 mm f/3.5",
+      "focal_mm": 28,
+      "focal_tele_mm": 50,
+      "f_stop": 3.5,
+      "f_closed": 22,
+      "close_focus_mm": 250,
+      "length_mm": 99.5,
+      "filter": "58 mm",
+      "weight_kg": 0.47
+    },
+    {
+      "id": "35-70-f2.8-3.5",
+      "name": "35-70 mm f/2.8-3.5",
+      "focal_mm": 35,
+      "focal_tele_mm": 70,
+      "f_stop": 2.8,
+      "f_stop_tele": 3.5,
+      "f_closed": 22,
+      "close_focus_mm": 300,
+      "length_mm": 120,
+      "filter": "58 mm",
+      "weight_kg": 0.545
+    },
+    {
+      "id": "35-70-f3.5-4.5",
+      "name": "35-70 mm f/3.5-4.5",
+      "focal_mm": 35,
+      "focal_tele_mm": 70,
+      "f_stop": 3.5,
+      "f_stop_tele": 4.5,
+      "f_closed": 22,
+      "close_focus_mm": 390,
+      "length_mm": 60.9,
+      "filter": "52 mm",
+      "weight_kg": 0.21
+    },
+    {
+      "id": "35-70-f4",
+      "name": "35-70 mm f/4",
+      "focal_mm": 35,
+      "focal_tele_mm": 70,
+      "f_stop": 4,
+      "f_closed": 22,
+      "close_focus_mm": 500,
+      "length_mm": 84.5,
+      "filter": "52 mm",
+      "weight_kg": 0.315
+    },
+    {
+      "id": "35-70-f4-af",
+      "name": "35-70 mm f/4 AF",
+      "focal_mm": 35,
+      "focal_tele_mm": 70,
+      "f_stop": 4,
+      "f_closed": 22,
+      "close_focus_mm": 500,
+      "length_mm": 84.5,
+      "filter": "52 mm",
+      "weight_kg": 0.645
+    },
+    {
+      "id": "35-105-f3.5",
+      "name": "35-105 mm f/3.5",
+      "focal_mm": 35,
+      "focal_tele_mm": 105,
+      "f_stop": 3.5,
+      "f_closed": 22,
+      "close_focus_mm": 1500,
+      "length_mm": 108.4,
+      "filter": "72 mm",
+      "weight_kg": 0.6
+    },
+    {
+      "id": "50-135-f3.5",
+      "name": "50-135 mm f/3.5",
+      "focal_mm": 50,
+      "focal_tele_mm": 135,
+      "f_stop": 3.5,
+      "f_closed": 32,
+      "close_focus_mm": 1500,
+      "length_mm": 125.4,
+      "filter": "58 mm",
+      "weight_kg": 0.65
+    },
+    {
+      "id": "50-300-f4.5-l",
+      "name": "50-300 mm f/4.5 L",
+      "focal_mm": 50,
+      "focal_tele_mm": 300,
+      "f_stop": 4.5,
+      "f_closed": 32,
+      "close_focus_mm": 2500,
+      "length_mm": 250,
+      "filter": "built-in",
+      "weight_kg": 1.82
+    },
+    {
+      "id": "70-150-f4.5",
+      "name": "70-150 mm f/4.5",
+      "focal_mm": 70,
+      "focal_tele_mm": 150,
+      "f_stop": 4.5,
+      "f_closed": 32,
+      "close_focus_mm": 1500,
+      "length_mm": 132,
+      "filter": "52 mm",
+      "weight_kg": 0.53
+    },
+    {
+      "id": "70-210-f4",
+      "name": "70-210 mm f/4",
+      "focal_mm": 70,
+      "focal_tele_mm": 210,
+      "f_stop": 4,
+      "f_closed": 32,
+      "close_focus_mm": 1200,
+      "length_mm": 151,
+      "filter": "58 mm",
+      "weight_kg": 0.645
+    },
+    {
+      "id": "80-200-f4",
+      "name": "80-200 mm f/4",
+      "focal_mm": 80,
+      "focal_tele_mm": 200,
+      "f_stop": 4,
+      "f_closed": 32,
+      "close_focus_mm": 1000,
+      "length_mm": 161,
+      "filter": "58 mm",
+      "weight_kg": 0.765
+    },
+    {
+      "id": "85-300-f4.5",
+      "name": "85-300 mm f/4.5",
+      "focal_mm": 85,
+      "focal_tele_mm": 300,
+      "f_stop": 4.5,
+      "f_closed": 32,
+      "close_focus_mm": 2500,
+      "length_mm": 246.8,
+      "filter": "82 mm, Series IX",
+      "weight_kg": 1.635
+    },
+    {
+      "id": "100-200-f5.6",
+      "name": "100-200 mm f/5.6",
+      "focal_mm": 100,
+      "focal_tele_mm": 200,
+      "f_stop": 5.6,
+      "f_closed": 32,
+      "close_focus_mm": 2500,
+      "length_mm": 167,
+      "filter": "52 mm",
+      "weight_kg": 0.61
+    },
+    {
+      "id": "100-300-f5.6",
+      "name": "100-300 mm f/5.6",
+      "focal_mm": 100,
+      "focal_tele_mm": 300,
+      "f_stop": 5.6,
+      "f_closed": 32,
+      "close_focus_mm": 2000,
+      "length_mm": 207,
+      "filter": "58 mm",
+      "weight_kg": 0.83
+    },
+    {
+      "id": "150-600-f5.6-l",
+      "name": "150-600 mm f/5.6 L",
+      "focal_mm": 150,
+      "focal_tele_mm": 600,
+      "f_stop": 5.6,
+      "f_closed": 32,
+      "close_focus_mm": 3000,
+      "length_mm": 468,
+      "filter": "built-in",
+      "weight_kg": 4.272
+    }
+  ],
+  "sources": {
+    "guide": {
+      "title": "Canon FD lens sales guide: Canon interchangeable lenses, PDF pages 5 and 6, and the lens pages 8 to 35",
+      "publisher": "Canon",
+      "url": "https://www.galimbertipaolo.it/CanonFD/FDLensGuide1.pdf",
+      "accessed": "2026-12-28",
+      "note": "A scan on a collector's site"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "guide",
+      "grade": "published",
+      "note": "From the guide's table of all lenses. It does not say where close focus or length is measured from."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "covered_area_mm": {
+      "grade": "derived",
+      "note": "Made for Canon's 35 mm film cameras"
+    },
+    "lenses.28-50-f3.5.close_focus_mm": {
+      "source": "guide",
+      "grade": "published",
+      "note": "In macro, from the lens's own page. The table gives 1 m."
+    },
+    "lenses.35-70-f2.8-3.5.close_focus_mm": {
+      "source": "guide",
+      "grade": "published",
+      "note": "In macro, from the lens's own page. The table gives 1 m."
+    },
+    "lenses.50-f1.8.weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's own page gives 180 g."
+    },
+    "lenses.135-f2.weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's own page gives 700 g."
+    },
+    "lenses.200-f2.8.weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's own page gives 735 g."
+    },
+    "lenses.200-f4-macro.weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's own page gives 830 g without the tripod mount."
+    },
+    "lenses.300-f2.8-l.weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's own page gives 2300 g."
+    },
+    "lenses.300-f4-l.weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's own page gives 1100 g."
+    },
+    "lenses.400-f2.8-l.weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's own page gives 4500 g."
+    },
+    "lenses.400-f4.5.weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's own page gives 1415 g."
+    },
+    "lenses.500-f4.5-l.weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's own page gives 2650 g."
+    },
+    "lenses.500-f8-reflex.weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's own page gives 705 g."
+    },
+    "lenses.600-f4.5.weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's own page gives 3740 g."
+    },
+    "lenses.800-f5.6-l.weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's own page gives 4100 g."
+    },
+    "lenses.35-70-f4-af.weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's own page gives 604 g without batteries."
+    },
+    "lenses.35-105-f3.5.weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's own page gives 640 g."
+    },
+    "lenses.50-135-f3.5.weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's own page gives 720 g."
+    },
+    "lenses.50-300-f4.5-l.weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's own page gives 1945 g."
+    },
+    "lenses.70-210-f4.weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's own page gives 705 g."
+    },
+    "lenses.85-300-f4.5.weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's own page gives 1830 g."
+    },
+    "lenses.100-300-f5.6.weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's own page gives 835 g."
+    },
+    "lenses.150-600-f5.6-l.weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's own page gives 4262 g."
+    },
+    "lenses.300-f4-l.length_mm": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's own page gives 208 mm."
+    },
+    "lenses.500-f4.5-l.close_focus_mm": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The lens's own page gives 4 m."
+    },
+    "lenses.500-f8-reflex": {
+      "source": "guide",
+      "grade": "published",
+      "note": "The aperture is fixed at f/8."
+    }
+  },
+  "gaps": [
+    "Image circle",
+    "Diameter",
+    "Close focus of the 7.5 mm fish-eye",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
