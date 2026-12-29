@@ -16,6 +16,7 @@ const start =
   gates[0];
 const specs = s.lenses.map((l) => {
   const circle = l.image_circle_mm ?? s.image_circle_mm;
+  const area = circle || l.circular ? undefined : s.covered_area_mm;
   const angle = l.angle_of_view;
   return {
     id: l.id,
@@ -23,7 +24,7 @@ const specs = s.lenses.map((l) => {
     petzval: l.petzval_design,
     name: l.name,
     circle,
-    area: circle ? undefined : s.covered_area_mm,
+    area,
     fields: [
       [
         "Aperture",
@@ -39,7 +40,7 @@ const specs = s.lenses.map((l) => {
       ["Entrance pupil¹", l.entrance_pupil_mm != null ? `${l.entrance_pupil_mm} mm` : null],
       ["Magnification", l.magnification && `1:${(1 / l.magnification).toFixed(1)}`],
       ["Image circle", circle && `Ø ${circle} mm`],
-      ["Covered area", !circle && s.covered_area_mm && `${s.covered_area_mm.join(" × ")} mm`],
+      ["Covered area", l.circular && !circle ? "Round, smaller than the frame" : area && `${area.join(" × ")} mm`],
       ["Filter thread", l.filter],
       ["Front diameter", l.front_diameter_mm && `${l.front_diameter_mm} mm`],
       ["Widest diameter", l.max_diameter_mm && `${l.max_diameter_mm} mm`],
