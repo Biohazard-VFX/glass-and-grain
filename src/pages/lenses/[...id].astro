@@ -26,6 +26,7 @@ const specs = s.lenses.map((l) => {
     circle,
     area,
     fields: [
+      ["Exact focal length", l.focal_exact_mm && `${l.focal_exact_mm} mm`],
       [
         "Aperture",
         l.t_stop ? `T${l.t_stop}${l.t_closed ? " – T" + l.t_closed : ""}` : l.f_closed ? `${stop(l)} to f/${l.f_closed}` : stop(l) || null,

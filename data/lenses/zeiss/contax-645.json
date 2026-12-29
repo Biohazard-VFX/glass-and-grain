@@ -1,0 +1,305 @@
+{
+  "name": "Contax 645",
+  "maker": "zeiss",
+  "use": "photo",
+  "covered_area_mm": [
+    56,
+    41.5
+  ],
+  "squeeze": 1,
+  "mounts": [
+    "contax-645"
+  ],
+  "lenses": [
+    {
+      "id": "distagon-35-f3.5",
+      "name": "Distagon T* 35 mm f/3.5",
+      "focal_mm": 35,
+      "focal_exact_mm": 35.5,
+      "f_stop": 3.5,
+      "f_closed": 32,
+      "close_focus_mm": 500,
+      "entrance_pupil_mm": 139.1,
+      "length_mm": 108,
+      "max_diameter_mm": 102,
+      "filter": "95 mm",
+      "weight_kg": 0.877
+    },
+    {
+      "id": "distagon-45-f2.8",
+      "name": "Distagon T* 45 mm f/2.8",
+      "focal_mm": 45,
+      "focal_exact_mm": 45.5,
+      "f_stop": 2.8,
+      "f_closed": 32,
+      "close_focus_mm": 500,
+      "entrance_pupil_mm": 130.8,
+      "length_mm": 99,
+      "max_diameter_mm": 80,
+      "filter": "72 mm",
+      "weight_kg": 0.821
+    },
+    {
+      "id": "distagon-55-f3.5",
+      "name": "Distagon T* 55 mm f/3.5",
+      "focal_mm": 55,
+      "focal_exact_mm": 55,
+      "f_stop": 3.5,
+      "f_closed": 32,
+      "close_focus_mm": 450,
+      "entrance_pupil_mm": 102.7,
+      "length_mm": 75,
+      "max_diameter_mm": 81,
+      "filter": "72 mm",
+      "weight_kg": 0.5
+    },
+    {
+      "id": "planar-80-f2",
+      "name": "Planar T* 80 mm f/2",
+      "focal_mm": 80,
+      "focal_exact_mm": 80,
+      "f_stop": 2,
+      "f_closed": 22,
+      "close_focus_mm": 700,
+      "entrance_pupil_mm": 74.9,
+      "length_mm": 67,
+      "max_diameter_mm": 80,
+      "filter": "72 mm",
+      "weight_kg": 0.524
+    },
+    {
+      "id": "apo-makro-planar-120-f4",
+      "name": "Apo-Makro-Planar T* 120 mm f/4",
+      "focal_mm": 120,
+      "focal_exact_mm": 120.1,
+      "f_stop": 4,
+      "f_closed": 45,
+      "macro": true,
+      "magnification": 1,
+      "entrance_pupil_mm": 121.4,
+      "length_mm": 104,
+      "max_diameter_mm": 86,
+      "filter": "72 mm",
+      "weight_kg": 0.796
+    },
+    {
+      "id": "sonnar-140-f2.8",
+      "name": "Sonnar T* 140 mm f/2.8",
+      "focal_mm": 140,
+      "focal_exact_mm": 140.1,
+      "f_stop": 2.8,
+      "f_closed": 32,
+      "close_focus_mm": 1300,
+      "entrance_pupil_mm": 130.8,
+      "length_mm": 98,
+      "max_diameter_mm": 81,
+      "filter": "72 mm",
+      "weight_kg": 0.688
+    },
+    {
+      "id": "sonnar-210-f4",
+      "name": "Sonnar T* 210 mm f/4",
+      "focal_mm": 210,
+      "focal_exact_mm": 209.6,
+      "f_stop": 4,
+      "f_closed": 45,
+      "close_focus_mm": 1400,
+      "entrance_pupil_mm": 171.0,
+      "length_mm": 177,
+      "max_diameter_mm": 81,
+      "filter": "72 mm",
+      "weight_kg": 1.178
+    },
+    {
+      "id": "tele-apotessar-350-f4",
+      "name": "Tele-Apotessar T* 350 mm f/4",
+      "focal_mm": 350,
+      "focal_exact_mm": 349.4,
+      "f_stop": 4,
+      "f_closed": 45,
+      "close_focus_mm": 1900,
+      "entrance_pupil_mm": 36.1,
+      "length_mm": 273,
+      "max_diameter_mm": 114,
+      "filter": "95 mm",
+      "weight_kg": 3.61
+    },
+    {
+      "id": "vario-sonnar-45-90-f4.5",
+      "name": "Vario-Sonnar T* 45-90 mm f/4.5",
+      "focal_mm": 45,
+      "focal_tele_mm": 90,
+      "f_stop": 4.5,
+      "f_closed": 32,
+      "close_focus_mm": 500,
+      "length_mm": 115,
+      "max_diameter_mm": 102,
+      "filter": "95 mm",
+      "weight_kg": 1.14
+    }
+  ],
+  "sources": {
+    "sheet-120": {
+      "title": "Carl Zeiss data sheet: Apo-Makro-Planar T* 4/120 for Contax 645",
+      "publisher": "Carl Zeiss",
+      "url": "https://125px.com/docs/manuals/lenses/medium_format/contax_645/Apo-Makro-Planar4_120mm_e.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-45": {
+      "title": "Carl Zeiss data sheet: Distagon T* 2.8/45 for Contax 645",
+      "publisher": "Carl Zeiss",
+      "url": "https://125px.com/docs/manuals/lenses/medium_format/contax_645/Distagon2.8_45mm_e.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-35": {
+      "title": "Carl Zeiss data sheet: Distagon T* 3.5/35 for Contax 645",
+      "publisher": "Carl Zeiss",
+      "url": "https://125px.com/docs/manuals/lenses/medium_format/contax_645/Distagon3.5_35mm_e.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-55": {
+      "title": "Carl Zeiss data sheet: Distagon T* 3.5/55 for Contax 645",
+      "publisher": "Carl Zeiss",
+      "url": "https://125px.com/docs/manuals/lenses/medium_format/contax_645/Distagon3.5_55mm_e.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-80": {
+      "title": "Carl Zeiss data sheet: Planar T* 2/80 for Contax 645",
+      "publisher": "Carl Zeiss",
+      "url": "https://125px.com/docs/manuals/lenses/medium_format/contax_645/Planar2_80mm_e.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-140": {
+      "title": "Carl Zeiss data sheet: Sonnar T* 2.8/140 for Contax 645",
+      "publisher": "Carl Zeiss",
+      "url": "https://125px.com/docs/manuals/lenses/medium_format/contax_645/Sonnar2.8_140mm_e.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-210": {
+      "title": "Carl Zeiss data sheet: Sonnar T* 4/210 for Contax 645",
+      "publisher": "Carl Zeiss",
+      "url": "https://125px.com/docs/manuals/lenses/medium_format/contax_645/Sonnar4_210mm_e.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-350": {
+      "title": "Carl Zeiss data sheet: Tele-Apotessar T* 4/350 for Contax 645",
+      "publisher": "Carl Zeiss",
+      "url": "https://125px.com/docs/manuals/lenses/medium_format/contax_645/Tele-Apotessar4_350mm_e.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    },
+    "sheet-45-90": {
+      "title": "Carl Zeiss data sheet: Vario-Sonnar T* 4.5/45-90 for Contax 645",
+      "publisher": "Carl Zeiss",
+      "url": "https://125px.com/docs/manuals/lenses/medium_format/contax_645/Vario-Sonnar4.5_45-90mm_e.pdf",
+      "accessed": "2026-12-28",
+      "note": "A copy on 125px"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet-80",
+      "grade": "published",
+      "note": "Each lens has its own data sheet."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "covered_area_mm": {
+      "source": "sheet-80",
+      "grade": "published",
+      "note": "The negative size on the sheets"
+    },
+    "lenses.apo-makro-planar-120-f4": {
+      "source": "sheet-120",
+      "grade": "published"
+    },
+    "lenses.apo-makro-planar-120-f4.entrance_pupil_mm": {
+      "source": "sheet-120",
+      "grade": "derived",
+      "note": "Worked out from the pupil, principal plane and vertex distances on the lens's data sheet."
+    },
+    "lenses.distagon-45-f2.8": {
+      "source": "sheet-45",
+      "grade": "published"
+    },
+    "lenses.distagon-45-f2.8.entrance_pupil_mm": {
+      "source": "sheet-45",
+      "grade": "derived",
+      "note": "Worked out from the pupil, principal plane and vertex distances on the lens's data sheet."
+    },
+    "lenses.distagon-35-f3.5": {
+      "source": "sheet-35",
+      "grade": "published"
+    },
+    "lenses.distagon-35-f3.5.entrance_pupil_mm": {
+      "source": "sheet-35",
+      "grade": "derived",
+      "note": "Worked out from the pupil, principal plane and vertex distances on the lens's data sheet."
+    },
+    "lenses.distagon-55-f3.5": {
+      "source": "sheet-55",
+      "grade": "published"
+    },
+    "lenses.distagon-55-f3.5.entrance_pupil_mm": {
+      "source": "sheet-55",
+      "grade": "derived",
+      "note": "Worked out from the pupil, principal plane and vertex distances on the lens's data sheet."
+    },
+    "lenses.planar-80-f2": {
+      "source": "sheet-80",
+      "grade": "published"
+    },
+    "lenses.planar-80-f2.entrance_pupil_mm": {
+      "source": "sheet-80",
+      "grade": "derived",
+      "note": "Worked out from the pupil, principal plane and vertex distances on the lens's data sheet."
+    },
+    "lenses.sonnar-140-f2.8": {
+      "source": "sheet-140",
+      "grade": "published"
+    },
+    "lenses.sonnar-140-f2.8.entrance_pupil_mm": {
+      "source": "sheet-140",
+      "grade": "derived",
+      "note": "Worked out from the pupil, principal plane and vertex distances on the lens's data sheet."
+    },
+    "lenses.sonnar-210-f4": {
+      "source": "sheet-210",
+      "grade": "published"
+    },
+    "lenses.sonnar-210-f4.entrance_pupil_mm": {
+      "source": "sheet-210",
+      "grade": "derived",
+      "note": "Worked out from the pupil, principal plane and vertex distances on the lens's data sheet."
+    },
+    "lenses.tele-apotessar-350-f4": {
+      "source": "sheet-350",
+      "grade": "published"
+    },
+    "lenses.tele-apotessar-350-f4.entrance_pupil_mm": {
+      "source": "sheet-350",
+      "grade": "derived",
+      "note": "Worked out from the pupil, principal plane and vertex distances on the lens's data sheet."
+    },
+    "lenses.vario-sonnar-45-90-f4.5": {
+      "source": "sheet-45-90",
+      "grade": "published"
+    }
+  },
+  "gaps": [
+    "Entrance pupil of the zoom",
+    "Image circle",
+    "Front diameter",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
