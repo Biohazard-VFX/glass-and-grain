@@ -161,6 +161,7 @@ export function check(c: Catalog): string[] {
     if (r.sensitometry) same("sensitometry", r.sensitometry.exposure, r.sensitometry.density);
     if (r.mtf) same("mtf", r.mtf.cycles_per_mm, r.mtf.percent);
     if (r.granularity) {
+      if ([r.granularity.density, r.granularity.sigma_d].some((q) => "visual" in q !== r.kind.startsWith("black and white"))) say("only black and white film has a single grain curve");
       same("granularity density", r.granularity.log_exposure, r.granularity.density);
       same("granularity", r.granularity.log_exposure, r.granularity.sigma_d);
     }

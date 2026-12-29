@@ -50,6 +50,8 @@ test("a covered area answers yes or unknown, never no", async () => {
 
 test("offers a Petzval file only for a lens with a working design", async () => {
   expect((await call("petzval_document", { id: "arri/master-prime/50" })).isError).toBeFalsy();
+  // Reversal film is charted against log exposure, so its grain curves make no Petzval file.
+  expect((await call("petzval_document", { id: "kodak/7280" })).content[0].text).toContain("no Petzval file");
   for (const id of ["leitz/hugo/35", "arri/master-prime/75", "zeiss-master-prime-75-2004"]) expect((await call("petzval_document", { id })).content[0].text).toContain("isn't Petzval compatible");
 });
 

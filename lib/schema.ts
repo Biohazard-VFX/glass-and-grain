@@ -175,6 +175,7 @@ export const design = z.strictObject({
 
 const rgb = <T extends z.ZodType>(t: T) => z.strictObject({ red: t, green: t, blue: t });
 const line = z.array(z.number().nullable());
+const layers = z.union([rgb(line), z.strictObject({ visual: line })]);
 
 /** What a sensitivity chart was measured under, as its sheet prints it. */
 const conditions = {
@@ -200,7 +201,7 @@ export const film = z.strictObject({
     density: z.record(z.string(), line).describe("One curve per layer, or per development time for black and white film"),
     densitometry: z.string(),
   }).optional().describe("Density against exposure, for film that characteristic doesn't fit: print, reversal, black and white, and negatives charted against log exposure"),
-  granularity: z.strictObject({ aperture_um: z.number(), log_exposure: z.array(z.number()).describe("Relative"), density: rgb(line), sigma_d: rgb(line) }).optional(),
+  granularity: z.strictObject({ aperture_um: z.union([z.number(), z.literal("unknown")]).describe("Of the measuring microdensitometer. Unknown where the sheet doesn't say"), log_exposure: z.array(z.number()).describe("Relative"), density: layers, sigma_d: layers }).optional().describe("Black and white film has a single visual curve"),
   mtf: z.strictObject({
     cycles_per_mm: z.array(z.number()),
     percent: z.union([rgb(line), z.strictObject({ visual: line })]).describe("One curve per layer, or a single one for the whole film"),

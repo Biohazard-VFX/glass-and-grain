@@ -93,6 +93,8 @@ function drawn(x: number[], y: (number | null)[]): [number[], number[]] {
   return [at.map((i) => x[i]), at.map((i) => y[i]!)];
 }
 
+/** Micrometers. Kodak's sheets name this one wherever they name any. */
+const USUAL_APERTURE = 48;
 const PIXEL = 0.006084;
 const WIDTH = 24.9;
 
@@ -124,6 +126,7 @@ const CYCLES = [...Array.from({ length: 16 }, (_, i) => i * 2.5), ...Array.from(
 export function petzvalGrain(f: Film) {
   if (!f.granularity || !f.characteristic) return undefined;
   const { log_exposure: x, density, sigma_d, aperture_um } = f.granularity;
+  if ("visual" in density || "visual" in sigma_d) return undefined;
   const { stops, density: chart } = f.characteristic;
   const channels = (["red", "green", "blue"] as const).map((c) => {
     const [dx, printed] = drawn(x, density[c]);
@@ -135,7 +138,7 @@ export function petzvalGrain(f: Film) {
     const middle = dx[above - 1] + ((dx[above] - dx[above - 1]) * (grey - d[above - 1])) / (d[above] - d[above - 1]);
     const gamma = (interpolate(middle + 0.9, dx, d) - interpolate(middle - 0.3, dx, d)) / 1.2;
     const clump = 0.007 * Math.min(1.7, Math.max(0.6, Math.sqrt(interpolate(middle, sx, s) / 0.0081)));
-    const up = gain(clump, aperture_um / 1000);
+    const up = gain(clump, (aperture_um === "unknown" ? USUAL_APERTURE : aperture_um) / 1000);
     const strength = STOPS.map((stop) => {
       const at = middle + stop * Math.log10(2);
       const seen = 10 ** ((interpolate(at, dx, d) - grey) / gamma);
@@ -155,7 +158,8 @@ export function petzvalGrain(f: Film) {
     gamut: "acescg",
     source: `${f.sources[f.evidence.granularity.source!].title}. ${SITE}/films/${f.id}`,
     notes:
-      "Strength comes from the maker's granularity and density curves, measured through a 48 um aperture. Clump size is an assumption: 7 um at a granularity of 8.1, growing with its square root. The scanner is assumed to pass 35 percent at 82 cycles per mm. The three layers are taken as independent.",
+      `Strength comes from the maker's granularity and density curves, ${aperture_um === "unknown" ? `which don't state their measuring aperture. Kodak's usual ${USUAL_APERTURE} um is assumed` : `measured through a ${aperture_um} um aperture`}. ` +
+      "Clump size is an assumption: 7 um at a granularity of 8.1, growing with its square root. The scanner is assumed to pass 35 percent at 82 cycles per mm. The three layers are taken as independent.",
     stops: STOPS,
     strength: { red: red.strength, green: green.strength, blue: blue.strength },
     cycles_per_mm: CYCLES,
