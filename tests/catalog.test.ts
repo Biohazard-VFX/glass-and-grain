@@ -213,9 +213,19 @@ describe("simulation stars", () => {
   test("a film loses a star with each kind of gap", () => {
     const full = structuredClone(catalog.films.find((f) => f.simulation.stars === 3)!);
     expect(filmStars({ ...full, dye: undefined }).stars).toBe(2);
+    const doubted = { ...full, evidence: { ...full.evidence, spectral: { ...full.evidence["*"], disputed: true } } };
+    expect(filmStars(doubted)).toMatchObject({ stars: 2, missing: ["Confirmed color sensitivity"] });
     // A grey patch and the base don't say what color each layer is.
     expect(filmStars({ ...full, dye: { ...full.dye!, dyes: undefined } })).toMatchObject({ stars: 2, missing: ["Dye colors"] });
     expect(filmStars({ ...full, dye: undefined, spectral: undefined })).toMatchObject({ stars: 1, missing: ["Color sensitivity", "Dye colors"] });
+  });
+  test("a film's chart conditions fit its curves", () => {
+    const layered = (c: typeof catalog) => c.films.find((f) => f.spectral?.layer_count === 3 && f.spectral.scale === "absolute")!;
+    expect(broken((c) => (layered(c).spectral!.layer_count = 4 as never))).toContain("layer_count doesn't fit");
+    expect(broken((c) => (layered(c).spectral!.layer_scale = "per layer"))).toContain("absolute scale share it");
+    const dyed = (c: typeof catalog) => c.films.find((f) => f.dye?.normalization === "unit peak")!.dye!;
+    expect(broken((c) => delete dyed(c).normalization)).toContain("need a normalization");
+    expect(broken((c) => (dyed(c).dyes!.cyan = dyed(c).dyes!.cyan.map((v) => v && v / 2)))).toContain("doesn't peak at 1");
   });
   test("a camera earns a star for its log curve and one for its measured response", () => {
     for (const c of catalog.cameras) expect(c.simulation.stars).toBe((Number(!!c.colour?.length) + Number(catalog.responses.some((r) => r.camera === c.id))) as 0 | 1 | 2);

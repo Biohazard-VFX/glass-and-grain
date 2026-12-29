@@ -19,12 +19,27 @@
     "densitometry": "Status M"
   },
   "spectral": {
+    "scale": "absolute",
+    "layer_scale": "shared",
+    "density": {
+      "value": 0.2,
+      "above": "minimum"
+    },
+    "densitometry": "Status M",
+    "exposure_s": 0.02,
+    "light": "daylight",
+    "layer_count": 3,
     "nm": [380, 385, 390, 395, 400, 405, 410, 415, 420, 425, 430, 435, 440, 445, 450, 455, 460, 465, 470, 475, 480, 485, 490, 495, 500, 505, 510, 515, 520, 525, 530, 535, 540, 545, 550, 555, 560, 565, 570, 575, 580, 585, 590, 595, 600, 605, 610, 615, 620, 625, 630, 635, 640, 645, 650, 655, 660, 665],
     "cyan_forming": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.0529, 0.0682, 0.1017, 0.1601, 0.2173, 0.2713, 0.3059, 0.3171, 0.3161, 0.3005, 0.3151, 0.3676, 0.4516, 0.5703, 0.6845, 0.7835, 0.9378, 1.165, 1.3608, 1.5113, 1.633, 1.725, 1.8038, 1.8716, 1.924, 1.9598, 1.989, 2.0165, 1.994, 1.9214, 1.7373, 1.3928, 1.1618, 1.0824, 0.9, 0.5731],
     "magenta_forming": [null, null, 0.7615, 0.965, 1.0759, 1.0527, 1.0223, 1.0101, 0.9764, 0.9099, 0.8688, 0.8695, 0.8585, 0.8228, 0.8051, 0.8146, 0.8274, 0.8359, 0.8824, 0.9792, 1.0768, 1.1678, 1.2537, 1.3353, 1.3971, 1.4337, 1.4711, 1.5135, 1.5585, 1.606, 1.6613, 1.7264, 1.7904, 1.8563, 1.8717, 1.8237, 1.7704, 1.7246, 1.6313, 1.4883, 1.2377, 0.8636, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
     "yellow_forming": [1.1105, 1.3137, 1.5314, 1.7822, 1.9246, 1.9282, 1.9266, 1.9418, 1.941, 1.9147, 1.9138, 1.9545, 1.9654, 1.9264, 1.917, 1.9548, 2.0008, 2.0619, 2.0273, 1.8813, 1.6023, 1.1412, 0.7642, 0.5244, 0.3148, 0.1228, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]
   },
-  "gaps": ["Sharpness: the chart does not say which curve is which layer", "Dye density by layer", "Granularity: the sheet gives only a Print Grain Index", "Halation"],
+  "gaps": [
+    "Sharpness: the chart does not say which curve is which layer",
+    "Dye density by layer",
+    "Granularity: the sheet gives only a Print Grain Index",
+    "Halation"
+  ],
   "sources": {
     "sheet": {
       "title": "PORTRA 160 Film technical data, E-4051",

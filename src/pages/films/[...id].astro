@@ -36,7 +36,18 @@ const sensitivity = !f.spectral
   ? []
   : "film" in f.spectral
     ? Object.entries(f.spectral.film).map(([k, y], i) => ({ name: k === "film" ? "Sensitivity" : `${k} above minimum`, x: f.spectral!.nm, y, dash: i > 0 }))
-    : LAYERS.map(([k, name, tone]) => ({ name, x: f.spectral!.nm, y: (f.spectral as Record<string, (number | null)[]>)[k], tone }));
+    : [
+        ...LAYERS.map(([k, name, tone]) => ({ name, x: f.spectral!.nm, y: (f.spectral as unknown as Record<string, (number | null)[]>)[k], tone })),
+        ...(f.spectral.fourth ? [{ name: f.spectral.fourth.label, x: f.spectral.nm, y: f.spectral.fourth.values, dash: true }] : []),
+      ];
+const q = f.spectral;
+const seconds = (v: number) => (v < 0.3 && Math.abs(1 / v - Math.round(1 / v)) < 0.02 ? `1/${Math.round(1 / v)} s` : `${v} s`);
+const measured = q && [
+  q.density !== "unknown" && `At a density of ${q.density.value.toFixed(1)}${q.density.above === "minimum" ? " above minimum" : ""}`,
+  q.densitometry,
+  q.exposure_s && `${seconds(q.exposure_s)} exposure`,
+  q.light,
+].filter(Boolean).join(", ");
 const low = Math.min(0, Math.floor(Math.min(...sensitivity.flatMap((l) => l.y.map((v) => v ?? 0)))));
 const high = Math.max(3.5, Math.ceil(Math.max(0, ...sensitivity.flatMap((l) => l.y.map((v) => v ?? 0)))));
 const { dyes, neutral, minimum } = f.dye ?? {};
@@ -89,8 +100,9 @@ const tones = { red: "red", green: "green", blue: "blue" } as const;
         <Plot
           title="Spectral sensitivity"
           x={{ label: "Wavelength, nm", range: [350, 700], ticks: nm(f.spectral.nm) }}
-          y={{ label: "Log sensitivity", range: [low, high], ticks: steps(low, Math.floor(high), 1) }}
+          y={{ label: q?.scale === "relative" ? "Relative log sensitivity" : "Log sensitivity", range: [low, high], ticks: steps(low, Math.floor(high), 1) }}
           lines={sensitivity}
+          note={[measured && `${measured}.`, f.evidence.spectral?.disputed && f.evidence.spectral.note?.split("Disputed: ")[1]].filter(Boolean).join(" ") || undefined}
         />
       )}
       {f.characteristic && (

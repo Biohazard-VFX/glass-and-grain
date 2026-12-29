@@ -18,12 +18,26 @@
     "densitometry": "Status M"
   },
   "spectral": {
+    "scale": "absolute",
+    "layer_scale": "shared",
+    "density": {
+      "value": 0.2,
+      "above": "minimum"
+    },
+    "densitometry": "Status M",
+    "exposure_s": 0.04,
+    "layer_count": 3,
     "nm": [400, 405, 410, 415, 420, 425, 430, 435, 440, 445, 450, 455, 460, 465, 470, 475, 480, 485, 490, 495, 500, 505, 510, 515, 520, 525, 530, 535, 540, 545, 550, 555, 560, 565, 570, 575, 580, 585, 590, 595, 600, 605, 610, 615, 620, 625, 630, 635, 640, 645, 650, 655, 660, 665, 670, 675],
     "cyan_forming": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.3578, 0.4662, 0.559, 0.6407, 0.7409, 0.9807, 1.1861, 1.3682, 1.514, 1.5904, 1.6537, 1.7062, 1.7421, 1.7512, 1.7758, 1.8184, 1.8676, 1.9228, 1.9756, 2.0153, 2.0407, 2.0373, 1.9125, 1.4872, 1.0476, 0.5726],
     "magenta_forming": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.4329, 0.5852, 0.7827, 1.0405, 1.2546, 1.4133, 1.536, 1.6369, 1.7152, 1.7821, 1.8528, 1.9284, 2.0025, 2.0702, 2.1186, 2.1217, 2.1004, 2.0668, 2.0367, 2.0138, 1.9687, 1.7706, 1.5534, 1.2599, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
     "yellow_forming": [1.3981, 1.7128, 1.9322, 2.0011, 2.0545, 2.1022, 2.1436, 2.1743, 2.1913, 2.1988, 2.2047, 2.2146, 2.2023, 2.116, 1.9556, 1.6856, 1.3688, 1.0963, 0.9114, 0.766, 0.6661, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]
   },
-  "gaps": ["Sharpness: not in the sheet", "Dye density by layer", "Granularity: the sheet gives only a Print Grain Index", "Halation"],
+  "gaps": [
+    "Sharpness: not in the sheet",
+    "Dye density by layer",
+    "Granularity: the sheet gives only a Print Grain Index",
+    "Halation"
+  ],
   "sources": {
     "sheet": {
       "title": "ROYAL GOLD 100 Film technical data, E-41",

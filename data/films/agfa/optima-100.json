@@ -19,12 +19,24 @@
     "densitometry": "Status M"
   },
   "spectral": {
+    "scale": "unknown",
+    "layer_scale": "unknown",
+    "density": {
+      "value": 1,
+      "above": "minimum"
+    },
+    "light": "equal-energy spectrum",
+    "layer_count": 3,
     "nm": [380, 385, 390, 395, 400, 405, 410, 415, 420, 425, 430, 435, 440, 445, 450, 455, 460, 465, 470, 475, 480, 485, 490, 495, 500, 505, 510, 515, 520, 525, 530, 535, 540, 545, 550, 555, 560, 565, 570, 575, 580, 585, 590, 595, 600, 605, 610, 615, 620, 625, 630, 635, 640, 645, 650, 655, 660, 665, 670],
     "cyan_forming": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -0.9617, -0.8623, -0.7648, -0.682, -0.582, -0.481, -0.4122, -0.4228, -0.3836, -0.2313, -0.0417, 0.1279, 0.2687, 0.4395, 0.6555, 0.8149, 0.9864, 1.1955, 1.3937, 1.5515, 1.677, 1.7515, 1.7006, 1.6273, 1.5458, 1.4661, 1.4166, 1.4061, 1.2001, 0.6496, 0.1878, -0.1859, -0.723],
     "magenta_forming": [0.0653, 0.1549, 0.2368, 0.3485, 0.4353, 0.4419, 0.3875, 0.2886, 0.2033, 0.1359, 0.0677, 0.0021, -0.0532, -0.0939, -0.1188, -0.1286, -0.1164, -0.0855, -0.0413, 0.0578, 0.2611, 0.5282, 0.7508, 0.9, 0.9904, 1.0605, 1.1107, 1.1417, 1.1875, 1.2563, 1.3611, 1.5242, 1.6913, 1.7956, 1.8277, 1.7504, 1.6488, 1.5282, 1.3762, 1.0937, 0.697, 0.2404, -0.4025, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
     "yellow_forming": [0.7774, 0.9589, 1.115, 1.3042, 1.47, 1.5765, 1.6171, 1.6117, 1.5944, 1.5763, 1.5582, 1.5408, 1.5246, 1.5107, 1.5067, 1.5561, 1.6268, 1.7451, 1.8167, 1.6681, 1.2651, 0.8752, 0.5845, 0.361, 0.1614, 0.005, -0.1818, -0.4373, -0.6764, -0.9047, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]
   },
-  "gaps": ["Sharpness by layer: the sheet charts one visual curve", "Dye density by layer", "Halation"],
+  "gaps": [
+    "Sharpness by layer: the sheet charts one visual curve",
+    "Dye density by layer",
+    "Halation"
+  ],
   "sources": {
     "sheet": {
       "title": "Agfa Professional Films technical data, F-PF-E4",
