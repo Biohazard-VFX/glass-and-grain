@@ -222,6 +222,8 @@ describe("simulation stars", () => {
     const change = (percent: number[]) => broken((c) => (c.lenses.find((s) => s.id === "arri/master-prime")!.lenses.find((l) => l.id === "75")!.performance = [{ ...falloff, percent }]));
     expect(change([100])).toContain("points for");
     expect(change([100, 60])).not.toContain("falloff");
+    const swapped = broken((c) => (c.lenses.find((s) => s.id === "arri/master-prime")!.lenses.find((l) => l.id === "75")!.performance = [falloff, { ...falloff, id: "closed", f_stop: 4, percent: [100, 20] }]));
+    expect(swapped).toContain("darker in the corner");
   });
 });
 
