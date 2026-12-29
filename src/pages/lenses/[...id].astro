@@ -1,5 +1,4 @@
 ---
-import Icon from "~/src/components/Icon.astro";
 import Record from "../../components/Record.astro";
 import Illumination from "../../components/Illumination.astro";
 import Frame from "../../components/Frame.astro";
@@ -107,9 +106,6 @@ const twin = (l: (typeof s.lenses)[number]) =>
 ---
 
 <Record record={s} kind="lenses" title={`${maker(s.maker)} ${s.name}`}>
-  <a class="btn" slot="actions" data-compare href="/compare/">
-    Check coverage <Icon name="external" />
-  </a>
   <section data-id={s.id} data-series={JSON.stringify(specs)} data-squeeze={s.squeeze}>
     <nav class:list={["focals", { wide: s.lenses.some((l) => l.focal_tele_mm || twin(l)) }]} aria-label="Focal lengths">
       <span class="label">mm</span>
@@ -549,9 +545,6 @@ const twin = (l: (typeof s.lenses)[number]) =>
         `${angle.horizontal.toFixed(1)}° × ${angle.vertical.toFixed(1)}°`;
       root.querySelector("[data-diag]")!.textContent =
         `${Math.hypot(w, h).toFixed(2)} mm${l.circle ? (coverage(l.circle, w, h).covers ? " · Covered" : " · Outside image circle") : l.area ? (fitsArea(l.area, w, h) ? " · Covered" : " · Coverage unknown") : ""}`;
-      const target = `/compare/?camera=${encodeURIComponent(gate.value)}&lens=${root.dataset.id}/${l.id}`;
-      for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-compare],.utilities a[href^="/compare/"]'))
-        a.href = target;
     }
     gate.onchange = () => {
       const u = new URL(location.href);

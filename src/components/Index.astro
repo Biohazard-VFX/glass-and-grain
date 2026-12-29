@@ -128,11 +128,6 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
             </>
           ))}
         </select>
-        {g.key === "cameras" && (
-          <a class="label" href="/compare/">
-            Check coverage <Icon name="external" />
-          </a>
-        )}
       </div>
       <table class="index" aria-label={g.label}>
         <thead>

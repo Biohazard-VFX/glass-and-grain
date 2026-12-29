@@ -1,0 +1,3 @@
+# The Coverage page is off for now. To bring it back, rename src/pages/_compare.astro and remove these lines.
+/compare / 302
+/compare/ / 302

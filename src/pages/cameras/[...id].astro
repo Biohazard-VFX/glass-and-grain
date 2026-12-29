@@ -20,9 +20,6 @@ const long = c.modes.length > 16 && resolutions.length > 1;
 ---
 
 <Record record={c} kind="cameras" title={name}>
-  <a class="btn primary" slot="actions" href={`/compare/?camera=${c.id}`} data-compare>
-    Coverage <Icon name="external" />
-  </a>
   <Simulation simulation={c.simulation} />
   <div
     data-use={JSON.stringify(c.modes)}
@@ -364,8 +361,6 @@ const long = c.modes.length > 16 && resolutions.length > 1;
       $("[data-angle]").textContent = !valid
         ? ""
         : `${m.name} · ${v.horizontal.toFixed(1)}° H × ${v.vertical.toFixed(1)}° V${m.squeeze ? ` · ${m.squeeze}× desqueeze` : ""}`;
-      for(const a of document.querySelectorAll<HTMLAnchorElement>('[data-compare],.utilities a[href^="/compare/"]')) a.href =
-        `/compare/?camera=${root.dataset.camera}@${m.id}${valid ? `&mm=${f}` : ""}`;
       if (group && m.id !== current) {
         const row = [...rows].find((r) => r.dataset.mode === m.id)!;
         if (group.value) group.value = row.dataset.group!;
