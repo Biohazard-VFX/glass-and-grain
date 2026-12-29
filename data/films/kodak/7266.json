@@ -19,7 +19,7 @@
     "densitometry": "Diffuse visual"
   },
   "gaps": [
-    "Granularity: charted, not recorded yet"
+    "Halation"
   ],
   "sources": {
     "sheet": {
@@ -50,6 +50,11 @@
       "source": "sheet",
       "grade": "published",
       "note": "Traced from the vector chart in the PDF, calibrated on its drawn ticks."
+    },
+    "granularity": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its drawn ticks. The density curve on this chart is steeper than the characteristic curve in the same sheet. Look granularity up by density, not by exposure."
     }
   },
   "spectral": {
@@ -71,6 +76,16 @@
     "cycles_per_mm": [3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 70],
     "percent": {
       "visual": [98.82, 93.8, 90.66, 88.39, 84.85, 82.15, 90.32, 99.82, 91.29, 86.82, 79.54, 62.87, 51.87, 47.56, 38.7]
+    }
+  },
+  "granularity": {
+    "aperture_um": 48,
+    "log_exposure": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9],
+    "density": {
+      "visual": [3.196, 3.192, 3.188, 3.192, 3.189, 3.171, 3.152, 3.118, 3.062, 2.97, 2.825, 2.622, 2.382, 2.094, 1.783, 1.47, 1.184, 0.9503, 0.7696, 0.624, 0.5007, 0.415, 0.3517, 0.3092, 0.281, 0.2644, 0.2557, 0.2498, 0.2485]
+    },
+    "sigma_d": {
+      "visual": [0.05046, 0.05035, 0.04753, 0.04709, 0.04863, 0.05152, 0.04989, 0.04899, 0.04979, 0.04886, 0.04806, 0.04756, 0.04527, 0.04186, 0.03692, 0.02837, 0.0215, 0.01667, 0.01329, 0.01047, 0.007959, 0.006185, 0.004696, 0.003579, 0.002954, 0.002585, 0.002342, 0.002043, 0.001904]
     }
   }
 }

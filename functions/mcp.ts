@@ -106,8 +106,8 @@ async function run(name: string, a: Arguments, c: Catalog, env: Env): Promise<un
     if (lens && !lens.design) throw new Mistake(`${asked} isn't Petzval compatible. The catalog has no working patent design for it.`);
     const key = lens?.design ?? asked;
     if (c.designs.some((d) => d.id === key && !d.petzval_compatible)) throw new Mistake(`${key} isn't Petzval compatible. The table its patent prints does not come to a focus.`);
-    const path = c.designs.some((d) => d.id === key) ? `lenses/${key}` : c.films.some((f) => f.id === key && f.granularity) ? `grain/${key.replace("/", "-")}` : undefined;
-    if (!path) throw new Mistake(`There is no Petzval file for ${key}. Prescriptions and film stocks with grain curves have one.`);
+    const path = c.designs.some((d) => d.id === key) ? `lenses/${key}` : c.films.some((f) => f.id === key && f.granularity && f.characteristic) ? `grain/${key.replace("/", "-")}` : undefined;
+    if (!path) throw new Mistake(`There is no Petzval file for ${key}. Prescriptions and color negative stocks with grain curves have one.`);
     return (await env.ASSETS.fetch(`${SITE}/api/v1/petzval/${path}.json`)).json();
   }
   throw new Mistake(`Unknown tool: ${name}`);
