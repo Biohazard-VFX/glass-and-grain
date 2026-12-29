@@ -1,0 +1,214 @@
+{
+  "name": "DT",
+  "maker": "sony",
+  "use": "photo",
+  "squeeze": 1,
+  "mounts": [
+    "sony-a"
+  ],
+  "notes": "A-mount lenses for cameras with an APS-C sensor.",
+  "lenses": [
+    {
+      "id": "30-f2.8-macro-sam",
+      "name": "30 mm f/2.8 Macro SAM",
+      "focal_mm": 30,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 129,
+      "magnification": 1,
+      "length_mm": 45,
+      "max_diameter_mm": 70,
+      "filter": "49 mm",
+      "weight_kg": 0.15,
+      "macro": true
+    },
+    {
+      "id": "35-f1.8-sam",
+      "name": "35 mm f/1.8 SAM",
+      "focal_mm": 35,
+      "f_stop": 1.8,
+      "f_closed": 22,
+      "close_focus_mm": 230,
+      "magnification": 0.25,
+      "length_mm": 52,
+      "max_diameter_mm": 70,
+      "filter": "55 mm",
+      "weight_kg": 0.17
+    },
+    {
+      "id": "50-f1.8-sam",
+      "name": "50 mm f/1.8 SAM",
+      "focal_mm": 50,
+      "f_stop": 1.8,
+      "f_closed": 22,
+      "close_focus_mm": 340,
+      "magnification": 0.2,
+      "length_mm": 45,
+      "max_diameter_mm": 70,
+      "filter": "49 mm",
+      "weight_kg": 0.17
+    },
+    {
+      "id": "11-18-f4.5-5.6",
+      "name": "11-18 mm f/4.5-5.6",
+      "focal_mm": 11,
+      "focal_tele_mm": 18,
+      "f_stop": 4.5,
+      "f_stop_tele": 5.6,
+      "f_closed": 22,
+      "close_focus_mm": 250,
+      "magnification": 0.125,
+      "length_mm": 80.5,
+      "max_diameter_mm": 83,
+      "filter": "77 mm",
+      "weight_kg": 0.36
+    },
+    {
+      "id": "16-50-f2.8-ssm",
+      "name": "16-50 mm f/2.8 SSM",
+      "focal_mm": 16,
+      "focal_tele_mm": 50,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 300,
+      "magnification": 0.2,
+      "length_mm": 88,
+      "max_diameter_mm": 81,
+      "filter": "72 mm",
+      "weight_kg": 0.577
+    },
+    {
+      "id": "16-80-f3.5-4.5-za",
+      "name": "Vario-Sonnar T* 16-80 mm f/3.5-4.5 ZA",
+      "focal_mm": 16,
+      "focal_tele_mm": 80,
+      "f_stop": 3.5,
+      "f_stop_tele": 4.5,
+      "f_closed": 22,
+      "close_focus_mm": 350,
+      "magnification": 0.24,
+      "length_mm": 83,
+      "max_diameter_mm": 72,
+      "filter": "62 mm",
+      "weight_kg": 0.445
+    },
+    {
+      "id": "16-105-f3.5-5.6",
+      "name": "16-105 mm f/3.5-5.6",
+      "focal_mm": 16,
+      "focal_tele_mm": 105,
+      "f_stop": 3.5,
+      "f_stop_tele": 5.6,
+      "f_closed": 22,
+      "close_focus_mm": 400,
+      "magnification": 0.23,
+      "length_mm": 83,
+      "max_diameter_mm": 72,
+      "filter": "62 mm",
+      "weight_kg": 0.47
+    },
+    {
+      "id": "18-55-f3.5-5.6-sam-ii",
+      "name": "18-55 mm f/3.5-5.6 SAM II",
+      "focal_mm": 18,
+      "focal_tele_mm": 55,
+      "f_stop": 3.5,
+      "f_stop_tele": 5.6,
+      "f_closed": 22,
+      "close_focus_mm": 250,
+      "magnification": 0.34,
+      "length_mm": 69,
+      "max_diameter_mm": 71.6,
+      "filter": "55 mm",
+      "weight_kg": 0.222
+    },
+    {
+      "id": "18-135-f3.5-5.6-sam",
+      "name": "18-135 mm f/3.5-5.6 SAM",
+      "focal_mm": 18,
+      "focal_tele_mm": 135,
+      "f_stop": 3.5,
+      "f_stop_tele": 5.6,
+      "f_closed": 22,
+      "close_focus_mm": 450,
+      "magnification": 0.25,
+      "length_mm": 86,
+      "max_diameter_mm": 76,
+      "filter": "62 mm",
+      "weight_kg": 0.398
+    },
+    {
+      "id": "18-250-f3.5-6.3",
+      "name": "18-250 mm f/3.5-6.3",
+      "focal_mm": 18,
+      "focal_tele_mm": 250,
+      "f_stop": 3.5,
+      "f_stop_tele": 6.3,
+      "f_closed": 22,
+      "close_focus_mm": 450,
+      "magnification": 0.29,
+      "length_mm": 86,
+      "max_diameter_mm": 75,
+      "filter": "62 mm",
+      "weight_kg": 0.44
+    },
+    {
+      "id": "55-200-f4-5.6-sam",
+      "name": "55-200 mm f/4-5.6 SAM",
+      "focal_mm": 55,
+      "focal_tele_mm": 200,
+      "f_stop": 4,
+      "f_stop_tele": 5.6,
+      "f_closed": 32,
+      "close_focus_mm": 950,
+      "magnification": 0.29,
+      "length_mm": 85,
+      "max_diameter_mm": 71.5,
+      "filter": "55 mm",
+      "weight_kg": 0.305
+    },
+    {
+      "id": "55-300-f4.5-5.6-sam",
+      "name": "55-300 mm f/4.5-5.6 SAM",
+      "focal_mm": 55,
+      "focal_tele_mm": 300,
+      "f_stop": 4.5,
+      "f_stop_tele": 5.6,
+      "f_closed": 22,
+      "close_focus_mm": 1400,
+      "magnification": 0.27,
+      "length_mm": 116.5,
+      "max_diameter_mm": 77,
+      "filter": "62 mm",
+      "weight_kg": 0.46
+    }
+  ],
+  "sources": {
+    "catalog": {
+      "title": "α A-mount camera and lens catalog, June 2019 (Japanese), PDF page 10",
+      "publisher": "Sony",
+      "url": "https://sony.jp/products/catalog/alpha_A-mount_sou.pdf",
+      "date": "2019-06",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "catalog",
+      "grade": "published",
+      "note": "The document does not say where close focus or length is measured from. A zoom's smallest aperture is at its wide end. Weight is without the tripod collar where one is sold with the lens."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "gaps": [
+    "Covered area: the catalog only says APS-C",
+    "Image circle",
+    "Front diameter",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

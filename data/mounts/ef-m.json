@@ -1,0 +1,22 @@
+{
+  "name": "EF-M",
+  "maker": "canon",
+  "sources": {
+    "museum": {
+      "title": "Canon Camera Museum: EOS M",
+      "publisher": "Canon",
+      "url": "https://global.canon/en/c-museum/product/dslr812.html",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "museum",
+      "grade": "published"
+    }
+  },
+  "gaps": [
+    "Flange distance",
+    "Inner diameter"
+  ]
+}
