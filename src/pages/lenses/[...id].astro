@@ -98,7 +98,7 @@ const charts = (l: (typeof s.lenses)[number]) => {
   return [
     light.length && { title: "Vignetting", x, y: { label: "Light left, %", ...percent }, lines: light.map((q) => ({ name: label(q), x: q.image_height_mm, y: q.percent })) },
     bend.length && { title: "Distortion", x, y: { label: "Distortion, %", range: [-most, most] as [number, number], ticks: [-most, -most / 2, 0, most / 2, most] }, lines: bend.map((q) => ({ name: label(q) || (bend.length > 1 ? "Infinity" : "Distortion"), x: q.image_height_mm, y: q.percent })) },
-    sharp.length && { title: `Sharpness, ${label(sharp[0])}`, x, y: { label: "Contrast, %", ...percent }, lines: detail.flatMap((q, i) => (["sagittal", "tangential"] as const).map((k) => ({ name: `${q.cycles_per_mm}/mm ${k}`, x: q.image_height_mm, y: q[k], dash: k === "tangential", tone: i ? ("signal" as const) : ("ink" as const) }))) },
+    sharp.length && { title: `Sharpness, ${label(sharp[0])}`, x, y: { label: "Contrast, %", ...percent }, lines: detail.flatMap((q, i) => (["sagittal", "tangential"] as const).map((k) => ({ name: `${q.cycles_per_mm}/mm ${k}`, x: q.image_height_mm, y: q[k], dash: k === "tangential", tone: i ? ("signal" as const) : ("ink" as const) }))), note: detail.some((q) => q.quantity === "mtf" && [...q.sagittal, ...q.tangential].includes(null)) ? "A line breaks where the printed lines run too close together to read." : undefined },
   ].filter((c) => !!c);
 };
 /** Some sets hold two lenses of one focal length, so their buttons need the full name. */

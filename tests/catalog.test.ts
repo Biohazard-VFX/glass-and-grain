@@ -274,7 +274,7 @@ describe("geometry", () => {
   });
   test("35mm doesn't find 135mm, and accents don't matter", () => {
     const all = rows(catalog);
-    const found = search(all, "zeiss 35mm").map((r) => r.id);
+    const found = search(all, "zeiss 35mm", 100).map((r) => r.id);
     expect(found).toContain("zeiss/supreme-prime/35");
     expect(found).toContain("zeiss-super-speed-35-1975");
     expect(found.filter((id) => id.includes("135"))).toEqual([]);
