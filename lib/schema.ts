@@ -95,6 +95,7 @@ export const series = z.strictObject({
       magnification: z.number().positive().optional().describe("At close focus"),
       image_circle_mm: mm.optional(),
       length_mm: mm.optional().describe("Front of the lens to the mount flange"),
+      circular: z.literal(true).optional().describe("A fisheye that throws a round picture smaller than the frame, so the set's covered area doesn't apply to it"),
       max_diameter_mm: mm.optional().describe("Widest part of the barrel. Makers of still lenses print this and not the front"),
       front_diameter_mm: mm.optional(),
       filter: z.string().optional(),

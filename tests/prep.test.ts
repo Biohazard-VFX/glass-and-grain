@@ -50,3 +50,9 @@ test("playground uses the expanded catalog and only stocks with profiles", () =>
   expect(lib.stocks.filter((f) => f.grain).length).toBeGreaterThanOrEqual(17);
   expect(lib.lenses.find((l) => l.id === "leica-summilux-35-aspherical-1990")?.prescription).toBeTruthy();
 });
+
+test("a round fisheye doesn't claim the area its set covers", () => {
+  const area = (id: string) => lib.lenses.find((l) => l.id === id)!.area;
+  expect(area("canon/new-fd/7.5-f5.6-fisheye")).toBeUndefined();
+  expect(area("canon/new-fd/15-f2.8-fisheye")).toEqual([36, 24]);
+});

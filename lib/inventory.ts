@@ -39,7 +39,7 @@ export function inventory(c: Catalog) {
       name: maker(s.maker) + " " + s.name + (l.macro ? " Macro" : ""),
       mm: l.focal_mm,
       tele: l.focal_tele_mm ?? 0,
-      area: s.covered_area_mm,
+      area: l.circular ? undefined : s.covered_area_mm,
       frontFocus: s.close_focus_from === "front" ? l.close_focus_mm : undefined,
       circle: l.image_circle_mm ?? s.image_circle_mm ?? 0,
       squeeze: s.squeeze,

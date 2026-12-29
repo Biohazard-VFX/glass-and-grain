@@ -19,18 +19,9 @@
       "f_closed": 22,
       "length_mm": 62,
       "filter": "built-in",
-      "weight_kg": 0.365
-    },
-    {
-      "id": "15-f2.8-fisheye",
-      "name": "15 mm f/2.8 Fish-eye",
-      "focal_mm": 15,
-      "f_stop": 2.8,
-      "f_closed": 22,
-      "close_focus_mm": 200,
-      "length_mm": 60.5,
-      "filter": "built-in",
-      "weight_kg": 0.46
+      "weight_kg": 0.365,
+      "max_diameter_mm": 72,
+      "circular": true
     },
     {
       "id": "14-f2.8-l",
@@ -41,7 +32,22 @@
       "close_focus_mm": 250,
       "length_mm": 83.5,
       "filter": "built-in filter holder",
-      "weight_kg": 0.49
+      "weight_kg": 0.49,
+      "max_diameter_mm": 74,
+      "magnification": 0.099
+    },
+    {
+      "id": "15-f2.8-fisheye",
+      "name": "15 mm f/2.8 Fish-eye",
+      "focal_mm": 15,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 200,
+      "length_mm": 60.5,
+      "filter": "built-in",
+      "weight_kg": 0.46,
+      "max_diameter_mm": 76,
+      "magnification": 0.14
     },
     {
       "id": "17-f4",
@@ -52,7 +58,9 @@
       "close_focus_mm": 250,
       "length_mm": 56,
       "filter": "72 mm",
-      "weight_kg": 0.36
+      "weight_kg": 0.36,
+      "max_diameter_mm": 76.5,
+      "magnification": 0.1
     },
     {
       "id": "20-f2.8",
@@ -63,7 +71,9 @@
       "close_focus_mm": 250,
       "length_mm": 58,
       "filter": "72 mm",
-      "weight_kg": 0.305
+      "weight_kg": 0.305,
+      "max_diameter_mm": 76.5,
+      "magnification": 0.13
     },
     {
       "id": "24-f1.4-l",
@@ -74,7 +84,9 @@
       "close_focus_mm": 300,
       "length_mm": 68,
       "filter": "72 mm",
-      "weight_kg": 0.43
+      "weight_kg": 0.43,
+      "max_diameter_mm": 76.5,
+      "magnification": 0.12
     },
     {
       "id": "24-f2",
@@ -85,7 +97,9 @@
       "close_focus_mm": 300,
       "length_mm": 50.6,
       "filter": "52 mm",
-      "weight_kg": 0.285
+      "weight_kg": 0.285,
+      "max_diameter_mm": 63,
+      "magnification": 0.11
     },
     {
       "id": "24-f2.8",
@@ -96,7 +110,9 @@
       "close_focus_mm": 300,
       "length_mm": 43,
       "filter": "52 mm",
-      "weight_kg": 0.24
+      "weight_kg": 0.24,
+      "max_diameter_mm": 63,
+      "magnification": 0.11
     },
     {
       "id": "28-f2",
@@ -107,7 +123,9 @@
       "close_focus_mm": 300,
       "length_mm": 47.2,
       "filter": "52 mm",
-      "weight_kg": 0.265
+      "weight_kg": 0.265,
+      "max_diameter_mm": 63,
+      "magnification": 0.13
     },
     {
       "id": "28-f2.8",
@@ -118,7 +136,9 @@
       "close_focus_mm": 300,
       "length_mm": 40,
       "filter": "52 mm",
-      "weight_kg": 0.17
+      "weight_kg": 0.17,
+      "max_diameter_mm": 63,
+      "magnification": 0.13
     },
     {
       "id": "35-f2",
@@ -129,7 +149,9 @@
       "close_focus_mm": 300,
       "length_mm": 46,
       "filter": "52 mm",
-      "weight_kg": 0.245
+      "weight_kg": 0.245,
+      "max_diameter_mm": 63,
+      "magnification": 0.17
     },
     {
       "id": "35-f2.8",
@@ -140,7 +162,9 @@
       "close_focus_mm": 350,
       "length_mm": 40,
       "filter": "52 mm",
-      "weight_kg": 0.165
+      "weight_kg": 0.165,
+      "max_diameter_mm": 63,
+      "magnification": 0.13
     },
     {
       "id": "ts-35-f2.8",
@@ -162,7 +186,9 @@
       "close_focus_mm": 500,
       "length_mm": 50.5,
       "filter": "52 mm",
-      "weight_kg": 0.38
+      "weight_kg": 0.38,
+      "max_diameter_mm": 65.3,
+      "magnification": 0.13
     },
     {
       "id": "50-f1.2",
@@ -173,7 +199,9 @@
       "close_focus_mm": 500,
       "length_mm": 45.6,
       "filter": "52 mm",
-      "weight_kg": 0.315
+      "weight_kg": 0.315,
+      "max_diameter_mm": 65.3,
+      "magnification": 0.13
     },
     {
       "id": "50-f1.4",
@@ -184,7 +212,9 @@
       "close_focus_mm": 450,
       "length_mm": 41,
       "filter": "52 mm",
-      "weight_kg": 0.235
+      "weight_kg": 0.235,
+      "max_diameter_mm": 63,
+      "magnification": 0.15
     },
     {
       "id": "50-f1.8",
@@ -194,6 +224,21 @@
       "f_closed": 22,
       "close_focus_mm": 600,
       "length_mm": 35,
+      "filter": "52 mm",
+      "weight_kg": 0.17,
+      "max_diameter_mm": 63,
+      "magnification": 0.1
+    },
+    {
+      "id": "50-f2",
+      "name": "50 mm f/2",
+      "focal_mm": 50,
+      "f_stop": 2,
+      "f_closed": 16,
+      "close_focus_mm": 600,
+      "magnification": 0.1,
+      "length_mm": 35,
+      "max_diameter_mm": 63,
       "filter": "52 mm",
       "weight_kg": 0.17
     },
@@ -206,7 +251,9 @@
       "close_focus_mm": 232,
       "length_mm": 57,
       "filter": "52 mm",
-      "weight_kg": 0.235
+      "weight_kg": 0.235,
+      "max_diameter_mm": 63,
+      "magnification": 0.5
     },
     {
       "id": "85-f1.2-l",
@@ -217,7 +264,9 @@
       "close_focus_mm": 900,
       "length_mm": 71,
       "filter": "72 mm",
-      "weight_kg": 0.68
+      "weight_kg": 0.68,
+      "max_diameter_mm": 80.8,
+      "magnification": 0.12
     },
     {
       "id": "85-f1.8",
@@ -228,7 +277,9 @@
       "close_focus_mm": 850,
       "length_mm": 53.5,
       "filter": "52 mm",
-      "weight_kg": 0.345
+      "weight_kg": 0.345,
+      "max_diameter_mm": 63,
+      "magnification": 0.12
     },
     {
       "id": "85-f2.8-soft-focus",
@@ -239,7 +290,9 @@
       "close_focus_mm": 800,
       "length_mm": 69.6,
       "filter": "58 mm",
-      "weight_kg": 0.4
+      "weight_kg": 0.4,
+      "max_diameter_mm": 70,
+      "magnification": 0.12
     },
     {
       "id": "100-f2",
@@ -250,7 +303,9 @@
       "close_focus_mm": 1000,
       "length_mm": 70,
       "filter": "52 mm",
-      "weight_kg": 0.445
+      "weight_kg": 0.445,
+      "max_diameter_mm": 63,
+      "magnification": 0.12
     },
     {
       "id": "100-f2.8",
@@ -261,7 +316,9 @@
       "close_focus_mm": 1000,
       "length_mm": 53.4,
       "filter": "52 mm",
-      "weight_kg": 0.27
+      "weight_kg": 0.27,
+      "max_diameter_mm": 63,
+      "magnification": 0.12
     },
     {
       "id": "100-f4-macro",
@@ -272,7 +329,9 @@
       "close_focus_mm": 450,
       "length_mm": 95,
       "filter": "52 mm",
-      "weight_kg": 0.455
+      "weight_kg": 0.455,
+      "max_diameter_mm": 70.3,
+      "magnification": 0.5
     },
     {
       "id": "135-f2",
@@ -283,7 +342,9 @@
       "close_focus_mm": 1300,
       "length_mm": 90.4,
       "filter": "72 mm",
-      "weight_kg": 0.66
+      "weight_kg": 0.66,
+      "max_diameter_mm": 78,
+      "magnification": 0.13
     },
     {
       "id": "135-f2.8",
@@ -294,7 +355,9 @@
       "close_focus_mm": 1300,
       "length_mm": 78,
       "filter": "52 mm",
-      "weight_kg": 0.395
+      "weight_kg": 0.395,
+      "max_diameter_mm": 63,
+      "magnification": 0.13
     },
     {
       "id": "135-f3.5",
@@ -305,7 +368,22 @@
       "close_focus_mm": 1300,
       "length_mm": 85,
       "filter": "52 mm",
-      "weight_kg": 0.325
+      "weight_kg": 0.325,
+      "max_diameter_mm": 63,
+      "magnification": 0.13
+    },
+    {
+      "id": "200-f1.8-l",
+      "name": "200 mm f/1.8 L",
+      "focal_mm": 200,
+      "f_stop": 1.8,
+      "f_closed": 22,
+      "close_focus_mm": 2500,
+      "magnification": 0.09,
+      "length_mm": 208,
+      "max_diameter_mm": 130,
+      "filter": "48 mm drop-in",
+      "weight_kg": 2.8
     },
     {
       "id": "200-f2.8",
@@ -327,7 +405,9 @@
       "close_focus_mm": 1500,
       "length_mm": 121.5,
       "filter": "52 mm",
-      "weight_kg": 0.44
+      "weight_kg": 0.44,
+      "max_diameter_mm": 63,
+      "magnification": 0.15
     },
     {
       "id": "200-f4-macro",
@@ -338,7 +418,9 @@
       "close_focus_mm": 580,
       "length_mm": 182.4,
       "filter": "58 mm",
-      "weight_kg": 0.78
+      "weight_kg": 0.78,
+      "max_diameter_mm": 68.8,
+      "magnification": 1.0
     },
     {
       "id": "300-f2.8-l",
@@ -349,7 +431,9 @@
       "close_focus_mm": 3000,
       "length_mm": 245,
       "filter": "48 mm drop-in",
-      "weight_kg": 2.345
+      "weight_kg": 2.345,
+      "max_diameter_mm": 127,
+      "magnification": 0.11
     },
     {
       "id": "300-f4-l",
@@ -360,7 +444,9 @@
       "close_focus_mm": 3000,
       "length_mm": 207,
       "filter": "34 mm drop-in",
-      "weight_kg": 1.07
+      "weight_kg": 1.07,
+      "max_diameter_mm": 85,
+      "magnification": 0.11
     },
     {
       "id": "300-f4",
@@ -371,7 +457,9 @@
       "close_focus_mm": 3000,
       "length_mm": 204,
       "filter": "34 mm drop-in",
-      "weight_kg": 0.945
+      "weight_kg": 0.945,
+      "max_diameter_mm": 85,
+      "magnification": 0.11
     },
     {
       "id": "300-f5.6",
@@ -382,7 +470,9 @@
       "close_focus_mm": 3000,
       "length_mm": 198.5,
       "filter": "58 mm",
-      "weight_kg": 0.635
+      "weight_kg": 0.635,
+      "max_diameter_mm": 65,
+      "magnification": 0.11
     },
     {
       "id": "400-f2.8-l",
@@ -393,7 +483,9 @@
       "close_focus_mm": 4000,
       "length_mm": 348,
       "filter": "48 mm drop-in",
-      "weight_kg": 5.395
+      "weight_kg": 5.395,
+      "max_diameter_mm": 166,
+      "magnification": 0.11
     },
     {
       "id": "400-f4.5",
@@ -404,7 +496,9 @@
       "close_focus_mm": 4000,
       "length_mm": 287.5,
       "filter": "34 mm drop-in",
-      "weight_kg": 1.28
+      "weight_kg": 1.28,
+      "max_diameter_mm": 102,
+      "magnification": 0.11
     },
     {
       "id": "500-f4.5-l",
@@ -415,7 +509,9 @@
       "close_focus_mm": 5000,
       "length_mm": 395,
       "filter": "48 mm drop-in",
-      "weight_kg": 2.61
+      "weight_kg": 2.61,
+      "max_diameter_mm": 128,
+      "magnification": 0.14
     },
     {
       "id": "500-f8-reflex",
@@ -425,7 +521,9 @@
       "close_focus_mm": 4000,
       "length_mm": 146,
       "filter": "34 mm drop-in",
-      "weight_kg": 0.71
+      "weight_kg": 0.71,
+      "max_diameter_mm": 90,
+      "magnification": 0.14
     },
     {
       "id": "600-f4.5",
@@ -436,7 +534,9 @@
       "close_focus_mm": 8000,
       "length_mm": 462,
       "filter": "48 mm drop-in",
-      "weight_kg": 3.8
+      "weight_kg": 3.8,
+      "max_diameter_mm": 154,
+      "magnification": 0.079
     },
     {
       "id": "800-f5.6-l",
@@ -447,7 +547,23 @@
       "close_focus_mm": 14000,
       "length_mm": 577,
       "filter": "48 mm drop-in",
-      "weight_kg": 4.27
+      "weight_kg": 4.27,
+      "max_diameter_mm": 154,
+      "magnification": 0.057
+    },
+    {
+      "id": "20-35-f3.5-l",
+      "name": "20-35 mm f/3.5 L",
+      "focal_mm": 20,
+      "focal_tele_mm": 35,
+      "f_stop": 3.5,
+      "f_closed": 22,
+      "close_focus_mm": 500,
+      "magnification": 0.083,
+      "length_mm": 84.2,
+      "max_diameter_mm": 76.5,
+      "filter": "72 mm",
+      "weight_kg": 0.47
     },
     {
       "id": "24-35-f3.5-l",
@@ -459,7 +575,9 @@
       "close_focus_mm": 400,
       "length_mm": 86.6,
       "filter": "72 mm",
-      "weight_kg": 0.495
+      "weight_kg": 0.495,
+      "max_diameter_mm": 76.5,
+      "magnification": 0.11
     },
     {
       "id": "28-50-f3.5",
@@ -471,7 +589,37 @@
       "close_focus_mm": 250,
       "length_mm": 99.5,
       "filter": "58 mm",
-      "weight_kg": 0.47
+      "weight_kg": 0.47,
+      "max_diameter_mm": 69
+    },
+    {
+      "id": "28-55-f3.5-4.5",
+      "name": "28-55 mm f/3.5-4.5",
+      "focal_mm": 28,
+      "focal_tele_mm": 55,
+      "f_stop": 3.5,
+      "f_stop_tele": 4.5,
+      "f_closed": 22,
+      "close_focus_mm": 400,
+      "magnification": 0.157,
+      "length_mm": 60.9,
+      "max_diameter_mm": 63,
+      "filter": "52 mm",
+      "weight_kg": 0.22
+    },
+    {
+      "id": "28-85-f4",
+      "name": "28-85 mm f/4",
+      "focal_mm": 28,
+      "focal_tele_mm": 85,
+      "f_stop": 4,
+      "f_closed": 22,
+      "close_focus_mm": 500,
+      "magnification": 0.101,
+      "length_mm": 104.1,
+      "max_diameter_mm": 76.5,
+      "filter": "72 mm",
+      "weight_kg": 0.485
     },
     {
       "id": "35-70-f2.8-3.5",
@@ -484,7 +632,8 @@
       "close_focus_mm": 300,
       "length_mm": 120,
       "filter": "58 mm",
-      "weight_kg": 0.545
+      "weight_kg": 0.545,
+      "max_diameter_mm": 69
     },
     {
       "id": "35-70-f3.5-4.5",
@@ -497,7 +646,9 @@
       "close_focus_mm": 390,
       "length_mm": 60.9,
       "filter": "52 mm",
-      "weight_kg": 0.21
+      "weight_kg": 0.21,
+      "max_diameter_mm": 63,
+      "magnification": 0.15
     },
     {
       "id": "35-70-f4",
@@ -509,7 +660,9 @@
       "close_focus_mm": 500,
       "length_mm": 84.5,
       "filter": "52 mm",
-      "weight_kg": 0.315
+      "weight_kg": 0.315,
+      "max_diameter_mm": 63,
+      "magnification": 0.15
     },
     {
       "id": "35-70-f4-af",
@@ -521,7 +674,9 @@
       "close_focus_mm": 500,
       "length_mm": 84.5,
       "filter": "52 mm",
-      "weight_kg": 0.645
+      "weight_kg": 0.645,
+      "max_diameter_mm": 85,
+      "magnification": 0.15
     },
     {
       "id": "35-105-f3.5",
@@ -533,7 +688,24 @@
       "close_focus_mm": 1500,
       "length_mm": 108.4,
       "filter": "72 mm",
-      "weight_kg": 0.6
+      "weight_kg": 0.6,
+      "max_diameter_mm": 76.5,
+      "magnification": 0.079
+    },
+    {
+      "id": "35-105-f3.5-4.5",
+      "name": "35-105 mm f/3.5-4.5",
+      "focal_mm": 35,
+      "focal_tele_mm": 105,
+      "f_stop": 3.5,
+      "f_stop_tele": 4.5,
+      "f_closed": 22,
+      "close_focus_mm": 1200,
+      "magnification": 0.103,
+      "length_mm": 83.7,
+      "max_diameter_mm": 66.8,
+      "filter": "58 mm",
+      "weight_kg": 0.345
     },
     {
       "id": "50-135-f3.5",
@@ -545,7 +717,9 @@
       "close_focus_mm": 1500,
       "length_mm": 125.4,
       "filter": "58 mm",
-      "weight_kg": 0.65
+      "weight_kg": 0.65,
+      "max_diameter_mm": 71.4,
+      "magnification": 0.11
     },
     {
       "id": "50-300-f4.5-l",
@@ -557,7 +731,9 @@
       "close_focus_mm": 2500,
       "length_mm": 250,
       "filter": "built-in",
-      "weight_kg": 1.82
+      "weight_kg": 1.82,
+      "max_diameter_mm": 104,
+      "magnification": 0.144
     },
     {
       "id": "70-150-f4.5",
@@ -569,7 +745,9 @@
       "close_focus_mm": 1500,
       "length_mm": 132,
       "filter": "52 mm",
-      "weight_kg": 0.53
+      "weight_kg": 0.53,
+      "max_diameter_mm": 63,
+      "magnification": 0.13
     },
     {
       "id": "70-210-f4",
@@ -581,7 +759,23 @@
       "close_focus_mm": 1200,
       "length_mm": 151,
       "filter": "58 mm",
-      "weight_kg": 0.645
+      "weight_kg": 0.645,
+      "max_diameter_mm": 72.2,
+      "magnification": 0.23
+    },
+    {
+      "id": "75-200-f4.5",
+      "name": "75-200 mm f/4.5",
+      "focal_mm": 75,
+      "focal_tele_mm": 200,
+      "f_stop": 4.5,
+      "f_closed": 32,
+      "close_focus_mm": 1800,
+      "magnification": 0.134,
+      "length_mm": 123,
+      "max_diameter_mm": 71,
+      "filter": "52 mm",
+      "weight_kg": 0.51
     },
     {
       "id": "80-200-f4",
@@ -593,7 +787,23 @@
       "close_focus_mm": 1000,
       "length_mm": 161,
       "filter": "58 mm",
-      "weight_kg": 0.765
+      "weight_kg": 0.765,
+      "max_diameter_mm": 67.9,
+      "magnification": 0.29
+    },
+    {
+      "id": "80-200-f4-l",
+      "name": "80-200 mm f/4 L",
+      "focal_mm": 80,
+      "focal_tele_mm": 200,
+      "f_stop": 4,
+      "f_closed": 32,
+      "close_focus_mm": 950,
+      "magnification": 0.22,
+      "length_mm": 153,
+      "max_diameter_mm": 72.8,
+      "filter": "58 mm",
+      "weight_kg": 0.675
     },
     {
       "id": "85-300-f4.5",
@@ -605,7 +815,9 @@
       "close_focus_mm": 2500,
       "length_mm": 246.8,
       "filter": "82 mm, Series IX",
-      "weight_kg": 1.635
+      "weight_kg": 1.635,
+      "max_diameter_mm": 94,
+      "magnification": 0.147
     },
     {
       "id": "100-200-f5.6",
@@ -617,7 +829,9 @@
       "close_focus_mm": 2500,
       "length_mm": 167,
       "filter": "52 mm",
-      "weight_kg": 0.61
+      "weight_kg": 0.61,
+      "max_diameter_mm": 63,
+      "magnification": 0.1
     },
     {
       "id": "100-300-f5.6",
@@ -629,7 +843,22 @@
       "close_focus_mm": 2000,
       "length_mm": 207,
       "filter": "58 mm",
-      "weight_kg": 0.83
+      "weight_kg": 0.83,
+      "max_diameter_mm": 72.2,
+      "magnification": 0.18
+    },
+    {
+      "id": "100-300-f5.6-l",
+      "name": "100-300 mm f/5.6 L",
+      "focal_mm": 100,
+      "focal_tele_mm": 300,
+      "f_stop": 5.6,
+      "f_closed": 32,
+      "close_focus_mm": 1000,
+      "length_mm": 172,
+      "max_diameter_mm": 71.4,
+      "filter": "58 mm",
+      "weight_kg": 0.71
     },
     {
       "id": "150-600-f5.6-l",
@@ -641,7 +870,9 @@
       "close_focus_mm": 3000,
       "length_mm": 468,
       "filter": "built-in",
-      "weight_kg": 4.272
+      "weight_kg": 4.272,
+      "max_diameter_mm": 123,
+      "magnification": 0.26
     }
   ],
   "sources": {
@@ -651,6 +882,12 @@
       "url": "https://www.galimbertipaolo.it/CanonFD/FDLensGuide1.pdf",
       "accessed": "2026-12-28",
       "note": "A scan on a collector's site"
+    },
+    "museum": {
+      "title": "Canon Camera Museum: New FD lenses, one page per lens",
+      "publisher": "Canon",
+      "url": "https://global.canon/en/c-museum/lens.html?s=nfd",
+      "accessed": "2026-12-28"
     }
   },
   "evidence": {
@@ -687,7 +924,7 @@
       "source": "guide",
       "grade": "published",
       "disputed": true,
-      "note": "The lens's own page gives 700 g."
+      "note": "The lens's own page gives 700 g. The Canon Camera Museum gives 670 g."
     },
     "lenses.200-f2.8.weight_kg": {
       "source": "guide",
@@ -699,31 +936,31 @@
       "source": "guide",
       "grade": "published",
       "disputed": true,
-      "note": "The lens's own page gives 830 g without the tripod mount."
+      "note": "The lens's own page gives 830 g without the tripod mount. The Canon Camera Museum gives 830 g."
     },
     "lenses.300-f2.8-l.weight_kg": {
       "source": "guide",
       "grade": "published",
       "disputed": true,
-      "note": "The lens's own page gives 2300 g."
+      "note": "The lens's own page gives 2300 g. The Canon Camera Museum gives 2310 g."
     },
     "lenses.300-f4-l.weight_kg": {
       "source": "guide",
       "grade": "published",
       "disputed": true,
-      "note": "The lens's own page gives 1100 g."
+      "note": "The lens's own page gives 1100 g. The Canon Camera Museum gives 1060 g."
     },
     "lenses.400-f2.8-l.weight_kg": {
       "source": "guide",
       "grade": "published",
       "disputed": true,
-      "note": "The lens's own page gives 4500 g."
+      "note": "The lens's own page gives 4500 g. The Canon Camera Museum gives 5350 g."
     },
     "lenses.400-f4.5.weight_kg": {
       "source": "guide",
       "grade": "published",
       "disputed": true,
-      "note": "The lens's own page gives 1415 g."
+      "note": "The lens's own page gives 1415 g. The Canon Camera Museum gives 1270 g."
     },
     "lenses.500-f4.5-l.weight_kg": {
       "source": "guide",
@@ -735,25 +972,25 @@
       "source": "guide",
       "grade": "published",
       "disputed": true,
-      "note": "The lens's own page gives 705 g."
+      "note": "The lens's own page gives 705 g. The Canon Camera Museum gives 705 g."
     },
     "lenses.600-f4.5.weight_kg": {
       "source": "guide",
       "grade": "published",
       "disputed": true,
-      "note": "The lens's own page gives 3740 g."
+      "note": "The lens's own page gives 3740 g. The Canon Camera Museum gives 3750 g."
     },
     "lenses.800-f5.6-l.weight_kg": {
       "source": "guide",
       "grade": "published",
       "disputed": true,
-      "note": "The lens's own page gives 4100 g."
+      "note": "The lens's own page gives 4100 g. The Canon Camera Museum gives 4230 g."
     },
     "lenses.35-70-f4-af.weight_kg": {
       "source": "guide",
       "grade": "published",
       "disputed": true,
-      "note": "The lens's own page gives 604 g without batteries."
+      "note": "The lens's own page gives 604 g without batteries. The Canon Camera Museum gives 604 g."
     },
     "lenses.35-105-f3.5.weight_kg": {
       "source": "guide",
@@ -765,37 +1002,37 @@
       "source": "guide",
       "grade": "published",
       "disputed": true,
-      "note": "The lens's own page gives 720 g."
+      "note": "The lens's own page gives 720 g. The Canon Camera Museum gives 720 g."
     },
     "lenses.50-300-f4.5-l.weight_kg": {
       "source": "guide",
       "grade": "published",
       "disputed": true,
-      "note": "The lens's own page gives 1945 g."
+      "note": "The lens's own page gives 1945 g. The Canon Camera Museum gives 1800 g."
     },
     "lenses.70-210-f4.weight_kg": {
       "source": "guide",
       "grade": "published",
       "disputed": true,
-      "note": "The lens's own page gives 705 g."
+      "note": "The lens's own page gives 705 g. The Canon Camera Museum gives 705 g."
     },
     "lenses.85-300-f4.5.weight_kg": {
       "source": "guide",
       "grade": "published",
       "disputed": true,
-      "note": "The lens's own page gives 1830 g."
+      "note": "The lens's own page gives 1830 g. The Canon Camera Museum gives 1630 g."
     },
     "lenses.100-300-f5.6.weight_kg": {
       "source": "guide",
       "grade": "published",
       "disputed": true,
-      "note": "The lens's own page gives 835 g."
+      "note": "The lens's own page gives 835 g. The Canon Camera Museum gives 835 g."
     },
     "lenses.150-600-f5.6-l.weight_kg": {
       "source": "guide",
       "grade": "published",
       "disputed": true,
-      "note": "The lens's own page gives 4262 g."
+      "note": "The lens's own page gives 4262 g. The Canon Camera Museum gives 4350 g."
     },
     "lenses.300-f4-l.length_mm": {
       "source": "guide",
@@ -813,11 +1050,512 @@
       "source": "guide",
       "grade": "published",
       "note": "The aperture is fixed at f/8."
+    },
+    "lenses.7.5-f5.6-fisheye.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.14-f2.8-l.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.14-f2.8-l.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.15-f2.8-fisheye.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.15-f2.8-fisheye.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.17-f4.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.17-f4.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.20-f2.8.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.20-f2.8.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.24-f1.4-l.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.24-f1.4-l.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.24-f2.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.24-f2.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.24-f2.8.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.24-f2.8.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.28-f2.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.28-f2.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.28-f2.8.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.28-f2.8.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.35-f2.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.35-f2.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.35-f2.8.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.35-f2.8.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.50-f1.2.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.50-f1.2.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.50-f1.2-l.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.50-f1.2-l.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.50-f1.4.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.50-f1.4.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.50-f1.8.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.50-f1.8.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.50-f2": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.50-f3.5-macro.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.50-f3.5-macro.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.85-f1.2-l.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.85-f1.2-l.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.85-f1.8.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.85-f1.8.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.85-f2.8-soft-focus.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.85-f2.8-soft-focus.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.100-f2.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.100-f2.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.100-f2.8.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.100-f2.8.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.100-f4-macro.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.100-f4-macro.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.135-f2.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.135-f2.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.135-f2.8.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.135-f2.8.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.135-f3.5.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.135-f3.5.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.200-f1.8-l": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.200-f4.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.200-f4.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.200-f4-macro.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.200-f4-macro.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.300-f2.8-l.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.300-f2.8-l.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.300-f4.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.300-f4.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.300-f4-l.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.300-f4-l.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.300-f5.6.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.300-f5.6.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.400-f2.8-l.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.400-f2.8-l.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.400-f4.5.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.400-f4.5.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.500-f4.5-l.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.500-f4.5-l.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.500-f8-reflex.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.500-f8-reflex.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.600-f4.5.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.600-f4.5.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.800-f5.6-l.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.800-f5.6-l.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.20-35-f3.5-l": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.24-35-f3.5-l.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.24-35-f3.5-l.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.28-50-f3.5.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.28-55-f3.5-4.5": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.28-85-f4": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.35-70-f2.8-3.5.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.35-70-f3.5-4.5.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.35-70-f3.5-4.5.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.35-70-f3.5-4.5.weight_kg": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The Canon Camera Museum gives 200 g."
+    },
+    "lenses.35-70-f3.5-4.5.close_focus_mm": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The Canon Camera Museum gives 0.5 m."
+    },
+    "lenses.35-70-f4.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.35-70-f4.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.35-70-f4-af.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.35-70-f4-af.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.35-70-f4-af.length_mm": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The Canon Camera Museum gives 99.5 mm."
+    },
+    "lenses.35-105-f3.5.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.35-105-f3.5.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.35-105-f3.5-4.5": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.50-135-f3.5.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.50-135-f3.5.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.50-300-f4.5-l.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.50-300-f4.5-l.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.50-300-f4.5-l.close_focus_mm": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The Canon Camera Museum gives 2.53 m."
+    },
+    "lenses.70-150-f4.5.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.70-150-f4.5.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.70-210-f4.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.70-210-f4.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.75-200-f4.5": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.80-200-f4.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.80-200-f4.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.80-200-f4-l": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.85-300-f4.5.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.85-300-f4.5.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.100-200-f5.6.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.100-200-f5.6.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.100-300-f5.6.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.100-300-f5.6.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.100-300-f5.6-l": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.100-300-f5.6-l.close_focus_mm": {
+      "source": "museum",
+      "grade": "published",
+      "note": "In macro. Otherwise 2 m."
+    },
+    "lenses.150-600-f5.6-l.max_diameter_mm": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.150-600-f5.6-l.magnification": {
+      "source": "museum",
+      "grade": "published"
+    },
+    "lenses.150-600-f5.6-l.close_focus_mm": {
+      "source": "guide",
+      "grade": "published",
+      "disputed": true,
+      "note": "The Canon Camera Museum gives 12 m."
+    },
+    "lenses.7.5-f5.6-fisheye.circular": {
+      "source": "guide",
+      "grade": "published",
+      "note": "The guide calls it a circular-image fish-eye. It does not give the size of the circle."
+    },
+    "lenses.200-f2.8": {
+      "source": "guide",
+      "grade": "published",
+      "note": "The internal focusing version. The Canon Camera Museum describes another one, 140.5 mm long and focusing to 1.8 m."
     }
   },
   "gaps": [
     "Image circle",
-    "Diameter",
+    "Diameter of the TS 35 mm and the 200 mm f/2.8",
     "Close focus of the 7.5 mm fish-eye",
     "Entrance pupils",
     "Distortion and shading by focus and stop",
