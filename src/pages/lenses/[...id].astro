@@ -4,7 +4,7 @@ import Record from "../../components/Record.astro";
 import Illumination from "../../components/Illumination.astro";
 import Frame from "../../components/Frame.astro";
 import { cameras, formats, lenses, maker, measurements, mountNames, plural } from "../../catalog";
-import { tStop, weight } from "../../index-data";
+import { stop, weight } from "../../index-data";
 export const getStaticPaths = () => lenses.map((s) => ({ params: { id: s.id }, props: { s } }));
 const { s } = Astro.props;
 const first = s.lenses[0];
@@ -27,7 +27,7 @@ const specs = s.lenses.map((l) => {
     fields: [
       [
         "Aperture",
-        l.t_stop ? `T${l.t_stop}${l.t_closed ? " – T" + l.t_closed : ""}` : l.f_stop ? `f/${l.f_stop}` : null,
+        l.t_stop ? `T${l.t_stop}${l.t_closed ? " – T" + l.t_closed : ""}` : stop(l) || null,
       ],
       ["Mount", mountNames(s.mounts)],
       ["Projection", s.squeeze > 1 ? `Anamorphic ${s.squeeze}×` : "Spherical"],
@@ -42,6 +42,7 @@ const specs = s.lenses.map((l) => {
       ["Covered area", !circle && s.covered_area_mm && `${s.covered_area_mm.join(" × ")} mm`],
       ["Filter thread", l.filter],
       ["Front diameter", l.front_diameter_mm && `${l.front_diameter_mm} mm`],
+      ["Widest diameter", l.max_diameter_mm && `${l.max_diameter_mm} mm`],
       ["Length", l.length_mm && `${l.length_mm} mm`],
       ["Weight", l.weight_kg && weight(l.weight_kg)],
       ...(angle
@@ -55,7 +56,7 @@ const specs = s.lenses.map((l) => {
     ].filter(([, v]) => v),
   };
 });
-/** Some sets hold two lenses of one focal length, so their buttons need the full name. */
+const widest = s.lenses.every((l) => !l.front_diameter_mm) && s.lenses.some((l) => l.max_diameter_mm);
 const copies = measurements.filter((m) => m.lens.startsWith(`${s.id}/`));
 const LABEL = { focal_length: "Focal length", transmission: "True T-stop", close_focus: "Close focus", entrance_pupil: "Entrance pupil", image_circle: "Image circle", illumination: "Light loss", distortion: "Distortion", mtf: "Sharpness" };
 const words = (id: string) => id.replaceAll("-", " ");
@@ -75,6 +76,7 @@ const setting = (q: Result) =>
     "cycles_per_mm" in q && `${q.cycles_per_mm} cycles/mm`,
     q.nm ? `${q.nm} nm` : q.light,
   ].filter(Boolean).join(", ");
+/** Some sets hold two lenses of one focal length, so their buttons need the full name. */
 const twin = (l: (typeof s.lenses)[number]) =>
   s.lenses.some((o) => o !== l && o.focal_mm === l.focal_mm && o.focal_tele_mm === l.focal_tele_mm);
 ---
@@ -173,7 +175,7 @@ const twin = (l: (typeof s.lenses)[number]) =>
           <th>Focal length</th>
           <th>Aperture</th>
           <th>Min. focus</th>
-          <th>Front Ø</th>
+          <th>{widest ? "Widest Ø" : "Front Ø"}</th>
           <th>Length</th>
           <th>Weight</th>
         </tr>
@@ -184,9 +186,9 @@ const twin = (l: (typeof s.lenses)[number]) =>
             <th>
               <a href={`#${l.id}`}>{l.name}</a>
             </th>
-            <td data-label="Aperture">{l.t_stop ? tStop(l.t_stop) : l.f_stop && `f/${l.f_stop}`}</td>
+            <td data-label="Aperture">{stop(l)}</td>
             <td data-label="Min. focus">{l.close_focus_mm && `${(l.close_focus_mm / 1000).toFixed(3)} m`}</td>
-            <td data-label="Front Ø">{l.front_diameter_mm && `${l.front_diameter_mm} mm`}</td>
+            <td data-label={widest ? "Widest Ø" : "Front Ø"}>{(widest ? l.max_diameter_mm : l.front_diameter_mm) && `${widest ? l.max_diameter_mm : l.front_diameter_mm} mm`}</td>
             <td data-label="Length">{l.length_mm && `${l.length_mm} mm`}</td>
             <td data-label="Weight">{l.weight_kg && weight(l.weight_kg)}</td>
           </tr>

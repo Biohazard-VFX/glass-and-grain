@@ -62,6 +62,13 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
     <kbd>/</kbd>
   </form>
   <div class="facets">
+    {category === "lenses" && new Set(items.map((i) => i.use)).size > 1 && (
+      <select aria-label="Made for" id="use">
+        <option value="">Cinema and stills</option>
+        <option value="cinema">Cinema</option>
+        <option value="photo">Stills</option>
+      </select>
+    )}
     {category === "lenses" && (
       <select aria-label="Lens series" id="series">
         <option value="">All series</option>
@@ -140,6 +147,7 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
               data-focal={r.focal}
               data-tele={r.tele}
               data-mount={r.mount?.join(" ")}
+              data-use={r.use}
             >
               <th scope="row">
                 <a href={r.href} aria-label={[r.brand, r.name, ...r.brief, r.petzval ? "Petzval compatible" : ""].join(" ").trim()}>
