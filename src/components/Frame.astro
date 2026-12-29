@@ -2,25 +2,20 @@
 interface Props {
   width: number;
   height: number;
-  focal: number;
   squeeze?: number;
-  label?: string;
 }
-const { width, height, focal, squeeze = 1, label = "Framing simulation" } = Astro.props;
+const { width, height, squeeze = 1 } = Astro.props;
 ---
 
-<figure
-  class="viewer"
-  data-view
-  style={`--aspect:${(width * squeeze) / height};--zoom:${(focal * 2.15) / (width * squeeze)}`}
->
+<figure class="viewer" data-view style={`--aspect:${(width * squeeze) / height}`}>
   <div class="window">
     <i>
-      <img src="/frame.webp" alt="" />
+      <b class="num" data-across></b>
+      <b class="num" data-down></b>
     </i>
   </div>
   <figcaption class="meta">
-    <span>{label}</span>
+    <span data-frame-shape></span>
     <span data-frame-caption></span>
   </figcaption>
 </figure>
@@ -29,46 +24,38 @@ const { width, height, focal, squeeze = 1, label = "Framing simulation" } = Astr
     min-width: 0;
   }
   .window {
-    position: relative;
     overflow: hidden;
     height: clamp(250px, 25vw, 425px);
     display: grid;
     place-items: center;
-    background: repeating-linear-gradient(-45deg, #151513, #151513 3px, #21211f 3px, #21211f 4px);
     container-type: size;
   }
-  .window img {
-    position: absolute;
-    left: 50%;
-    top: 67%;
-    width: calc(100% * var(--zoom));
-    max-width: none;
-    transform: translate(-50%, -67%);
-    z-index: -1;
-  }
   .window i {
-    width: min(96cqw, calc(92cqh * var(--aspect)));
+    width: min(76cqw, calc(74cqh * var(--aspect)));
     aspect-ratio: var(--aspect);
     position: relative;
-    isolation: isolate;
-    outline: 1px solid #fff9;
-  }
-  .window i:before,
-  .window i:after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  .window i:before {
+    border: 1.5px solid var(--signal);
     background:
-      linear-gradient(#fffc, #fffc) center / 1px 17px no-repeat,
-      linear-gradient(#fffc, #fffc) center / 17px 1px no-repeat;
+      linear-gradient(var(--ink), var(--ink)) center / 1px 20px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) center / 20px 1px no-repeat;
   }
-  .window i:after {
-    box-shadow:
-      0 0 0 100vmax #060606cb,
-      inset 0 0 0 1px #fff9;
+  .window b {
+    position: absolute;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 13px;
+    white-space: nowrap;
+    color: var(--active);
+  }
+  [data-across] {
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  [data-down] {
+    left: calc(100% + 8px);
+    top: 50%;
+    transform: translateY(-50%);
   }
   figcaption {
     display: flex;
@@ -80,6 +67,9 @@ const { width, height, focal, squeeze = 1, label = "Framing simulation" } = Astr
   @media (max-width: 760px) {
     .window {
       height: clamp(170px, 55vw, 320px);
+    }
+    .window i {
+      width: min(68cqw, calc(74cqh * var(--aspect)));
     }
     figcaption {
       font-size: 10px;

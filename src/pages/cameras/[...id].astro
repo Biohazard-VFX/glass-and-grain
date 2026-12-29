@@ -56,7 +56,7 @@ const long = c.modes.length > 16 && resolutions.length > 1;
             ))}
           </select>
         </label>
-        <div class="gate" aria-label="Illustrative sensor crop">
+        <div class="gate" aria-label="Recording area on the sensor">
           <div
             class="sensor"
             style={`aspect-ratio:${s.width_mm}/${s.height_mm};width:min(78cqw,calc(72cqh * ${s.width_mm / s.height_mm}))`}
@@ -235,12 +235,9 @@ const long = c.modes.length > 16 && resolutions.length > 1;
   }
   .sensor {
     outline: 1px dashed var(--soft);
-    background: url("/frame.webp") 50% 64% / cover;
-    isolation: isolate;
   }
   [data-rect] {
     border: 1.5px solid var(--signal);
-    box-shadow: 0 0 0 100vmax #10100fc9;
   }
   [data-rect] span {
     position: absolute;

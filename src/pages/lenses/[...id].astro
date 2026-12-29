@@ -174,7 +174,7 @@ const twin = (l: (typeof s.lenses)[number]) =>
           <Illumination title="Light loss" />
         </div>
         <div data-panel="Framing" hidden>
-          <Frame width={start.w} height={start.h} focal={first.focal_mm} squeeze={s.squeeze} />
+          <Frame width={start.w} height={start.h} squeeze={s.squeeze} />
         </div>
         <dl class="spec">
           <div>
@@ -537,10 +537,10 @@ const twin = (l: (typeof s.lenses)[number]) =>
         }),
       );
       view.style.setProperty("--aspect", String((w * squeeze) / h));
-      view.style.setProperty("--zoom", String((l.f * 2.15) / (w * squeeze)));
       view.querySelector("[data-frame-caption]")!.textContent = `${l.f} mm · ${w} × ${h} mm`;
-      view.querySelector("figcaption span")!.textContent =
-        l.f * 2.15 < w * squeeze || (l.f * 2.15 * 9) / 16 < h ? "Hatching: beyond test frame" : "Framing simulation";
+      view.querySelector("[data-frame-shape]")!.textContent = `${((w * squeeze) / h).toFixed(2)}:1${squeeze > 1 ? ` · ${squeeze}× desqueezed` : ""}`;
+      view.querySelector("[data-across]")!.textContent = `${angle.horizontal.toFixed(1)}°`;
+      view.querySelector("[data-down]")!.textContent = `${angle.vertical.toFixed(1)}°`;
       root.querySelector("[data-angle]")!.textContent =
         `${angle.horizontal.toFixed(1)}° × ${angle.vertical.toFixed(1)}°`;
       root.querySelector("[data-diag]")!.textContent =
