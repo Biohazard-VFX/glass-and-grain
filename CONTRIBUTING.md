@@ -82,7 +82,7 @@ Every lens, camera and film stock gets zero to three stars for how much of it ca
 
 ## Film curves
 
-`tools/trace_kodak.py` reads curves from the vector drawings inside Kodak's PDFs, calibrated on their own tick labels. Add a stock to its table of charts, or try `tools/read_kodak.py`, which finds the charts by itself. Don't trace a screenshot if a vector version exists.
+`tools/trace_kodak.py` reads curves from the vector drawings inside Kodak's PDFs. Add a stock to its table of charts, or try `tools/read_kodak.py`, which finds the charts by itself. Don't trace a screenshot if a vector version exists. Both tools take the scale from the printed numbers, which don't sit exactly on their ticks. Take it from the drawn ticks or grid lines instead, then run `tools/check_ink.py`, which puts every value back on the page and looks for the line.
 
 ## Measurements
 

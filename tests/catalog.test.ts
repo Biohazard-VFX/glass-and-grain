@@ -268,6 +268,11 @@ describe("Petzval documents", () => {
     expect(grey("kodak/5203")).toBeLessThan(grey("kodak/5207"));
     expect(grey("kodak/5207")).toBeLessThan(grey("kodak/5219"));
   });
+  test("grain holds its last printed value where a curve ends early", () => {
+    const film = structuredClone(catalog.films.find((f) => f.id === "kodak/5219")!);
+    film.granularity!.sigma_d.blue = film.granularity!.sigma_d.blue.map((v, i, all) => (i > all.length - 6 ? null : v));
+    for (const f of catalog.films.map((q) => petzvalGrain(q)).concat(petzvalGrain(film))) for (const c of Object.values(f?.strength ?? {})) expect(Math.min(...c)).toBeGreaterThan(0);
+  });
 });
 
 describe("geometry", () => {
