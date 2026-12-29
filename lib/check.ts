@@ -171,7 +171,17 @@ export function check(c: Catalog): string[] {
     if (r.dye) same("dye", r.dye.nm, { ...r.dye.dyes, ...(r.dye.neutral && { neutral: r.dye.neutral }), ...(r.dye.minimum && { minimum: r.dye.minimum }) });
     if (r.dye && !!r.dye.dyes !== !!r.dye.normalization) say("separate dyes need a normalization, and nothing else has one");
     if (r.dye && !!r.dye.dyes !== (r.dye.minimum_subtracted !== undefined)) say("say whether minimum density was taken off the dyes");
-    if (r.dye && (r.dye.normalization === "visual neutral") !== !!r.dye.neutral_density) say("neutral_density goes with a visual neutral");
+    if (r.dye?.neutral_density && r.dye.normalization !== "visual neutral") say("neutral_density goes with a visual neutral");
+    // Dyes that form the printed grey add up to it. This catches lines swapped where they cross.
+    if (r.dye?.normalization === "visual neutral" && r.dye.neutral) {
+      const { nm, dyes, neutral } = r.dye;
+      const off = nm.flatMap((v, i) => (v < 420 || v > 680 || [neutral, ...Object.values(dyes!)].some((q) => q[i] === null) ? [] : [Math.abs(neutral[i]! - dyes!.cyan[i]! - dyes!.magenta[i]! - dyes!.yellow[i]!)]));
+      if (Math.max(...off) > 0.06) say("the dyes don't add up to the neutral");
+    }
+    if (r.spectral && "film" in r.spectral) {
+      const { "0.3": low, "1.0": high } = r.spectral.film;
+      if (low && high && low.some((v, i) => v !== null && high[i] !== null && v < high[i]!)) say("a density of 0.3 can't take more light than 1.0");
+    }
     if (r.dye?.normalization === "unit peak") for (const [k, v] of Object.entries(r.dye.dyes!)) if (Math.abs(Math.max(...v.map((q) => q ?? 0)) - 1) > 0.03) say(`the ${k} dye doesn't peak at 1`);
     if (r.dye && !r.dye.dyes && !r.dye.neutral) say("dye has no curve");
   }

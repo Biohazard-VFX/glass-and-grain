@@ -211,13 +211,20 @@ describe("simulation stars", () => {
     expect(lensStars({ ...zoom, performance: [{ ...falloff, focal_mm: 75 }, { ...falloff, id: "long", focal_mm: 150 }] }).stars).toBe(1);
   });
   test("a film loses a star with each kind of gap", () => {
-    const full = structuredClone(catalog.films.find((f) => f.simulation.stars === 3)!);
+    const full = structuredClone(catalog.films.find((f) => f.id === "kodak/5203")!);
+    expect(filmStars(full).stars).toBe(3);
     expect(filmStars({ ...full, dye: undefined }).stars).toBe(2);
     const doubted = { ...full, evidence: { ...full.evidence, spectral: { ...full.evidence["*"], disputed: true } } };
     expect(filmStars(doubted)).toMatchObject({ stars: 2, missing: ["Confirmed color sensitivity"] });
     // A grey patch and the base don't say what color each layer is.
     expect(filmStars({ ...full, dye: { ...full.dye!, dyes: undefined } })).toMatchObject({ stars: 2, missing: ["Dye colors"] });
     expect(filmStars({ ...full, dye: undefined, spectral: undefined })).toMatchObject({ stars: 1, missing: ["Color sensitivity", "Dye colors"] });
+  });
+  test("curves swapped on a film chart are caught", () => {
+    const grey = (c: typeof catalog) => c.films.find((f) => f.id === "kodak/7267")!.dye!;
+    expect(broken((c) => (grey(c).dyes!.yellow = grey(c).dyes!.yellow.map((v) => v && v + 0.1)))).toContain("don't add up to the neutral");
+    const mono = (c: typeof catalog) => (c.films.find((f) => f.id === "kodak/tri-x-400")!.spectral as { film: Record<string, (number | null)[]> }).film;
+    expect(broken((c) => ([mono(c)["0.3"], mono(c)["1.0"]] = [mono(c)["1.0"], mono(c)["0.3"]]))).toContain("can't take more light");
   });
   test("a film's chart conditions fit its curves", () => {
     const layered = (c: typeof catalog) => c.films.find((f) => f.spectral?.layer_count === 3 && f.spectral.scale === "absolute")!;

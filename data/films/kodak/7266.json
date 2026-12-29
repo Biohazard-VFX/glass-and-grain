@@ -19,7 +19,7 @@
     "densitometry": "Diffuse visual"
   },
   "gaps": [
-    "Curves printed in the sheet but not recorded yet: sharpness and spectral sensitivity"
+    "Granularity: charted, not recorded yet"
   ],
   "sources": {
     "sheet": {
@@ -40,6 +40,37 @@
       "source": "sheet",
       "grade": "published",
       "note": "Traced from the vector chart in the PDF, calibrated on its printed axes."
+    },
+    "spectral": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its drawn ticks."
+    },
+    "mtf": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its drawn ticks."
+    }
+  },
+  "spectral": {
+    "scale": "absolute",
+    "layer_scale": "shared",
+    "density": {
+      "value": 1,
+      "above": "zero"
+    },
+    "densitometry": "Diffuse visual",
+    "exposure_s": 0.1,
+    "layer_count": 1,
+    "nm": [385, 390, 395, 400, 405, 410, 415, 420, 425, 430, 435, 440, 445, 450, 455, 460, 465, 470, 475, 480, 485, 490, 495, 500, 505, 510, 515, 520, 525, 530, 535, 540, 545, 550, 555, 560, 565, 570, 575, 580, 585, 590, 595, 600, 605, 610, 615, 620, 625, 630, 635, 640],
+    "film": {
+      "film": [1.301, 1.304, 1.315, 1.324, 1.313, 1.296, 1.279, 1.257, 1.223, 1.186, 1.144, 1.101, 1.059, 1.018, 0.9834, 0.9521, 0.9264, 0.9065, 0.8837, 0.8667, 0.8581, 0.8609, 0.872, 0.8945, 0.9256, 0.9625, 1.002, 1.035, 1.055, 1.067, 1.07, 1.07, 1.081, 1.092, 1.101, 1.114, 1.145, 1.171, 1.163, 1.14, 1.123, 1.101, 1.068, 1.025, 0.98, 0.9346, 0.9117, 0.8689, 0.7804, 0.6361, 0.3607, 0.03399]
+    }
+  },
+  "mtf": {
+    "cycles_per_mm": [3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 70],
+    "percent": {
+      "visual": [98.82, 93.8, 90.66, 88.39, 84.85, 82.15, 90.32, 99.82, 91.29, 86.82, 79.54, 62.87, 51.87, 47.56, 38.7]
     }
   }
 }

@@ -19,7 +19,7 @@
     "densitometry": "type not stated"
   },
   "gaps": [
-    "Curves printed in the sheet but not recorded yet: spectral sensitivity"
+    "Sharpness"
   ],
   "notes": "The sheet gives its granularity as 16 or less.",
   "sources": {
@@ -46,6 +46,22 @@
       "source": "sheet",
       "grade": "published",
       "note": "Traced from the vector chart in the PDF, calibrated on its printed axes."
+    },
+    "spectral": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its drawn ticks."
+    }
+  },
+  "spectral": {
+    "scale": "relative",
+    "layer_scale": "shared",
+    "density": "unknown",
+    "light": "equal-energy spectrum",
+    "layer_count": 1,
+    "nm": [415, 420, 425, 430, 435, 440, 445, 450, 455, 460, 465, 470, 475, 480, 485, 490, 495, 500, 505, 510, 515, 520, 525, 530, 535, 540, 545, 550, 555, 560, 565, 570, 575, 580, 585, 590, 595, 600, 605, 610, 615, 620, 625, 630, 635, 640, 645, 650, 655, 660, 665],
+    "film": {
+      "film": [3.559, 3.552, 3.54, 3.523, 3.513, 3.5, 3.488, 3.47, 3.447, 3.42, 3.393, 3.36, 3.315, 3.27, 3.218, 3.161, 3.11, 3.08, 3.093, 3.119, 3.144, 3.169, 3.201, 3.231, 3.25, 3.27, 3.292, 3.31, 3.317, 3.32, 3.328, 3.33, 3.316, 3.299, 3.289, 3.28, 3.26, 3.24, 3.23, 3.231, 3.259, 3.29, 3.319, 3.31, 3.212, 3.044, 2.821, 2.542, 2.119, 1.718, 1.513]
     }
   }
 }

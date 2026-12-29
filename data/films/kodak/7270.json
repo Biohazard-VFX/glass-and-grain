@@ -23,7 +23,8 @@
     "densitometry": "Status A"
   },
   "gaps": [
-    "Curves printed in the sheet but not recorded yet: sharpness, spectral sensitivity and dye density"
+    "Sharpness by layer: the sheet charts one visual curve",
+    "Dye density by layer: charted, not recorded yet"
   ],
   "sources": {
     "sheet": {
@@ -49,6 +50,36 @@
       "source": "sheet",
       "grade": "published",
       "note": "Traced from the vector chart in the PDF, calibrated on its printed axes."
+    },
+    "spectral": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its drawn ticks."
+    },
+    "mtf": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its drawn ticks."
+    }
+  },
+  "spectral": {
+    "scale": "absolute",
+    "layer_scale": "shared",
+    "density": {
+      "value": 1,
+      "above": "zero"
+    },
+    "exposure_s": 1.4,
+    "layer_count": 3,
+    "nm": [405, 410, 415, 420, 425, 430, 435, 440, 445, 450, 455, 460, 465, 470, 475, 480, 485, 490, 495, 500, 505, 510, 515, 520, 525, 530, 535, 540, 545, 550, 555, 560, 565, 570, 575, 580, 585, 590, 595, 600, 605, 610, 615, 620, 625, 630, 635, 640, 645, 650, 655, 660, 665, 670, 675, 680, 685, 690, 695, 700],
+    "yellow_forming": [0.5201, 0.8483, 1.081, 1.246, 1.378, 1.43, 1.427, 1.403, 1.369, 1.325, 1.275, 1.219, 1.158, 1.086, 0.9912, 0.8747, 0.7455, 0.604, 0.4493, 0.2719, 0.06551, -0.1617, -0.4002, -0.6415, -0.8791, -1.116, -1.352, -1.577, -1.79, -1.994, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+    "magenta_forming": [null, null, null, -0.71, -0.6752, -0.6401, -0.6047, -0.5683, -0.5297, -0.4871, -0.4401, -0.3889, -0.3357, -0.2823, -0.2315, -0.1856, -0.146, -0.109, -0.06922, -0.02105, 0.04056, 0.1151, 0.1978, 0.2798, 0.3539, 0.4313, 0.522, 0.6032, 0.6572, 0.6902, 0.6954, 0.6784, 0.6753, 0.6759, 0.6693, 0.627, 0.4755, 0.1307, -0.2567, -0.6192, -0.9553, -1.258, -1.529, -1.774, -1.991, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+    "cyan_forming": [null, null, null, null, null, -1.41, -1.384, -1.356, -1.324, -1.288, -1.251, -1.214, -1.182, -1.16, -1.152, -1.153, -1.159, -1.158, -1.143, -1.117, -1.085, -1.046, -0.9997, -0.9447, -0.8821, -0.8214, -0.7727, -0.731, -0.6912, -0.6511, -0.6112, -0.5711, -0.529, -0.4738, -0.3932, -0.2825, -0.1452, -0.006429, 0.1079, 0.2018, 0.2842, 0.3524, 0.4019, 0.4432, 0.4882, 0.5346, 0.5771, 0.6134, 0.6427, 0.664, 0.6204, 0.3847, 0.05358, -0.2631, -0.557, -0.8355, -1.102, -1.359, -1.606, -1.845]
+  },
+  "mtf": {
+    "cycles_per_mm": [2.5, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 70, 80],
+    "percent": {
+      "visual": [107, 107.5, 108.2, 108.5, 108.5, 108.5, 108.6, 108.7, 106.7, 97.68, 86.11, 74.07, 52.86, 36.55, 25.03, 16.89, 11.32]
     }
   }
 }
