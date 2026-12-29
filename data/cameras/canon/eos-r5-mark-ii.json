@@ -125,7 +125,6 @@
   "gaps": [
     "Shutter type",
     "Dynamic range",
-    "Film curve and gamut",
     "Readout time per mode",
     "Spectral sensitivity",
     "Metadata names"
@@ -135,6 +134,12 @@
       "title": "EOS R5 Mark II specifications",
       "publisher": "Canon Europe",
       "url": "https://www.canon-europe.com/cameras/eos-r5-mark-ii/specifications/",
+      "accessed": "2026-12-28"
+    },
+    "manual": {
+      "title": "EOS R5 Mark II product manual: custom pictures",
+      "publisher": "Canon",
+      "url": "https://cam.start.canon/en/C017/manual/html/UG-03_Shooting-2_0130.html",
       "accessed": "2026-12-28"
     }
   },
@@ -197,6 +202,14 @@
     "modes.crop-16x9.height_mm": {
       "grade": "derived",
       "note": "Photosites times the sensor size over its photosites"
+    },
+    "colour": {
+      "source": "manual",
+      "grade": "published"
     }
-  }
+  },
+  "colour": [
+    "canon/cinema-gamut-canon-log-2",
+    "canon/cinema-gamut-canon-log-3"
+  ]
 }

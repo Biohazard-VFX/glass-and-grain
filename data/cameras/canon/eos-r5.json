@@ -50,10 +50,10 @@
     }
   ],
   "gaps": [
+    "Canon Log curve, which this camera also records",
     "Areas read for 8K UHD, 4K and Full HD video",
     "Shutter type",
     "Dynamic range",
-    "Film curve and gamut",
     "Readout time per mode",
     "Spectral sensitivity",
     "Metadata names"
@@ -63,6 +63,12 @@
       "title": "EOS R5 specifications",
       "publisher": "Canon Europe",
       "url": "https://www.canon-europe.com/cameras/eos-r5/specifications/",
+      "accessed": "2026-12-28"
+    },
+    "manual": {
+      "title": "EOS R5 product manual: Canon Log settings",
+      "publisher": "Canon",
+      "url": "https://cam.start.canon/en/C003/manual/html/UG-03_Shooting-2_0080.html",
       "accessed": "2026-12-28"
     }
   },
@@ -93,6 +99,13 @@
     "modes.8k-17x9.height_mm": {
       "grade": "derived",
       "note": "Photosites times the sensor size over its photosites"
+    },
+    "colour": {
+      "source": "manual",
+      "grade": "published"
     }
-  }
+  },
+  "colour": [
+    "canon/cinema-gamut-canon-log-3"
+  ]
 }

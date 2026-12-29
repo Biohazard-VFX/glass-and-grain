@@ -55,7 +55,6 @@
     "Area read for the 6912 x 4608 Open Gate MP4",
     "Shutter type",
     "Dynamic range",
-    "Film curve and gamut",
     "Readout time per mode",
     "Spectral sensitivity",
     "Metadata names"
@@ -65,6 +64,12 @@
       "title": "EOS R6 Mark III specifications",
       "publisher": "Canon Europe",
       "url": "https://www.canon-europe.com/cameras/eos-r6-mark-iii/specifications/",
+      "accessed": "2026-12-28"
+    },
+    "manual": {
+      "title": "EOS R6 Mark III product manual: color mode",
+      "publisher": "Canon",
+      "url": "https://cam.start.canon/en/C022/manual/html/UG-04_Shooting_0260.html",
       "accessed": "2026-12-28"
     }
   },
@@ -95,6 +100,14 @@
     "modes.7k-17x9.height_mm": {
       "grade": "derived",
       "note": "Photosites times the sensor size over its photosites"
+    },
+    "colour": {
+      "source": "manual",
+      "grade": "published"
     }
-  }
+  },
+  "colour": [
+    "canon/cinema-gamut-canon-log-2",
+    "canon/cinema-gamut-canon-log-3"
+  ]
 }
