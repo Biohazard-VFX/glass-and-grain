@@ -1,0 +1,116 @@
+{
+  "name": "HS",
+  "maker": "whitepoint",
+  "use": "cinema",
+  "image_circle_mm": 48,
+  "squeeze": 1,
+  "mounts": [
+    "pl",
+    "lpl",
+    "e",
+    "ef"
+  ],
+  "lenses": [
+    {
+      "id": "21",
+      "name": "21 mm",
+      "focal_mm": 21,
+      "t_stop": 2.5,
+      "t_closed": 16,
+      "close_focus_mm": 350,
+      "length_mm": 200,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.85
+    },
+    {
+      "id": "28",
+      "name": "28 mm",
+      "focal_mm": 28,
+      "t_stop": 2.8,
+      "t_closed": 22,
+      "close_focus_mm": 350,
+      "length_mm": 156,
+      "front_diameter_mm": 114,
+      "weight_kg": 2.73
+    },
+    {
+      "id": "42",
+      "name": "42 mm",
+      "focal_mm": 42,
+      "t_stop": 2.5,
+      "t_closed": 16,
+      "close_focus_mm": 450,
+      "length_mm": 125,
+      "front_diameter_mm": 114,
+      "weight_kg": 1.85
+    },
+    {
+      "id": "56",
+      "name": "56 mm",
+      "focal_mm": 56,
+      "t_stop": 2,
+      "t_closed": 16,
+      "close_focus_mm": 650,
+      "length_mm": 120,
+      "front_diameter_mm": 114,
+      "weight_kg": 1.65
+    },
+    {
+      "id": "70",
+      "name": "70 mm",
+      "focal_mm": 70,
+      "t_stop": 2.5,
+      "t_closed": 16,
+      "close_focus_mm": 800,
+      "length_mm": 126,
+      "front_diameter_mm": 114,
+      "weight_kg": 1.65
+    },
+    {
+      "id": "84",
+      "name": "84 mm",
+      "focal_mm": 84,
+      "t_stop": 2.8,
+      "t_closed": 22,
+      "close_focus_mm": 1000,
+      "length_mm": 155,
+      "front_diameter_mm": 114,
+      "weight_kg": 1.95
+    },
+    {
+      "id": "105",
+      "name": "105 mm",
+      "focal_mm": 105,
+      "t_stop": 2.8,
+      "t_closed": 22,
+      "close_focus_mm": 1500,
+      "length_mm": 147,
+      "front_diameter_mm": 114,
+      "weight_kg": 1.85
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "TS70 and HS multi-format cine lenses",
+      "publisher": "Whitepoint Optics",
+      "url": "https://www.whitepointoptics.com/ts70-hs-multi-format-cine-lenses/",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Rehoused Hasselblad lenses. Front diameter is given once for the series. The page does not say where close focus or length is measured from, or which mount length and weight are for."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

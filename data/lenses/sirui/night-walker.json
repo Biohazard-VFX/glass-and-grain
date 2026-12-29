@@ -1,0 +1,84 @@
+{
+  "name": "Night Walker",
+  "maker": "sirui",
+  "use": "cinema",
+  "squeeze": 1,
+  "mounts": [
+    "e",
+    "fujifilm-x",
+    "rf",
+    "mft"
+  ],
+  "lenses": [
+    {
+      "id": "24",
+      "name": "24 mm",
+      "focal_mm": 24,
+      "t_stop": 1.2,
+      "t_closed": 16,
+      "close_focus_mm": 300,
+      "length_mm": 85.4,
+      "filter": "M67 × 0.75",
+      "weight_kg": 0.505,
+      "image_circle_mm": 31
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 1.2,
+      "image_circle_mm": 32
+    },
+    {
+      "id": "55",
+      "name": "55 mm",
+      "focal_mm": 55,
+      "t_stop": 1.2,
+      "image_circle_mm": 34
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "SIRUI 24mm T1.2 cine lens instructions, V1.0",
+      "publisher": "SIRUI",
+      "url": "https://s2.sirui.com/upload/manual/2025/1031/MDKBsAAsat.pdf",
+      "accessed": "2026-12-28"
+    },
+    "page": {
+      "title": "Night Walker T1.2 series",
+      "publisher": "SIRUI",
+      "url": "https://www.sirui.com/cf?lang=en-us",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Length and weight are for the E mount. The manual does not say where close focus or length is measured from."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.24.image_circle_mm": {
+      "source": "page",
+      "grade": "published"
+    },
+    "lenses.35": {
+      "source": "page",
+      "grade": "published"
+    },
+    "lenses.55": {
+      "source": "page",
+      "grade": "published"
+    }
+  },
+  "gaps": [
+    "Close focus, length, weight and smallest aperture of the 35 mm and 55 mm",
+    "Front diameter",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

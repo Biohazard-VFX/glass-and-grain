@@ -1,0 +1,89 @@
+{
+  "name": "XEEN CF",
+  "maker": "samyang",
+  "use": "cinema",
+  "image_circle_mm": 43.3,
+  "squeeze": 1,
+  "mounts": [
+    "pl",
+    "ef",
+    "e"
+  ],
+  "lenses": [
+    {
+      "id": "16",
+      "name": "16 mm",
+      "focal_mm": 16,
+      "t_stop": 2.6,
+      "close_focus_mm": 300,
+      "length_mm": 82.3,
+      "front_diameter_mm": 95,
+      "weight_kg": 0.9
+    },
+    {
+      "id": "24",
+      "name": "24 mm",
+      "focal_mm": 24,
+      "t_stop": 1.5,
+      "close_focus_mm": 250,
+      "length_mm": 90.5,
+      "front_diameter_mm": 95,
+      "weight_kg": 0.9
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 1.5,
+      "close_focus_mm": 330,
+      "length_mm": 113.7,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.1
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 1.5,
+      "close_focus_mm": 450,
+      "length_mm": 90.5,
+      "front_diameter_mm": 95,
+      "weight_kg": 0.9
+    },
+    {
+      "id": "85",
+      "name": "85 mm",
+      "focal_mm": 85,
+      "t_stop": 1.5,
+      "close_focus_mm": 1120,
+      "length_mm": 90.5,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.0
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "XEEN CF instruction manual, PDF pages 4 and 5",
+      "publisher": "Samyang",
+      "url": "http://www.xeenglobal.com/assets/download/XEEN_CF_manual.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Length is from the front of the lens to the mount flange. Length and weight are for the PL mount. The manual does not say where close focus is measured from."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "gaps": [
+    "Smallest aperture",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

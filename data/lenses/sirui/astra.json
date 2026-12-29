@@ -1,0 +1,68 @@
+{
+  "name": "Astra",
+  "maker": "sirui",
+  "use": "cinema",
+  "image_circle_mm": 44,
+  "squeeze": 1.33,
+  "mounts": [
+    "e",
+    "l",
+    "z"
+  ],
+  "lenses": [
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 1.8,
+      "t_closed": 22,
+      "close_focus_mm": 500,
+      "length_mm": 131,
+      "filter": "M67 × P0.75",
+      "weight_kg": 0.62
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 1.8,
+      "t_closed": 22,
+      "close_focus_mm": 600,
+      "length_mm": 131,
+      "filter": "M67 × P0.75",
+      "weight_kg": 0.65
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 1.8,
+      "t_closed": 22,
+      "close_focus_mm": 700,
+      "length_mm": 135.3,
+      "filter": "M67 × P0.75",
+      "weight_kg": 0.7
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Astra 1.33x full-frame autofocus anamorphic lens",
+      "publisher": "SIRUI",
+      "url": "https://www.sirui.com/cf/astra-1.33x-Fullframe-AF-anamorphic?lang=en-us",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Length and weight are for the E mount. The page does not say where close focus or length is measured from."
+    }
+  },
+  "gaps": [
+    "Front diameter",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

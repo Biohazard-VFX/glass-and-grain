@@ -1,0 +1,121 @@
+{
+  "name": "Simera-C",
+  "maker": "thypoch",
+  "use": "cinema",
+  "image_circle_mm": 43.2,
+  "squeeze": 1,
+  "mounts": [
+    "e",
+    "leica-m"
+  ],
+  "lenses": [
+    {
+      "id": "16",
+      "name": "16 mm",
+      "focal_mm": 16,
+      "t_stop": 1.9,
+      "t_closed": 16,
+      "close_focus_mm": 160,
+      "length_mm": 79.3,
+      "front_diameter_mm": 67,
+      "filter": "M62 × 0.75",
+      "weight_kg": 0.49
+    },
+    {
+      "id": "21",
+      "name": "21 mm",
+      "focal_mm": 21,
+      "t_stop": 1.5,
+      "t_closed": 16,
+      "close_focus_mm": 230,
+      "length_mm": 78.6,
+      "front_diameter_mm": 67,
+      "filter": "M62 × 0.75",
+      "weight_kg": 0.491
+    },
+    {
+      "id": "28",
+      "name": "28 mm",
+      "focal_mm": 28,
+      "t_stop": 1.5,
+      "t_closed": 16,
+      "close_focus_mm": 400,
+      "length_mm": 69.6,
+      "front_diameter_mm": 67,
+      "filter": "M62 × 0.75",
+      "weight_kg": 0.395
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 1.5,
+      "t_closed": 16,
+      "close_focus_mm": 450,
+      "length_mm": 69.6,
+      "front_diameter_mm": 67,
+      "filter": "M62 × 0.75",
+      "weight_kg": 0.402
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 1.5,
+      "t_closed": 16,
+      "close_focus_mm": 450,
+      "length_mm": 69.6,
+      "front_diameter_mm": 67,
+      "filter": "M62 × 0.75",
+      "weight_kg": 0.369
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 1.5,
+      "t_closed": 16,
+      "close_focus_mm": 550,
+      "length_mm": 86.4,
+      "front_diameter_mm": 72,
+      "filter": "M67 × 0.75",
+      "weight_kg": 0.453
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 1.9,
+      "t_closed": 16,
+      "close_focus_mm": 850,
+      "length_mm": 86.4,
+      "front_diameter_mm": 72,
+      "filter": "M67 × 0.75",
+      "weight_kg": 0.477
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "Simera-C cine primes: specifications",
+      "publisher": "Thypoch",
+      "url": "https://thypoch.com/en/simera-c",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Close focus is from the sensor plane. Length and weight are for the E mount. The page does not say where length is measured from."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
