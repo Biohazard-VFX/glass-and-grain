@@ -83,6 +83,8 @@ const setting = (q: Result) =>
   ].filter(Boolean).join(", ");
 type Curve = NonNullable<(typeof s.lenses)[number]["performance"]>[number];
 const mark = (q: Curve) => [q.focal_mm && `${q.focal_mm} mm`, q.t_stop ? `T${q.t_stop}` : q.f_stop && `f/${q.f_stop}`].filter(Boolean).join(", ");
+/** Close-up curves say so in their note. */
+const label = (q: Curve) => [mark(q), q.note?.replace("At a magnification of", "at")].filter(Boolean).join(" ");
 /** The charts for one lens. Sharpness shows the widest stop only, with coarse and fine detail. */
 const charts = (l: (typeof s.lenses)[number]) => {
   const list = l.performance ?? [];
@@ -94,8 +96,8 @@ const charts = (l: (typeof s.lenses)[number]) => {
   const x = { label: "Distance from center, mm", range: [0, reach] as [number, number], ticks: Array.from({ length: reach / 5 + 1 }, (_, i) => i * 5) };
   const percent = { range: [0, 100] as [number, number], ticks: [0, 20, 40, 60, 80, 100] };
   return [
-    light.length && { title: "Vignetting", x, y: { label: "Light left, %", ...percent }, lines: light.map((q) => ({ name: mark(q), x: q.image_height_mm, y: q.percent })) },
-    bend.length && { title: "Distortion", x, y: { label: "Distortion, %", range: [-most, most] as [number, number], ticks: [-most, -most / 2, 0, most / 2, most] }, lines: bend.map((q) => ({ name: mark(q) || "Distortion", x: q.image_height_mm, y: q.percent })) },
+    light.length && { title: "Vignetting", x, y: { label: "Light left, %", ...percent }, lines: light.map((q) => ({ name: label(q), x: q.image_height_mm, y: q.percent })) },
+    bend.length && { title: "Distortion", x, y: { label: "Distortion, %", range: [-most, most] as [number, number], ticks: [-most, -most / 2, 0, most / 2, most] }, lines: bend.map((q) => ({ name: label(q) || (bend.length > 1 ? "Infinity" : "Distortion"), x: q.image_height_mm, y: q.percent })) },
     sharp.length && { title: `Sharpness, ${mark(sharp[0])}`, x, y: { label: "Contrast, %", ...percent }, lines: detail.flatMap((q, i) => (["sagittal", "tangential"] as const).map((k) => ({ name: `${q.cycles_per_mm}/mm ${k}`, x: q.image_height_mm, y: q[k], dash: k === "tangential", tone: i ? ("signal" as const) : ("ink" as const) }))) },
   ].filter((c) => !!c);
 };

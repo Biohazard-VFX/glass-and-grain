@@ -59,6 +59,12 @@ export function check(c: Catalog): string[] {
         for (const [k, v] of Object.entries(curves)) if (v.length !== q.image_height_mm.length) say(`${l.id} ${q.id} ${k} has ${v.length} points for ${q.image_height_mm.length} heights`);
         if (q.image_height_mm.some((h, i) => i > 0 && h <= q.image_height_mm[i - 1])) say(`${l.id} ${q.id}: heights must rise from the center out`);
         if (l.focal_tele_mm && !q.focal_mm) say(`${l.id} ${q.id}: say which focal length the zoom was set to`);
+        if (q.quantity === "illumination")
+          for (const o of l.performance!) {
+            // Closing the iris can't darken the corners. If it seems to, two curves were swapped.
+            if (o.quantity !== "illumination" || o.focal_mm !== q.focal_mm || o.focus_mm !== q.focus_mm || o.note !== q.note || !((o.f_stop ?? o.t_stop)! > (q.f_stop ?? q.t_stop)!)) continue;
+            if (o.percent.at(-1)! < q.percent.at(-1)! - 3) say(`${l.id} ${o.id}: darker in the corner than the wider stop ${q.id}`);
+          }
         if (q.quantity !== "distortion" && !q.f_stop && !q.t_stop) say(`${l.id} ${q.id}: say which stop the curve is for`);
       }
       if (l.focal_exact_mm && (l.focal_tele_mm || off(l.focal_exact_mm, l.focal_mm) > 0.08)) say(`${l.id}: focal_exact_mm is for a prime, and close to the focal length in its name`);
