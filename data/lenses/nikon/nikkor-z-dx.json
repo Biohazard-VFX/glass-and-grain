@@ -1,0 +1,140 @@
+{
+  "name": "NIKKOR Z DX",
+  "maker": "nikon",
+  "use": "photo",
+  "squeeze": 1,
+  "mounts": [
+    "z"
+  ],
+  "lenses": [
+    {
+      "id": "24-f1.7",
+      "name": "24 mm f/1.7",
+      "focal_mm": 24,
+      "f_stop": 1.7,
+      "f_closed": 11,
+      "close_focus_mm": 180,
+      "magnification": 0.19,
+      "length_mm": 40,
+      "max_diameter_mm": 70,
+      "filter": "46 mm",
+      "weight_kg": 0.135
+    },
+    {
+      "id": "mc-35-f1.7",
+      "name": "MC 35 mm f/1.7",
+      "focal_mm": 35,
+      "f_stop": 1.7,
+      "f_closed": 16,
+      "close_focus_mm": 160,
+      "magnification": 0.67,
+      "length_mm": 72,
+      "max_diameter_mm": 70,
+      "filter": "52 mm",
+      "weight_kg": 0.22,
+      "macro": true
+    },
+    {
+      "id": "12-28-f3.5-5.6-pz-vr",
+      "name": "12-28 mm f/3.5-5.6 PZ VR",
+      "focal_mm": 12,
+      "focal_tele_mm": 28,
+      "f_stop": 3.5,
+      "f_stop_tele": 5.6,
+      "f_closed": 16,
+      "close_focus_mm": 190,
+      "magnification": 0.21,
+      "length_mm": 63.5,
+      "max_diameter_mm": 72,
+      "filter": "67 mm",
+      "weight_kg": 0.205
+    },
+    {
+      "id": "16-50-f2.8-vr",
+      "name": "16-50 mm f/2.8 VR",
+      "focal_mm": 16,
+      "focal_tele_mm": 50,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 150,
+      "magnification": 0.24,
+      "length_mm": 88,
+      "max_diameter_mm": 74.5,
+      "filter": "67 mm",
+      "weight_kg": 0.33
+    },
+    {
+      "id": "16-50-f3.5-6.3-vr",
+      "name": "16-50 mm f/3.5-6.3 VR",
+      "focal_mm": 16,
+      "focal_tele_mm": 50,
+      "f_stop": 3.5,
+      "f_stop_tele": 6.3,
+      "f_closed": 22,
+      "close_focus_mm": 200,
+      "magnification": 0.2,
+      "length_mm": 32,
+      "max_diameter_mm": 70,
+      "filter": "46 mm",
+      "weight_kg": 0.135
+    },
+    {
+      "id": "18-140-f3.5-6.3-vr",
+      "name": "18-140 mm f/3.5-6.3 VR",
+      "focal_mm": 18,
+      "focal_tele_mm": 140,
+      "f_stop": 3.5,
+      "f_stop_tele": 6.3,
+      "f_closed": 22,
+      "close_focus_mm": 200,
+      "magnification": 0.33,
+      "length_mm": 90,
+      "max_diameter_mm": 73,
+      "filter": "62 mm",
+      "weight_kg": 0.315
+    },
+    {
+      "id": "50-250-f4.5-6.3-vr",
+      "name": "50-250 mm f/4.5-6.3 VR",
+      "focal_mm": 50,
+      "focal_tele_mm": 250,
+      "f_stop": 4.5,
+      "f_stop_tele": 6.3,
+      "f_closed": 22,
+      "close_focus_mm": 500,
+      "magnification": 0.23,
+      "length_mm": 110,
+      "max_diameter_mm": 74,
+      "filter": "62 mm",
+      "weight_kg": 0.405
+    }
+  ],
+  "sources": {
+    "catalog": {
+      "title": "NIKKOR Z lens catalog (Japanese), PDF page 16",
+      "publisher": "Nikon",
+      "url": "https://nij.nikon.com/cms/products/nikkor/common2/pdf/NIKKOR_Z.pdf",
+      "date": "2026-06",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "catalog",
+      "grade": "published",
+      "note": "Close focus is from the image plane, and is the shortest a zoom reaches at any focal length. Length is from the lens mount, with the lens at its shortest. Weight is with the tripod collar on lenses that come with one."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "gaps": [
+    "Covered area: the catalog only says APS-C",
+    "Image circle",
+    "Front diameter",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}
