@@ -1,0 +1,262 @@
+{
+  "name": "Otus ML",
+  "maker": "zeiss",
+  "use": "photo",
+  "covered_area_mm": [36, 24],
+  "squeeze": 1,
+  "mounts": [
+    "e",
+    "rf",
+    "z"
+  ],
+  "lenses": [
+    {
+      "id": "35-f1.4",
+      "name": "35 mm f/1.4",
+      "focal_mm": 35,
+      "f_stop": 1.4,
+      "f_closed": 16,
+      "close_focus_mm": 300,
+      "entrance_pupil_mm": 80.72,
+      "magnification": 0.175,
+      "image_circle_mm": 43,
+      "length_mm": 101,
+      "max_diameter_mm": 77,
+      "filter": "67 mm",
+      "weight_kg": 0.698,
+      "performance": [
+        {
+          "id": "light-f1.4",
+          "quantity": "illumination",
+          "focus_mm": "infinity",
+          "f_stop": 1.4,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [99.5, 96.4, 91.3, 84.5, 76.5, 67.2, 57.7, 48.2, 38.8, 30.3, 22.9, 19.7]
+        },
+        {
+          "id": "distortion",
+          "quantity": "distortion",
+          "focus_mm": "infinity",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [0.01, 0.02, 0.02, -0.04, -0.16, -0.31, -0.45, -0.55, -0.6, -0.59, -0.47, -0.34]
+        },
+        {
+          "id": "mtf-f1.4-10",
+          "quantity": "mtf",
+          "focus_mm": "infinity",
+          "f_stop": 1.4,
+          "cycles_per_mm": 10,
+          "image_height_mm": [0, 6, 12, 14, 16, 18, 20, 21],
+          "sagittal": [97.1, 96.4, 95.2, 94.5, 93.3, 91.9, 91.8, 91.9],
+          "tangential": [97.1, 97.2, 93.4, 91, 89.2, 88.1, 88.6, 89]
+        },
+        {
+          "id": "mtf-f1.4-40",
+          "quantity": "mtf",
+          "focus_mm": "infinity",
+          "f_stop": 1.4,
+          "cycles_per_mm": 40,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 18, 20, 21],
+          "sagittal": [71.2, 69.1, 67, 65.1, 64.8, 63.1, 59.6, 55.6, 45.2, 46.5, 47.6],
+          "tangential": [71.2, 67.9, 64.9, 64.4, 66.7, 67.1, 62.5, 56.3, 49.1, 47.2, 46.5]
+        },
+        {
+          "id": "mtf-f4-40",
+          "quantity": "mtf",
+          "focus_mm": "infinity",
+          "f_stop": 4,
+          "cycles_per_mm": 40,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 14, 16, 18, 20, 21],
+          "sagittal": [79.1, 82.7, 86.1, 87.3, 86.5, 85.3, 82.4, 82.7, 85.2, 84.3, 83.5],
+          "tangential": [79.1, 79, 79, 79.3, 79.8, 80.2, 79.9, 77.2, 71.2, 67.6, 65.9]
+        }
+      ]
+    },
+    {
+      "id": "50-f1.4",
+      "name": "50 mm f/1.4",
+      "focal_mm": 50,
+      "f_stop": 1.4,
+      "f_closed": 16,
+      "close_focus_mm": 500,
+      "entrance_pupil_mm": 67.6,
+      "magnification": 0.137,
+      "image_circle_mm": 43,
+      "length_mm": 100,
+      "max_diameter_mm": 77.4,
+      "filter": "67 mm",
+      "weight_kg": 0.677,
+      "performance": [
+        {
+          "id": "light-f1.4",
+          "quantity": "illumination",
+          "focus_mm": "infinity",
+          "f_stop": 1.4,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [99.6, 94.9, 88.9, 82.1, 74.6, 66.5, 58.3, 49.9, 41.7, 33.7, 26.2, 22.7]
+        },
+        {
+          "id": "distortion",
+          "quantity": "distortion",
+          "focus_mm": "infinity",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [0.01, 0.03, 0.07, 0.15, 0.24, 0.34, 0.44, 0.56, 0.69, 0.82, 0.96, 1.05]
+        },
+        {
+          "id": "mtf-f1.4-40",
+          "quantity": "mtf",
+          "focus_mm": "infinity",
+          "f_stop": 1.4,
+          "cycles_per_mm": 40,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "sagittal": [63.3, 64.8, 66.9, 67.1, 65.5, 64.2, 63.9, 63.9, 65.3, 67.2, 61.4, 57.8],
+          "tangential": [63.3, 64, 64.6, 63.1, 59.1, 55.2, 53.9, 53.1, 50.4, 45.1, 41.1, 39.2]
+        },
+        {
+          "id": "mtf-f4-40",
+          "quantity": "mtf",
+          "focus_mm": "infinity",
+          "f_stop": 4,
+          "cycles_per_mm": 40,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "sagittal": [83.1, 82.4, 81.7, 80.9, 79.5, 78.6, 78.8, 79.3, 79.6, 79.5, 79.5, 79.5],
+          "tangential": [83.1, 81.4, 79.6, 77.4, 75, 72.2, 70.2, 68, 65.9, 62.1, 51.2, 45.2]
+        }
+      ]
+    },
+    {
+      "id": "85-f1.4",
+      "name": "85 mm f/1.4",
+      "focal_mm": 85,
+      "f_stop": 1.4,
+      "f_closed": 16,
+      "close_focus_mm": 800,
+      "entrance_pupil_mm": 42.6,
+      "magnification": 0.123,
+      "image_circle_mm": 43,
+      "length_mm": 113,
+      "max_diameter_mm": 87.9,
+      "filter": "77 mm",
+      "weight_kg": 1.033,
+      "performance": [
+        {
+          "id": "light-f1.4",
+          "quantity": "illumination",
+          "focus_mm": "infinity",
+          "f_stop": 1.4,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [99.9, 96.4, 91.3, 85, 77.8, 69.9, 61.7, 53.4, 45.1, 36.8, 28.6, 24.5]
+        },
+        {
+          "id": "distortion",
+          "quantity": "distortion",
+          "focus_mm": "infinity",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [0.01, 0, 0, -0.01, -0.04, -0.07, -0.12, -0.2, -0.32, -0.5, -0.7, -0.85]
+        },
+        {
+          "id": "mtf-f4-10",
+          "quantity": "mtf",
+          "focus_mm": "infinity",
+          "f_stop": 4,
+          "cycles_per_mm": 10,
+          "image_height_mm": [0, 2, 4, 6, 8, 14, 16, 18, 20, 21],
+          "sagittal": [93, 93, 92.9, 93.2, 93.6, 94.9, 95.6, 96.2, 96.2, 96.2],
+          "tangential": [93, 94.4, 95.7, 96, 95.5, 95.9, 94.9, 95, 95, 95]
+        },
+        {
+          "id": "mtf-f4-20",
+          "quantity": "mtf",
+          "focus_mm": "infinity",
+          "f_stop": 4,
+          "cycles_per_mm": 20,
+          "image_height_mm": [0, 2, 4, 6, 10, 12, 14, 16, 18, 20, 21],
+          "sagittal": [86.3, 86.3, 86.1, 86.8, 89.4, 89.9, 90.2, 90.7, 91.2, 90.8, 90.5],
+          "tangential": [86.3, 87.3, 88.1, 88.2, 87.3, 87.5, 88, 88.6, 89.3, 88.8, 88.5]
+        },
+        {
+          "id": "mtf-f4-40",
+          "quantity": "mtf",
+          "focus_mm": "infinity",
+          "f_stop": 4,
+          "cycles_per_mm": 40,
+          "image_height_mm": [0, 2, 4, 6, 10, 12, 14, 16, 18, 20, 21],
+          "sagittal": [72.9, 74, 75.2, 77.2, 82, 81.4, 79.7, 78.6, 78.1, 78.6, 79],
+          "tangential": [72.9, 72.7, 72.3, 71, 66.9, 67.1, 68.2, 69.4, 70.8, 70.4, 69.9]
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "sheet-35-f1.4": {
+      "title": "Data sheet: ZEISS Otus ML 1.4/35",
+      "publisher": "ZEISS",
+      "url": "https://www.zeiss.com/content/dam/pno/downloads/photo-lenses/datasheets/otus-ml-lenses/datasheet-zeiss-otus-ml-1435.pdf",
+      "date": "2026-02",
+      "accessed": "2026-12-28"
+    },
+    "sheet-50-f1.4": {
+      "title": "Data sheet: ZEISS Otus ML 1.4/50",
+      "publisher": "ZEISS",
+      "url": "https://www.zeiss.com/content/dam/pno/downloads/photo-lenses/datasheets/otus-ml-lenses/datasheet-zeiss-otus-ml-1450.pdf",
+      "date": "2025-03",
+      "accessed": "2026-12-28"
+    },
+    "sheet-85-f1.4": {
+      "title": "Data sheet: ZEISS Otus ML 1.4/85",
+      "publisher": "ZEISS",
+      "url": "https://www.zeiss.com/content/dam/pno/downloads/photo-lenses/datasheets/otus-ml-lenses/datasheet-zeiss-otus-ml-1485.pdf",
+      "date": "2025-03",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet-35-f1.4",
+      "grade": "published",
+      "note": "Each lens has its own data sheet."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.35-f1.4": {
+      "source": "sheet-35-f1.4",
+      "grade": "published",
+      "note": "Size and weight are for the Sony version. Canon: 101 mm, 717 g. Nikon: 103 mm, 737 g."
+    },
+    "lenses.35-f1.4.performance": {
+      "source": "sheet-35-f1.4",
+      "grade": "published",
+      "note": "Traced from the charts on the data sheet. Values that could not be told apart are left out. Zeiss gives sharpness for white light. Zeiss says these sharpness charts show real measurements from its lab."
+    },
+    "lenses.50-f1.4": {
+      "source": "sheet-50-f1.4",
+      "grade": "published",
+      "note": "Size and weight are for the Sony version. Canon: 100 mm, 697 g. Nikon: 102 mm, 718 g."
+    },
+    "lenses.50-f1.4.performance": {
+      "source": "sheet-50-f1.4",
+      "grade": "published",
+      "note": "Traced from the charts on the data sheet. Values that could not be told apart are left out. Zeiss gives sharpness for white light. Zeiss says these sharpness charts show real measurements from its lab."
+    },
+    "lenses.85-f1.4": {
+      "source": "sheet-85-f1.4",
+      "grade": "published",
+      "note": "Size and weight are for the Sony version. Canon: 111 mm, 1055 g. Nikon: 116 mm, 1061 g."
+    },
+    "lenses.85-f1.4.performance": {
+      "source": "sheet-85-f1.4",
+      "grade": "published",
+      "note": "Traced from the charts on the data sheet. Values that could not be told apart are left out. Zeiss gives sharpness for white light. Zeiss says these sharpness charts show real measurements from its lab."
+    }
+  },
+  "gaps": [
+    "Curves that could not be read reliably. 35 mm f/1.4: vignetting at f/4, vignetting at f/3.8, sharpness at f/1.4, 20 cycles per mm, sharpness at f/4, 10 and 20 cycles per mm",
+    "Curves that could not be read reliably. 50 mm f/1.4: vignetting at f/4, vignetting at f/3.8, sharpness at f/1.4, 10 and 20 cycles per mm, sharpness at f/4, 10 and 20 cycles per mm",
+    "Curves that could not be read reliably. 85 mm f/1.4: vignetting at f/4, vignetting at f/3.88, sharpness at f/1.4",
+    "Front diameter",
+    "Where close focus and length are measured from",
+    "Breathing"
+  ]
+}

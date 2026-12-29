@@ -1,0 +1,236 @@
+{
+  "name": "Classic (ZF.2 and ZE)",
+  "maker": "zeiss",
+  "use": "photo",
+  "covered_area_mm": [36, 24],
+  "squeeze": 1,
+  "mounts": [
+    "nikon-f",
+    "ef"
+  ],
+  "lenses": [
+    {
+      "id": "50-f1.4",
+      "name": "50 mm f/1.4",
+      "focal_mm": 50,
+      "f_stop": 1.4,
+      "f_closed": 16,
+      "close_focus_mm": 450,
+      "entrance_pupil_mm": 54.13,
+      "magnification": 0.149,
+      "image_circle_mm": 43,
+      "length_mm": 45,
+      "max_diameter_mm": 66,
+      "filter": "58 mm",
+      "weight_kg": 0.33,
+      "performance": [
+        {
+          "id": "light-f1.4",
+          "quantity": "illumination",
+          "focus_mm": "infinity",
+          "f_stop": 1.4,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [100, 96, 91.1, 85, 78.2, 70.6, 62.1, 53.5, 44.7, 36.5, 28.1, 24.2]
+        },
+        {
+          "id": "light-f4",
+          "quantity": "illumination",
+          "focus_mm": "infinity",
+          "f_stop": 4,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [100, 98.4, 97, 95.2, 93.2, 90.5, 88.2, 86.1, 83.5, 81.1, 78.2, 76.1]
+        },
+        {
+          "id": "distortion",
+          "quantity": "distortion",
+          "focus_mm": "infinity",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [-0.03, -0.1, -0.16, -0.24, -0.37, -0.52, -0.7, -0.9, -1.13, -1.41, -1.74, -1.91]
+        },
+        {
+          "id": "mtf-f1.4-20",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "note": "The sheet doesn't give the focus distance",
+          "cycles_per_mm": 20,
+          "image_height_mm": [0, 2, 4, 6, 8, 14, 16, 18, 20, 21],
+          "sagittal": [65, 62.9, 60.8, 59.4, 58.6, 57.1, 57.8, 55.9, 36.7, 25.1],
+          "tangential": [65, 63.8, 62.6, 61.3, 59.9, 52, 47.1, 39.8, 34, 31.2]
+        },
+        {
+          "id": "mtf-f1.4-40",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "note": "The sheet doesn't give the focus distance",
+          "cycles_per_mm": 40,
+          "image_height_mm": [0, 2, 4, 6, 10, 12, 14, 16, 18, 20, 21],
+          "sagittal": [37.1, 36.3, 35.8, 36.5, 39.9, 39.5, 38.4, 38.2, 35.8, 20.9, 12],
+          "tangential": [37.1, 37.4, 37.8, 38.1, 37.9, 33.9, 28.2, 20.7, 11.9, 13.4, 15.2]
+        },
+        {
+          "id": "mtf-f4-40",
+          "quantity": "mtf",
+          "f_stop": 4,
+          "note": "The sheet doesn't give the focus distance",
+          "cycles_per_mm": 40,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "sagittal": [59.9, 65.1, 70, 74.1, 77.7, 79.1, 76.4, 72.2, 73.9, 77.1, 46, 26.6],
+          "tangential": [59.9, 62.1, 64.2, 66.4, 69, 70.2, 69.6, 67.4, 61.2, 46.9, 30.6, 22]
+        }
+      ]
+    },
+    {
+      "id": "85-f1.4",
+      "name": "85 mm f/1.4",
+      "focal_mm": 85,
+      "f_stop": 1.4,
+      "f_closed": 16,
+      "close_focus_mm": 1000,
+      "entrance_pupil_mm": 37.8,
+      "magnification": 0.1,
+      "image_circle_mm": 43,
+      "length_mm": 62,
+      "max_diameter_mm": 77,
+      "filter": "72 mm",
+      "weight_kg": 0.57,
+      "performance": [
+        {
+          "id": "light-f1.4",
+          "quantity": "illumination",
+          "focus_mm": "infinity",
+          "f_stop": 1.4,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [99.8, 96.7, 91.5, 85.5, 79.1, 72.2, 64.4, 57.4, 49.8, 42.6, 35.3, 31.8]
+        },
+        {
+          "id": "light-f2.8",
+          "quantity": "illumination",
+          "focus_mm": "infinity",
+          "f_stop": 2.8,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [99.8, 98.1, 96.7, 95.2, 93.8, 92.3, 90.9, 89.4, 87.7, 85.1, 81.1, 77.8]
+        },
+        {
+          "id": "distortion",
+          "quantity": "distortion",
+          "focus_mm": "infinity",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [0.03, 0.03, 0.04, 0.05, 0.1, 0.15, 0.21, 0.26, 0.31, 0.34, 0.36, 0.36]
+        },
+        {
+          "id": "mtf-f1.4-10",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "note": "The sheet doesn't give the focus distance",
+          "cycles_per_mm": 10,
+          "image_height_mm": [0, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "sagittal": [85.9, 84.3, 82.2, 80.1, 78.3, 76.7, 75.7, 74, 64.4, 58.7],
+          "tangential": [85.9, 85.9, 85.9, 85.9, 86.4, 87, 86.8, 85.1, 81.3, 79.1]
+        },
+        {
+          "id": "mtf-f1.4-20",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "note": "The sheet doesn't give the focus distance",
+          "cycles_per_mm": 20,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "sagittal": [65.9, 64.3, 62.5, 59.1, 53.6, 49, 46.5, 45.2, 46, 49, 44, 40.6],
+          "tangential": [65.9, 65.1, 64.3, 63.5, 62.6, 62, 62.6, 63.3, 62.1, 57, 48.7, 44.1]
+        },
+        {
+          "id": "mtf-f1.4-40",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "note": "The sheet doesn't give the focus distance",
+          "cycles_per_mm": 40,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 21],
+          "sagittal": [34.2, 30.9, 27.6, 24.7, 21.9, 20.1, 19.7, 20.1, 19.5, 19.1, 25.1],
+          "tangential": [34.2, 34.5, 34.6, 33.1, 29.5, 26.1, 23.9, 22.3, 22.7, 25, 20]
+        },
+        {
+          "id": "mtf-f5.6-10",
+          "quantity": "mtf",
+          "f_stop": 5.6,
+          "note": "The sheet doesn't give the focus distance",
+          "cycles_per_mm": 10,
+          "image_height_mm": [0, 6, 12, 18, 20, 21],
+          "sagittal": [92.9, 94, 92.9, 94, 94.1, 94.1],
+          "tangential": [92.9, 95, 94.2, 92.1, 90.4, 89.4]
+        },
+        {
+          "id": "mtf-f5.6-20",
+          "quantity": "mtf",
+          "f_stop": 5.6,
+          "note": "The sheet doesn't give the focus distance",
+          "cycles_per_mm": 20,
+          "image_height_mm": [0, 4, 6, 8, 12, 14, 16, 18, 20, 21],
+          "sagittal": [85.9, 86.7, 85.5, 84.3, 81.5, 80.4, 81, 85, 85.3, 85.1],
+          "tangential": [85.9, 86, 86.8, 86.2, 83.2, 81.1, 79, 76.9, 73.6, 71.8]
+        },
+        {
+          "id": "mtf-f5.6-40",
+          "quantity": "mtf",
+          "f_stop": 5.6,
+          "note": "The sheet doesn't give the focus distance",
+          "cycles_per_mm": 40,
+          "image_height_mm": [0, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "sagittal": [72.1, 70.7, 68.6, 65.3, 61.9, 58.5, 55.4, 56.4, 63.9, 67.5, 69],
+          "tangential": [72.1, 72.5, 71.1, 68.2, 65, 61.9, 58.6, 55, 50.9, 47.9, 46.6]
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "sheet-50-f1.4": {
+      "title": "Data sheet: Planar T* 1.4/50",
+      "publisher": "ZEISS",
+      "url": "https://www.zeiss.com/content/dam/pno/downloads/photo-lenses/datasheets/classic-lenses/datasheet-zeiss-classic-planar-1450.pdf",
+      "date": "2014-06",
+      "accessed": "2026-12-28"
+    },
+    "sheet-85-f1.4": {
+      "title": "Data sheet: Planar T* 1.4/85",
+      "publisher": "ZEISS",
+      "url": "https://www.zeiss.com/content/dam/pno/downloads/photo-lenses/datasheets/classic-lenses/datasheet-zeiss-classic-planar-1485.pdf",
+      "date": "2011-09",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet-50-f1.4",
+      "grade": "published",
+      "note": "Each lens has its own data sheet."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.50-f1.4": {
+      "source": "sheet-50-f1.4",
+      "grade": "published",
+      "note": "Size and weight are for the Nikon version. The Canon version is 48 mm long and weighs 380 g. Its diameter is 71.3 mm."
+    },
+    "lenses.50-f1.4.performance": {
+      "source": "sheet-50-f1.4",
+      "grade": "published",
+      "note": "Traced from the charts on the data sheet. Values that could not be told apart are left out. Zeiss gives sharpness for white light."
+    },
+    "lenses.85-f1.4": {
+      "source": "sheet-85-f1.4",
+      "grade": "published",
+      "note": "Size and weight are for the Nikon version. The Canon version is 65 mm long and weighs 670 g. Its diameter is 78.2 mm."
+    },
+    "lenses.85-f1.4.performance": {
+      "source": "sheet-85-f1.4",
+      "grade": "published",
+      "note": "Traced from the charts on the data sheet. Values that could not be told apart are left out. Zeiss gives sharpness for white light."
+    }
+  },
+  "gaps": [
+    "Curves that could not be read reliably. 50 mm f/1.4: sharpness at f/1.4, 10 cycles per mm, sharpness at f/4, 10 and 20 cycles per mm",
+    "Front diameter",
+    "Where close focus and length are measured from",
+    "Breathing"
+  ]
+}
