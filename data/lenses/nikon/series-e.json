@@ -1,0 +1,147 @@
+{
+  "name": "Series E",
+  "maker": "nikon",
+  "use": "photo",
+  "covered_area_mm": [
+    36,
+    24
+  ],
+  "squeeze": 1,
+  "mounts": [
+    "nikon-f"
+  ],
+  "lenses": [
+    {
+      "id": "28-f2.8",
+      "name": "28 mm f/2.8",
+      "focal_mm": 28,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 300,
+      "length_mm": 35,
+      "max_diameter_mm": 62.5,
+      "filter": "52 mm",
+      "weight_kg": 0.155
+    },
+    {
+      "id": "35-f2.5",
+      "name": "35 mm f/2.5",
+      "focal_mm": 35,
+      "f_stop": 2.5,
+      "f_closed": 22,
+      "close_focus_mm": 300,
+      "length_mm": 35,
+      "max_diameter_mm": 62.5,
+      "filter": "52 mm",
+      "weight_kg": 0.15
+    },
+    {
+      "id": "50-f1.8",
+      "name": "50 mm f/1.8",
+      "focal_mm": 50,
+      "f_stop": 1.8,
+      "f_closed": 22,
+      "close_focus_mm": 600,
+      "length_mm": 24,
+      "max_diameter_mm": 62.5,
+      "filter": "52 mm",
+      "weight_kg": 0.155
+    },
+    {
+      "id": "100-f2.8",
+      "name": "100 mm f/2.8",
+      "focal_mm": 100,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 1000,
+      "length_mm": 49.5,
+      "max_diameter_mm": 62.5,
+      "filter": "52 mm",
+      "weight_kg": 0.215
+    },
+    {
+      "id": "135-f2.8",
+      "name": "135 mm f/2.8",
+      "focal_mm": 135,
+      "f_stop": 2.8,
+      "f_closed": 32,
+      "close_focus_mm": 1500,
+      "length_mm": 80.5,
+      "max_diameter_mm": 62.5,
+      "filter": "52 mm",
+      "weight_kg": 0.395
+    },
+    {
+      "id": "36-72-f3.5",
+      "name": "36-72 mm f/3.5",
+      "focal_mm": 36,
+      "focal_tele_mm": 72,
+      "f_stop": 3.5,
+      "f_closed": 22,
+      "close_focus_mm": 1200,
+      "length_mm": 63,
+      "max_diameter_mm": 67,
+      "filter": "52 mm",
+      "weight_kg": 0.38
+    },
+    {
+      "id": "70-210-f4",
+      "name": "70-210 mm f/4",
+      "focal_mm": 70,
+      "focal_tele_mm": 210,
+      "f_stop": 4,
+      "f_closed": 32,
+      "close_focus_mm": 560,
+      "length_mm": 148,
+      "max_diameter_mm": 72.5,
+      "filter": "62 mm",
+      "weight_kg": 0.73
+    },
+    {
+      "id": "75-150-f3.5",
+      "name": "75-150 mm f/3.5",
+      "focal_mm": 75,
+      "focal_tele_mm": 150,
+      "f_stop": 3.5,
+      "f_closed": 32,
+      "close_focus_mm": 1000,
+      "length_mm": 117,
+      "max_diameter_mm": 65,
+      "filter": "52 mm",
+      "weight_kg": 0.52
+    }
+  ],
+  "sources": {
+    "brochure": {
+      "title": "Nikkor lenses, PDF page 31",
+      "publisher": "Nikon",
+      "url": "https://www.desnoulez.fr/wp-content/uploads/2025/09/Nikkor-Lenses-Brochure-1984.pdf",
+      "date": "1984",
+      "accessed": "2026-12-28",
+      "note": "A scan on a photographer's site"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "brochure",
+      "grade": "published",
+      "note": "Close focus is the closest distance marked on the lens. Length is from the lens mount."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "covered_area_mm": {
+      "grade": "derived",
+      "note": "Made for Nikon's 35 mm film cameras"
+    }
+  },
+  "gaps": [
+    "Image circle",
+    "Front diameter",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing",
+    "Magnification"
+  ]
+}
