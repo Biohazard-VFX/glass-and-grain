@@ -88,6 +88,7 @@ export const series = z.strictObject({
       t_stop: mm.optional(),
       f_stop: mm.optional(),
       f_stop_tele: mm.optional().describe("Widest stop at the long end of a zoom, when it is slower there"),
+      f_closed: mm.optional().describe("Smallest aperture, for a lens marked in f-numbers"),
       t_closed: mm.optional(),
       close_focus_mm: mm.optional().describe("From the image plane unless the evidence says otherwise"),
       entrance_pupil_mm: z.number().optional().describe("In front of the image plane, focused at infinity"),

@@ -54,6 +54,7 @@ export function check(c: Catalog): string[] {
     if (new Set(r.lenses.map((l) => l.id)).size !== r.lenses.length) say("two lenses share an id");
     for (const l of r.lenses) {
       if (l.t_closed && l.t_stop && l.t_closed <= l.t_stop) say(`${l.id}: closes to a wider stop than it opens`);
+      if (l.f_closed && l.f_stop && l.f_closed <= (l.f_stop_tele ?? l.f_stop)) say(`${l.id}: closes to a wider stop than it opens`);
       if (l.t_stop && l.f_stop && l.t_stop < l.f_stop) say(`${l.id}: a T-stop can't beat its f-number`);
       if (l.f_stop_tele && (!l.focal_tele_mm || !l.f_stop || l.f_stop_tele <= l.f_stop)) say(`${l.id}: f_stop_tele is only for a zoom that is slower at its long end`);
     }
