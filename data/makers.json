@@ -11,6 +11,7 @@
     "name": "RED",
     "url": "https://www.red.com"
   },
+  "thypoch": { "name": "Thypoch", "url": "https://thypoch.com" },
   "tokina": {
     "name": "Tokina",
     "url": "https://www.tokinacinemausa.com"
@@ -39,6 +40,7 @@
     "name": "Kodak",
     "url": "https://www.kodak.com"
   },
+  "kowa": { "name": "Kowa", "url": "https://www.kowa-opt.co.jp" },
   "leica": {
     "name": "Leica",
     "url": "https://leica-camera.com"
@@ -55,6 +57,7 @@
     "name": "SIGMA",
     "url": "https://www.sigma-global.com/en/cine-lenses/"
   },
+  "samyang": { "name": "Samyang", "url": "https://www.samyanglens.com" },
   "schneider": {
     "name": "Schneider-Kreuznach",
     "url": "https://schneiderkreuznach.com"
@@ -119,6 +122,7 @@
     "name": "Kinefinity",
     "url": "https://kinefinity.com"
   },
+  "whitepoint": { "name": "Whitepoint Optics", "url": "https://www.whitepointoptics.com" },
   "z-cam": {
     "name": "Z CAM",
     "url": "https://www.z-cam.com"

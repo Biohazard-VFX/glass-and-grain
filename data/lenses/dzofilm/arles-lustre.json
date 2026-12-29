@@ -1,0 +1,156 @@
+{
+  "name": "Arles Lustre",
+  "maker": "dzofilm",
+  "use": "cinema",
+  "image_circle_mm": 46.5,
+  "squeeze": 1,
+  "mounts": [
+    "pl",
+    "ef"
+  ],
+  "lenses": [
+    {
+      "id": "14",
+      "name": "14 mm",
+      "focal_mm": 14,
+      "t_stop": 2.2,
+      "t_closed": 22,
+      "close_focus_mm": 280,
+      "length_mm": 121.8,
+      "front_diameter_mm": 95,
+      "weight_kg": 1.646
+    },
+    {
+      "id": "21",
+      "name": "21 mm",
+      "focal_mm": 21,
+      "t_stop": 1.6,
+      "t_closed": 22,
+      "close_focus_mm": 330,
+      "length_mm": 121.8,
+      "front_diameter_mm": 95,
+      "filter": "M86",
+      "weight_kg": 1.5
+    },
+    {
+      "id": "25",
+      "name": "25 mm",
+      "focal_mm": 25,
+      "t_stop": 1.6,
+      "t_closed": 22,
+      "close_focus_mm": 350,
+      "length_mm": 121.8,
+      "front_diameter_mm": 95,
+      "filter": "M86",
+      "weight_kg": 1.49
+    },
+    {
+      "id": "35",
+      "name": "35 mm",
+      "focal_mm": 35,
+      "t_stop": 1.6,
+      "t_closed": 22,
+      "close_focus_mm": 350,
+      "length_mm": 121.8,
+      "front_diameter_mm": 95,
+      "filter": "M86",
+      "weight_kg": 1.65
+    },
+    {
+      "id": "40",
+      "name": "40 mm",
+      "focal_mm": 40,
+      "t_stop": 1.6,
+      "t_closed": 22,
+      "close_focus_mm": 400,
+      "length_mm": 121.8,
+      "front_diameter_mm": 95,
+      "filter": "M86",
+      "weight_kg": 1.633
+    },
+    {
+      "id": "50",
+      "name": "50 mm",
+      "focal_mm": 50,
+      "t_stop": 1.6,
+      "t_closed": 22,
+      "close_focus_mm": 500,
+      "length_mm": 121.8,
+      "front_diameter_mm": 95,
+      "filter": "M86",
+      "weight_kg": 1.688
+    },
+    {
+      "id": "75",
+      "name": "75 mm",
+      "focal_mm": 75,
+      "t_stop": 1.6,
+      "t_closed": 22,
+      "close_focus_mm": 750,
+      "length_mm": 121.8,
+      "front_diameter_mm": 95,
+      "filter": "M86",
+      "weight_kg": 1.662
+    },
+    {
+      "id": "100",
+      "name": "100 mm",
+      "focal_mm": 100,
+      "t_stop": 1.6,
+      "t_closed": 22,
+      "close_focus_mm": 900,
+      "length_mm": 121.8,
+      "front_diameter_mm": 95,
+      "filter": "M86",
+      "weight_kg": 1.83
+    },
+    {
+      "id": "135",
+      "name": "135 mm",
+      "focal_mm": 135,
+      "t_stop": 2.2,
+      "t_closed": 22,
+      "close_focus_mm": 980,
+      "length_mm": 130.8,
+      "front_diameter_mm": 95,
+      "filter": "M86",
+      "weight_kg": 1.846
+    },
+    {
+      "id": "180",
+      "name": "180 mm",
+      "focal_mm": 180,
+      "t_stop": 2.8,
+      "t_closed": 22,
+      "close_focus_mm": 1070,
+      "length_mm": 130.8,
+      "front_diameter_mm": 95,
+      "filter": "M86",
+      "weight_kg": 1.675
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "title": "DZOFILM Arles Lustre brochure, page 2",
+      "publisher": "DZOFILM",
+      "url": "https://offload-assets.framercoder.com/689046c9-6715-4224-91fe-38575c77a6c2/e3676520-12d2-4a00-8ced-a92cb2f49b56_DZOFILM_Arles_Lustre_Brochures_EN.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Close focus is from the sensor plane. Length is from the front of the lens to the mount flange. Length is for the PL mount."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "gaps": [
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

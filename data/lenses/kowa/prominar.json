@@ -1,0 +1,92 @@
+{
+  "name": "Prominar",
+  "maker": "kowa",
+  "use": "photo",
+  "squeeze": 1,
+  "mounts": [
+    "mft"
+  ],
+  "lenses": [
+    {
+      "id": "8-5",
+      "name": "8.5 mm",
+      "focal_mm": 8.5,
+      "f_stop": 2.8,
+      "t_stop": 3.0,
+      "close_focus_mm": 200,
+      "magnification": 0.08,
+      "length_mm": 86.8,
+      "filter": "86 mm, on the hood",
+      "weight_kg": 0.44,
+      "angle_of_view": {
+        "format": "Micro Four Thirds",
+        "horizontal": 93.5,
+        "vertical": 77.1,
+        "diagonal": 106.0
+      }
+    },
+    {
+      "id": "12",
+      "name": "12 mm",
+      "focal_mm": 12,
+      "f_stop": 1.8,
+      "t_stop": 1.9,
+      "close_focus_mm": 200,
+      "magnification": 0.1,
+      "length_mm": 90.5,
+      "filter": "72 mm",
+      "weight_kg": 0.475,
+      "angle_of_view": {
+        "format": "Micro Four Thirds",
+        "horizontal": 74.9,
+        "vertical": 59.6,
+        "diagonal": 86.8
+      }
+    },
+    {
+      "id": "25",
+      "name": "25 mm",
+      "focal_mm": 25,
+      "f_stop": 1.8,
+      "t_stop": 1.9,
+      "close_focus_mm": 250,
+      "magnification": 0.154,
+      "length_mm": 94,
+      "filter": "55 mm",
+      "weight_kg": 0.4,
+      "angle_of_view": {
+        "format": "Micro Four Thirds",
+        "horizontal": 40.9,
+        "vertical": 31.1,
+        "diagonal": 50.2
+      }
+    }
+  ],
+  "sources": {
+    "catalog": {
+      "title": "KOWA PROMINAR lens catalog (Japanese), PDF page 2",
+      "publisher": "Kowa",
+      "url": "https://optical.kowa-opt.co.jp/ts/product/pdf/catalog_kowa-prominar-lense.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "catalog",
+      "grade": "published",
+      "note": "Length and weight are without the hood. The catalog does not say where close focus or length is measured from. Magnification is printed as a ratio."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    }
+  },
+  "gaps": [
+    "Image circle",
+    "Front diameter",
+    "Smallest aperture",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

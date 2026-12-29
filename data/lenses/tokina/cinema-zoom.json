@@ -54,6 +54,20 @@
       "weight_kg": 1.03,
       "filter": "86mm P=1.0",
       "magnification": 0.104
+    },
+    {
+      "id": "16-28",
+      "name": "16-28 mm",
+      "focal_mm": 16,
+      "focal_tele_mm": 28,
+      "t_stop": 3,
+      "t_closed": 22,
+      "close_focus_mm": 280,
+      "length_mm": 127,
+      "front_diameter_mm": 114,
+      "weight_kg": 1.5,
+      "filter": "112mm",
+      "magnification": 0.19
     }
   ],
   "sources": {
@@ -62,6 +76,13 @@
       "publisher": "Kenko Tokina",
       "url": "https://www.kenko-pi.co.jp/pdf%20/TKN_CinemaZoom202211.pdf",
       "date": "2022-11",
+      "accessed": "2026-12-28"
+    },
+    "sheet-16-28": {
+      "title": "Tokina Cinema ATX 16-28 mm T3 catalogue (Japanese), page 2",
+      "publisher": "Kenko Tokina",
+      "url": "https://www.kenko-pi.co.jp/pdf/CinemaATX_16_28_201506.pdf",
+      "date": "2015-06",
       "accessed": "2026-12-28"
     }
   },
@@ -74,9 +95,15 @@
     "squeeze": {
       "grade": "derived",
       "note": "Spherical lenses"
+    },
+    "lenses.16-28": {
+      "source": "sheet-16-28",
+      "grade": "published",
+      "note": "For Super 35, in PL and EF only. Length is from the front of the lens to the PL flange. The sheet does not say where close focus is measured from or which mount the weight is for."
     }
   },
   "gaps": [
+    "Image circle of the 16-28 mm",
     "Entrance pupils",
     "Distortion and shading by focus and stop",
     "Breathing"
