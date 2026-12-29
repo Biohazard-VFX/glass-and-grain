@@ -1,0 +1,346 @@
+{
+  "name": "Loxia",
+  "maker": "zeiss",
+  "use": "photo",
+  "covered_area_mm": [36, 24],
+  "squeeze": 1,
+  "mounts": [
+    "e"
+  ],
+  "lenses": [
+    {
+      "id": "21-f2.8",
+      "name": "21 mm f/2.8",
+      "focal_mm": 21,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 250,
+      "entrance_pupil_mm": 66.89,
+      "magnification": 0.128,
+      "image_circle_mm": 43.3,
+      "length_mm": 72,
+      "max_diameter_mm": 62.1,
+      "filter": "52 mm",
+      "weight_kg": 0.394,
+      "performance": [
+        {
+          "id": "light-f2.8",
+          "quantity": "illumination",
+          "note": "The sheet doesn't give the focus distance",
+          "f_stop": 2.8,
+          "image_height_mm": [10, 12, 14, 16, 18, 20, 21],
+          "percent": [83.6, 75.7, 67.1, 58.1, 49.7, 42.7, 39.9]
+        },
+        {
+          "id": "distortion-1to30",
+          "quantity": "distortion",
+          "note": "At a magnification of 1:30",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [0, -0.05, -0.26, -0.54, -0.88, -1.24, -1.56, -1.85, -2.05, -2.08, -1.91, -1.8]
+        },
+        {
+          "id": "mtf-f2.8-40",
+          "quantity": "mtf",
+          "f_stop": 2.8,
+          "cycles_per_mm": 40,
+          "focus_mm": "infinity",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "sagittal": [81.8, 80.8, 79.9, 76, 69.7, 63.6, 60.4, 58.3, 55.6, 52.8, 50.3, 49.1],
+          "tangential": [81.8, 81.5, 78.9, 75.3, 70.7, 65.7, 61.9, null, 52.9, 44.2, 35.7, 31.3]
+        }
+      ]
+    },
+    {
+      "id": "25-f2.4",
+      "name": "25 mm f/2.4",
+      "focal_mm": 25,
+      "f_stop": 2.4,
+      "f_closed": 22,
+      "close_focus_mm": 250,
+      "entrance_pupil_mm": 64.5,
+      "magnification": 0.156,
+      "image_circle_mm": 43,
+      "length_mm": 74.5,
+      "max_diameter_mm": 62,
+      "filter": "52 mm",
+      "weight_kg": 0.393,
+      "performance": [
+        {
+          "id": "light-f2.4",
+          "quantity": "illumination",
+          "f_stop": 2.4,
+          "focus_mm": "infinity",
+          "image_height_mm": [0, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [99.9, 94.5, 90.1, 84.5, 77.9, 70.3, 62.3, 54.3, 47, 41.2, 39]
+        },
+        {
+          "id": "distortion-1to30",
+          "quantity": "distortion",
+          "note": "At a magnification of 1:30",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [0.01, -0.03, -0.09, -0.22, -0.41, -0.62, -0.84, -1.04, -1.21, -1.32, -1.35, -1.35]
+        },
+        {
+          "id": "mtf-f2.4-40",
+          "quantity": "mtf",
+          "f_stop": 2.4,
+          "cycles_per_mm": 40,
+          "focus_mm": "infinity",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "sagittal": [75.8, 75.3, 75.5, 73.8, 70.7, 66.9, 62.2, 57.1, 53.7, 53, 51.3, 50.3],
+          "tangential": [75.8, 74.4, 73, 70.9, 68.4, 65, 59.7, 53.6, 49.2, 46.9, 43.1, 41]
+        }
+      ]
+    },
+    {
+      "id": "35-f2",
+      "name": "35 mm f/2",
+      "focal_mm": 35,
+      "f_stop": 2,
+      "f_closed": 22,
+      "close_focus_mm": 300,
+      "entrance_pupil_mm": 51.57,
+      "magnification": 0.172,
+      "image_circle_mm": 43,
+      "length_mm": 59.2,
+      "max_diameter_mm": 62.1,
+      "filter": "52 mm",
+      "weight_kg": 0.34,
+      "performance": [
+        {
+          "id": "light-f2",
+          "quantity": "illumination",
+          "f_stop": 2,
+          "note": "The sheet doesn't give the focus distance",
+          "image_height_mm": [0, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [99.5, 96, 89.8, 82.1, 73.5, 64.7, 56, 47.6, 39.6, 31.9, 28.1]
+        },
+        {
+          "id": "distortion-1to30",
+          "quantity": "distortion",
+          "note": "At a magnification of 1:30",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [0, 0, -0.01, -0.02, -0.03, -0.04, -0.06, -0.07, -0.08, -0.09, -0.09, -0.09]
+        },
+        {
+          "id": "mtf-f2-10",
+          "quantity": "mtf",
+          "f_stop": 2,
+          "cycles_per_mm": 10,
+          "note": "The sheet doesn't give the focus distance",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "sagittal": [92.3, 88.2, 84.2, 80.2, 75.9, 71.6, 69.5, 67.3, 65, 62.2, 57, 53.7],
+          "tangential": [92.3, 85.9, 79.7, 75.2, 72.1, 70.8, 73.3, 77, 78.3, 73.4, 57.8, 46.4]
+        },
+        {
+          "id": "mtf-f2-20",
+          "quantity": "mtf",
+          "f_stop": 2,
+          "cycles_per_mm": 20,
+          "note": "The sheet doesn't give the focus distance",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "sagittal": [80.2, 75.3, 70.4, 66.2, 62.3, 59.1, 56.8, 55, 53.5, 52.4, 47.9, null],
+          "tangential": [80.2, 71.6, 62.9, null, null, 48.1, 52.5, 59.9, 61.7, null, 33.2, 22.9]
+        },
+        {
+          "id": "mtf-f2-40",
+          "quantity": "mtf",
+          "f_stop": 2,
+          "cycles_per_mm": 40,
+          "note": "The sheet doesn't give the focus distance",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "sagittal": [59.2, 54.5, 49.6, 44.6, 39.2, 35.2, 34.1, 34.5, 36.1, 39.1, 37.2, 35.8],
+          "tangential": [59.2, 50.3, 41.2, 33.6, 26.9, 24, 29.7, 39.3, 40.6, 28.2, 16.8, 10.9]
+        }
+      ]
+    },
+    {
+      "id": "50-f2",
+      "name": "50 mm f/2",
+      "focal_mm": 50,
+      "f_stop": 2,
+      "f_closed": 22,
+      "close_focus_mm": 450,
+      "entrance_pupil_mm": 22.95,
+      "magnification": 0.145,
+      "image_circle_mm": 43,
+      "length_mm": 59.2,
+      "max_diameter_mm": 62.1,
+      "filter": "52 mm",
+      "weight_kg": 0.32,
+      "performance": [
+        {
+          "id": "light-f2",
+          "quantity": "illumination",
+          "note": "The sheet doesn't give the focus distance",
+          "f_stop": 2,
+          "image_height_mm": [10, 12, 14, 16, 18, 20, 21],
+          "percent": [90.6, 85, 78.3, 71.2, 64.2, 58.3, 56]
+        },
+        {
+          "id": "distortion-1to30",
+          "quantity": "distortion",
+          "note": "At a magnification of 1:30",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [0, -0.02, -0.05, -0.09, -0.17, -0.29, -0.45, -0.62, -0.82, -1.05, -1.3, -1.44]
+        },
+        {
+          "id": "mtf-f2-20",
+          "quantity": "mtf",
+          "f_stop": 2,
+          "cycles_per_mm": 20,
+          "note": "The sheet doesn't give the focus distance",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "sagittal": [79.1, 78.8, 78.5, 76.1, 71.9, 67.6, 63.6, 59.7, 57.3, 55.5, 45.6, 39.8],
+          "tangential": [79.1, null, 79.1, 78, 76.3, 74.5, 73, 71.2, 68, null, null, 50.9]
+        },
+        {
+          "id": "mtf-f2-40",
+          "quantity": "mtf",
+          "f_stop": 2,
+          "cycles_per_mm": 40,
+          "note": "The sheet doesn't give the focus distance",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "sagittal": [50.7, 51, 50.9, 47.3, 40.1, 33.2, 27.7, 23.4, 24.8, 33.6, 30.5, 28.1],
+          "tangential": [50.7, 51.7, 54.3, 54.6, 53.3, 51.2, 48.4, 45, 40.9, null, null, 28.8]
+        }
+      ]
+    },
+    {
+      "id": "85-f2.4",
+      "name": "85 mm f/2.4",
+      "focal_mm": 85,
+      "f_stop": 2.4,
+      "f_closed": 22,
+      "close_focus_mm": 800,
+      "entrance_pupil_mm": 58.7,
+      "magnification": 0.139,
+      "image_circle_mm": 43,
+      "length_mm": 94.8,
+      "max_diameter_mm": 62.5,
+      "filter": "52 mm",
+      "weight_kg": 0.594,
+      "performance": [
+        {
+          "id": "light-f2.4",
+          "quantity": "illumination",
+          "f_stop": 2.4,
+          "note": "The sheet doesn't give the focus distance",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [100, 97.5, 94.1, 90, 85.3, 80, 74.6, 68.8, 63.1, 57.8, 52.7, 50.5]
+        },
+        {
+          "id": "distortion-1to30",
+          "quantity": "distortion",
+          "note": "At a magnification of 1:30",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [-0.01, 0.06, 0.13, 0.2, 0.3, 0.41, 0.53, 0.64, 0.77, 0.9, 1.04, 1.11]
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "sheet-21-f2.8": {
+      "title": "Data sheet: ZEISS Loxia 2.8/21",
+      "publisher": "ZEISS",
+      "url": "https://www.zeiss.com/content/dam/pno/downloads/photo-lenses/datasheets/loxia-lenses/datasheet-zeiss-loxia-2821.pdf",
+      "date": "2016-11",
+      "accessed": "2026-12-28"
+    },
+    "sheet-25-f2.4": {
+      "title": "Data sheet: ZEISS Loxia 2.4/25",
+      "publisher": "ZEISS",
+      "url": "https://www.zeiss.com/content/dam/pno/downloads/photo-lenses/datasheets/loxia-lenses/datasheet-zeiss-loxia-2425.pdf",
+      "date": "2017-12",
+      "accessed": "2026-12-28"
+    },
+    "sheet-35-f2": {
+      "title": "Data sheet: ZEISS Loxia 2.0/35",
+      "publisher": "ZEISS",
+      "url": "https://www.zeiss.com/content/dam/pno/downloads/photo-lenses/datasheets/loxia-lenses/datasheet-zeiss-loxia-235.pdf",
+      "date": "2017-04",
+      "accessed": "2026-12-28"
+    },
+    "sheet-50-f2": {
+      "title": "Data sheet: ZEISS Loxia 2.0/50",
+      "publisher": "ZEISS",
+      "url": "https://www.zeiss.com/content/dam/pno/downloads/photo-lenses/datasheets/loxia-lenses/datasheet-zeiss-loxia-250.pdf",
+      "date": "2016-12",
+      "accessed": "2026-12-28"
+    },
+    "sheet-85-f2.4": {
+      "title": "Data sheet: ZEISS Loxia 2.4/85",
+      "publisher": "ZEISS",
+      "url": "https://www.zeiss.com/content/dam/pno/downloads/photo-lenses/datasheets/loxia-lenses/datasheet-zeiss-loxia-2485.pdf",
+      "date": "2017-11",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet-21-f2.8",
+      "grade": "published",
+      "note": "Each lens has its own data sheet."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "lenses.21-f2.8": {
+      "source": "sheet-21-f2.8",
+      "grade": "published"
+    },
+    "lenses.21-f2.8.performance": {
+      "source": "sheet-21-f2.8",
+      "grade": "published",
+      "note": "Traced from the charts on the data sheet. Values that could not be told apart are left out. Zeiss gives sharpness for white light. Distortion is the chart measured with the camera's correction off."
+    },
+    "lenses.25-f2.4": {
+      "source": "sheet-25-f2.4",
+      "grade": "published"
+    },
+    "lenses.25-f2.4.performance": {
+      "source": "sheet-25-f2.4",
+      "grade": "published",
+      "note": "Traced from the charts on the data sheet. Values that could not be told apart are left out. Zeiss gives sharpness for white light. Distortion is the chart measured with the camera's correction off."
+    },
+    "lenses.35-f2": {
+      "source": "sheet-35-f2",
+      "grade": "published"
+    },
+    "lenses.35-f2.performance": {
+      "source": "sheet-35-f2",
+      "grade": "published",
+      "note": "Traced from the charts on the data sheet. Values that could not be told apart are left out. Zeiss gives sharpness for white light. Distortion is the chart measured with the camera's correction off."
+    },
+    "lenses.50-f2": {
+      "source": "sheet-50-f2",
+      "grade": "published"
+    },
+    "lenses.50-f2.performance": {
+      "source": "sheet-50-f2",
+      "grade": "published",
+      "note": "Traced from the charts on the data sheet. Values that could not be told apart are left out. Zeiss gives sharpness for white light. Distortion is the chart measured with the camera's correction off."
+    },
+    "lenses.85-f2.4": {
+      "source": "sheet-85-f2.4",
+      "grade": "published"
+    },
+    "lenses.85-f2.4.performance": {
+      "source": "sheet-85-f2.4",
+      "grade": "published",
+      "note": "Traced from the charts on the data sheet. Values that could not be told apart are left out. Zeiss gives sharpness for white light. Distortion is the chart measured with the camera's correction off."
+    }
+  },
+  "gaps": [
+    "Curves that could not be read reliably. 21 mm f/2.8: vignetting at f/4, vignetting at f/5.6, sharpness at f/2.8, 10 and 20 cycles per mm, sharpness at f/5.6",
+    "Curves that could not be read reliably. 25 mm f/2.4: vignetting at f/4, vignetting at f/5.6, sharpness at f/2.4, 10 and 20 cycles per mm, sharpness at f/5.6",
+    "Curves that could not be read reliably. 35 mm f/2: vignetting at f/4, vignetting at f/5.6, sharpness at f/5.6",
+    "Curves that could not be read reliably. 50 mm f/2: vignetting at f/4, vignetting at f/8, sharpness at f/2, 10 cycles per mm, sharpness at f/5.6",
+    "Curves that could not be read reliably. 85 mm f/2.4: vignetting at f/4, vignetting at f/5.6, sharpness at f/2.4, sharpness at f/5.6",
+    "Whether the camera's correction was on for the vignetting charts",
+    "Front diameter",
+    "Where close focus and length are measured from",
+    "Breathing"
+  ]
+}

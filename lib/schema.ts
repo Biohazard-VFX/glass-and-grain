@@ -93,7 +93,7 @@ const printed = { ...setting, focus_mm: setting.focus_mm.optional().describe("Fo
 const performance = z.discriminatedUnion("quantity", [
   z.strictObject({ ...printed, quantity: z.literal("illumination"), ...field, percent: z.array(z.number()).describe("Light left against the center, in percent") }),
   z.strictObject({ ...printed, quantity: z.literal("distortion"), ...field, percent: z.array(z.number()).describe("Positive is pincushion") }),
-  z.strictObject({ ...printed, quantity: z.literal("mtf"), cycles_per_mm: mm, ...field, sagittal: z.array(z.number()), tangential: z.array(z.number()).describe("Both in percent") }),
+  z.strictObject({ ...printed, quantity: z.literal("mtf"), cycles_per_mm: mm, ...field, sagittal: z.array(z.number().nullable()), tangential: z.array(z.number().nullable()).describe("Both in percent. null where the printed lines run too close together to read") }),
 ]);
 
 export const series = z.strictObject({

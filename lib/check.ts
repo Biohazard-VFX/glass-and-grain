@@ -58,6 +58,7 @@ export function check(c: Catalog): string[] {
         const curves = q.quantity === "mtf" ? { sagittal: q.sagittal, tangential: q.tangential } : { percent: q.percent };
         for (const [k, v] of Object.entries(curves)) if (v.length !== q.image_height_mm.length) say(`${l.id} ${q.id} ${k} has ${v.length} points for ${q.image_height_mm.length} heights`);
         if (q.image_height_mm.some((h, i) => i > 0 && h <= q.image_height_mm[i - 1])) say(`${l.id} ${q.id}: heights must rise from the center out`);
+        if (q.quantity === "mtf" && q.image_height_mm.some((_, i) => q.sagittal[i] === null && q.tangential[i] === null)) say(`${l.id} ${q.id}: leave out a height where neither line could be read`);
         if (l.focal_tele_mm && !q.focal_mm) say(`${l.id} ${q.id}: say which focal length the zoom was set to`);
         if (q.quantity === "illumination")
           for (const o of l.performance!) {
