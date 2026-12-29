@@ -28,10 +28,10 @@ export function lensStars(l: Lens): Simulation {
   return rate(count === 3 ? 2 : count ? 1 : 0, [...curves, ["Bokeh and flare", false]]);
 }
 
-/** No camera can pass one star yet: the catalog has no field for color response or noise because no source for them has been read. */
-export function cameraStars(c: Camera): Simulation {
+/** No camera can reach three stars yet: the catalog has no field for noise because no source for it has been read. */
+export function cameraStars(c: Camera, response: boolean): Simulation {
   const curve = !!c.colour?.length;
-  return rate(curve ? 1 : 0, [["Log curve and gamut", curve], ["Color response", false], ["Noise", false]]);
+  return rate(curve && response ? 2 : curve || response ? 1 : 0, [["Log curve and gamut", curve], ["Color response", response], ["Noise", false]]);
 }
 
 export function filmStars(f: Film): Simulation {

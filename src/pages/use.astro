@@ -13,6 +13,7 @@ const resources = [
   ["mounts", "Lens mounts"],
   ["colour", "Log curves and gamuts"],
   ["measurements", "Measured lenses"],
+  ["responses", "Measured camera color response (Apache 2.0)"],
 ];
 const install = [
   ["Agent skill", "npx skills add Biohazard-VFX/glass-and-grain --skill glass-and-grain"],
@@ -141,6 +142,9 @@ const gg_design *lens = gg_find_design("zeiss-super-speed-35-1975");
   <div class="source">
     <a href={`${REPO}/blob/main/LICENSE`}>
       MIT License <Icon name="external" />
+    </a>
+    <a href={`${REPO}/blob/main/data/responses/LICENSE`}>
+      Camera color response: Apache License 2.0 <Icon name="external" />
     </a>
     <a href={`${REPO}/blob/main/CONTRIBUTING.md`}>
       Contributing <Icon name="external" />

@@ -269,9 +269,26 @@ export const colour = z.strictObject({
   }).describe("A curve that a single log and a straight line can't hold. x is scene linear with middle grey at 0.18.")]).describe("Signal is the code value over the highest code, so 1023 in 10 bits. It is not scaled to video levels."),
 });
 
+const channel = z.array(z.number().min(0));
+export const response = z.strictObject({
+  ...record,
+  camera: key.describe("The camera in this catalog that was measured. Never a sibling with the same sensor"),
+  license: z.literal("Apache-2.0").describe("These records are not under the MIT License. See data/responses/LICENSE"),
+  quantity: z.enum(["energy", "photon", "unknown"]).describe("Response per unit of light energy, or per photon"),
+  scale: z.enum(["shared", "per channel"]).describe("Shared when the highest of the three peaks is 1, per channel when each peak is"),
+  includes_lens: z.union([z.boolean(), z.literal("unknown")]),
+  includes_filter_stack: z.union([z.boolean(), z.literal("unknown")]).describe("Whether the light went through the camera's own infrared and low-pass filters"),
+  white_balance: z.enum(["none", "applied", "unknown"]),
+  raw_channels: z.strictObject({ red: z.string(), green: z.string(), blue: z.string() }).describe("The raw channel each curve is for, as the source names it"),
+  nm: z.array(mm).min(2),
+  red: channel,
+  green: channel,
+  blue: channel,
+}).describe("Measured color response of a camera");
+
 export const makers = z.record(slug, z.strictObject({ name: z.string(), url: z.url() }));
 
-export const KINDS = { cameras: camera, lenses: series, designs: design, films: film, formats: format, mounts: mount, colour, measurements: measurement } as const;
+export const KINDS = { cameras: camera, lenses: series, designs: design, films: film, formats: format, mounts: mount, colour, measurements: measurement, responses: response } as const;
 export type Kind = keyof typeof KINDS;
 export type Camera = z.infer<typeof camera> & { id: string };
 export type Series = z.infer<typeof series> & { id: string };
@@ -281,5 +298,6 @@ export type Format = z.infer<typeof format> & { id: string };
 export type Mount = z.infer<typeof mount> & { id: string };
 export type Colour = z.infer<typeof colour> & { id: string };
 export type Measurement = z.infer<typeof measurement> & { id: string };
+export type Response = z.infer<typeof response> & { id: string };
 export type Claim = z.infer<typeof claim>;
 export type Source = z.infer<typeof source>;
