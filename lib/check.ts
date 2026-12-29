@@ -11,7 +11,7 @@ const SKIP = new Set(["id", "name", "maker", "notes", "gaps", "sources", "eviden
 function paths(value: unknown, at = ""): string[] {
   if (Array.isArray(value) && value.every((v) => typeof v !== "object" || v === null)) return [at];
   if (value && typeof value === "object")
-    return Object.entries(value).flatMap(([k, v]) => (at === "" && SKIP.has(k) ? [] : paths(v, at ? `${at}.${(v as { id?: string })?.id ?? k}` : k)));
+    return Object.entries(value).flatMap(([k, v]) => (k === "simulation" || (at === "" && SKIP.has(k)) ? [] : paths(v, at ? `${at}.${(v as { id?: string })?.id ?? k}` : k)));
   return [at];
 }
 
@@ -53,6 +53,14 @@ export function check(c: Catalog): string[] {
     for (const m of r.mounts) if (!mounts.has(m)) say(`unknown mount ${m}`);
     if (new Set(r.lenses.map((l) => l.id)).size !== r.lenses.length) say("two lenses share an id");
     for (const l of r.lenses) {
+      if (new Set(l.performance?.map((q) => q.id)).size !== (l.performance?.length ?? 0)) say(`${l.id}: two curves share an id`);
+      for (const q of l.performance ?? []) {
+        const curves = q.quantity === "mtf" ? { sagittal: q.sagittal, tangential: q.tangential } : { percent: q.percent };
+        for (const [k, v] of Object.entries(curves)) if (v.length !== q.image_height_mm.length) say(`${l.id} ${q.id} ${k} has ${v.length} points for ${q.image_height_mm.length} heights`);
+        if (q.image_height_mm.some((h, i) => i > 0 && h <= q.image_height_mm[i - 1])) say(`${l.id} ${q.id}: heights must rise from the center out`);
+        if (l.focal_tele_mm && !q.focal_mm) say(`${l.id} ${q.id}: say which focal length the zoom was set to`);
+        if (q.quantity !== "distortion" && !q.f_stop && !q.t_stop) say(`${l.id} ${q.id}: say which stop the curve is for`);
+      }
       if (l.focal_exact_mm && (l.focal_tele_mm || off(l.focal_exact_mm, l.focal_mm) > 0.08)) say(`${l.id}: focal_exact_mm is for a prime, and close to the focal length in its name`);
       if (l.t_closed && l.t_stop && l.t_closed <= l.t_stop) say(`${l.id}: closes to a wider stop than it opens`);
       if (l.f_closed && l.f_stop && l.f_closed <= (l.f_stop_tele ?? l.f_stop)) say(`${l.id}: closes to a wider stop than it opens`);

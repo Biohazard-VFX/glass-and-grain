@@ -2,6 +2,7 @@
 import Icon from "~/src/components/Icon.astro";
 import Record from "../../components/Record.astro";
 import Specs from "../../components/Specs.astro";
+import Simulation from "../../components/Simulation.astro";
 import Plot from "../../components/Plot.astro";
 import { petzvalGrain } from "~/lib/petzval";
 import { films, maker } from "../../catalog";
@@ -38,6 +39,7 @@ const tones = { red: "red", green: "green", blue: "blue" } as const;
   title={`${maker(f.maker)} ${f.name}`}
   file={grain ? `grain/${f.id.replace("/", "-")}` : undefined}
 >
+  <Simulation simulation={f.simulation} />
   {(f.characteristic || mono) && (
   <figure class="strip" data-response={JSON.stringify(f.characteristic ?? null)}>
     <div class:list={["perf", { mono }]}>

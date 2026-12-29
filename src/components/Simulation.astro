@@ -1,0 +1,59 @@
+---
+import Stars from "./Stars.astro";
+import type { Simulation } from "~/lib/stars";
+interface Props {
+  simulation: Simulation;
+}
+const { simulation: s } = Astro.props;
+---
+
+<section class="simulation" data-simulation>
+  <a href="/simulation/">Simulation <Stars stars={s.stars} size={16} /></a>
+  <p data-has hidden={!s.has.length}><span>On record</span> <b>{s.has.join(", ")}</b></p>
+  <p data-missing hidden={!s.missing.length}><span>Missing</span> <b>{s.missing.join(", ")}</b></p>
+</section>
+<style>
+  .simulation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 28px;
+    margin-bottom: 20px;
+    padding-block: 10px;
+    border-block: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .simulation[hidden],
+  p[hidden] {
+    display: none;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 28px;
+    font-weight: 550;
+  }
+  a:hover {
+    color: var(--active);
+  }
+  p {
+    margin: 0;
+  }
+  p span {
+    margin-right: 6px;
+    color: var(--soft);
+  }
+  b {
+    font-weight: 400;
+  }
+  @media (max-width: 760px) {
+    a {
+      width: 100%;
+      min-height: 44px;
+    }
+    p {
+      width: 100%;
+    }
+  }
+</style>

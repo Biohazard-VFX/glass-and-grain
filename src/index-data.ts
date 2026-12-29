@@ -16,6 +16,7 @@ interface Entry {
   focal?: number;
   tele?: number;
   petzval?: boolean;
+  stars?: number;
   mount?: string[];
   use?: "cinema" | "photo";
 }
@@ -71,7 +72,7 @@ export const groups: Group[] = [
   {
     key: "lenses",
     label: "Lenses",
-    columns: ["Series", "Focal length", "Aperture", "Mount", "Close focus", "Front Ø", "Weight"],
+    columns: ["Series", "Simulation", "Focal length", "Aperture", "Mount", "Close focus", "Front Ø", "Weight"],
     entries: catalog.lenses.flatMap((s) =>
       s.lenses.map((l) => ({
         href: `/lenses/${s.id}/#${l.id}`,
@@ -80,6 +81,7 @@ export const groups: Group[] = [
         focal: l.focal_mm,
         tele: l.focal_tele_mm,
         petzval: !!l.petzval_design,
+        stars: l.simulation.stars,
         mount: s.mounts,
         use: s.use,
         text: keys.get(`${s.id}/${l.id}`)!,
@@ -98,7 +100,7 @@ export const groups: Group[] = [
   {
     key: "cameras",
     label: "Cameras",
-    columns: ["Camera", "Sensor size", "Resolution", "Pixel pitch", "Mount", "Modes"],
+    columns: ["Camera", "Simulation", "Sensor size", "Resolution", "Pixel pitch", "Mount", "Modes"],
     entries: catalog.cameras.map((c) => {
       const s = c.sensor,
         size = `${s.width_mm.toFixed(2)} × ${s.height_mm.toFixed(2)}`;
@@ -107,6 +109,7 @@ export const groups: Group[] = [
         brand: maker(c.maker),
         name: c.name,
         camera: c,
+        stars: c.simulation.stars,
         mount: c.mounts,
         text: [
           keys.get(c.id),
@@ -126,12 +129,13 @@ export const groups: Group[] = [
   {
     key: "films",
     label: "Film stocks",
-    columns: ["Stock", "Codes", "Balance", "EI daylight", "EI tungsten", "Process"],
+    columns: ["Stock", "Simulation", "Codes", "Balance", "EI daylight", "EI tungsten", "Process"],
     entries: catalog.films.map((f) => ({
       href: `/films/${f.id}/`,
       brand: maker(f.maker),
       name: f.name.replace(/ (\d{4}|35\d\d[DX][ID]|SO 214)$/, ""),
       film: f,
+      stars: f.simulation.stars,
       text: `${keys.get(f.id)} ${f.process.toLowerCase()} ${f.kind.replace("colour", "color")} ${balance(f).toLowerCase()} ${tungsten(f) ? "tungsten" : f.exposure_index && !mono(f) ? "daylight" : ""}`,
       values: [
         f.codes.join(" / "),

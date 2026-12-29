@@ -1,0 +1,161 @@
+---
+import Base from "../layouts/Base.astro";
+import Stars from "../components/Stars.astro";
+import { cameras, films, lenses } from "../catalog";
+const all = lenses.flatMap((s) => s.lenses);
+const kinds = [
+  { name: "Lenses", href: "/lenses/", list: all },
+  { name: "Cameras", href: "/cameras/", list: cameras },
+  { name: "Film stocks", href: "/films/", list: films },
+];
+const levels = [
+  { stars: 3, text: "Everything a simulation needs is on record." },
+  { stars: 2, text: "It can be simulated, with gaps." },
+  { stars: 1, text: "Only part of it can be simulated, such as vignetting." },
+  { stars: 0, text: "It exists. Nothing on record shows how it looks." },
+];
+const needs = [
+  ["Lenses", "A patent design believed to be the lens", "Vignetting, distortion and sharpness curves from the maker", "One or two of those curves"],
+  ["Cameras", "Log curve and gamut, color response and noise", "Log curve and gamut, and one of the other two", "Log curve and gamut"],
+  ["Film stocks", "Tone curve, color sensitivity, sharpness, grain and, for color film, dyes", "Tone curve, color sensitivity, and sharpness or grain", "Any one of them"],
+];
+const count = (list: { simulation: { stars: number } }[], n: number) => list.filter((r) => r.simulation.stars === n).length;
+---
+
+<Base title="Simulation stars" description="How much of each lens, camera and film stock in Glass and Grain can be simulated.">
+  <div class="head">
+    <h1>Simulation stars</h1>
+  </div>
+  <div class="wide">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Stars</th>
+          {kinds.map((k) => <th scope="col">{k.name}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {levels.map((v) => (
+          <tr>
+            <th scope="row"><Stars stars={v.stars} size={16} /><span>{v.text}</span></th>
+            {kinds.map((k) => (
+              <td>
+                <a href={`${k.href}?stars=${v.stars}`} aria-label={`${count(k.list, v.stars)} ${k.name.toLowerCase()} with ${v.stars} stars`}>{count(k.list, v.stars)}</a>
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <h2>What earns a star</h2>
+  <div class="needs">
+    {needs.map(([name, ...rows]) => (
+      <section>
+        <h3>{name}</h3>
+        <dl>
+          {rows.map((text, i) => (
+            <div>
+              <dt><Stars stars={3 - i} /></dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+  </div>
+  <ul>
+    <li>The site works the stars out from each record. Focal length, size, weight, close focus and image circle earn none.</li>
+    <li>Three stars means the data is there, not that the result matches the real thing exactly. Patents leave out coatings, and the lens on sale can differ from its patent.</li>
+    <li>A zoom needs a curve at two focal lengths or more for it to count.</li>
+    <li>No camera has more than one star, because color response and noise data haven’t been added for any of them.</li>
+  </ul>
+</Base>
+<style>
+  .wide {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th,
+  td {
+    padding: 12px 9px;
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  th {
+    font-weight: 500;
+  }
+  thead th {
+    border-color: var(--rule);
+    color: var(--soft);
+    font-size: 13px;
+  }
+  th:first-child {
+    padding-left: 0;
+    text-align: left;
+  }
+  tbody th span:last-child {
+    margin-left: 16px;
+  }
+  td a,
+  li a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  td a:hover {
+    color: var(--active);
+  }
+  h2 {
+    margin: 36px 0 14px;
+    font-size: 20px;
+  }
+  h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+  }
+  .needs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+  dl {
+    margin: 0;
+    font-size: 14px;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 12px;
+    padding-block: 8px;
+    border-top: 1px solid var(--line);
+  }
+  dd {
+    margin: 0;
+  }
+  ul {
+    max-width: 72ch;
+    margin: 32px 0 0;
+    padding-left: 18px;
+    color: var(--soft);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  @media (max-width: 760px) {
+    .needs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    tbody th span:last-child {
+      display: block;
+      margin: 6px 0 0;
+    }
+    td a {
+      display: inline-block;
+      padding: 12px 4px;
+    }
+  }
+</style>

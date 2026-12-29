@@ -5,6 +5,7 @@ import { mountNames } from "../catalog";
 import { groups, type Category } from "../index-data";
 import FocalRange from "./FocalRange.astro";
 import OpticalBench from "./OpticalBench.astro";
+import Stars from "./Stars.astro";
 interface Props {
   category?: Category;
 }
@@ -94,6 +95,15 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
         ))}
       </select>
     )}
+    {category && category !== "designs" && (
+      <select aria-label="Simulation" id="stars">
+        <option value="">Any stars</option>
+        <option value="3">3 stars</option>
+        <option value="2">2 stars</option>
+        <option value="1">1 star</option>
+        <option value="0">No stars</option>
+      </select>
+    )}
     <button id="reset" hidden>
       Clear
     </button>
@@ -148,9 +158,10 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
               data-tele={r.tele}
               data-mount={r.mount?.join(" ")}
               data-use={r.use}
+              data-stars={r.stars}
             >
               <th scope="row">
-                <a href={r.href} aria-label={[r.brand, r.name, ...r.brief, r.petzval ? "Petzval compatible" : ""].join(" ").trim()}>
+                <a href={r.href} aria-label={[r.brand, r.name, ...r.brief, r.stars === undefined ? "" : `${r.stars} of 3 stars`, r.petzval ? "Petzval compatible" : ""].join(" ").trim()}>
                   {r.design && (
                     <span class="sample">
                       <OpticalBench design={r.design} mini />
@@ -185,6 +196,11 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
                   <span class="identity">
                     <span>{r.brand}</span> <strong>{r.name}</strong>
                     {r.petzval && <span class="compatible">Petzval compatible</span>}
+                    {r.stars !== undefined && (
+                      <span class="rating">
+                        <Stars stars={r.stars} />
+                      </span>
+                    )}
                   </span>
                   <span class="brief">
                     {r.brief.map((v) => (
@@ -193,6 +209,11 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
                   </span>
                 </a>
               </th>
+              {r.stars !== undefined && (
+                <td>
+                  <Stars stars={r.stars} />
+                </td>
+              )}
               {r.values.map((v) => (
                 <td>{v}</td>
               ))}
@@ -430,6 +451,9 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
     font-size: 12px;
     line-height: 16px;
   }
+  .rating {
+    display: none;
+  }
   .arrow :global(svg) {
     margin-left: auto;
   }
@@ -630,6 +654,9 @@ const mounts = unique(items.flatMap((i) => i.mount ?? []));
       line-height: 18px;
       display: grid;
       gap: 4px;
+    }
+    .rating {
+      display: block;
     }
     .identity span,
     .brief span + span {

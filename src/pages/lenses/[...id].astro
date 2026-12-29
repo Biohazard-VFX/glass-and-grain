@@ -3,6 +3,7 @@ import Icon from "~/src/components/Icon.astro";
 import Record from "../../components/Record.astro";
 import Illumination from "../../components/Illumination.astro";
 import Frame from "../../components/Frame.astro";
+import Simulation from "../../components/Simulation.astro";
 import { cameras, formats, lenses, maker, measurements, mountNames, plural } from "../../catalog";
 import { stop, weight } from "../../index-data";
 export const getStaticPaths = () => lenses.map((s) => ({ params: { id: s.id }, props: { s } }));
@@ -22,6 +23,7 @@ const specs = s.lenses.map((l) => {
     id: l.id,
     f: l.focal_mm,
     petzval: l.petzval_design,
+    simulation: l.simulation,
     name: l.name,
     circle,
     area,
@@ -96,6 +98,7 @@ const twin = (l: (typeof s.lenses)[number]) =>
         </a>
       ))}
     </nav>
+    <Simulation simulation={first.simulation} />
     <div class="lens-layout">
       <section class="panel">
         <h2 data-lens>{first.name}</h2>
@@ -399,6 +402,7 @@ const twin = (l: (typeof s.lenses)[number]) =>
       name: string;
       circle?: number;
       petzval?: string;
+      simulation: { stars: number; has: string[]; missing: string[] };
       area?: [number, number];
       fields: [string, string][];
     }[];
@@ -437,6 +441,14 @@ const twin = (l: (typeof s.lenses)[number]) =>
       root.querySelector("[data-lens]")!.textContent = l.name;
       const simulate = root.querySelector<HTMLElement>("[data-simulate]")!;
       simulate.hidden = !l.petzval;
+      const rating = root.querySelector<HTMLElement>("[data-simulation]")!;
+      rating.querySelector<HTMLElement>(".stars")!.dataset.stars = String(l.simulation.stars);
+      rating.querySelector(".stars .sr")!.textContent = `${l.simulation.stars} of 3 stars`;
+      for (const key of ["has", "missing"] as const) {
+        const line = rating.querySelector<HTMLElement>(`[data-${key}]`)!;
+        line.hidden = !l.simulation[key].length;
+        line.querySelector("b")!.textContent = l.simulation[key].join(", ");
+      }
       chart.dataset.width = String(w);
       chart.dataset.height = String(h);
       chart.dataset.design = l.petzval ?? "";

@@ -4,6 +4,7 @@ import { encode, pieceAt, pieces } from "../lib/curve";
 import { coverage, fieldOfView, fitsArea, rows, search } from "../lib/geometry";
 import { claimFor, load } from "../lib/load";
 import { measurement } from "../lib/schema";
+import { filmStars, lensStars } from "../lib/stars";
 import { atD, build, elements, field, firstOrder, length, positions } from "../lib/optics";
 import { petzvalCompatible, petzvalFiles, petzvalGrain, petzvalLens, STOPS } from "../lib/petzval";
 
@@ -185,6 +186,42 @@ describe("Petzval compatibility", () => {
     expect(petzvalCompatible(d)).toBe(true);
     d.surfaces.find((f) => f.even)!.even![0] *= -1;
     expect(petzvalCompatible(d)).toBe(false);
+  });
+});
+
+describe("simulation stars", () => {
+  const master = catalog.lenses.find((s) => s.id === "arri/master-prime")!.lenses;
+  const bare = structuredClone(master.find((l) => l.id === "75")!);
+  const heights = { focus_mm: "infinity" as const, image_height_mm: [0, 10] };
+  const falloff = { id: "falloff", quantity: "illumination" as const, f_stop: 1.4, percent: [100, 60], ...heights };
+  const bend = { id: "bend", quantity: "distortion" as const, percent: [0, -1], ...heights };
+  const sharp = { id: "sharp", quantity: "mtf" as const, f_stop: 1.4, cycles_per_mm: 20, sagittal: [80, 60], tangential: [80, 50], ...heights };
+  test("a design that traces earns three, and size and weight earn none", () => {
+    expect(master.find((l) => l.id === "100")!.simulation.stars).toBe(3);
+    expect(bare.weight_kg).toBeGreaterThan(0);
+    expect(lensStars(bare).stars).toBe(0);
+  });
+  test("one curve earns one star, and all three earn two", () => {
+    expect(lensStars({ ...bare, performance: [falloff] })).toMatchObject({ stars: 1, has: ["Vignetting"] });
+    expect(lensStars({ ...bare, performance: [falloff, bend, sharp] })).toMatchObject({ stars: 2, missing: ["Bokeh and flare"] });
+  });
+  test("a zoom needs a curve at two focal lengths", () => {
+    const zoom = { ...bare, focal_tele_mm: 150 };
+    expect(lensStars({ ...zoom, performance: [{ ...falloff, focal_mm: 75 }] }).stars).toBe(0);
+    expect(lensStars({ ...zoom, performance: [{ ...falloff, focal_mm: 75 }, { ...falloff, id: "long", focal_mm: 150 }] }).stars).toBe(1);
+  });
+  test("a film loses a star with each kind of gap", () => {
+    const full = structuredClone(catalog.films.find((f) => f.simulation.stars === 3)!);
+    expect(filmStars({ ...full, dye: undefined }).stars).toBe(2);
+    expect(filmStars({ ...full, dye: undefined, spectral: undefined })).toMatchObject({ stars: 1, missing: ["Color sensitivity", "Dye colors"] });
+  });
+  test("a camera without a log curve has none", () => {
+    for (const c of catalog.cameras) expect(c.simulation.stars).toBe(c.colour?.length ? 1 : 0);
+  });
+  test("the checks catch a curve that doesn't fit its heights", () => {
+    const change = (percent: number[]) => broken((c) => (c.lenses.find((s) => s.id === "arri/master-prime")!.lenses.find((l) => l.id === "75")!.performance = [{ ...falloff, percent }]));
+    expect(change([100])).toContain("points for");
+    expect(change([100, 60])).not.toContain("falloff");
   });
 });
 

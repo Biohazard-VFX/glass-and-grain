@@ -2,19 +2,22 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { petzvalCompatible } from "./petzval";
+import { cameraStars, filmStars, lensStars, type Simulation } from "./stars";
 import { type Camera, type Claim, type Colour, type Design, type Film, type Format, KINDS, type Kind, type Measurement, makers as makersSchema, type Mount, type Series } from "./schema";
 
 /** Worked out on loading, so no file can claim it. */
 export type CatalogDesign = Design & { petzval_compatible: boolean };
 /** petzval_design is a patent design of this lens that Petzval can simulate. */
-export type CatalogSeries = Omit<Series, "lenses"> & { lenses: (Series["lenses"][number] & { petzval_design?: string })[] };
+export type CatalogSeries = Omit<Series, "lenses"> & { lenses: (Series["lenses"][number] & { petzval_design?: string; simulation: Simulation })[] };
+export type CatalogCamera = Camera & { simulation: Simulation };
+export type CatalogFilm = Film & { simulation: Simulation };
 
 export interface Catalog {
   makers: Record<string, { name: string; url: string }>;
-  cameras: Camera[];
+  cameras: CatalogCamera[];
   lenses: CatalogSeries[];
   designs: CatalogDesign[];
-  films: Film[];
+  films: CatalogFilm[];
   formats: Format[];
   mounts: Mount[];
   colour: Colour[];
@@ -48,6 +51,9 @@ export function load(root = join(process.cwd(), "data")): { catalog: Catalog; pr
     const lens = done.lenses.flatMap((s) => s.lenses.map((l) => ({ id: `${s.id}/${l.id}`, l }))).find((x) => x.id === d.lens);
     if (lens) lens.l.petzval_design = d.id;
   }
+  for (const s of done.lenses) for (const l of s.lenses) l.simulation = lensStars(l);
+  for (const r of done.cameras) r.simulation = cameraStars(r);
+  for (const r of done.films) r.simulation = filmStars(r);
   return { catalog: done, problems };
 }
 
