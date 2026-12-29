@@ -21,7 +21,8 @@ const rate = (stars: Simulation["stars"], parts: Part[]): Simulation => ({
 export function lensStars(l: Lens): Simulation {
   const design = !!l.petzval_design;
   // One focal length says little about the rest of a zoom.
-  const charted = (quantity: string) => new Set(l.performance?.filter((q) => q.quantity === quantity).map((q) => q.focal_mm)).size >= (l.focal_tele_mm ? 2 : 1);
+  // A close-up curve doesn't tell how the lens draws at a normal distance.
+  const charted = (quantity: string) => new Set(l.performance?.filter((q) => q.quantity === quantity && !q.note?.startsWith("At a magnification")).map((q) => q.focal_mm)).size >= (l.focal_tele_mm ? 2 : 1);
   const curves: Part[] = [["Vignetting", charted("illumination")], ["Distortion", charted("distortion")], ["Sharpness", charted("mtf")]];
   if (design) return rate(3, [["Optical design", true], ...curves.filter(([, there]) => there)]);
   const count = curves.filter(([, there]) => there).length;
