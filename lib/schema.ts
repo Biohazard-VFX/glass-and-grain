@@ -180,7 +180,7 @@ const line = z.array(z.number().nullable());
 const conditions = {
   scale: z.enum(["absolute", "relative", "unknown"]).describe("Absolute: log10 of one over the exposure in erg/cm2. Relative: only differences mean something"),
   layer_scale: z.enum(["shared", "per layer", "unknown"]).describe("Whether the layers can be compared with each other"),
-  density: z.union([z.strictObject({ value: mm, above: z.enum(["minimum", "zero"]) }), z.literal("unknown")]).describe("The density that defines the sensitivity. Negatives count from minimum density, reversal film from zero"),
+  density: z.union([z.strictObject({ value: mm, above: z.enum(["minimum", "zero"]) }), z.literal("per curve"), z.literal("unknown")]).describe("The density that defines the sensitivity. Per curve: each curve is named by its own. Negatives count from minimum density, reversal film from zero"),
   densitometry: z.string().optional(),
   exposure_s: mm.optional(),
   light: z.string().optional(),

@@ -21,8 +21,6 @@
     "densitometry": "Visual"
   },
   "gaps": [
-    "Sharpness by layer: the sheet charts one visual curve",
-    "Spectral sensitivity: charted, not recorded yet",
     "Halation"
   ],
   "sources": {
@@ -44,6 +42,36 @@
       "source": "sheet",
       "grade": "published",
       "note": "Traced from the vector chart in the PDF, calibrated on its own tick labels."
+    },
+    "spectral": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its drawn ticks. At a density of 1.0 above minimum, for a spectrum of equal energy."
+    },
+    "mtf": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its drawn ticks."
+    }
+  },
+  "spectral": {
+    "scale": "unknown",
+    "layer_scale": "shared",
+    "density": {
+      "value": 1,
+      "above": "minimum"
+    },
+    "light": "equal-energy spectrum",
+    "layer_count": 1,
+    "nm": [385, 390, 395, 400, 405, 410, 415, 420, 425, 430, 435, 440, 445, 450, 455, 460, 465, 470, 475, 480, 485, 490, 495, 500, 505, 510, 515, 520, 525, 530, 535, 540, 545, 550, 555, 560, 565, 570, 575, 580, 585, 590, 595, 600, 605, 610, 615, 620, 625, 630, 635, 640, 645, 650, 655, 660],
+    "film": {
+      "film": [1.195, 1.158, 1.112, 1.065, 1.02, 0.9792, 0.9422, 0.9125, 0.8906, 0.8743, 0.8608, 0.8466, 0.8293, 0.8064, 0.7758, 0.7408, 0.7023, 0.6598, 0.6128, 0.5673, 0.5272, 0.4959, 0.4809, 0.5253, 0.5827, 0.6306, 0.6651, 0.6867, 0.6913, 0.702, 0.7388, 0.7855, 0.8374, 0.8923, 0.9518, 1.009, 1.032, 0.9678, 0.8344, 0.706, 0.6206, 0.5822, 0.5754, 0.5865, 0.5958, 0.594, 0.5815, 0.5647, 0.5573, 0.5445, 0.5135, 0.4346, 0.2218, -0.1326, -0.5933, -0.9301]
+    }
+  },
+  "mtf": {
+    "cycles_per_mm": [2.5, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50],
+    "percent": {
+      "visual": [102.4, 102.1, 101.8, 101.1, 100, 97.16, 93.59, 89.04, 81.87, 70.84, 59.85, 50.1, 36.27, 27.29]
     }
   }
 }

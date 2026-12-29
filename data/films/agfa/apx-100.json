@@ -17,8 +17,6 @@
     "densitometry": "Visual"
   },
   "gaps": [
-    "Sharpness by layer: the sheet charts one visual curve",
-    "Spectral sensitivity: charted, not recorded yet",
     "Developer and time of the characteristic curve",
     "Halation"
   ],
@@ -41,6 +39,36 @@
       "source": "sheet",
       "grade": "published",
       "note": "Traced from the vector chart in the PDF, calibrated on its own tick labels."
+    },
+    "spectral": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its drawn ticks. At a density of 1.0 above minimum, for a spectrum of equal energy."
+    },
+    "mtf": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its drawn ticks."
+    }
+  },
+  "spectral": {
+    "scale": "unknown",
+    "layer_scale": "shared",
+    "density": {
+      "value": 1,
+      "above": "minimum"
+    },
+    "light": "equal-energy spectrum",
+    "layer_count": 1,
+    "nm": [385, 390, 395, 400, 405, 410, 415, 420, 425, 430, 435, 440, 445, 450, 455, 460, 465, 470, 475, 480, 485, 490, 495, 500, 505, 510, 515, 520, 525, 530, 535, 540, 545, 550, 555, 560, 565, 570, 575, 580, 585, 590, 595, 600, 605, 610, 615, 620, 625, 630, 635, 640, 645, 650, 655, 660],
+    "film": {
+      "film": [1.19, 1.153, 1.107, 1.06, 1.015, 0.9743, 0.9375, 0.9074, 0.8855, 0.8692, 0.8559, 0.8422, 0.8255, 0.8029, 0.7722, 0.7375, 0.6993, 0.6572, 0.6103, 0.5646, 0.5244, 0.4926, 0.475, 0.5137, 0.5708, 0.62, 0.656, 0.679, 0.6858, 0.6942, 0.7276, 0.7732, 0.8248, 0.8791, 0.938, 0.9967, 1.03, 0.9775, 0.8516, 0.717, 0.625, 0.5799, 0.5694, 0.578, 0.5895, 0.5892, 0.5791, 0.5613, 0.553, 0.5416, 0.5154, 0.4495, 0.266, -0.06477, -0.5177, -0.8825]
+    }
+  },
+  "mtf": {
+    "cycles_per_mm": [2.5, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 70, 80],
+    "percent": {
+      "visual": [109, 109.6, 110.4, 110.8, 110.9, 110.3, 108.8, 107.2, 103, 94.44, 85.38, 76.93, 64.94, 55.87, 48.16, 42.33, 37.75]
     }
   }
 }

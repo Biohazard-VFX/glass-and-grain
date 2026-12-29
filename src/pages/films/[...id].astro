@@ -15,8 +15,10 @@ const RGB = [
   ["green", "Green"],
   ["blue", "Blue"],
 ] as const;
+/** Wide enough for the whole curve, on round numbers. */
+const wavelengths = (x: number[], from: number, to: number): [number, number] => [Math.min(from, Math.floor(x[0] / 50) * 50), Math.max(to, Math.ceil(x.at(-1)! / 50) * 50)];
 const nm = (values: number[]) =>
-  [350, 400, 450, 500, 550, 600, 650, 700, 750, 800].filter((x) => x >= values[0] - 10 && x <= values.at(-1)! + 10);
+  [300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800].filter((x) => x >= values[0] - 10 && x <= values.at(-1)! + 10);
 const mono = f.kind.startsWith("black and white");
 const emulsion = f.kind.replace("black and white", "B&W").replace("colour", "Color");
 const s = f.sensitometry;
@@ -43,7 +45,7 @@ const sensitivity = !f.spectral
 const q = f.spectral;
 const seconds = (v: number) => (v < 0.3 && Math.abs(1 / v - Math.round(1 / v)) < 0.02 ? `1/${Math.round(1 / v)} s` : `${v} s`);
 const measured = q && [
-  q.density !== "unknown" && `At a density of ${q.density.value.toFixed(1)}${q.density.above === "minimum" ? " above minimum" : ""}`,
+  typeof q.density === "object" && `At a density of ${q.density.value.toFixed(1)}${q.density.above === "minimum" ? " above minimum" : ""}`,
   q.densitometry,
   q.exposure_s && `${seconds(q.exposure_s)} exposure`,
   q.light,
@@ -99,7 +101,7 @@ const tones = { red: "red", green: "green", blue: "blue" } as const;
       {f.spectral && (
         <Plot
           title="Spectral sensitivity"
-          x={{ label: "Wavelength, nm", range: [350, 700], ticks: nm(f.spectral.nm) }}
+          x={{ label: "Wavelength, nm", range: wavelengths(f.spectral.nm, 350, 700), ticks: nm(f.spectral.nm) }}
           y={{ label: q?.scale === "relative" ? "Relative log sensitivity" : "Log sensitivity", range: [low, high], ticks: steps(low, Math.floor(high), 1) }}
           lines={sensitivity}
           note={[measured && `${measured}.`, f.evidence.spectral?.disputed && f.evidence.spectral.note?.split("Disputed: ")[1]].filter(Boolean).join(" ") || undefined}
@@ -166,7 +168,7 @@ const tones = { red: "red", green: "green", blue: "blue" } as const;
       {f.dye && (
         <Plot
           title={dyes ? "Spectral dye density" : "Spectral density"}
-          x={{ label: "Wavelength, nm", range: [400, 800], ticks: nm(f.dye.nm) }}
+          x={{ label: "Wavelength, nm", range: wavelengths(f.dye.nm, 400, 700), ticks: nm(f.dye.nm) }}
           y={{ label: "Diffuse density", range: [-0.1, deepest], ticks: steps(0, Math.floor(2 * deepest) / 2, 0.5) }}
           lines={density}
         />

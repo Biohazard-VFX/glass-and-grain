@@ -8,13 +8,24 @@
     "daylight": 400
   },
   "rms_granularity": 17.5,
-  "gaps": ["Characteristic curve: Foma prints the same drawing for Fomapan 100, 200 and 400 with different development times, so it isn't data for this film", "Spectral sensitivity: charted, not recorded yet", "Sharpness", "Halation"],
+  "gaps": [
+    "Characteristic curve: Foma prints the same drawing for Fomapan 100, 200 and 400 with different development times, so it isn't data for this film",
+    "Spectral sensitivity: charted, not recorded yet",
+    "Halation"
+  ],
   "sources": {
     "sheet": {
       "title": "Fomapan 400 Action data sheet",
       "publisher": "FOMA BOHEMIA",
       "url": "https://www.foma.cz/en/fomapan-400",
       "date": "2023-04",
+      "accessed": "2026-12-28"
+    },
+    "charts": {
+      "title": "FOMAPAN 400 Action technical data (edition FOMA 03/05)",
+      "publisher": "FOMA BOHEMIA spol. s r.o.",
+      "url": "https://www.fomafoto.com/div/teknisk/film/F_pan_400_en.pdf",
+      "date": "2005-03",
       "accessed": "2026-12-28"
     }
   },
@@ -27,6 +38,17 @@
       "source": "sheet",
       "grade": "published",
       "note": "In Microphen at 20 C, developed to a gamma of 0.6 and measured at a density of 1.0. The sheet does not give the aperture."
+    },
+    "mtf": {
+      "source": "charts",
+      "grade": "published",
+      "note": "Traced from the vector chart in the PDF, calibrated on its drawn ticks."
+    }
+  },
+  "mtf": {
+    "cycles_per_mm": [2.5, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50],
+    "percent": {
+      "visual": [101, 101, 101, 101, 101, 100.3, 97.67, 94.14, 88.05, 75.88, 62.32, 49.6, 30.23, 19.52]
     }
   }
 }
