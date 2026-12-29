@@ -1,0 +1,48 @@
+{
+  "name": "V-Gamut / V-Log",
+  "maker": "panasonic",
+  "gamut": {
+    "name": "V-Gamut",
+    "red": [
+      0.73,
+      0.28
+    ],
+    "green": [
+      0.165,
+      0.84
+    ],
+    "blue": [
+      0.1,
+      -0.03
+    ],
+    "white": [
+      0.3127,
+      0.329
+    ]
+  },
+  "curve": {
+    "name": "V-Log",
+    "cut": 0.01,
+    "slope": 0.241514,
+    "gain": 1,
+    "offset": 0.00873,
+    "lift": 0.598206,
+    "linear_slope": 5.6,
+    "linear_lift": 0.125
+  },
+  "sources": {
+    "manual": {
+      "title": "V-Log/V-Gamut Reference Manual, rev. 1.0, pp. 3 and 4",
+      "publisher": "Panasonic",
+      "url": "https://pro-av.panasonic.net/en/cinema_camera_varicam_eva/support/pdf/VARICAM_V-Log_V-Gamut.pdf",
+      "date": "2014-11-28",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "manual",
+      "grade": "published"
+    }
+  }
+}

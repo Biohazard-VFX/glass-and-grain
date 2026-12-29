@@ -76,7 +76,6 @@
   "notes": "The Super 35 area is read in full up to 60 fps. Above that, and in the 4/3 crop, photosites are mixed and the picture is 2K or HD.",
   "gaps": [
     "Shutter type",
-    "Film curve and gamut",
     "Readout time per mode",
     "Spectral sensitivity",
     "Metadata names"
@@ -106,6 +105,13 @@
     "modes.4-3-crop.photosites": {
       "grade": "derived",
       "note": "Printed size over the 4.3 um pitch"
+    },
+    "colour": {
+      "source": "sheet",
+      "grade": "published"
     }
-  }
+  },
+  "colour": [
+    "panasonic/v-gamut-v-log"
+  ]
 }

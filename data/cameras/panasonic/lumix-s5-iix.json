@@ -105,7 +105,6 @@
   "gaps": [
     "Areas read for FULL and APS-C video",
     "Shutter type",
-    "Film curve and gamut",
     "Readout time per mode",
     "Spectral sensitivity",
     "Metadata names"
@@ -178,6 +177,14 @@
     "modes.pixel-full-hd.height_mm": {
       "grade": "derived",
       "note": "Photosites times the sensor size over its photosites"
+    },
+    "colour": {
+      "source": "manual",
+      "grade": "published",
+      "note": "The manual says V-Log follows the V-Log/V-Gamut Reference Manual, rev. 1.0."
     }
-  }
+  },
+  "colour": [
+    "panasonic/v-gamut-v-log"
+  ]
 }

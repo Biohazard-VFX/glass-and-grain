@@ -342,7 +342,6 @@
   ],
   "gaps": [
     "Shutter type",
-    "Film curve and gamut",
     "Readout time per mode",
     "Spectral sensitivity",
     "Metadata names"
@@ -479,6 +478,15 @@
     "modes.super35-17x9.photosites": {
       "grade": "derived",
       "note": "Printed area over the photosite pitch, rounded"
+    },
+    "colour": {
+      "source": "specs",
+      "grade": "published"
     }
-  }
+  },
+  "colour": [
+    "fujifilm/f-gamut-c-f-log2-c",
+    "fujifilm/f-gamut-f-log2",
+    "fujifilm/f-gamut-f-log"
+  ]
 }

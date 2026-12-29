@@ -191,7 +191,6 @@
   "gaps": [
     "Dynamic range",
     "Shutter type",
-    "Film curve and gamut",
     "Readout time per mode",
     "Spectral sensitivity",
     "Metadata names"
@@ -201,6 +200,12 @@
       "title": "X-T5 specifications",
       "publisher": "Fujifilm",
       "url": "https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/",
+      "accessed": "2026-12-28"
+    },
+    "movie": {
+      "title": "X-T5 owner's manual: movie setting",
+      "publisher": "Fujifilm",
+      "url": "https://fujifilm-dsc.com/en/manual/x-t5/menu_shooting/movie_setting/index.html",
       "accessed": "2026-12-28"
     }
   },
@@ -311,6 +316,14 @@
     "modes.high-speed-hd-17x9.height_mm": {
       "grade": "derived",
       "note": "Photosites times the pitch"
+    },
+    "colour": {
+      "source": "movie",
+      "grade": "published"
     }
-  }
+  },
+  "colour": [
+    "fujifilm/f-gamut-f-log2",
+    "fujifilm/f-gamut-f-log"
+  ]
 }
