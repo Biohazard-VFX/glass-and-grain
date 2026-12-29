@@ -182,6 +182,12 @@
       "publisher": "Canon",
       "url": "https://www.usa.canon.com/support/p/eos-c50",
       "accessed": "2026-12-28"
+    },
+    "manual": {
+      "title": "EOS C50 advanced user guide, video edition, PDF page 139",
+      "publisher": "Canon",
+      "url": "https://gdlp01.c-wss.com/gds/3/0300052803/04/eosc50-aug4-video-en.pdf",
+      "accessed": "2026-12-28"
     }
   },
   "evidence": {
@@ -218,14 +224,21 @@
       "source": "specs",
       "grade": "published",
       "note": "For 3840 x 2160. The 1920 x 1080 picture reaches 180 fps from a smaller area."
+    },
+    "colour": {
+      "source": "manual",
+      "grade": "published"
     }
   },
   "notes": "The sensor size is the largest video area. Canon's EOS C50 tech sheet says that full frame 2K at 120 to 180 fps crops the angle of view by about 12 percent, so the full frame rates here are for 4K. Canon's PL-RF and EF-EOS R adapters take PL and EF lenses.",
   "gaps": [
     "Area read at 120 to 180 fps in 2K",
-    "Gamut recorded with Canon Log 2 and Log 3",
     "Readout time per mode",
     "Spectral sensitivity",
     "Metadata names"
+  ],
+  "colour": [
+    "canon/cinema-gamut-canon-log-2",
+    "canon/cinema-gamut-canon-log-3"
   ]
 }

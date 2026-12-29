@@ -88,6 +88,12 @@
       "publisher": "Canon",
       "url": "https://www.canon-europe.com/video-cameras/eos-c300-mark-iii/specifications/",
       "accessed": "2026-12-27"
+    },
+    "manual": {
+      "title": "EOS C300 Mark III and EOS C500 Mark II instruction manual, PDF page 133",
+      "publisher": "Canon",
+      "url": "https://gdlp01.c-wss.com/gds/5/0300042345/05/eosc300mk3-500mk2-im10-en.pdf",
+      "accessed": "2026-12-28"
     }
   },
   "evidence": {
@@ -121,13 +127,20 @@
     "modes.super-16-crop.height_mm": {
       "grade": "derived",
       "note": "Photosites times the pitch. Canon prints no size for this mode."
+    },
+    "colour": {
+      "source": "manual",
+      "grade": "published"
     }
   },
   "gaps": [
     "Printed size for the Super 16 mode",
-    "Gamut recorded with Canon Log 2 and Log 3",
     "Readout time per mode",
     "Spectral sensitivity",
     "Metadata names"
+  ],
+  "colour": [
+    "canon/cinema-gamut-canon-log-2",
+    "canon/cinema-gamut-canon-log-3"
   ]
 }

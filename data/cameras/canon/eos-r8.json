@@ -77,7 +77,6 @@
   "gaps": [
     "Shutter type",
     "Dynamic range",
-    "Film curve and gamut",
     "Readout time per mode",
     "Spectral sensitivity",
     "Metadata names"
@@ -87,6 +86,12 @@
       "title": "EOS R8 specifications",
       "publisher": "Canon Europe",
       "url": "https://www.canon-europe.com/cameras/eos-r8/specifications/",
+      "accessed": "2026-12-28"
+    },
+    "manual": {
+      "title": "EOS R8 product manual: Canon Log settings",
+      "publisher": "Canon",
+      "url": "https://cam.start.canon/en/C013/manual/html/UG-04_Shooting-2_0090.html",
       "accessed": "2026-12-28"
     }
   },
@@ -133,6 +138,14 @@
     "modes.crop-16x9.height_mm": {
       "grade": "derived",
       "note": "Photosites times the sensor size over its photosites"
+    },
+    "colour": {
+      "source": "manual",
+      "grade": "published",
+      "note": "The manual lists the gamuts and the specifications name Canon Log 3."
     }
-  }
+  },
+  "colour": [
+    "canon/cinema-gamut-canon-log-3"
+  ]
 }
