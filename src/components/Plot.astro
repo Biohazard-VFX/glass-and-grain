@@ -6,6 +6,8 @@ interface Line {
   y: (number | null)[];
   tone?: "red" | "green" | "blue" | "ink" | "signal";
   dash?: boolean;
+  /** 0 solid, 1 dashed, 2 dotted. The line's place in the list when left out. */
+  pattern?: number;
 }
 interface Props {
   title: string;
@@ -62,7 +64,7 @@ const samples = lines[0].x.map((v, i) => [X(v), v, ...lines.map((l) => l.y[i])])
     </clipPath>
     <g clip-path={`url(#clip-${id})`}>
       {drawn.map((l, i) => (
-        <path d={l.d} class:list={["line", l.tone ?? "ink", "line" + i, { dash: l.dash, solid: l.dash === false }]} />
+        <path d={l.d} class:list={["line", l.tone ?? "ink", "line" + (l.pattern ?? i), { dash: l.dash, solid: l.dash === false }]} />
       ))}
     </g>
     {x.ticks.map((t) => (
@@ -87,7 +89,7 @@ const samples = lines[0].x.map((v, i) => [X(v), v, ...lines.map((l) => l.y[i])])
     {lines.map((l, i) => (
       <span>
         <svg width="20" height="6" aria-hidden="true">
-          <path d="M0 3H20" class:list={["line", l.tone ?? "ink", "line" + i, { dash: l.dash, solid: l.dash === false }]} />
+          <path d="M0 3H20" class:list={["line", l.tone ?? "ink", "line" + (l.pattern ?? i), { dash: l.dash, solid: l.dash === false }]} />
         </svg>
         {l.name} <b></b>
       </span>
