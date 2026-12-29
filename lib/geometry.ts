@@ -38,7 +38,7 @@ export function rows(c: Pick<Catalog, "makers" | "cameras" | "lenses" | "designs
   });
   return [
     ...c.cameras.map((r) => row("camera", r.id, `/cameras/${r.id}/`, r.maker, r.name, `${r.sensor.width_mm} x ${r.sensor.height_mm} mm`, `${r.mounts.join(" ")} ${(r.aliases ?? []).join(" ")} ${r.modes.map((m) => m.name).join(" ")}`)),
-    ...c.lenses.flatMap((s) => s.lenses.map((l) => row("lens", `${s.id}/${l.id}`, `/lenses/${s.id}/#${l.id}`, s.maker, `${s.name} ${l.name}`, l.t_stop ? `T${l.t_stop}` : "", `${s.mounts.join(" ")} ${s.squeeze > 1 ? "anamorphic" : "spherical"} ${l.focal_mm}mm${l.petzval_design ? " petzval compatible" : ""}`))),
+    ...c.lenses.flatMap((s) => s.lenses.map((l) => row("lens", `${s.id}/${l.id}`, `/lenses/${s.id}/#${l.id}`, s.maker, `${s.name} ${l.name}`, l.t_stop ? `T${l.t_stop}` : l.f_stop ? `f/${l.f_stop}` : "", `${s.mounts.join(" ")} ${s.squeeze > 1 ? "anamorphic" : "spherical"} ${s.use === "photo" ? "stills" : "cinema"} ${l.focal_mm}mm${l.petzval_design ? " petzval compatible" : ""}`))),
     ...c.designs.map((r) => row("design", r.id, `/designs/${r.id}/`, r.maker, r.name, `${r.patent.number}, ${r.year}`, `${r.type} ${r.inventors.join(" ")} ${r.resembles ?? ""} ${r.focal_mm}mm${r.petzval_compatible ? " petzval compatible" : ""}`)),
     ...c.films.map((r) => row("film", r.id, `/films/${r.id}/`, r.maker, r.name, r.kind, r.codes.join(" "))),
   ];

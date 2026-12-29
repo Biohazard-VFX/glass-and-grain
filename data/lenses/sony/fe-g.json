@@ -1,0 +1,276 @@
+{
+  "name": "FE G",
+  "maker": "sony",
+  "use": "photo",
+  "covered_area_mm": [
+    36,
+    24
+  ],
+  "squeeze": 1,
+  "mounts": [
+    "e"
+  ],
+  "lenses": [
+    {
+      "id": "8-14-f3.5-fisheye-g",
+      "name": "8-14 mm f/3.5 Fisheye G",
+      "focal_mm": 8,
+      "focal_tele_mm": 14,
+      "f_stop": 3.5,
+      "close_focus_mm": 150,
+      "magnification": 0.22,
+      "length_mm": 82.8,
+      "max_diameter_mm": 63.1,
+      "weight_kg": 0.314
+    },
+    {
+      "id": "12-24-f4-g",
+      "name": "12-24 mm f/4 G",
+      "focal_mm": 12,
+      "focal_tele_mm": 24,
+      "f_stop": 4,
+      "close_focus_mm": 280,
+      "magnification": 0.14,
+      "length_mm": 117.4,
+      "max_diameter_mm": 87,
+      "weight_kg": 0.565
+    },
+    {
+      "id": "16-25-f2.8-g",
+      "name": "16-25 mm f/2.8 G",
+      "focal_mm": 16,
+      "focal_tele_mm": 25,
+      "f_stop": 2.8,
+      "close_focus_mm": 170,
+      "magnification": 0.23,
+      "length_mm": 91.4,
+      "max_diameter_mm": 74.8,
+      "filter": "67 mm",
+      "weight_kg": 0.409
+    },
+    {
+      "id": "pz-16-35-f4-g",
+      "name": "PZ 16-35 mm f/4 G",
+      "focal_mm": 16,
+      "focal_tele_mm": 35,
+      "f_stop": 4,
+      "close_focus_mm": 240,
+      "magnification": 0.23,
+      "length_mm": 88.1,
+      "max_diameter_mm": 80.5,
+      "filter": "72 mm",
+      "weight_kg": 0.353
+    },
+    {
+      "id": "20-70-f4-g",
+      "name": "20-70 mm f/4 G",
+      "focal_mm": 20,
+      "focal_tele_mm": 70,
+      "f_stop": 4,
+      "close_focus_mm": 250,
+      "magnification": 0.39,
+      "length_mm": 99,
+      "max_diameter_mm": 78.7,
+      "filter": "72 mm",
+      "weight_kg": 0.488
+    },
+    {
+      "id": "24-50-f2.8-g",
+      "name": "24-50 mm f/2.8 G",
+      "focal_mm": 24,
+      "focal_tele_mm": 50,
+      "f_stop": 2.8,
+      "close_focus_mm": 180,
+      "magnification": 0.33,
+      "length_mm": 92.3,
+      "max_diameter_mm": 74.8,
+      "filter": "67 mm",
+      "weight_kg": 0.44
+    },
+    {
+      "id": "24-105-f4-g-oss",
+      "name": "24-105 mm f/4 G OSS",
+      "focal_mm": 24,
+      "focal_tele_mm": 105,
+      "f_stop": 4,
+      "close_focus_mm": 380,
+      "magnification": 0.31,
+      "length_mm": 113.3,
+      "max_diameter_mm": 83.4,
+      "filter": "77 mm",
+      "weight_kg": 0.663
+    },
+    {
+      "id": "pz-28-135-f4-g-oss",
+      "name": "PZ 28-135 mm f/4 G OSS",
+      "focal_mm": 28,
+      "focal_tele_mm": 135,
+      "f_stop": 4,
+      "close_focus_mm": 400,
+      "magnification": 0.15,
+      "length_mm": 162.5,
+      "max_diameter_mm": 105,
+      "filter": "95 mm",
+      "weight_kg": 1.215
+    },
+    {
+      "id": "70-200-f4-macro-g-oss-ii",
+      "name": "70-200 mm f/4 Macro G OSS II",
+      "focal_mm": 70,
+      "focal_tele_mm": 200,
+      "f_stop": 4,
+      "close_focus_mm": 260,
+      "magnification": 0.5,
+      "length_mm": 149,
+      "max_diameter_mm": 82.2,
+      "filter": "72 mm",
+      "weight_kg": 0.794
+    },
+    {
+      "id": "70-300-f4.5-5.6-g-oss",
+      "name": "70-300 mm f/4.5-5.6 G OSS",
+      "focal_mm": 70,
+      "focal_tele_mm": 300,
+      "f_stop": 4.5,
+      "f_stop_tele": 5.6,
+      "close_focus_mm": 900,
+      "magnification": 0.31,
+      "length_mm": 143.5,
+      "max_diameter_mm": 84,
+      "filter": "72 mm",
+      "weight_kg": 0.854
+    },
+    {
+      "id": "200-600-f5.6-6.3-g-oss",
+      "name": "200-600 mm f/5.6-6.3 G OSS",
+      "focal_mm": 200,
+      "focal_tele_mm": 600,
+      "f_stop": 5.6,
+      "f_stop_tele": 6.3,
+      "close_focus_mm": 2400,
+      "magnification": 0.2,
+      "length_mm": 318,
+      "max_diameter_mm": 111.5,
+      "filter": "95 mm",
+      "weight_kg": 2.115
+    },
+    {
+      "id": "400-800-f6.3-8-g-oss",
+      "name": "400-800 mm f/6.3-8 G OSS",
+      "focal_mm": 400,
+      "focal_tele_mm": 800,
+      "f_stop": 6.3,
+      "f_stop_tele": 8,
+      "close_focus_mm": 1700,
+      "magnification": 0.23,
+      "length_mm": 346,
+      "max_diameter_mm": 119.8,
+      "filter": "105 mm",
+      "weight_kg": 2.475
+    },
+    {
+      "id": "16-f1.8-g",
+      "name": "16 mm f/1.8 G",
+      "focal_mm": 16,
+      "f_stop": 1.8,
+      "close_focus_mm": 130,
+      "magnification": 0.3,
+      "length_mm": 75,
+      "max_diameter_mm": 73.8,
+      "filter": "67 mm",
+      "weight_kg": 0.304
+    },
+    {
+      "id": "20-f1.8-g",
+      "name": "20 mm f/1.8 G",
+      "focal_mm": 20,
+      "f_stop": 1.8,
+      "close_focus_mm": 180,
+      "magnification": 0.22,
+      "length_mm": 84.7,
+      "max_diameter_mm": 73.5,
+      "filter": "67 mm",
+      "weight_kg": 0.373
+    },
+    {
+      "id": "24-f2.8-g",
+      "name": "24 mm f/2.8 G",
+      "focal_mm": 24,
+      "f_stop": 2.8,
+      "close_focus_mm": 180,
+      "magnification": 0.19,
+      "length_mm": 45,
+      "max_diameter_mm": 68,
+      "filter": "49 mm",
+      "weight_kg": 0.162
+    },
+    {
+      "id": "40-f2.5-g",
+      "name": "40 mm f/2.5 G",
+      "focal_mm": 40,
+      "f_stop": 2.5,
+      "close_focus_mm": 250,
+      "magnification": 0.23,
+      "length_mm": 45,
+      "max_diameter_mm": 68,
+      "filter": "49 mm",
+      "weight_kg": 0.173
+    },
+    {
+      "id": "50-f2.5-g",
+      "name": "50 mm f/2.5 G",
+      "focal_mm": 50,
+      "f_stop": 2.5,
+      "close_focus_mm": 310,
+      "magnification": 0.21,
+      "length_mm": 45,
+      "max_diameter_mm": 68,
+      "filter": "49 mm",
+      "weight_kg": 0.174
+    },
+    {
+      "id": "90-f2.8-macro-g-oss",
+      "name": "90 mm f/2.8 Macro G OSS",
+      "focal_mm": 90,
+      "f_stop": 2.8,
+      "close_focus_mm": 280,
+      "magnification": 1,
+      "length_mm": 130.5,
+      "max_diameter_mm": 79,
+      "filter": "62 mm",
+      "weight_kg": 0.602
+    }
+  ],
+  "sources": {
+    "catalog": {
+      "title": "α lens catalog, December 2026 (Japanese), PDF page 13",
+      "publisher": "Sony",
+      "url": "http://www.sony.jp/content/dam/sony/contents/regional=FSMC/jp/master/catalog-pdf/alpha_lens_2612.pdf",
+      "date": "2026-12",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "catalog",
+      "grade": "published",
+      "note": "Close focus is the shortest the catalog prints. For some lenses that is with manual focus, and for some zooms at one end only. Weight is without a tripod collar where one can be removed. The catalog does not say where close focus or length is measured from."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "covered_area_mm": {
+      "grade": "derived",
+      "note": "The catalog says 35 mm full frame"
+    }
+  },
+  "gaps": [
+    "Image circle",
+    "Front diameter",
+    "Smallest aperture",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

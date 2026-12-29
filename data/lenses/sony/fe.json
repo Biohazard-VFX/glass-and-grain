@@ -1,0 +1,163 @@
+{
+  "name": "FE",
+  "maker": "sony",
+  "use": "photo",
+  "covered_area_mm": [
+    36,
+    24
+  ],
+  "squeeze": 1,
+  "mounts": [
+    "e"
+  ],
+  "lenses": [
+    {
+      "id": "24-240-f3.5-6.3-oss",
+      "name": "24-240 mm f/3.5-6.3 OSS",
+      "focal_mm": 24,
+      "focal_tele_mm": 240,
+      "f_stop": 3.5,
+      "f_stop_tele": 6.3,
+      "close_focus_mm": 500,
+      "magnification": 0.27,
+      "length_mm": 118.5,
+      "max_diameter_mm": 80.5,
+      "filter": "72 mm",
+      "weight_kg": 0.78
+    },
+    {
+      "id": "28-60-f4-5.6",
+      "name": "28-60 mm f/4-5.6",
+      "focal_mm": 28,
+      "focal_tele_mm": 60,
+      "f_stop": 4,
+      "f_stop_tele": 5.6,
+      "close_focus_mm": 300,
+      "magnification": 0.16,
+      "length_mm": 45,
+      "max_diameter_mm": 66.6,
+      "filter": "40.5 mm",
+      "weight_kg": 0.167
+    },
+    {
+      "id": "28-70-f3.5-5.6-oss-ii",
+      "name": "28-70 mm f/3.5-5.6 OSS II",
+      "focal_mm": 28,
+      "focal_tele_mm": 70,
+      "f_stop": 3.5,
+      "f_stop_tele": 5.6,
+      "close_focus_mm": 300,
+      "magnification": 0.19,
+      "length_mm": 83,
+      "max_diameter_mm": 72.5,
+      "filter": "55 mm",
+      "weight_kg": 0.293
+    },
+    {
+      "id": "100-400-f5.6-8-oss",
+      "name": "100-400 mm f/5.6-8 OSS",
+      "focal_mm": 100,
+      "focal_tele_mm": 400,
+      "f_stop": 5.6,
+      "f_stop_tele": 8,
+      "close_focus_mm": 860,
+      "magnification": 0.41,
+      "length_mm": 164.5,
+      "max_diameter_mm": 78.2,
+      "filter": "67 mm",
+      "weight_kg": 0.654
+    },
+    {
+      "id": "28-f2",
+      "name": "28 mm f/2",
+      "focal_mm": 28,
+      "f_stop": 2,
+      "close_focus_mm": 250,
+      "magnification": 0.16,
+      "length_mm": 60,
+      "max_diameter_mm": 64,
+      "filter": "49 mm",
+      "weight_kg": 0.2
+    },
+    {
+      "id": "35-f1.8",
+      "name": "35 mm f/1.8",
+      "focal_mm": 35,
+      "f_stop": 1.8,
+      "close_focus_mm": 220,
+      "magnification": 0.24,
+      "length_mm": 73,
+      "max_diameter_mm": 65.6,
+      "filter": "55 mm",
+      "weight_kg": 0.28
+    },
+    {
+      "id": "50-f1.8",
+      "name": "50 mm f/1.8",
+      "focal_mm": 50,
+      "f_stop": 1.8,
+      "close_focus_mm": 450,
+      "magnification": 0.14,
+      "length_mm": 59.5,
+      "max_diameter_mm": 68.6,
+      "filter": "49 mm",
+      "weight_kg": 0.186
+    },
+    {
+      "id": "85-f1.8",
+      "name": "85 mm f/1.8",
+      "focal_mm": 85,
+      "f_stop": 1.8,
+      "close_focus_mm": 800,
+      "magnification": 0.13,
+      "length_mm": 82,
+      "max_diameter_mm": 78,
+      "filter": "67 mm",
+      "weight_kg": 0.371
+    },
+    {
+      "id": "50-f2.8-macro",
+      "name": "50 mm f/2.8 Macro",
+      "focal_mm": 50,
+      "f_stop": 2.8,
+      "close_focus_mm": 160,
+      "magnification": 1,
+      "length_mm": 71,
+      "max_diameter_mm": 70.8,
+      "filter": "55 mm",
+      "weight_kg": 0.236
+    }
+  ],
+  "sources": {
+    "catalog": {
+      "title": "α lens catalog, December 2026 (Japanese), PDF page 13",
+      "publisher": "Sony",
+      "url": "http://www.sony.jp/content/dam/sony/contents/regional=FSMC/jp/master/catalog-pdf/alpha_lens_2612.pdf",
+      "date": "2026-12",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "catalog",
+      "grade": "published",
+      "note": "Close focus is the shortest the catalog prints. For some lenses that is with manual focus, and for some zooms at one end only. Weight is without a tripod collar where one can be removed. The catalog does not say where close focus or length is measured from."
+    },
+    "squeeze": {
+      "grade": "derived",
+      "note": "Spherical lenses"
+    },
+    "covered_area_mm": {
+      "grade": "derived",
+      "note": "The catalog says 35 mm full frame"
+    }
+  },
+  "gaps": [
+    "Image circle",
+    "Front diameter",
+    "Smallest aperture",
+    "Entrance pupils",
+    "Distortion and shading by focus and stop",
+    "Breathing"
+  ]
+}

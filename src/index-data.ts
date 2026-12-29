@@ -17,6 +17,7 @@ interface Entry {
   tele?: number;
   petzval?: boolean;
   mount?: string[];
+  use?: "cinema" | "photo";
 }
 interface Group {
   key: Category;
@@ -33,8 +34,8 @@ const span = (l: { focal_mm: number; focal_tele_mm?: number }) =>
 export const tStop = (t: number) => `T${t.toFixed(Number.isInteger(Number((t * 10).toFixed(6))) ? 1 : 2)}`;
 /** Grams for the lightest lenses, which two decimals of a kilogram would round away. */
 export const weight = (kg: number) => (kg < 0.1 ? `${Math.round(kg * 1000)} g` : `${kg.toFixed(2)} kg`);
-const stop = (l: { t_stop?: number; f_stop?: number }) =>
-  l.t_stop ? tStop(l.t_stop) : l.f_stop ? `f/${l.f_stop}` : "";
+export const stop = (l: { t_stop?: number; f_stop?: number; f_stop_tele?: number }) =>
+  l.t_stop ? tStop(l.t_stop) : l.f_stop ? `f/${l.f_stop}${l.f_stop_tele ? `–${l.f_stop_tele}` : ""}` : "";
 const deg = (n: number) => `${n}°`;
 const dash = "—";
 const mono = (f: Film) => f.kind.startsWith("black and white");
@@ -70,7 +71,7 @@ export const groups: Group[] = [
   {
     key: "lenses",
     label: "Lenses",
-    columns: ["Series", "Focal length", "T-stop", "Mount", "Close focus", "Front Ø", "Weight"],
+    columns: ["Series", "Focal length", "Aperture", "Mount", "Close focus", "Front Ø", "Weight"],
     entries: catalog.lenses.flatMap((s) =>
       s.lenses.map((l) => ({
         href: `/lenses/${s.id}/#${l.id}`,
@@ -80,6 +81,7 @@ export const groups: Group[] = [
         tele: l.focal_tele_mm,
         petzval: !!l.petzval_design,
         mount: s.mounts,
+        use: s.use,
         text: keys.get(`${s.id}/${l.id}`)!,
         values: [
           span(l),
