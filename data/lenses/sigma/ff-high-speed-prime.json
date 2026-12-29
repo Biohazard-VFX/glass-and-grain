@@ -23,7 +23,54 @@
       "angle_of_view": {
         "format": "Full frame, 36 x 24 mm",
         "horizontal": 104.3
-      }
+      },
+      "performance": [
+        {
+          "id": "light-f1.8",
+          "quantity": "illumination",
+          "f_stop": 1.8,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 95.3, 89.3, 82.8, 75.8, 68.5, 61, 53.3, 45.7, 38.2, 30.7, 24.9]
+        },
+        {
+          "id": "light-f4",
+          "quantity": "illumination",
+          "f_stop": 4,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 99.8, 99, 97.6, 95.8, 93.4, 90.7, 87.3, 83.7, 79.7, 72.5, 64.9]
+        },
+        {
+          "id": "light-f8",
+          "quantity": "illumination",
+          "f_stop": 8,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 99.8, 99, 97.6, 95.8, 93.4, 90.6, 87.3, 83.6, 79.6, 75.3, 71.6]
+        },
+        {
+          "id": "distortion",
+          "quantity": "distortion",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [0, -0.05, -0.14, -0.13, 0.02, 0.24, 0.45, 0.53, 0.4, 0.05, -0.44, -0.92]
+        },
+        {
+          "id": "mtf-f1.8-10",
+          "quantity": "mtf",
+          "f_stop": 1.8,
+          "cycles_per_mm": 10,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "sagittal": [98.3, 97.9, 97.5, 97.1, 97.1, 97.2, 95.2, 91.2, 86.4, 80.6, 75, 71.6],
+          "tangential": [98.3, 97.5, 96.6, 95.8, 95.5, 95.7, 95.7, 95.7, 94.8, 92.9, 90.7, 88.6]
+        },
+        {
+          "id": "mtf-f1.8-30",
+          "quantity": "mtf",
+          "f_stop": 1.8,
+          "cycles_per_mm": 30,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "sagittal": [93.1, 89.7, 86.2, 83.1, 81.9, 82, 76.3, 65.9, 59.6, 58, 56.5, 54.1],
+          "tangential": [93.1, 87.4, 81.5, 76.5, 74.3, 75.2, 75.9, 76.9, 72.8, 63.1, 54.4, 52]
+        }
+      ]
     },
     {
       "id": "20",
@@ -39,7 +86,54 @@
       "angle_of_view": {
         "format": "Full frame, 36 x 24 mm",
         "horizontal": 84
-      }
+      },
+      "performance": [
+        {
+          "id": "light-f1.4",
+          "quantity": "illumination",
+          "f_stop": 1.4,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 95.3, 89.4, 82.9, 75.9, 68.5, 60.6, 52.5, 44, 35.4, 26, 18.4]
+        },
+        {
+          "id": "light-f2.8",
+          "quantity": "illumination",
+          "f_stop": 2.8,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 99.8, 99.4, 98.8, 97.7, 96.3, 94.6, 92.5, 90, 82.9, 70.6, 55]
+        },
+        {
+          "id": "light-f5.6",
+          "quantity": "illumination",
+          "f_stop": 5.6,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 99.8, 99.4, 98.6, 97.6, 96.3, 94.6, 92.5, 90, 86.9, 82.9, 78.8]
+        },
+        {
+          "id": "distortion",
+          "quantity": "distortion",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [0, -0.03, -0.09, -0.18, -0.28, -0.43, -0.66, -0.95, -1.29, -1.62, -1.89, -2.01]
+        },
+        {
+          "id": "mtf-f1.4-10",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "cycles_per_mm": 10,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "sagittal": [97.6, 97.4, 97.2, 96.7, 95.4, 92.9, 87.2, 78.8, 69.7, 60, 49.2, 37.8],
+          "tangential": [97.6, 97, 96.4, 95.8, 95.1, 94.2, 93.6, 92.9, 91.4, 89, 85.7, 81]
+        },
+        {
+          "id": "mtf-f1.4-30",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "cycles_per_mm": 30,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "sagittal": [86.6, 84.8, 83.2, 80.3, 72.8, 60.7, 55.1, 54.2, 50.9, 45.5, 35.8, 17],
+          "tangential": [86.6, 82.3, 77.9, 74.1, 72, 71.8, 69.2, 64.7, 59.9, 54.6, 49.8, 47.2]
+        }
+      ]
     },
     {
       "id": "24",
@@ -56,7 +150,54 @@
       "angle_of_view": {
         "format": "Full frame, 36 x 24 mm",
         "horizontal": 73.7
-      }
+      },
+      "performance": [
+        {
+          "id": "light-f1.4",
+          "quantity": "illumination",
+          "f_stop": 1.4,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 95.5, 89.5, 82.8, 75.5, 67.7, 59.7, 51.2, 42.8, 34.3, 25.6, 18.9]
+        },
+        {
+          "id": "light-f2.8",
+          "quantity": "illumination",
+          "f_stop": 2.8,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 99.7, 99.1, 98.2, 96.7, 94.9, 92.6, 89.8, 86.5, 82.5, 70.3, 56.2]
+        },
+        {
+          "id": "light-f5.6",
+          "quantity": "illumination",
+          "f_stop": 5.6,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 99.7, 99.1, 98.1, 96.6, 94.7, 92.5, 89.7, 86.3, 82.5, 78.1, 74.1]
+        },
+        {
+          "id": "distortion",
+          "quantity": "distortion",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [0, -0.04, -0.16, -0.34, -0.56, -0.8, -1.04, -1.25, -1.41, -1.51, -1.52, -1.48]
+        },
+        {
+          "id": "mtf-f1.4-10",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "cycles_per_mm": 10,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "sagittal": [97.1, 96.8, 96.5, 96, 95.2, 93.5, 88.7, 81.3, 71.6, 59.5, 47.9, 40.8],
+          "tangential": [97.1, 96.5, 96, 95.4, 95.1, 95, 94.4, 93.2, 91.5, 89.4, 84.9, 75.2]
+        },
+        {
+          "id": "mtf-f1.4-30",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "cycles_per_mm": 30,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "sagittal": [84, 82.2, 80.5, 77.8, 71.4, 61.4, 55.6, 52.9, 49.3, 45.3, 37.6, 21.9],
+          "tangential": [84, 80.3, 76.6, 73.4, 72.1, 72.7, 70.2, 65.2, 61.3, 59.2, 52.8, 35.2]
+        }
+      ]
     },
     {
       "id": "28",
@@ -73,7 +214,54 @@
       "angle_of_view": {
         "format": "Full frame, 36 x 24 mm",
         "horizontal": 65.5
-      }
+      },
+      "performance": [
+        {
+          "id": "light-f1.4",
+          "quantity": "illumination",
+          "f_stop": 1.4,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 95.3, 89.3, 82.7, 75.6, 67.9, 59.6, 50.8, 42.1, 33.7, 25.7, 19.6]
+        },
+        {
+          "id": "light-f2.8",
+          "quantity": "illumination",
+          "f_stop": 2.8,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 99.7, 99.2, 98.3, 97.1, 95.5, 93.4, 91.1, 88.4, 84, 72.5, 60]
+        },
+        {
+          "id": "light-f5.6",
+          "quantity": "illumination",
+          "f_stop": 5.6,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 99.8, 99.2, 98.3, 97, 95.3, 93.2, 90.9, 88.2, 85.3, 82.2, 79.7]
+        },
+        {
+          "id": "distortion",
+          "quantity": "distortion",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [0, 0, 0, -0.01, -0.02, -0.04, -0.09, -0.16, -0.29, -0.51, -0.89, -1.41]
+        },
+        {
+          "id": "mtf-f1.4-10",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "cycles_per_mm": 10,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "sagittal": [96.7, 96.7, 96.7, 96.7, 96.4, 95.8, 95.1, 94.2, 92.7, 90.4, 88.9, 90.2],
+          "tangential": [96.7, 96.6, 96.4, 96.3, 96, 95.5, 95.3, 95.2, 95, 94.8, 94, 91.8]
+        },
+        {
+          "id": "mtf-f1.4-30",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "cycles_per_mm": 30,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "sagittal": [81.4, 80.8, 80.2, 79.2, 76.4, 71.9, 68.1, 64.8, 60.8, 55.8, 53.2, 57.8],
+          "tangential": [81.4, 80.2, 79, 77.7, 76.3, 74.6, 72.9, 71.3, 71.2, 73, 72.4, 64.4]
+        }
+      ]
     },
     {
       "id": "35",
@@ -90,7 +278,54 @@
       "angle_of_view": {
         "format": "Full frame, 36 x 24 mm",
         "horizontal": 54.4
-      }
+      },
+      "performance": [
+        {
+          "id": "light-f1.4",
+          "quantity": "illumination",
+          "f_stop": 1.4,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 94.6, 88.2, 81.3, 74, 66.3, 58.5, 50.4, 42.4, 34.4, 26.6, 20.6]
+        },
+        {
+          "id": "light-f2.8",
+          "quantity": "illumination",
+          "f_stop": 2.8,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 99.8, 99.4, 98.6, 97.5, 96.2, 94.5, 92.3, 89, 81, 71.1, 60.6]
+        },
+        {
+          "id": "light-f5.6",
+          "quantity": "illumination",
+          "f_stop": 5.6,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 99.8, 99.4, 98.6, 97.5, 96.2, 94.4, 92.2, 89.7, 86.6, 83, 79.8]
+        },
+        {
+          "id": "distortion",
+          "quantity": "distortion",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [0, -0.03, -0.11, -0.22, -0.37, -0.53, -0.69, -0.84, -0.98, -1.09, -1.15, -1.17]
+        },
+        {
+          "id": "mtf-f1.4-10",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "cycles_per_mm": 10,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "sagittal": [95.3, 95.3, 95.3, 95.1, 94.2, 92.3, 88.5, 83, 76.4, 68.9, 60.4, 51.9],
+          "tangential": [95.3, 95, 94.8, 94.6, 94.4, 94.3, 94.5, 94.8, 93.9, 92.2, 86.2, 70.9]
+        },
+        {
+          "id": "mtf-f1.4-30",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "cycles_per_mm": 30,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "sagittal": [75.1, 76, 77, 77, 74, 67.4, 61.4, 55.5, 52, 51.2, 47.4, 35.3],
+          "tangential": [75.1, 72.8, 70.5, 68.5, 67.2, 66.8, 67.9, 70.1, 67.1, 59.3, 44.1, 15]
+        }
+      ]
     },
     {
       "id": "40",
@@ -107,7 +342,54 @@
       "angle_of_view": {
         "format": "Full frame, 36 x 24 mm",
         "horizontal": 48.5
-      }
+      },
+      "performance": [
+        {
+          "id": "light-f1.4",
+          "quantity": "illumination",
+          "f_stop": 1.4,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 96.3, 90.6, 83.8, 76.6, 69.1, 61.2, 53.3, 45.4, 37.8, 30.5, 24.7]
+        },
+        {
+          "id": "light-f2.8",
+          "quantity": "illumination",
+          "f_stop": 2.8,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 99.8, 99.3, 98.4, 97.3, 95.8, 93.9, 91.8, 89.2, 86.1, 78.6, 69.6]
+        },
+        {
+          "id": "light-f5.6",
+          "quantity": "illumination",
+          "f_stop": 5.6,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 99.8, 99.3, 98.4, 97.3, 95.7, 93.9, 91.7, 89.2, 86.5, 83.4, 80.8]
+        },
+        {
+          "id": "distortion",
+          "quantity": "distortion",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [0, -0.01, -0.04, -0.08, -0.13, -0.2, -0.27, -0.34, -0.41, -0.47, -0.52, -0.56]
+        },
+        {
+          "id": "mtf-f1.4-10",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "cycles_per_mm": 10,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "sagittal": [97.9, 98, 98.1, 98.2, 98.3, 98.3, 98.1, 97.9, 97.1, 95.8, 94.2, 92],
+          "tangential": [97.9, 97.9, 97.9, 97.9, 97.8, 97.6, 97.4, 97.3, 96.7, 95.7, 94, 91.1]
+        },
+        {
+          "id": "mtf-f1.4-30",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "cycles_per_mm": 30,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "sagittal": [88.7, 89.3, 90, 90.5, 90.9, 90.8, 89.9, 88.1, 83.7, 76.7, 68.9, 61.6],
+          "tangential": [88.7, 88.7, 88.7, 88.6, 88.5, 88.3, 88, 87.7, 85, 79.9, 73, 63.8]
+        }
+      ]
     },
     {
       "id": "50",
@@ -124,7 +406,54 @@
       "angle_of_view": {
         "format": "Full frame, 36 x 24 mm",
         "horizontal": 39.6
-      }
+      },
+      "performance": [
+        {
+          "id": "light-f1.4",
+          "quantity": "illumination",
+          "f_stop": 1.4,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 96.3, 91.7, 86.3, 80.1, 73.6, 66.8, 59.9, 52.9, 45.7, 38.6, 33]
+        },
+        {
+          "id": "light-f2.8",
+          "quantity": "illumination",
+          "f_stop": 2.8,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 99.8, 99.3, 98.5, 97.3, 95.9, 94.1, 91.9, 89.6, 86.8, 82.9, 77.5]
+        },
+        {
+          "id": "light-f5.6",
+          "quantity": "illumination",
+          "f_stop": 5.6,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 99.8, 99.3, 98.4, 97.3, 95.8, 94, 91.8, 89.4, 86.7, 83.6, 81.1]
+        },
+        {
+          "id": "distortion",
+          "quantity": "distortion",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [0, 0, 0, 0, 0, 0, 0.01, 0.03, 0.06, 0.1, 0.15, 0.2]
+        },
+        {
+          "id": "mtf-f1.4-10",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "cycles_per_mm": 10,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "sagittal": [93.3, 93, 92.6, 91.9, 90.1, 86.8, 82.7, 77.6, 72.7, 68.3, 63.4, 58.5],
+          "tangential": [93.3, 93.4, 93.5, 93.5, 93.3, 92.7, 90.6, 87.4, 84.8, 83.1, 79.7, 72.1]
+        },
+        {
+          "id": "mtf-f1.4-30",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "cycles_per_mm": 30,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "sagittal": [75.4, 75.1, 74.8, 73.5, 68.5, 59.7, 54.1, 51, 49, 48.1, 46.2, 41.4],
+          "tangential": [75.4, 73.7, 71.9, 70.3, 69.1, 68.2, 66, 62.7, 57.9, 51.9, 43.8, 32.5]
+        }
+      ]
     },
     {
       "id": "65",
@@ -141,7 +470,54 @@
       "angle_of_view": {
         "format": "Full frame, 36 x 24 mm",
         "horizontal": 31
-      }
+      },
+      "performance": [
+        {
+          "id": "light-f1.4",
+          "quantity": "illumination",
+          "f_stop": 1.4,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 97.6, 92.4, 86.4, 80, 73.3, 66.4, 59.3, 52.1, 44.9, 37.7, 31.9]
+        },
+        {
+          "id": "light-f2.8",
+          "quantity": "illumination",
+          "f_stop": 2.8,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 99.8, 99.3, 98.6, 97.6, 96.2, 94.6, 92.9, 91, 88.6, 83.5, 77.9]
+        },
+        {
+          "id": "light-f5.6",
+          "quantity": "illumination",
+          "f_stop": 5.6,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 99.8, 99.3, 98.5, 97.5, 96.1, 94.5, 92.7, 90.7, 88.5, 86.2, 84.3]
+        },
+        {
+          "id": "distortion",
+          "quantity": "distortion",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [0, 0, 0.01, 0.03, 0.05, 0.07, 0.08, 0.08, 0.06, -0.01, -0.14, -0.3]
+        },
+        {
+          "id": "mtf-f1.4-10",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "cycles_per_mm": 10,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "sagittal": [98.5, 98.5, 98.5, 98.4, 98.3, 98, 97.8, 97.6, 96.7, 95.1, 91.5, 83.4],
+          "tangential": [98.5, 98.4, 98.4, 98.3, 98.1, 97.8, 97.9, 98.2, 98.1, 97.7, 96.1, 91.9]
+        },
+        {
+          "id": "mtf-f1.4-30",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "cycles_per_mm": 30,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "sagittal": [88.5, 88.4, 88.3, 87.9, 86.5, 84, 82.3, 81, 77.8, 72.9, 64.5, 49.1],
+          "tangential": [88.5, 88, 87.4, 86.7, 85.2, 83, 83.1, 84.9, 84.4, 82.1, 74.3, 53.2]
+        }
+      ]
     },
     {
       "id": "85",
@@ -158,7 +534,54 @@
       "angle_of_view": {
         "format": "Full frame, 36 x 24 mm",
         "horizontal": 23.9
-      }
+      },
+      "performance": [
+        {
+          "id": "light-f1.4",
+          "quantity": "illumination",
+          "f_stop": 1.4,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 96.4, 91.2, 85.2, 78.9, 72.3, 65.6, 58.6, 51.4, 44.3, 37.3, 31.8]
+        },
+        {
+          "id": "light-f2.8",
+          "quantity": "illumination",
+          "f_stop": 2.8,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 99.8, 99.3, 98.6, 97.4, 96, 94.3, 92.5, 90.3, 87.2, 81, 75]
+        },
+        {
+          "id": "light-f5.6",
+          "quantity": "illumination",
+          "f_stop": 5.6,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 99.8, 99.3, 98.5, 97.3, 95.9, 94.2, 92.3, 90.1, 87.6, 85, 82.7]
+        },
+        {
+          "id": "distortion",
+          "quantity": "distortion",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [0, 0, 0.01, 0.01, 0.02, 0.02, 0.02, 0.01, -0.02, -0.06, -0.13, -0.2]
+        },
+        {
+          "id": "mtf-f1.4-10",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "cycles_per_mm": 10,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "sagittal": [93.5, 93.7, 94, 94.2, 94.2, 94.1, 93.7, 92.9, 90.5, 86.3, 80.6, 72],
+          "tangential": [93.5, 93.9, 94.3, 94.6, 94.8, 94.8, 94.8, 94.7, 94.1, 93, 91.2, 87.8]
+        },
+        {
+          "id": "mtf-f1.4-30",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "cycles_per_mm": 30,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "sagittal": [73.6, 74.3, 75, 75.5, 75.5, 74.8, 73.6, 72, 68, 61.7, 54.6, 48.1],
+          "tangential": [73.6, 73.7, 73.8, 74, 74.2, 74.6, 75, 75.4, 73.8, 70.1, 63.2, 49.4]
+        }
+      ]
     },
     {
       "id": "105",
@@ -174,7 +597,54 @@
       "angle_of_view": {
         "format": "Full frame, 36 x 24 mm",
         "horizontal": 19.5
-      }
+      },
+      "performance": [
+        {
+          "id": "light-f1.4",
+          "quantity": "illumination",
+          "f_stop": 1.4,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 95.9, 90.8, 85.1, 78.9, 72.5, 65.9, 58.9, 51.5, 43.5, 35.5, 29.1]
+        },
+        {
+          "id": "light-f2.8",
+          "quantity": "illumination",
+          "f_stop": 2.8,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 99.8, 99.4, 98.8, 97.8, 96.7, 95.3, 93.7, 91.9, 88.9, 81.1, 73.2]
+        },
+        {
+          "id": "light-f5.6",
+          "quantity": "illumination",
+          "f_stop": 5.6,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 99.8, 99.4, 98.7, 97.8, 96.6, 95.2, 93.5, 91.7, 89.8, 87.6, 85.9]
+        },
+        {
+          "id": "distortion",
+          "quantity": "distortion",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [0, 0.01, 0.03, 0.06, 0.11, 0.16, 0.23, 0.29, 0.36, 0.41, 0.45, 0.47]
+        },
+        {
+          "id": "mtf-f1.4-10",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "cycles_per_mm": 10,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "sagittal": [97.7, 97.8, 97.9, 97.9, 97.8, 97.4, 97, 96.4, 94, 89.7, 83, 72],
+          "tangential": [97.7, 97.7, 97.7, 97.6, 97.5, 97.3, 97.1, 96.8, 96.5, 96.1, 95.6, 94.7]
+        },
+        {
+          "id": "mtf-f1.4-30",
+          "quantity": "mtf",
+          "f_stop": 1.4,
+          "cycles_per_mm": 30,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "sagittal": [87.3, 87.8, 88.3, 88.3, 87.1, 84.3, 81.5, 78.4, 73.5, 66.7, 58.3, 47.9],
+          "tangential": [87.3, 87.4, 87.6, 87.6, 87.1, 86.2, 85, 83.5, 82, 80.4, 78.2, 74.5]
+        }
+      ]
     },
     {
       "id": "135",
@@ -191,7 +661,54 @@
       "angle_of_view": {
         "format": "Full frame, 36 x 24 mm",
         "horizontal": 15.2
-      }
+      },
+      "performance": [
+        {
+          "id": "light-f1.8",
+          "quantity": "illumination",
+          "f_stop": 1.8,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 96.5, 91.6, 86.3, 80.8, 75.1, 69.4, 63.5, 57.4, 51.1, 44.4, 38.7]
+        },
+        {
+          "id": "light-f4",
+          "quantity": "illumination",
+          "f_stop": 4,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 99.9, 99.7, 99.3, 98.7, 97.9, 97, 95.9, 94.8, 93.5, 91.8, 87.9]
+        },
+        {
+          "id": "light-f8",
+          "quantity": "illumination",
+          "f_stop": 8,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [100, 99.9, 99.7, 99.3, 98.6, 97.9, 97, 95.8, 94.7, 93.4, 91.9, 90.7]
+        },
+        {
+          "id": "distortion",
+          "quantity": "distortion",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "percent": [0, 0.01, 0.03, 0.06, 0.1, 0.16, 0.22, 0.29, 0.37, 0.45, 0.54, 0.61]
+        },
+        {
+          "id": "mtf-f1.8-10",
+          "quantity": "mtf",
+          "f_stop": 1.8,
+          "cycles_per_mm": 10,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "sagittal": [97.5, 97.5, 97.5, 97.5, 97.5, 97.4, 97.3, 97.2, 96.8, 96.1, 94.4, 90.2],
+          "tangential": [97.5, 97.3, 97.1, 97, 96.8, 96.6, 96.4, 96.2, 95.9, 95.5, 94.9, 94.1]
+        },
+        {
+          "id": "mtf-f1.8-30",
+          "quantity": "mtf",
+          "f_stop": 1.8,
+          "cycles_per_mm": 30,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21.6],
+          "sagittal": [87.8, 88, 88.2, 88.2, 87.6, 86.5, 85.5, 84.6, 82.4, 79, 72.3, 58.2],
+          "tangential": [87.8, 87, 86.2, 85.4, 84.5, 83.6, 83, 82.6, 81.5, 79.8, 77.2, 73.1]
+        }
+      ]
     }
   ],
   "sources": {
@@ -200,6 +717,83 @@
       "publisher": "SIGMA",
       "url": "https://www.sigma-global.com/en/cine-lenses/download/SIGMA%20CINE%20spec%20sheet_EN_2023.pdf",
       "accessed": "2026-12-27"
+    },
+    "charts-14": {
+      "title": "SIGMA 14 mm T2 technical specifications",
+      "publisher": "SIGMA",
+      "url": "https://www.sigma-global.com/en/support/download/A076_14_2_FF_Technical_Specifications_ver2.2.pdf",
+      "date": "2017-06-16",
+      "accessed": "2026-12-29"
+    },
+    "charts-20": {
+      "title": "SIGMA 20 mm T1.5 technical specifications",
+      "publisher": "SIGMA",
+      "url": "https://www.sigma-global.com/en/support/download/A077_20_15_FF_Technical_Specifications_ver2.2.pdf",
+      "date": "2017-06-16",
+      "accessed": "2026-12-29"
+    },
+    "charts-24": {
+      "title": "SIGMA 24 mm T1.5 technical specifications",
+      "publisher": "SIGMA",
+      "url": "https://www.sigma-global.com/en/support/download/A078_24_15_FF_Technical_Specifications_ver2.2.pdf",
+      "date": "2017-06-16",
+      "accessed": "2026-12-29"
+    },
+    "charts-28": {
+      "title": "SIGMA 28 mm T1.5 technical specifications",
+      "publisher": "SIGMA",
+      "url": "https://www.sigma-global.com/en/support/download/28_15_FF_Technical_Specifications_ver1.0.pdf",
+      "date": "2018-09-11",
+      "accessed": "2026-12-29"
+    },
+    "charts-35": {
+      "title": "SIGMA 35 mm T1.5 technical specifications",
+      "publisher": "SIGMA",
+      "url": "https://www.sigma-global.com/en/support/download/A079_35_15_FF_Technical_Specifications_ver2.2.pdf",
+      "date": "2017-06-16",
+      "accessed": "2026-12-29"
+    },
+    "charts-40": {
+      "title": "SIGMA 40 mm T1.5 technical specifications",
+      "publisher": "SIGMA",
+      "url": "https://www.sigma-global.com/en/support/download/40_15_FF_Technical_Specifications_ver1.0.pdf",
+      "date": "2018-09-11",
+      "accessed": "2026-12-29"
+    },
+    "charts-50": {
+      "title": "SIGMA 50 mm T1.5 technical specifications",
+      "publisher": "SIGMA",
+      "url": "https://www.sigma-global.com/en/support/download/A080_50_15_FF_Technical_Specifications_ver2.2.pdf",
+      "date": "2017-06-16",
+      "accessed": "2026-12-29"
+    },
+    "charts-65": {
+      "title": "SIGMA 65 mm T1.5 technical specifications",
+      "publisher": "SIGMA",
+      "url": "https://www.sigma-global.com/en/support/download/65_15_FF_Technical_Specifications_ver.1.0.pdf",
+      "date": "2022-10-20",
+      "accessed": "2026-12-29"
+    },
+    "charts-85": {
+      "title": "SIGMA 85 mm T1.5 technical specifications",
+      "publisher": "SIGMA",
+      "url": "https://www.sigma-global.com/en/support/download/A081_85_15_FF_Technical_Specifications_ver2.2.pdf",
+      "date": "2017-06-16",
+      "accessed": "2026-12-29"
+    },
+    "charts-105": {
+      "title": "SIGMA 105 mm T1.5 technical specifications",
+      "publisher": "SIGMA",
+      "url": "https://www.sigma-global.com/en/support/download/105_15_FF_Technical_Specifications_ver1.0.pdf",
+      "date": "2018-09-11",
+      "accessed": "2026-12-29"
+    },
+    "charts-135": {
+      "title": "SIGMA 135 mm T2 technical specifications",
+      "publisher": "SIGMA",
+      "url": "https://www.sigma-global.com/en/support/download/A082_135_2_FF_Technical_Specifications_ver2.2.pdf",
+      "date": "2017-06-16",
+      "accessed": "2026-12-29"
     }
   },
   "evidence": {
@@ -217,10 +811,66 @@
       "grade": "published",
       "disputed": true,
       "note": "Printed as 0.25 m and 11″, which is 0.28 m."
+    },
+    "lenses.14.performance": {
+      "source": "charts-14",
+      "grade": "published",
+      "note": "Read from the charts on SIGMA's sheet, which are drawn as lines. Sharpness is given wide open only and is the diffraction MTF, which is calculated from the design. The charts are marked in f-numbers. The sheet does not give the focus distance."
+    },
+    "lenses.20.performance": {
+      "source": "charts-20",
+      "grade": "published",
+      "note": "Read from the charts on SIGMA's sheet, which are drawn as lines. Sharpness is given wide open only and is the diffraction MTF, which is calculated from the design. The charts are marked in f-numbers. The sheet does not give the focus distance."
+    },
+    "lenses.24.performance": {
+      "source": "charts-24",
+      "grade": "published",
+      "note": "Read from the charts on SIGMA's sheet, which are drawn as lines. Sharpness is given wide open only and is the diffraction MTF, which is calculated from the design. The charts are marked in f-numbers. The sheet does not give the focus distance."
+    },
+    "lenses.28.performance": {
+      "source": "charts-28",
+      "grade": "published",
+      "note": "Read from the charts on SIGMA's sheet, which are drawn as lines. Sharpness is given wide open only and is the diffraction MTF, which is calculated from the design. The charts are marked in f-numbers. The sheet does not give the focus distance."
+    },
+    "lenses.35.performance": {
+      "source": "charts-35",
+      "grade": "published",
+      "note": "Read from the charts on SIGMA's sheet, which are drawn as lines. Sharpness is given wide open only and is the diffraction MTF, which is calculated from the design. The charts are marked in f-numbers. The sheet does not give the focus distance."
+    },
+    "lenses.40.performance": {
+      "source": "charts-40",
+      "grade": "published",
+      "note": "Read from the charts on SIGMA's sheet, which are drawn as lines. Sharpness is given wide open only and is the diffraction MTF, which is calculated from the design. The charts are marked in f-numbers. The sheet does not give the focus distance."
+    },
+    "lenses.50.performance": {
+      "source": "charts-50",
+      "grade": "published",
+      "note": "Read from the charts on SIGMA's sheet, which are drawn as lines. Sharpness is given wide open only and is the diffraction MTF, which is calculated from the design. The charts are marked in f-numbers. The sheet does not give the focus distance."
+    },
+    "lenses.65.performance": {
+      "source": "charts-65",
+      "grade": "published",
+      "note": "Read from the charts on SIGMA's sheet, which are drawn as lines. Sharpness is given wide open only and is the diffraction MTF, which is calculated from the design. The charts are marked in f-numbers. The sheet does not give the focus distance."
+    },
+    "lenses.85.performance": {
+      "source": "charts-85",
+      "grade": "published",
+      "note": "Read from the charts on SIGMA's sheet, which are drawn as lines. Sharpness is given wide open only and is the diffraction MTF, which is calculated from the design. The charts are marked in f-numbers. The sheet does not give the focus distance."
+    },
+    "lenses.105.performance": {
+      "source": "charts-105",
+      "grade": "published",
+      "note": "Read from the charts on SIGMA's sheet, which are drawn as lines. Sharpness is given wide open only and is the diffraction MTF, which is calculated from the design. The charts are marked in f-numbers. The sheet does not give the focus distance."
+    },
+    "lenses.135.performance": {
+      "source": "charts-135",
+      "grade": "published",
+      "note": "Read from the charts on SIGMA's sheet, which are drawn as lines. Sharpness is given wide open only and is the diffraction MTF, which is calculated from the design. The charts are marked in f-numbers. The sheet does not give the focus distance."
     }
   },
   "notes": "Lengths and weights are for the PL mount, without the support foot. An E mount is also made.",
   "gaps": [
+    "Sharpness stopped down",
     "Entrance pupils",
     "Distortion and shading by focus and stop",
     "Breathing"
