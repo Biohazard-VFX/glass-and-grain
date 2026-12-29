@@ -10,6 +10,91 @@
   ],
   "lenses": [
     {
+      "id": "15-f2.8",
+      "name": "15 mm f/2.8",
+      "focal_mm": 15,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 250,
+      "entrance_pupil_mm": 112.6,
+      "magnification": 0.111,
+      "image_circle_mm": 43,
+      "length_mm": 99,
+      "max_diameter_mm": 102.3,
+      "filter": "95 mm",
+      "weight_kg": 0.88,
+      "performance": [
+        {
+          "id": "light-f2.8",
+          "quantity": "illumination",
+          "focus_mm": "infinity",
+          "f_stop": 2.8,
+          "image_height_mm": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [94.3, 86.8, 78.5, 69.9, 61.2, 52.8, 44.8, 37.2, 29.9, 22.9, 19.5]
+        }
+      ]
+    },
+    {
+      "id": "18-f2.8",
+      "name": "18 mm f/2.8",
+      "focal_mm": 18,
+      "f_stop": 2.8,
+      "f_closed": 22,
+      "close_focus_mm": 250,
+      "entrance_pupil_mm": 107.1,
+      "magnification": 0.135,
+      "image_circle_mm": 43,
+      "length_mm": 92,
+      "max_diameter_mm": 90,
+      "filter": "77 mm",
+      "weight_kg": 0.675,
+      "performance": [
+        {
+          "id": "light-f2.8",
+          "quantity": "illumination",
+          "focus_mm": "infinity",
+          "f_stop": 2.8,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [99.8, 93.6, 87.1, 80.2, 72.2, 62.8, 53.7, 44.7, 36.3, 28.8, 22.8, 20.1]
+        },
+        {
+          "id": "light-f5.6",
+          "quantity": "illumination",
+          "focus_mm": "infinity",
+          "f_stop": 5.6,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [99.8, 98, 96.2, 94.1, 91.3, 87.6, 83.2, 77.9, 72.1, 64.8, 55.3, 50.2]
+        },
+        {
+          "id": "distortion",
+          "quantity": "distortion",
+          "focus_mm": "infinity",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [0.02, -0.06, -0.2, -0.43, -0.71, -0.99, -1.25, -1.47, -1.65, -1.8, -1.87, -1.89]
+        },
+        {
+          "id": "mtf-f5.6-20",
+          "quantity": "mtf",
+          "focus_mm": "infinity",
+          "f_stop": 5.6,
+          "cycles_per_mm": 20,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "sagittal": [92.1, 91.7, 91.3, 90.7, 89.9, 88.9, 88.1, 87.2, 87.7, 89.2, 84.5, 81.4],
+          "tangential": [92.1, 90.7, 89.5, 88.7, 88.6, 88.1, 86.1, 83.6, 80.3, 76.1, 73.6, 72.5]
+        },
+        {
+          "id": "mtf-f5.6-40",
+          "quantity": "mtf",
+          "focus_mm": "infinity",
+          "f_stop": 5.6,
+          "cycles_per_mm": 40,
+          "image_height_mm": [0, 4, 6, 12, 14, 16, 20, 21],
+          "sagittal": [82, 81.7, 79.7, 70.8, 70.7, 72.3, 67.4, 62.5],
+          "tangential": [82, 79.9, 78.1, 66, 58.4, 51.9, 44.4, 43.5]
+        }
+      ]
+    },
+    {
       "id": "21-f2.8",
       "name": "21 mm f/2.8",
       "focal_mm": 21,
@@ -106,6 +191,136 @@
           "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
           "sagittal": [75, 76.4, 77.6, 78.5, 77.9, 74.2, 69.9, 68.2, 67.6, 70.1, 68.3, 52.5],
           "tangential": [75, 74.6, 74.1, 73.9, 73, 70.1, 65.7, 59.5, 52.9, 47.9, 47.8, 49.1]
+        }
+      ]
+    },
+    {
+      "id": "25-f1.4",
+      "name": "25 mm f/1.4",
+      "focal_mm": 25,
+      "f_stop": 1.4,
+      "f_closed": 16,
+      "close_focus_mm": 252,
+      "entrance_pupil_mm": 127,
+      "magnification": 0.217,
+      "image_circle_mm": 43,
+      "length_mm": 123.3,
+      "max_diameter_mm": 95.2,
+      "filter": "82 mm",
+      "weight_kg": 1.171,
+      "performance": [
+        {
+          "id": "light-f1.4",
+          "quantity": "illumination",
+          "focus_mm": "infinity",
+          "f_stop": 1.4,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [99.6, 95.2, 90.1, 84.2, 77, 68.9, 60.4, 51.7, 42.8, 33.6, 24.3, 19.5]
+        },
+        {
+          "id": "light-f4",
+          "quantity": "illumination",
+          "focus_mm": "infinity",
+          "f_stop": 4,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [99.6, 99.1, 98.3, 97.2, 95.8, 94, 91.9, 89.3, 85.8, 80.9, 73, 69]
+        },
+        {
+          "id": "distortion",
+          "quantity": "distortion",
+          "focus_mm": "infinity",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [-0.01, -0.07, -0.1, -0.2, -0.39, -0.62, -0.86, -1.11, -1.38, -1.63, -1.83, -1.92]
+        },
+        {
+          "id": "mtf-f1.4-10",
+          "quantity": "mtf",
+          "focus_mm": "infinity",
+          "f_stop": 1.4,
+          "cycles_per_mm": 10,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "sagittal": [95, 94.6, 94.4, 93.5, 92.2, 90.3, 86.7, 82.4, 77, 70.1, 66.9, 65.7],
+          "tangential": [95, 93.6, 92.5, 91.6, 91.5, 91.1, 91.2, 91.8, 92.2, 92, 88.8, 86.9]
+        },
+        {
+          "id": "mtf-f1.4-20",
+          "quantity": "mtf",
+          "focus_mm": "infinity",
+          "f_stop": 1.4,
+          "cycles_per_mm": 20,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "sagittal": [87.1, 86.1, 85, 82.8, 79.5, 75.1, 68.8, 61.8, 57.9, 59, 57.9, 57.3],
+          "tangential": [87.1, 84.6, 82.1, 80, 78, 77, 77.7, 79.3, 80.4, 80, 76.4, 74.1]
+        },
+        {
+          "id": "mtf-f1.4-40",
+          "quantity": "mtf",
+          "focus_mm": "infinity",
+          "f_stop": 1.4,
+          "cycles_per_mm": 40,
+          "image_height_mm": [0, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "sagittal": [67, 64.7, 60.6, 53.5, 47.1, 43.4, 40.9, 39.6, 41, 42.6, 43.6],
+          "tangential": [67, 66, 63.6, 59.3, 55.1, 51.6, 48.7, 49, 53, 49, 46.2]
+        }
+      ]
+    },
+    {
+      "id": "35-f1.4",
+      "name": "35 mm f/1.4",
+      "focal_mm": 35,
+      "f_stop": 1.4,
+      "f_closed": 16,
+      "close_focus_mm": 300,
+      "entrance_pupil_mm": 122,
+      "magnification": 0.217,
+      "image_circle_mm": 43,
+      "length_mm": 125.6,
+      "max_diameter_mm": 84.8,
+      "filter": "72 mm",
+      "weight_kg": 1.131,
+      "performance": [
+        {
+          "id": "light-f1.4",
+          "quantity": "illumination",
+          "focus_mm": "infinity",
+          "f_stop": 1.4,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [99.6, 95.2, 90.1, 84.3, 77.6, 69.8, 61.6, 53.2, 44.9, 36.5, 27.8, 23.3]
+        },
+        {
+          "id": "light-f4",
+          "quantity": "illumination",
+          "focus_mm": "infinity",
+          "f_stop": 4,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [99.6, 99.4, 99.1, 98.4, 97, 95.1, 92.7, 90.3, 86.9, 82.4, 76.4, 72.5]
+        },
+        {
+          "id": "distortion",
+          "quantity": "distortion",
+          "focus_mm": "infinity",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [0, -0.07, -0.09, -0.17, -0.32, -0.51, -0.73, -0.95, -1.21, -1.45, -1.64, -1.73]
+        },
+        {
+          "id": "mtf-f1.4-40",
+          "quantity": "mtf",
+          "focus_mm": "infinity",
+          "f_stop": 1.4,
+          "cycles_per_mm": 40,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 14, 16, 18, 20, 21],
+          "sagittal": [56, 56.4, 56.6, 55.1, 51.8, 48.2, 41.1, 40.9, 44.1, 35.9, 30.5],
+          "tangential": [56, 54.6, 53.1, 50.9, 47.6, 45.1, 44.7, 46.2, 49.1, 45.1, 42.2]
+        },
+        {
+          "id": "mtf-f4-40",
+          "quantity": "mtf",
+          "focus_mm": "infinity",
+          "f_stop": 4,
+          "cycles_per_mm": 40,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 18, 20, 21],
+          "sagittal": [86, 85.7, 85.3, 84.5, 83.4, 82, 80.2, 78.3, 82, 64.9, 54],
+          "tangential": [86, 84.2, 82.3, 79.7, 76.2, 74, 74.8, 77.1, 79, 67.5, 60.4]
         }
       ]
     },
@@ -640,6 +855,46 @@
           "tangential": [70.1, 69.4, 68.7, 68.1, 67.2, 66.1, 65, 64.1, 63, 61.8, 60.3, 59.5]
         }
       ]
+    },
+    {
+      "id": "135-f2",
+      "name": "135 mm f/2",
+      "focal_mm": 135,
+      "f_stop": 2,
+      "f_closed": 22,
+      "close_focus_mm": 800,
+      "entrance_pupil_mm": 34.5,
+      "magnification": 0.25,
+      "image_circle_mm": 43,
+      "length_mm": 114,
+      "max_diameter_mm": 89.7,
+      "filter": "77 mm",
+      "weight_kg": 1.059,
+      "performance": [
+        {
+          "id": "light-f2",
+          "quantity": "illumination",
+          "focus_mm": "infinity",
+          "f_stop": 2,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [99.7, 94.2, 88.3, 82.1, 75.7, 69.2, 62.7, 56.3, 49.8, 43.3, 36.8, 33.6]
+        },
+        {
+          "id": "light-f5.6",
+          "quantity": "illumination",
+          "focus_mm": "infinity",
+          "f_stop": 5.6,
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [99.7, 99.1, 99.4, 99.2, 98.9, 97.9, 97.1, 96.4, 95.8, 94.9, 94, 93.5]
+        },
+        {
+          "id": "distortion",
+          "quantity": "distortion",
+          "focus_mm": "infinity",
+          "image_height_mm": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21],
+          "percent": [0, 0.02, 0.03, 0.05, 0.1, 0.14, 0.19, 0.25, 0.31, 0.37, 0.41, 0.43]
+        }
+      ]
     }
   ],
   "sources": {
@@ -682,6 +937,41 @@
       "title": "Data sheet: ZEISS Milvus 2/100M",
       "publisher": "ZEISS",
       "url": "https://www.zeiss.com/content/dam/pno/downloads/photo-lenses/datasheets/milvus-lenses/datasheet-zeiss-milvus-2100m.pdf",
+      "date": "2017-04",
+      "accessed": "2026-12-28"
+    },
+    "sheet-15-f2.8": {
+      "title": "Data sheet: ZEISS Milvus 2.8/15",
+      "publisher": "ZEISS",
+      "url": "https://www.zeiss.com/content/dam/pno/downloads/photo-lenses/datasheets/milvus-lenses/datasheet-zeiss-milvus-2815.pdf",
+      "date": "2017-04",
+      "accessed": "2026-12-28"
+    },
+    "sheet-18-f2.8": {
+      "title": "Data sheet: ZEISS Milvus 2.8/18",
+      "publisher": "ZEISS",
+      "url": "https://www.zeiss.com/content/dam/pno/downloads/photo-lenses/datasheets/milvus-lenses/datasheet-zeiss-milvus-2818.pdf",
+      "date": "2017-04",
+      "accessed": "2026-12-28"
+    },
+    "sheet-25-f1.4": {
+      "title": "Data sheet: ZEISS Milvus 1.4/25",
+      "publisher": "ZEISS",
+      "url": "https://www.zeiss.com/content/dam/pno/downloads/photo-lenses/datasheets/milvus-lenses/datasheet-zeiss-milvus-1425.pdf",
+      "date": "2017-06",
+      "accessed": "2026-12-28"
+    },
+    "sheet-35-f1.4": {
+      "title": "Data sheet: ZEISS Milvus 1.4/35",
+      "publisher": "ZEISS",
+      "url": "https://www.zeiss.com/content/dam/pno/downloads/photo-lenses/datasheets/milvus-lenses/datasheet-zeiss-milvus-1435.pdf",
+      "date": "2017-06",
+      "accessed": "2026-12-28"
+    },
+    "sheet-135-f2": {
+      "title": "Data sheet: ZEISS Milvus 2/135",
+      "publisher": "ZEISS",
+      "url": "https://www.zeiss.com/content/dam/pno/downloads/photo-lenses/datasheets/milvus-lenses/datasheet-zeiss-milvus-2135.pdf",
       "date": "2017-04",
       "accessed": "2026-12-28"
     }
@@ -767,10 +1057,64 @@
       "source": "sheet-100-f2-macro",
       "grade": "published",
       "note": "Read from the charts on the data sheet, which are drawn as lines. Zeiss gives sharpness for white light."
+    },
+    "lenses.15-f2.8": {
+      "source": "sheet-15-f2.8",
+      "grade": "published",
+      "note": "Size and weight are for the Nikon version. The Canon version is 100.2 mm long and weighs 947 g."
+    },
+    "lenses.15-f2.8.performance": {
+      "source": "sheet-15-f2.8",
+      "grade": "published",
+      "note": "Traced from the charts on the data sheet. Values that could not be told apart are left out. Zeiss gives sharpness for white light."
+    },
+    "lenses.18-f2.8": {
+      "source": "sheet-18-f2.8",
+      "grade": "published",
+      "note": "Size and weight are for the Nikon version. The Canon version is 93 mm long and weighs 721 g."
+    },
+    "lenses.18-f2.8.performance": {
+      "source": "sheet-18-f2.8",
+      "grade": "published",
+      "note": "Traced from the charts on the data sheet. Values that could not be told apart are left out. Zeiss gives sharpness for white light."
+    },
+    "lenses.25-f1.4": {
+      "source": "sheet-25-f1.4",
+      "grade": "published",
+      "note": "Size and weight are for the Nikon version. The Canon version is 122.5 mm long and weighs 1225 g."
+    },
+    "lenses.25-f1.4.performance": {
+      "source": "sheet-25-f1.4",
+      "grade": "published",
+      "note": "Traced from the charts on the data sheet. Values that could not be told apart are left out. Zeiss gives sharpness for white light."
+    },
+    "lenses.35-f1.4": {
+      "source": "sheet-35-f1.4",
+      "grade": "published",
+      "note": "Size and weight are for the Nikon version. The Canon version is 124.8 mm long and weighs 1174 g."
+    },
+    "lenses.35-f1.4.performance": {
+      "source": "sheet-35-f1.4",
+      "grade": "published",
+      "note": "Traced from the charts on the data sheet. Values that could not be told apart are left out. Zeiss gives sharpness for white light."
+    },
+    "lenses.135-f2": {
+      "source": "sheet-135-f2",
+      "grade": "published",
+      "note": "Size and weight are for the Nikon version. The Canon version is 115 mm long and weighs 1123 g."
+    },
+    "lenses.135-f2.performance": {
+      "source": "sheet-135-f2",
+      "grade": "published",
+      "note": "Traced from the charts on the data sheet. Values that could not be told apart are left out. Zeiss gives sharpness for white light."
     }
   },
   "gaps": [
-    "The other five Milvus lenses: their charts are pictures or outlines and have not been read yet",
+    "Curves that could not be read reliably. 15 mm f/2.8: vignetting at f/5.6, vignetting at f/8, distortion, sharpness at f/2.8, sharpness at f/5.6",
+    "Curves that could not be read reliably. 18 mm f/2.8: sharpness at f/2.8, sharpness at f/5.6, 10 cycles per mm",
+    "Curves that could not be read reliably. 25 mm f/1.4: sharpness at f/4",
+    "Curves that could not be read reliably. 35 mm f/1.4: sharpness at f/1.4, 10 and 20 cycles per mm, sharpness at f/4, 10 and 20 cycles per mm",
+    "Curves that could not be read reliably. 135 mm f/2: sharpness at f/2, sharpness at f/4",
     "Front diameter",
     "Where close focus and length are measured from",
     "Breathing"
