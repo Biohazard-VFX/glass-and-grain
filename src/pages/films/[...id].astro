@@ -69,30 +69,26 @@ const tones = { red: "red", green: "green", blue: "blue" } as const;
   file={grain ? `grain/${f.id.replace("/", "-")}` : undefined}
 >
   <Simulation simulation={f.simulation} />
-  {(f.characteristic || mono) && (
-  <figure class="strip" data-response={JSON.stringify(f.characteristic ?? null)}>
-    <div class:list={["perf", { mono }]}>
-      {(f.characteristic ? [-3, -2, -1, 0, 1, 2, 3] : [0]).map((n) => (
+  {f.characteristic && (
+  <figure class="strip" data-response={JSON.stringify(f.characteristic)}>
+    <div class="perf">
+      {[-3, -2, -1, 0, 1, 2, 3].map((n) => (
         <div>
-          <canvas width="400" height="224" data-ev={n} aria-label={`${n} stops`}></canvas>
-          {f.characteristic && (
-            <span>
-              {n > 0 ? "+" : ""}
-              {n} EV
-            </span>
-          )}
+          <div class="card" data-ev={n}></div>
+          <span>
+            {n > 0 ? "+" : ""}
+            {n} EV
+          </span>
         </div>
       ))}
     </div>
     <figcaption class="spread">
       <span class="meta">
-        {f.characteristic ? "Simulated exposure bracket" : "Monochrome reference"}
+        Gray card, exposed from 3 stops under to 3 over
       </span>
-      {f.characteristic && (
-        <button class="label" data-print aria-pressed="false">
-          View positive
-        </button>
-      )}
+      <button class="label" data-print aria-pressed="false">
+        View positive
+      </button>
     </figcaption>
   </figure>
   )}
@@ -236,18 +232,6 @@ const tones = { red: "red", green: "green", blue: "blue" } as const;
     overflow: auto;
     scrollbar-width: thin;
   }
-  .perf.mono {
-    background-color: #99988f;
-    padding: 0;
-    max-height: 270px;
-    overflow: hidden;
-  }
-  .mono canvas {
-    height: 100%;
-    max-height: 270px;
-    object-fit: cover;
-    object-position: 50% 70%;
-  }
   .perf > div {
     flex: 1;
     min-width: 125px;
@@ -267,10 +251,8 @@ const tones = { red: "red", green: "green", blue: "blue" } as const;
     top: auto;
     bottom: -19px;
   }
-  .perf canvas {
-    width: 100%;
-    height: auto;
-    display: block;
+  .card {
+    aspect-ratio: 400 / 224;
     border-radius: 2px;
     outline: 1px solid #201a13;
   }
@@ -368,64 +350,41 @@ const tones = { red: "red", green: "green", blue: "blue" } as const;
     aside nav {
       display: none;
     }
-    .perf.mono > div {
-      min-width: 100%;
-    }
   }
 </style>
 <script>
   import { onPage } from "~/src/on-page";
 
   onPage("[data-response]", (strip) => {
-    const chart = JSON.parse(strip.dataset.response!);
-    const frames = [...strip.querySelectorAll<HTMLCanvasElement>("[data-ev]")];
+    const chart = JSON.parse(strip.dataset.response!) as { stops: number[]; density: Record<string, (number | null)[]> };
+    const frames = [...strip.querySelectorAll<HTMLElement>("[data-ev]")];
     const toggle = strip.querySelector<HTMLButtonElement>("[data-print]")!;
-    const source = new Image();
-    source.src = "/frame.webp";
-    const channels = ["red", "green", "blue"];
+    // The stock's own density for a gray card at each exposure. Not a scan or a color transform.
     function draw() {
-      const positive = toggle?.getAttribute("aria-pressed") === "true";
+      const positive = toggle.getAttribute("aria-pressed") === "true";
       for (const frame of frames) {
-        const ctx = frame.getContext("2d")!,
-          ev = Number(frame.dataset.ev);
-        ctx.drawImage(source, 0, 0, frame.width, frame.height);
-        const pixels = ctx.getImageData(0, 0, frame.width, frame.height),
-          p = pixels.data;
-        // Map a synthetic scene through the stock's channel density curves. Not a scan or a color transform.
-        const lut = channels.map((key, c) =>
-          Array.from({ length: 256 }, (_, j) => {
-            const exposure = Math.log2(Math.max(0.0001, (j / 255) ** 2.2) / 0.18) + ev;
-            if (!chart) return j;
-            const density = chart.density[key],
-              stops = chart.stops;
-            const u = Math.min(stops.length - 1, Math.max(0, (exposure - stops[0]) / (stops[1] - stops[0]))),
-              i = Math.floor(u);
-            const d = density[i] + (density[Math.ceil(u)] - density[i]) * (u - i);
-            return positive
-              ? 255 * Math.min(1, Math.max(0, (d - density[0]) / (density.at(-1) - density[0]))) ** 0.84
-              : 255 * 10 ** (-d / 1.9);
-          }),
-        );
-        for (let i = 0; i < p.length; i += 4) {
-          const gray = Math.round(0.2126 * p[i] + 0.7152 * p[i + 1] + 0.0722 * p[i + 2]);
-          for (let c = 0; c < 3; c++) p[i + c] = lut[c][chart ? p[i + c] : gray];
-        }
-        ctx.putImageData(pixels, 0, 0);
+        const at = chart.stops.findIndex((v) => v >= Number(frame.dataset.ev));
+        const color = ["red", "green", "blue"].map((key) => {
+          const curve = chart.density[key];
+          const drawn = curve.filter((v) => v !== null);
+          const low = drawn[0], high = drawn.at(-1)!;
+          const x0 = chart.stops[at - 1], x1 = chart.stops[at];
+          const from = curve[at - 1] ?? low, to = curve[at] ?? high;
+          const d = from + ((to - from) * (Number(frame.dataset.ev) - x0)) / (x1 - x0);
+          return Math.round(positive ? 255 * Math.min(1, Math.max(0, (d - low) / (high - low))) ** 0.84 : 255 * 10 ** (-d / 1.9));
+        });
+        frame.style.background = `rgb(${color.join(" ")})`;
       }
     }
-    source.decode().then(() => {
-      if (!strip.isConnected) return;
+    draw();
+    const reel = frames[0].parentElement!.parentElement!;
+    reel.scrollLeft = (reel.scrollWidth - reel.clientWidth) / 2;
+    toggle.onclick = () => {
+      const now = toggle.getAttribute("aria-pressed") !== "true";
+      toggle.setAttribute("aria-pressed", String(now));
+      toggle.textContent = now ? "View negative" : "View positive";
       draw();
-      const reel = frames[0].parentElement!.parentElement!;
-      reel.scrollLeft = (reel.scrollWidth - reel.clientWidth) / 2;
-    });
-    if (toggle)
-      toggle.onclick = () => {
-        const now = toggle.getAttribute("aria-pressed") !== "true";
-        toggle.setAttribute("aria-pressed", String(now));
-        toggle.textContent = now ? "View negative" : "View positive";
-        draw();
-      };
+    };
     const box = document.querySelector<HTMLElement>("[data-grain]");
     if (box) {
       const { strength, cycles, texture } = JSON.parse(box.dataset.grain!) as {
