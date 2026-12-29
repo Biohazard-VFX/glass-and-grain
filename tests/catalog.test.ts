@@ -215,8 +215,19 @@ describe("simulation stars", () => {
     expect(filmStars({ ...full, dye: undefined }).stars).toBe(2);
     expect(filmStars({ ...full, dye: undefined, spectral: undefined })).toMatchObject({ stars: 1, missing: ["Color sensitivity", "Dye colors"] });
   });
-  test("a camera without a log curve has none", () => {
-    for (const c of catalog.cameras) expect(c.simulation.stars).toBe(c.colour?.length ? 1 : 0);
+  test("a camera earns a star for its log curve and one for its measured response", () => {
+    for (const c of catalog.cameras) expect(c.simulation.stars).toBe((Number(!!c.colour?.length) + Number(catalog.responses.some((r) => r.camera === c.id))) as 0 | 1 | 2);
+    expect(catalog.cameras.find((c) => c.id === "sony/a7s-iii")!.simulation).toMatchObject({ stars: 2, missing: ["Noise"] });
+    expect(catalog.cameras.find((c) => c.id === "sony/fx3")!.simulation.has).not.toContain("Color response");
+  });
+  test("the checks catch a response on the wrong scale, or one that hides an unknown", () => {
+    expect(broken((c) => (c.responses[0].green = c.responses[0].green.map((v) => v / 2)))).toContain("don't fit a shared scale");
+    expect(broken((c) => (c.responses[0].gaps = ["Uncertainty"]))).toContain("quantity is unknown");
+  });
+  test("measured responses keep their own license", async () => {
+    expect(catalog.responses.length).toBeGreaterThan(0);
+    for (const r of catalog.responses) expect(r.license).toBe("Apache-2.0");
+    expect(await Bun.file("data/responses/LICENSE").text()).toContain("Apache License");
   });
   test("the checks catch a curve that doesn't fit its heights", () => {
     const change = (percent: number[]) => broken((c) => (c.lenses.find((s) => s.id === "arri/master-prime")!.lenses.find((l) => l.id === "75")!.performance = [{ ...falloff, percent }]));

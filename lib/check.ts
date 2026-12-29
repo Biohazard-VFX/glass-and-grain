@@ -137,6 +137,20 @@ export function check(c: Catalog): string[] {
     }
   }
 
+  for (const r of c.responses) {
+    const say = (text: string) => bad.push(`responses/${r.id}: ${text}`);
+    if (r.id !== r.camera) say("the file must have the id of its camera");
+    if (!c.cameras.some((k) => k.id === r.camera)) say(`unknown camera ${r.camera}`);
+    if (r.nm.some((v, i) => i > 0 && v <= r.nm[i - 1])) say("wavelengths must rise");
+    const peaks = (["red", "green", "blue"] as const).map((k) => {
+      if (r[k].length !== r.nm.length) say(`${k} has ${r[k].length} points for ${r.nm.length} wavelengths`);
+      return Math.max(...r[k]);
+    });
+    if (r.scale === "shared" ? Math.abs(Math.max(...peaks) - 1) > 0.001 : peaks.some((p) => Math.abs(p - 1) > 0.001)) say(`peaks of ${peaks.join(", ")} don't fit a ${r.scale} scale`);
+    for (const [k, words] of [["quantity", "photon"], ["includes_lens", "lens"], ["includes_filter_stack", "filter"], ["white_balance", "white balance"]] as const)
+      if (r[k] === "unknown" && !r.gaps?.some((g) => g.toLowerCase().includes(words))) say(`${k} is unknown, so say so in gaps`);
+  }
+
   for (const r of c.films) {
     const say = (text: string) => bad.push(`films/${r.id}: ${text}`);
     const same = (name: string, axis: unknown[], curves: Record<string, unknown[]>) => {

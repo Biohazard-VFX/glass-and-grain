@@ -71,4 +71,4 @@ Every push to `main` goes live. Pull requests get their own preview.
 
 ## License
 
-[MIT](LICENSE), data included. Names of makers and products belong to their owners, and only identify what the data describes. None of them have endorsed this.
+[MIT](LICENSE), data included, except the measured camera color response in [`data/responses`](data/responses), which is under the [Apache License 2.0](data/responses/LICENSE). Names of makers and products belong to their owners, and only identify what the data describes. None of them have endorsed this.

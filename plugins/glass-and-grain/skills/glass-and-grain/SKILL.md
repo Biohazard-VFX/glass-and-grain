@@ -33,6 +33,7 @@ Use only the steps needed for the requested lookup. Return values with units, th
 4. For coverage call `field_of_view` with `camera`, explicit `mode` and either `lens` or `focal_mm` plus optional `squeeze`. Use the active mode dimensions, not the full sensor or output raster. Report horizontal and vertical angles and coverage separately. Some makers publish a `covered_area_mm` instead of an image circle: a mode that fits inside it is covered, and a larger one is unknown. If neither is published, coverage is unknown.
 5. For Petzval call `petzval_document` with a design, lens or film ID. Only a lens with `petzval_design`, or a design with `petzval_compatible: true`, can be opened in Petzval. Most lenses can't, because no patent design is known. Say so, and never offer another design in its place. Link `/api/v1/petzval/lenses/{design-id}.json` or `/api/v1/petzval/grain/{maker}-{stock}.json` only after verifying the file exists and the `format` matches. A lens series alone has no optical prescription. A stock without curves may have no grain profile.
 6. Each lens, camera and film stock has `simulation`: `stars` from 0 to 3, what it `has` and what is `missing`. Quote the missing parts when someone asks whether a look can be reproduced. Three stars means the data is there, not that the result is exact.
+7. Some cameras have a measured color `response`. It is under the Apache License 2.0, so name the license and the source when you pass it on. Say which conditions are unknown, and never use it for another model.
 
 ## Calculations without MCP
 

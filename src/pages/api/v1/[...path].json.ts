@@ -15,7 +15,8 @@ const files: Record<string, unknown> = {
   index: {
     name: "Glass and Grain",
     version,
-    license: "MIT",
+    license: "MIT, except responses",
+    other_licenses: { responses: { license: "Apache-2.0", text: "https://github.com/Biohazard-VFX/glass-and-grain/blob/main/data/responses/LICENSE" } },
     commit: process.env.CF_PAGES_COMMIT_SHA ?? null,
     counts: { ...Object.fromEntries(kinds.map((k) => [k, catalog[k].length])), individual_lenses: catalog.lenses.reduce((n, s) => n + s.lenses.length, 0) },
     files: Object.fromEntries(["catalog", "makers", "search", ...kinds].map((k) => [k, `/api/v1/${k}.json`])),

@@ -12,6 +12,8 @@ const files: Record<string, string> = {
   "catalog.json": JSON.stringify(catalog),
   "README.md": readFileSync("sdk/README.md", "utf8"),
   LICENSE: readFileSync("LICENSE", "utf8"),
+  // catalog.json holds the measured camera responses, which keep their own license.
+  "LICENSE-camera-responses": readFileSync("data/responses/LICENSE", "utf8"),
 };
 for (const d of catalog.designs) if (d.petzval_compatible) files[`petzval/lenses/${d.id}.json`] = `${JSON.stringify(petzvalLens(d), null, 1)}\n`;
 for (const f of catalog.films) {
