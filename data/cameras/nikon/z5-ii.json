@@ -159,14 +159,20 @@
     "modes.fx-16x9.photosites": {
       "grade": "derived",
       "note": "Full width of the sensor at 16:9. Nikon prints the size in mm but not in pixels."
+    },
+    "colour": {
+      "source": "specs",
+      "grade": "published"
     }
   },
   "gaps": [
     "Dynamic range",
-    "N-Log curve and gamut",
     "Shutter type",
     "Readout time per mode",
     "Spectral sensitivity",
     "Metadata names"
+  ],
+  "colour": [
+    "nikon/n-log"
   ]
 }

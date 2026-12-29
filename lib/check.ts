@@ -1,6 +1,7 @@
 /** Checks that a schema can't make. */
 import type { Catalog } from "./load";
 import { claimFor } from "./load";
+import { pieceAt, pieces } from "./curve";
 import { build, firstOrder, positions, zoomed } from "./optics";
 import { KINDS, type Kind } from "./schema";
 
@@ -136,9 +137,22 @@ export function check(c: Catalog): string[] {
   }
 
   for (const r of c.colour) {
-    const { cut, slope, gain, offset, lift, linear_slope, linear_lift } = r.curve;
-    const [above, below] = [slope * Math.log10(gain * cut + offset) + lift, linear_slope * cut + linear_lift];
-    if (Math.abs(above - below) > 0.001) bad.push(`colour/${r.id}: the two halves of the curve miss by ${(above - below).toFixed(5)}`);
+    const say = (text: string) => bad.push(`colour/${r.id}: ${text}`);
+    const list = pieces(r.curve);
+    for (const [i, p] of list.entries()) {
+      if (p.slope * (p.kind === "line" ? 1 : p.gain) <= 0) say(`piece ${i + 1} of the curve doesn't rise`);
+      if (i === 0) {
+        if (p.from !== undefined) say("the first piece of the curve can't have a start");
+        continue;
+      }
+      if (p.from === undefined || p.from <= (list[i - 1].from ?? -Infinity)) {
+        say(`piece ${i + 1} of the curve must start above the one before it`);
+        continue;
+      }
+      const [above, below] = [pieceAt(p, p.from), pieceAt(list[i - 1], p.from)];
+      if (!(Math.abs(above - below) <= 0.001)) say(`pieces ${i} and ${i + 1} of the curve miss by ${(above - below).toFixed(5)}`);
+      if (p.from_signal !== undefined && !(Math.abs(p.from_signal - above) <= 0.001)) say(`piece ${i + 1} of the curve starts at signal ${above.toFixed(5)}, not ${p.from_signal}`);
+    }
   }
   return bad;
 }

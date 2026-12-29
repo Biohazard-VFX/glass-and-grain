@@ -223,7 +223,7 @@
   "notes": "The sensor size is the largest video area. Canon's EOS C50 tech sheet says that full frame 2K at 120 to 180 fps crops the angle of view by about 12 percent, so the full frame rates here are for 4K. Canon's PL-RF and EF-EOS R adapters take PL and EF lenses.",
   "gaps": [
     "Area read at 120 to 180 fps in 2K",
-    "Canon Log 2, Log 3 and Cinema Gamut",
+    "Gamut recorded with Canon Log 2 and Log 3",
     "Readout time per mode",
     "Spectral sensitivity",
     "Metadata names"

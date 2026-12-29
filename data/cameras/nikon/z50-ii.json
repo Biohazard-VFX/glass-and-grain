@@ -68,15 +68,21 @@
       "source": "specs",
       "grade": "published",
       "note": "Body only"
+    },
+    "colour": {
+      "source": "specs",
+      "grade": "published"
     }
   },
   "gaps": [
     "Areas read for 4K and Full HD video. 4K at 59.94 fps is only described as about 1.5 times narrower.",
     "Dynamic range",
-    "N-Log curve and gamut",
     "Shutter type",
     "Readout time per mode",
     "Spectral sensitivity",
     "Metadata names"
+  ],
+  "colour": [
+    "nikon/n-log"
   ]
 }

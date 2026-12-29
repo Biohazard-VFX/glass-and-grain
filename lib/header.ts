@@ -1,5 +1,6 @@
 /** Writes the catalog as one C header, for tools that want no parser, files or network. */
 import type { Catalog } from "./load";
+import { darkest, pieces, signalFrom } from "./curve";
 import { petzvalFiles, petzvalGrain } from "./petzval";
 
 const text = (s: string | undefined) => (s === undefined ? "0" : `"${s.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/[^\x20-\x7e]/g, (c) => [...new TextEncoder().encode(c)].map((b) => `\\${b.toString(8).padStart(3, "0")}`).join(""))}"`);
@@ -25,9 +26,18 @@ export function header(c: Catalog, version: string) {
     const doc = grain && JSON.stringify(grain);
     return `  {${text(r.id)}, ${text(c.makers[r.maker].name)}, ${text(r.name)}, ${Math.max(r.exposure_index?.daylight ?? 0, r.exposure_index?.tungsten ?? 0)}, ${num(r.balance_k)},${doc ? long(doc) : " 0"}, ${doc ? new TextEncoder().encode(doc).length : 0}}`;
   });
+  const LOWEST = "-1e300";
+  const parts: string[] = [];
   const colours = c.colour.map((r) => {
     const { gamut: g, curve: k } = r;
-    return `  {${text(r.id)}, ${text(r.name)}, {${[g.red, g.green, g.blue, g.white].map((p) => `{${p.join(", ")}}`).join(", ")}}, ${[k.cut, k.slope, k.gain, k.offset, k.lift, k.linear_slope, k.linear_lift].join(", ")}}`;
+    const own = pieces(k);
+    const first = parts.length;
+    for (const p of own) {
+      const [gain, offset] = p.kind === "line" ? [1, 0] : [p.gain, p.offset];
+      parts.push(`  {GG_${p.kind.toUpperCase()}, ${p.from ?? LOWEST}, ${signalFrom(p) ?? LOWEST}, ${p.slope}, ${gain}, ${offset}, ${p.kind === "power" ? p.power : 1}, ${p.lift}}`);
+    }
+    const plain = "pieces" in k ? Array(7).fill("NAN") : [k.cut, k.slope, k.gain, k.offset, k.lift, k.linear_slope, k.linear_lift];
+    return `  {${text(r.id)}, ${text(r.name)}, {${[g.red, g.green, g.blue, g.white].map((p) => `{${p.join(", ")}}`).join(", ")}}, ${plain.join(", ")}, ${darkest(k) ?? LOWEST}, gg_piece_table + ${first}, ${own.length}}`;
   });
   const table = (type: string, name: string, list: string[]) => `static const ${type} gg_${name}_table[] = {\n${list.join(",\n")}\n};\n`;
   const finder = (type: string, name: string, plural: string) => `const ${type} *gg_${plural}(int *count) { if (count) *count = (int)(sizeof gg_${name}_table / sizeof *gg_${name}_table); return gg_${name}_table; }
@@ -64,8 +74,16 @@ typedef struct { const char *id, *maker, *name; double focal_mm, focal_tele_mm, 
    petzval is null when the printed table does not come to a focus. */
 typedef struct { const char *id, *maker, *name, *resembles; double focal_mm, f_number; int year; const char *petzval; size_t petzval_length; } gg_design;
 typedef struct { const char *id, *maker, *name; double exposure_index, balance_k; const char *petzval; size_t petzval_length; } gg_film;
-/* primaries holds red, green, blue and white as CIE xy. */
-typedef struct { const char *id, *name; double primaries[4][2], cut, slope, gain, offset, lift, linear_slope, linear_lift; } gg_colour;
+/* One stretch of a log curve, from the scene linear value from up to the next piece.
+   With v = gain * x + offset, the signal is slope * v + lift for GG_LINE,
+   slope * log10(v) + lift for GG_LOG and slope * pow(v, power) + lift for GG_POWER.
+   from_signal is where the piece starts when going back to scene linear. */
+typedef enum { GG_LINE, GG_LOG, GG_POWER } gg_piece_kind;
+typedef struct { gg_piece_kind kind; double from, from_signal, slope, gain, offset, power, lift; } gg_piece;
+/* primaries holds red, green, blue and white as CIE xy.
+   Every curve has pieces, dark to bright. cut to linear_lift repeat them for a curve that is one log
+   and one line, and are NaN for any other. darkest is the lowest scene linear value the curve can hold. */
+typedef struct { const char *id, *name; double primaries[4][2], cut, slope, gain, offset, lift, linear_slope, linear_lift, darkest; const gg_piece *pieces; int piece_count; } gg_colour;
 
 const gg_camera *gg_cameras(int *count);
 const gg_lens *gg_lenses(int *count);
@@ -81,7 +99,9 @@ const gg_design *gg_find_design(const char *id);
 const gg_film *gg_find_film(const char *id);
 const gg_colour *gg_find_colour(const char *id);
 
-/* Scene linear, with middle grey at 0.18, to the camera's log signal from 0 to 1, and back. */
+/* Scene linear, with middle grey at 0.18, to the camera's log signal, and back.
+   Signal is the code value over the highest code, not scaled to video levels. Nothing is clipped,
+   except that values below darkest are held there. */
 double gg_encode(const gg_colour *colour, double linear);
 double gg_decode(const gg_colour *colour, double signal);
 
@@ -100,6 +120,7 @@ ${table("gg_camera", "camera", cameras)}
 ${table("gg_lens", "lens", lenses)}
 ${table("gg_design", "design", designs)}
 ${table("gg_film", "film", films)}
+${table("gg_piece", "piece", parts)}
 ${table("gg_colour", "colour", colours)}
 ${finder("gg_camera", "camera", "cameras")}${finder("gg_lens", "lens", "lenses")}${finder("gg_design", "design", "designs")}${finder("gg_film", "film", "films")}${finder("gg_colour", "colour", "colours")}
 const gg_mode *gg_find_mode(const gg_camera *camera, const char *id) {
@@ -109,11 +130,21 @@ const gg_mode *gg_find_mode(const gg_camera *camera, const char *id) {
 }
 
 double gg_encode(const gg_colour *c, double x) {
-    return x >= c->cut ? c->slope * log10(c->gain * x + c->offset) + c->lift : c->linear_slope * x + c->linear_lift;
+    const gg_piece *p = c->pieces + c->piece_count - 1;
+    double v;
+    if (x < c->darkest) x = c->darkest;
+    while (p > c->pieces && x < p->from) p--;
+    v = p->gain * x + p->offset;
+    return p->slope * (p->kind == GG_LOG ? log10(v) : p->kind == GG_POWER ? pow(v > 0 ? v : 0, p->power) : v) + p->lift;
 }
 
 double gg_decode(const gg_colour *c, double y) {
-    return y >= gg_encode(c, c->cut) ? (pow(10.0, (y - c->lift) / c->slope) - c->offset) / c->gain : (y - c->linear_lift) / c->linear_slope;
+    const gg_piece *p = c->pieces + c->piece_count - 1;
+    double v;
+    while (p > c->pieces && y < p->from_signal) p--;
+    v = (y - p->lift) / p->slope;
+    v = p->kind == GG_LOG ? pow(10.0, v) : p->kind == GG_POWER ? pow(v > 0 ? v : 0, 1 / p->power) : v;
+    return (v - p->offset) / p->gain;
 }
 #endif
 `;

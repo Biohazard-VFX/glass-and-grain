@@ -224,10 +224,15 @@ export const measurement = z.strictObject({
 });
 
 const xy = z.tuple([z.number(), z.number()]);
+/** Where a piece starts. The darkest piece has neither. */
+const start = {
+  from: z.number().optional().describe("Scene linear value where this piece starts. It runs up to the next piece. The first piece has none"),
+  from_signal: z.number().optional().describe("Signal where the maker starts this piece when going back to scene linear, if printed"),
+};
 export const colour = z.strictObject({
   ...record,
   gamut: z.strictObject({ name: z.string(), red: xy, green: xy, blue: xy, white: xy }),
-  curve: z.strictObject({
+  curve: z.union([z.strictObject({
     name: z.string(),
     exposure_index: z.number().optional(),
     cut: z.number(),
@@ -238,6 +243,16 @@ export const colour = z.strictObject({
     linear_slope: z.number(),
     linear_lift: z.number(),
   }).describe("signal = slope * log10(gain * x + offset) + lift at or above cut, linear_slope * x + linear_lift below it. x is scene linear with middle grey at 0.18."),
+  z.strictObject({
+    name: z.string(),
+    exposure_index: z.number().optional(),
+    darkest: z.number().optional().describe("The lowest scene linear value the curve can hold. Anything darker gives the signal of this value"),
+    pieces: z.array(z.discriminatedUnion("kind", [
+      z.strictObject({ kind: z.literal("line"), ...start, slope: z.number(), lift: z.number() }).describe("signal = slope * x + lift"),
+      z.strictObject({ kind: z.literal("log"), ...start, slope: z.number(), gain: z.number(), offset: z.number(), lift: z.number() }).describe("signal = slope * log10(gain * x + offset) + lift"),
+      z.strictObject({ kind: z.literal("power"), ...start, slope: z.number(), gain: z.number(), offset: z.number(), power: z.number().positive(), lift: z.number() }).describe("signal = slope * (gain * x + offset) ^ power + lift"),
+    ])).min(2).describe("From dark to bright"),
+  }).describe("A curve that a single log and a straight line can't hold. x is scene linear with middle grey at 0.18.")]).describe("Signal is the code value over the highest code, so 1023 in 10 bits. It is not scaled to video levels."),
 });
 
 export const makers = z.record(slug, z.strictObject({ name: z.string(), url: z.url() }));

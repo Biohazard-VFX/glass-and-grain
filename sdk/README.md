@@ -20,3 +20,13 @@ const gg_design *lens = gg_find_design("zeiss-super-speed-35-1975");
 Link the maths library (`-lm`) on Linux.
 
 Prescriptions come from patents. The lens on sale may differ. Coatings and clear radii are assumed, and each document says so in its notes.
+
+Tables and structs grow between versions. Compile the header into your program, and rebuild everything that uses it when you update. Don't share its structs with code built from another version.
+
+## Log curves
+
+Call `gg_encode` and `gg_decode`. They work for every curve.
+
+If you read the numbers yourself, use `pieces` and `piece_count`. The members from `cut` to `linear_lift` only describe a curve that is one log and one straight line. For any other, such as Nikon N-Log or Canon Log 3, they are NaN.
+
+In `catalog.json` and the API, such a curve has `curve.pieces` and no `cut`. If your tool doesn't support a piece's `kind`, stop and say so. Don't fall back to another curve.

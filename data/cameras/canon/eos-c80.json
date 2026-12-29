@@ -123,15 +123,23 @@
       "source": "specs",
       "grade": "published",
       "note": "In Canon Log 2 at ISO 800"
+    },
+    "colour": {
+      "source": "specs",
+      "grade": "published",
+      "note": "The specifications pair each curve with Cinema Gamut."
     }
   },
   "notes": "The sensor size is the largest video area.",
   "gaps": [
     "Frame rates",
     "Super 16 crop area",
-    "Canon Log 2, Log 3 and Cinema Gamut",
     "Readout time per mode",
     "Spectral sensitivity",
     "Metadata names"
+  ],
+  "colour": [
+    "canon/cinema-gamut-canon-log-2",
+    "canon/cinema-gamut-canon-log-3"
   ]
 }

@@ -22,8 +22,24 @@ int main(void) {
     for (i = 0; i < n; i++) assert(!f[i].petzval || strlen(f[i].petzval) == f[i].petzval_length);
     c = gg_colours(&n);
     for (i = 0; i < n; i++) {
-        for (k = -4; k < 400; k++) assert(fabs(gg_decode(c + i, gg_encode(c + i, k * .02)) - k * .02) < 1e-9);
+        for (k = -4; k < 400; k++) {
+            /* A curve with a darkest value holds everything below it there. */
+            double x = k * .02, want = x < c[i].darkest ? c[i].darkest : x;
+            assert(fabs(gg_decode(c + i, gg_encode(c + i, x)) - want) < 1e-9);
+        }
+        /* At every join, the curve rises through it without a jump, and going back lands in the same place.
+           A maker's rounded breakpoint for going back can sit a little off, which costs under 0.0004. */
+        for (k = 1; k < c[i].piece_count; k++) {
+            double at = c[i].pieces[k].from, below = gg_encode(c + i, at - 1e-9), here = gg_encode(c + i, at), above = gg_encode(c + i, at + 1e-9);
+            assert(fabs(here - below) < 1e-3 && above >= here && above - here < 1e-6);
+            assert(gg_encode(c + i, at - .001) < here && gg_encode(c + i, at + .001) > below);
+            assert(fabs(gg_decode(c + i, below) - at) < 4e-4 && fabs(gg_decode(c + i, here) - at) < 4e-4 && fabs(gg_decode(c + i, above) - at) < 4e-4);
+        }
         printf("%s grey %.4f\n", c[i].id, gg_encode(c + i, .18));
     }
+    c = gg_find_colour("nikon/n-log");
+    assert(c && c->piece_count == 2 && isnan(c->cut) && c->darkest == -.0075);
+    c = gg_find_colour("arri/logc4");
+    assert(c && c->piece_count == 2 && c->cut == c->pieces[1].from && c->slope == c->pieces[1].slope);
     return 0;
 }
