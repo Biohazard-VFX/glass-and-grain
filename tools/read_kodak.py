@@ -7,6 +7,9 @@ where they peak. Needs NumPy and poppler.
 
     python3 tools/read_kodak.py <output folder> <PDF> [<PDF> ...]
 
+Calibrates on the middle of printed numbers, which can sit a few points off their ticks. Values come out up to 5 percent
+wrong. Take the scale from the drawn ticks instead, and run tools/check_ink.py on the result.
+
 Draw the values back over the page before using them. A clear_by of 0 means the chart doesn't name its layers:
 leave that chart out.
 """

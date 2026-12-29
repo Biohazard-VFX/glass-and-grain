@@ -87,6 +87,12 @@ function interpolate(x: number, xs: number[], ys: number[]) {
   return ys[i - 1] + ((ys[i] - ys[i - 1]) * (x - xs[i - 1])) / (xs[i] - xs[i - 1]);
 }
 
+/** The points a chart has a line for. Past its ends, interpolate holds the last one. */
+function drawn(x: number[], y: (number | null)[]): [number[], number[]] {
+  const at = x.flatMap((_, i) => (y[i] === null ? [] : [i]));
+  return [at.map((i) => x[i]), at.map((i) => y[i]!)];
+}
+
 const PIXEL = 0.006084;
 const WIDTH = 24.9;
 
@@ -120,19 +126,20 @@ export function petzvalGrain(f: Film) {
   const { log_exposure: x, density, sigma_d, aperture_um } = f.granularity;
   const { stops, density: chart } = f.characteristic;
   const channels = (["red", "green", "blue"] as const).map((c) => {
-    const d = (density[c] as number[]).map((_, i, all) => Math.max(...all.slice(0, i + 1)));
-    const s = sigma_d[c] as number[];
+    const [dx, printed] = drawn(x, density[c]);
+    const d = printed.map((_, i, all) => Math.max(...all.slice(0, i + 1)));
+    const [sx, s] = drawn(x, sigma_d[c]);
     // The two charts share a density scale. Middle grey ties them together.
     const grey = chart[c][stops.indexOf(0)]!;
     const above = d.findIndex((v) => v >= grey);
-    const middle = x[above - 1] + ((x[above] - x[above - 1]) * (grey - d[above - 1])) / (d[above] - d[above - 1]);
-    const gamma = (interpolate(middle + 0.9, x, d) - interpolate(middle - 0.3, x, d)) / 1.2;
-    const clump = 0.007 * Math.min(1.7, Math.max(0.6, Math.sqrt(interpolate(middle, x, s) / 0.0081)));
+    const middle = dx[above - 1] + ((dx[above] - dx[above - 1]) * (grey - d[above - 1])) / (d[above] - d[above - 1]);
+    const gamma = (interpolate(middle + 0.9, dx, d) - interpolate(middle - 0.3, dx, d)) / 1.2;
+    const clump = 0.007 * Math.min(1.7, Math.max(0.6, Math.sqrt(interpolate(middle, sx, s) / 0.0081)));
     const up = gain(clump, aperture_um / 1000);
     const strength = STOPS.map((stop) => {
       const at = middle + stop * Math.log10(2);
-      const seen = 10 ** ((interpolate(at, x, d) - grey) / gamma);
-      return round(((Math.LN10 * interpolate(at, x, s) * up) / gamma) * Math.max(2 ** stop, seen), 5);
+      const seen = 10 ** ((interpolate(at, dx, d) - grey) / gamma);
+      return round(((Math.LN10 * interpolate(at, sx, s) * up) / gamma) * Math.max(2 ** stop, seen), 5);
     });
     return { strength, texture: CYCLES.map((v) => (v < 290 ? round(disc(v, clump) * scanner(v), 5) : 0)) };
   });

@@ -18,7 +18,7 @@ type Curve = { x: number[]; y: (number | null)[] };
 const filmPaths = (f: Film) => {
   const { spectral: s, characteristic: c, sensitometry: e } = f;
   const curves: Curve[] = s
-    ? [s.yellow_forming, s.magenta_forming, s.cyan_forming].map((y) => ({ x: s.nm, y }))
+    ? ("film" in s ? Object.values(s.film) : [s.yellow_forming, s.magenta_forming, s.cyan_forming]).map((y) => ({ x: s.nm, y }))
     : c
       ? [c.density.blue, c.density.green, c.density.red].map((y) => ({ x: c.stops, y }))
       : Object.values(e?.density ?? {})

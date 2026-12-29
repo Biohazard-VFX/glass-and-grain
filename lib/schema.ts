@@ -176,6 +176,15 @@ export const design = z.strictObject({
 const rgb = <T extends z.ZodType>(t: T) => z.strictObject({ red: t, green: t, blue: t });
 const line = z.array(z.number().nullable());
 
+/** What a sensitivity chart was measured under, as its sheet prints it. */
+const conditions = {
+  scale: z.enum(["absolute", "relative", "unknown"]).describe("Absolute: log10 of one over the exposure in erg/cm2. Relative: only differences mean something"),
+  layer_scale: z.enum(["shared", "per layer", "unknown"]).describe("Whether the layers can be compared with each other"),
+  density: z.union([z.strictObject({ value: mm, above: z.enum(["minimum", "zero"]) }), z.literal("unknown")]).describe("The density that defines the sensitivity. Negatives count from minimum density, reversal film from zero"),
+  densitometry: z.string().optional(),
+  exposure_s: mm.optional(),
+  light: z.string().optional(),
+};
 export const film = z.strictObject({
   ...record,
   codes: z.array(z.string()),
@@ -192,9 +201,25 @@ export const film = z.strictObject({
     densitometry: z.string(),
   }).optional().describe("Density against exposure, for film that characteristic doesn't fit: print, reversal, black and white, and negatives charted against log exposure"),
   granularity: z.strictObject({ aperture_um: z.number(), log_exposure: z.array(z.number()).describe("Relative"), density: rgb(line), sigma_d: rgb(line) }).optional(),
-  mtf: z.strictObject({ cycles_per_mm: z.array(z.number()), percent: rgb(line) }).optional(),
-  spectral: z.strictObject({ nm: z.array(z.number()), cyan_forming: line, magenta_forming: line, yellow_forming: line }).optional().describe("Log sensitivity: reciprocal of the exposure in erg/cm2 for the stated density"),
-  dye: z.strictObject({ nm: z.array(z.number()), cyan: line, magenta: line, yellow: line, neutral: line, minimum: line }).optional().describe("Diffuse spectral density. The three dyes are normalised to a peak of 1."),
+  mtf: z.strictObject({
+    cycles_per_mm: z.array(z.number()),
+    percent: z.union([rgb(line), z.strictObject({ visual: line })]).describe("One curve per layer, or a single one for the whole film"),
+    square_wave: z.literal(true).optional().describe("Measured with bars instead of a sine pattern, which reads higher than a true MTF"),
+  }).optional(),
+  spectral: z.union([
+    z.strictObject({ ...conditions, layer_count: z.union([z.literal(3), z.literal(4)]), nm: z.array(z.number()), cyan_forming: line, magenta_forming: line, yellow_forming: line, fourth: z.strictObject({ label: z.string().describe("As the chart names it"), values: line }).optional() }),
+    z.strictObject({ ...conditions, layer_count: z.literal(1), nm: z.array(z.number()), film: z.record(z.string(), line) }).describe("Black and white film: one curve per density above minimum, named by that density, or a single one named film"),
+  ]).optional().describe("Log10 of sensitivity against wavelength"),
+  dye: z.strictObject({
+    nm: z.array(z.number()),
+    dyes: z.strictObject({ cyan: line, magenta: line, yellow: line }).optional(),
+    normalization: z.enum(["unit peak", "visual neutral", "none", "unknown"]).optional().describe("Of the three dyes only. Unit peak: each peaks at 1. Visual neutral: together they make a grey of neutral_density"),
+    neutral_density: mm.optional(),
+    viewing_k: mm.optional().describe("Color temperature the visual neutral is seen under"),
+    minimum_subtracted: z.union([z.boolean(), z.literal("unknown")]).optional().describe("Whether the density of unexposed film was taken off the three dyes"),
+    neutral: line.optional().describe("A midscale grey patch, as printed"),
+    minimum: line.optional().describe("Unexposed film, as printed"),
+  }).optional().describe("Diffuse spectral density"),
 });
 
 export const format = z.strictObject({ ...record, gauge: z.string(), perforations: z.number().optional(), width_mm: mm, height_mm: mm });

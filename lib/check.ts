@@ -164,8 +164,16 @@ export function check(c: Catalog): string[] {
       same("granularity density", r.granularity.log_exposure, r.granularity.density);
       same("granularity", r.granularity.log_exposure, r.granularity.sigma_d);
     }
-    if (r.spectral) (({ nm, ...rest }) => same("spectral", nm, rest))(r.spectral);
-    if (r.dye) (({ nm, ...rest }) => same("dye", nm, rest))(r.dye);
+    if (r.spectral) same("spectral", r.spectral.nm, "film" in r.spectral ? r.spectral.film : { cyan: r.spectral.cyan_forming, magenta: r.spectral.magenta_forming, yellow: r.spectral.yellow_forming, ...(r.spectral.fourth && { fourth: r.spectral.fourth.values }) });
+    if (r.spectral && !("film" in r.spectral) && (r.spectral.layer_count === 4) !== !!r.spectral.fourth) say("layer_count doesn't fit the curves");
+    if (r.spectral?.scale === "absolute" && r.spectral.layer_scale !== "shared") say("layers on an absolute scale share it");
+    if (r.spectral && "film" in r.spectral !== r.kind.startsWith("black and white")) say("only black and white film has a single sensitivity curve");
+    if (r.dye) same("dye", r.dye.nm, { ...r.dye.dyes, ...(r.dye.neutral && { neutral: r.dye.neutral }), ...(r.dye.minimum && { minimum: r.dye.minimum }) });
+    if (r.dye && !!r.dye.dyes !== !!r.dye.normalization) say("separate dyes need a normalization, and nothing else has one");
+    if (r.dye && !!r.dye.dyes !== (r.dye.minimum_subtracted !== undefined)) say("say whether minimum density was taken off the dyes");
+    if (r.dye && (r.dye.normalization === "visual neutral") !== !!r.dye.neutral_density) say("neutral_density goes with a visual neutral");
+    if (r.dye?.normalization === "unit peak") for (const [k, v] of Object.entries(r.dye.dyes!)) if (Math.abs(Math.max(...v.map((q) => q ?? 0)) - 1) > 0.03) say(`the ${k} dye doesn't peak at 1`);
+    if (r.dye && !r.dye.dyes && !r.dye.neutral) say("dye has no curve");
   }
 
   for (const r of c.colour) {

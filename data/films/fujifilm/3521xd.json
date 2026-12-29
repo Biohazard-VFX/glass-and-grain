@@ -1,20 +1,25 @@
 {
   "name": "ETERNA-CP 3521XD",
   "maker": "fujifilm",
-  "codes": ["3521XD"],
+  "codes": [
+    "3521XD"
+  ],
   "kind": "colour print",
   "process": "ECP-2D",
   "sensitometry": {
     "axis": "relative log exposure",
-    "exposure": [-0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3.0, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.0, 4.1, 4.2, 4.3, 4.4],
+    "exposure": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.3, 4.4],
     "density": {
-      "red": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.084, 0.084, 0.084, 0.084, 0.084, 0.084, 0.0977, 0.1387, 0.2019, 0.2828, 0.4042, 0.5386, 0.7287, 0.9496, 1.2346, 1.6163, 2.0751, 2.6476, 3.2216, 3.7337, 4.1055, 4.3144, 4.4059, 4.4383],
-      "green": [null, null, null, null, null, null, null, null, null, null, 0.084, 0.084, 0.084, 0.084, 0.084, 0.0822, 0.0965, 0.1369, 0.2021, 0.2794, 0.3953, 0.5219, 0.6927, 0.8775, 1.1229, 1.3865, 1.7386, 2.1116, 2.5454, 2.9906, 3.4378, 3.8662, 4.237, 4.5147, 4.6955, 4.8053, null, null, null, null, null, null, null, null, null],
-      "blue": [0.144, 0.144, 0.144, 0.144, 0.144, 0.144, 0.149, 0.1768, 0.2199, 0.2869, 0.3736, 0.4823, 0.6216, 0.7885, 1.0019, 1.2557, 1.6017, 1.9987, 2.5186, 3.0489, 3.5725, 4.0381, 4.3544, 4.5399, 4.6422, 4.7, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]
+      "red": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.08395, 0.08395, 0.08395, 0.08395, 0.08395, 0.0959, 0.1342, 0.1957, 0.2812, 0.393, 0.5353, 0.7133, 0.9367, 1.218, 1.583, 2.077, 2.651, 3.227, 3.746, 4.117, 4.318, 4.409, 4.444],
+      "green": [null, null, null, null, null, null, null, null, null, null, 0.08395, 0.08395, 0.08395, 0.08395, 0.08395, 0.08184, 0.09559, 0.134, 0.1946, 0.2778, 0.3845, 0.5169, 0.6779, 0.8713, 1.102, 1.379, 1.71, 2.111, 2.545, 2.992, 3.442, 3.874, 4.246, 4.522, 4.702, 4.813, null, null, null, null, null, null, null, null, null],
+      "blue": [0.1439, 0.1439, 0.1439, 0.1439, 0.1439, 0.1439, 0.1468, 0.1719, 0.2164, 0.2803, 0.3651, 0.4735, 0.6088, 0.7761, 0.9827, 1.24, 1.567, 2, 2.517, 3.051, 3.578, 4.04, 4.364, 4.55, 4.648, 4.7, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]
     },
     "densitometry": "Status A"
   },
-  "gaps": ["Sharpness, spectral sensitivity, granularity and dye density: not in the film manual", "Absolute exposure: the chart only gives a scale"],
+  "gaps": [
+    "Sharpness, spectral sensitivity, granularity and dye density: not in the film manual",
+    "Absolute exposure: the chart only gives a scale"
+  ],
   "sources": {
     "sheet": {
       "title": "Fujifilm Motion Picture Film Manual, KB-0707E",

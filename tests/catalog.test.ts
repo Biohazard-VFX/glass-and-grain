@@ -28,7 +28,7 @@ describe("the checks catch", () => {
   test("a value without evidence", () => expect(broken((c) => delete c.cameras[0].evidence["*"])).toContain("has no evidence"));
   test("a published value without a source", () => expect(broken((c) => delete c.mounts[0].evidence["*"].source)).toContain("without a source"));
   test("a sensor size that doesn't fit its photosites", () => expect(broken((c) => (c.cameras[0].modes[0].height_mm -= 1))).toContain("gives a pitch"));
-  test("a curve of the wrong length", () => expect(broken((c) => c.films.find((f) => f.mtf)!.mtf!.percent.red.pop())).toContain("points for"));
+  test("a curve of the wrong length", () => expect(broken((c) => Object.values(c.films.find((f) => f.mtf)!.mtf!.percent)[0].pop())).toContain("points for"));
   const curve = (id: string, change: (k: any) => void) => broken((c) => change(c.colour.find((r) => r.id === id)!.curve));
   test("a log curve whose halves don't meet", () => expect(curve("arri/logc4", (k) => (k.cut += 0.05))).toContain("miss by"));
   test("a log curve whose pieces don't meet", () => expect(curve("canon/cinema-gamut-canon-log-3", (k) => (k.pieces[1].lift += 0.002))).toContain("miss by"));
@@ -213,7 +213,19 @@ describe("simulation stars", () => {
   test("a film loses a star with each kind of gap", () => {
     const full = structuredClone(catalog.films.find((f) => f.simulation.stars === 3)!);
     expect(filmStars({ ...full, dye: undefined }).stars).toBe(2);
+    const doubted = { ...full, evidence: { ...full.evidence, spectral: { ...full.evidence["*"], disputed: true } } };
+    expect(filmStars(doubted)).toMatchObject({ stars: 2, missing: ["Confirmed color sensitivity"] });
+    // A grey patch and the base don't say what color each layer is.
+    expect(filmStars({ ...full, dye: { ...full.dye!, dyes: undefined } })).toMatchObject({ stars: 2, missing: ["Dye colors"] });
     expect(filmStars({ ...full, dye: undefined, spectral: undefined })).toMatchObject({ stars: 1, missing: ["Color sensitivity", "Dye colors"] });
+  });
+  test("a film's chart conditions fit its curves", () => {
+    const layered = (c: typeof catalog) => c.films.find((f) => f.spectral?.layer_count === 3 && f.spectral.scale === "absolute")!;
+    expect(broken((c) => (layered(c).spectral!.layer_count = 4 as never))).toContain("layer_count doesn't fit");
+    expect(broken((c) => (layered(c).spectral!.layer_scale = "per layer"))).toContain("absolute scale share it");
+    const dyed = (c: typeof catalog) => c.films.find((f) => f.dye?.normalization === "unit peak")!.dye!;
+    expect(broken((c) => delete dyed(c).normalization)).toContain("need a normalization");
+    expect(broken((c) => (dyed(c).dyes!.cyan = dyed(c).dyes!.cyan.map((v) => v && v / 2)))).toContain("doesn't peak at 1");
   });
   test("a camera earns a star for its log curve and one for its measured response", () => {
     for (const c of catalog.cameras) expect(c.simulation.stars).toBe((Number(!!c.colour?.length) + Number(catalog.responses.some((r) => r.camera === c.id))) as 0 | 1 | 2);
@@ -255,6 +267,11 @@ describe("Petzval documents", () => {
     const grey = (id: string) => petzvalGrain(catalog.films.find((f) => f.id === id)!)!.strength.green[STOPS.indexOf(0)];
     expect(grey("kodak/5203")).toBeLessThan(grey("kodak/5207"));
     expect(grey("kodak/5207")).toBeLessThan(grey("kodak/5219"));
+  });
+  test("grain holds its last printed value where a curve ends early", () => {
+    const film = structuredClone(catalog.films.find((f) => f.id === "kodak/5219")!);
+    film.granularity!.sigma_d.blue = film.granularity!.sigma_d.blue.map((v, i, all) => (i > all.length - 6 ? null : v));
+    for (const f of catalog.films.map((q) => petzvalGrain(q)).concat(petzvalGrain(film))) for (const c of Object.values(f?.strength ?? {})) expect(Math.min(...c)).toBeGreaterThan(0);
   });
 });
 

@@ -5,6 +5,9 @@ Each chart is calibrated on its printed tick labels, so nothing is measured off 
 Needs NumPy and poppler (pdftocairo, pdftotext).
 
     python3 tools/trace_kodak.py <folder of PDFs> <output folder>
+
+Calibrates on the middle of printed numbers, which can sit a few points off their ticks. Values come out up to 5 percent
+wrong. Take the scale from the drawn ticks instead, and run tools/check_ink.py on the result.
 """
 import json
 import re

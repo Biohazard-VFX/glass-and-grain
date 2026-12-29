@@ -36,9 +36,12 @@ export function cameraStars(c: Camera, response: boolean): Simulation {
 
 export function filmStars(f: Film): Simulation {
   const mono = f.kind.startsWith("black and white");
-  const tone = !!(f.characteristic ?? f.sensitometry), spectral = !!f.spectral, dye = !!f.dye, sharp = !!f.mtf;
+  const tone = !!(f.characteristic ?? f.sensitometry), spectral = !!f.spectral, dye = !!f.dye?.dyes, sharp = !!f.mtf;
   const grain = !!(f.granularity ?? f.rms_granularity);
   const parts: Part[] = [["Tone curve", tone], ["Color sensitivity", spectral], ["Sharpness", sharp], ["Grain", grain], ...(mono ? [] : [["Dye colors", dye] as Part])];
+  // Kodak printed one sensitivity chart for two films of different speed. It is shown, but doesn't complete either.
+  const doubt = !!f.evidence.spectral?.disputed;
+  if (doubt) parts.push(["Confirmed color sensitivity", false]);
   const all = parts.every(([, there]) => there);
   return rate(all ? 3 : tone && spectral && (sharp || grain) ? 2 : parts.some(([, there]) => there) ? 1 : 0, parts);
 }
