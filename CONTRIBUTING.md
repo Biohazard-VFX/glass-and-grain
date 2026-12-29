@@ -71,6 +71,14 @@ The check traces a ray through your table. A focal length off by more than 1 per
 
 A design is Petzval compatible when its table comes to a sharp focus at full aperture. The site works that out, so no file can claim it. To flag a lens, name it in the design's `lens`. Never fit or adapt a design to stand in for a lens.
 
+## What to add first
+
+Every lens, camera and film stock gets zero to three stars for how much of it can be simulated. The site works them out ([what earns a star](https://glassandgrain.dev/simulation/)). Records that earn stars help most:
+
+- **Lenses:** a patent design, or the maker's curves for vignetting, distortion and sharpness. Put the curves in the lens's `performance`, with the stop, the focus distance and, for a zoom, the focal length.
+- **Cameras:** log curve and gamut.
+- **Film stocks:** tone curve, color sensitivity, sharpness, grain and dyes.
+
 ## Film curves
 
 `tools/trace_kodak.py` reads curves from the vector drawings inside Kodak's PDFs, calibrated on their own tick labels. Add a stock to its table of charts, or try `tools/read_kodak.py`, which finds the charts by itself. Don't trace a screenshot if a vector version exists.

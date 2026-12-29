@@ -2,6 +2,7 @@
 import Icon from "~/src/components/Icon.astro";
 import Record from "../../components/Record.astro";
 import Specs from "../../components/Specs.astro";
+import Simulation from "../../components/Simulation.astro";
 import { cameras, colour, maker, mountNames } from "../../catalog";
 import { encode } from "~/lib/curve";
 export const getStaticPaths = () => cameras.map((c) => ({ params: { id: c.id }, props: { c } }));
@@ -20,6 +21,7 @@ const long = c.modes.length > 16 && resolutions.length > 1;
   <a class="btn primary" slot="actions" href={`/compare/?camera=${c.id}`} data-compare>
     Coverage <Icon name="external" />
   </a>
+  <Simulation simulation={c.simulation} />
   <div
     data-use={JSON.stringify(c.modes)}
     data-camera={c.id}

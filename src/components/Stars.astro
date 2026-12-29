@@ -1,0 +1,29 @@
+---
+import Icon from "./Icon.astro";
+interface Props {
+  stars: number;
+  size?: number;
+}
+const { stars, size = 13 } = Astro.props;
+---
+
+<span class="stars" data-stars={stars}>
+  {[1, 2, 3].map(() => <Icon name="star" size={size} />)}
+  <span class="sr">{stars} of 3 stars</span>
+</span>
+<style is:global>
+  .stars {
+    display: inline-flex;
+    gap: 2px;
+    vertical-align: -1px;
+  }
+  .stars svg {
+    fill: currentColor;
+  }
+  .stars[data-stars="0"] svg,
+  .stars[data-stars="1"] svg:nth-child(n + 2),
+  .stars[data-stars="2"] svg:nth-child(n + 3) {
+    fill: none;
+    opacity: 0.45;
+  }
+</style>

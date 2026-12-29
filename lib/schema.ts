@@ -71,6 +71,30 @@ export const camera = z.strictObject({
   ).min(1),
 });
 
+/** How the lens was set for one result. */
+const setting = {
+  id: slug,
+  focal_mm: mm.optional().describe("Zoom setting. Leave out for a prime"),
+  focus_mm: z.union([mm, z.literal("infinity")]).describe("Focus distance"),
+  focus_from: z.enum(["image", "front"]).optional().describe("Where the focus distance starts: the image plane or the front of the lens. Needed for every distance but infinity"),
+  t_stop: mm.optional().describe("Marked stop, if the lens is engraved in T-stops"),
+  f_stop: mm.optional().describe("Marked stop, if the lens is engraved in f-numbers"),
+  light: z.string().optional().describe("The light it was measured in, such as tungsten 3200 K or a green LED"),
+  nm: mm.optional().describe("Wavelength, if the light was narrow band"),
+  uncertainty: z.number().positive().optional().describe("Plus or minus, at about 95 percent confidence, in the unit of the result. If it isn't known, say so in gaps"),
+  note: z.string().optional(),
+};
+const field = {
+  image_height_mm: z.array(z.number().min(0)).min(2).describe("Distance from the center of the picture on the sensor, in mm"),
+  azimuth_deg: z.number().min(0).lt(360).optional().describe("Direction from the center: 0 is right, 90 is up, seen in the upright picture before desqueezing. Leave out only for readings averaged around the picture"),
+};
+/** A curve the maker prints for a lens. */
+const performance = z.discriminatedUnion("quantity", [
+  z.strictObject({ ...setting, quantity: z.literal("illumination"), ...field, percent: z.array(z.number()).describe("Light left against the center, in percent") }),
+  z.strictObject({ ...setting, quantity: z.literal("distortion"), ...field, percent: z.array(z.number()).describe("Positive is pincushion") }),
+  z.strictObject({ ...setting, quantity: z.literal("mtf"), cycles_per_mm: mm, ...field, sagittal: z.array(z.number()), tangential: z.array(z.number()).describe("Both in percent") }),
+]);
+
 export const series = z.strictObject({
   ...record,
   use: z.enum(["cinema", "photo"]),
@@ -103,6 +127,7 @@ export const series = z.strictObject({
       weight_kg: z.number().positive().optional(),
       angle_of_view: z.strictObject({ format: z.string(), horizontal: z.number().optional(), vertical: z.number().optional(), diagonal: z.number().optional() }).optional(),
       macro: z.boolean().optional(),
+      performance: z.array(performance).optional().describe("Curves the maker prints for this lens: vignetting, distortion and sharpness across the picture"),
     }),
   ).min(1),
 });
@@ -174,23 +199,6 @@ export const film = z.strictObject({
 export const format = z.strictObject({ ...record, gauge: z.string(), perforations: z.number().optional(), width_mm: mm, height_mm: mm });
 export const mount = z.strictObject({ ...record, flange_mm: mm.optional(), diameter_mm: mm.optional() });
 
-/** How the lens was set for one result. */
-const setting = {
-  id: slug,
-  focal_mm: mm.optional().describe("Zoom setting. Leave out for a prime"),
-  focus_mm: z.union([mm, z.literal("infinity")]).describe("Focus distance"),
-  focus_from: z.enum(["image", "front"]).optional().describe("Where the focus distance starts: the image plane or the front of the lens. Needed for every distance but infinity"),
-  t_stop: mm.optional().describe("Marked stop, if the lens is engraved in T-stops"),
-  f_stop: mm.optional().describe("Marked stop, if the lens is engraved in f-numbers"),
-  light: z.string().optional().describe("The light it was measured in, such as tungsten 3200 K or a green LED"),
-  nm: mm.optional().describe("Wavelength, if the light was narrow band"),
-  uncertainty: z.number().positive().optional().describe("Plus or minus, at about 95 percent confidence, in the unit of the result. If it isn't known, say so in gaps"),
-  note: z.string().optional(),
-};
-const field = {
-  image_height_mm: z.array(z.number().min(0)).min(2).describe("Distance from the center of the picture on the sensor, in mm"),
-  azimuth_deg: z.number().min(0).lt(360).optional().describe("Direction from the center: 0 is right, 90 is up, seen in the upright picture before desqueezing. Leave out only for readings averaged around the picture"),
-};
 const single = <Q extends string>(quantity: Q, unit: string) => z.strictObject({ ...setting, quantity: z.literal(quantity), value: z.number().describe(unit) });
 
 export const measurement = z.strictObject({
