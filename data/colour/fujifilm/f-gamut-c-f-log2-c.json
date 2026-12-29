@@ -1,0 +1,47 @@
+{
+  "name": "F-Gamut C / F-Log2 C",
+  "maker": "fujifilm",
+  "gamut": {
+    "name": "F-Gamut C",
+    "red": [
+      0.7347,
+      0.2653
+    ],
+    "green": [
+      0.0263,
+      0.9737
+    ],
+    "blue": [
+      0.1173,
+      -0.0224
+    ],
+    "white": [
+      0.3127,
+      0.329
+    ]
+  },
+  "curve": {
+    "name": "F-Log2 C",
+    "cut": 0.000889,
+    "slope": 0.245281,
+    "gain": 5.555556,
+    "offset": 0.064829,
+    "lift": 0.384316,
+    "linear_slope": 8.799461,
+    "linear_lift": 0.092864
+  },
+  "sources": {
+    "sheet": {
+      "title": "F-Log2 C data sheet, ver. 1.0",
+      "publisher": "Fujifilm",
+      "url": "https://dl.fujifilm-x.com/technical-data/F-Log2C_DataSheet_E_Ver.1.0.pdf",
+      "accessed": "2026-12-28"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "sheet",
+      "grade": "published"
+    }
+  }
+}
