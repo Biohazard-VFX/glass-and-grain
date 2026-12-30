@@ -45,6 +45,7 @@ const ${type} *gg_find_${name}(const char *id) { int n, i; const ${type} *t = gg
 `;
   return `/* Glass and Grain ${version}. https://glassandgrain.dev
    MIT License. Copyright (c) 2026 Biohazard VFX.
+   gg_film.petzval is worked out from makers' curves, which stay under their terms: https://glassandgrain.dev/terms/
 
    Cameras, lenses and film as plain C tables. In one source file:
 

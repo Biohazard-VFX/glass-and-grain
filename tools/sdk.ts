@@ -15,6 +15,14 @@ const files: Record<string, string> = {
   // catalog.json holds the measured camera responses, which keep their own license.
   "LICENSE-camera-responses": readFileSync("data/responses/LICENSE", "utf8"),
 };
+files["MAKER-TERMS.md"] = `# Curves read from makers' documents
+
+The MIT License doesn't cover the lens curves (\`performance\`) and film curves in catalog.json, or the film grain files worked out from them. We can't license them to you. Each maker's own terms apply, and \`curve_terms\` on a record says whose. To have something removed: https://glassandgrain.dev/takedown/
+
+${Object.values(catalog.terms).map((t) => `- ${t.name}: ${t.url ? `${t.says}. ${t.url}` : "We found no terms on its site"}`).join("\n")}
+
+Read on the makers' own sites. They can change.
+`;
 for (const d of catalog.designs) if (d.petzval_compatible) files[`petzval/lenses/${d.id}.json`] = `${JSON.stringify(petzvalLens(d), null, 1)}\n`;
 for (const f of catalog.films) {
   const grain = petzvalGrain(f);

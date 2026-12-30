@@ -4,6 +4,7 @@ import Record from "../../components/Record.astro";
 import Specs from "../../components/Specs.astro";
 import Simulation from "../../components/Simulation.astro";
 import Plot from "../../components/Plot.astro";
+import CurveTerms from "../../components/CurveTerms.astro";
 import { petzvalGrain } from "~/lib/petzval";
 import { films, maker } from "../../catalog";
 export const getStaticPaths = () => films.map((f) => ({ params: { id: f.id }, props: { f } }));
@@ -169,6 +170,7 @@ const tones = { red: "red", green: "green", blue: "blue" } as const;
           lines={density}
         />
       )}
+      <CurveTerms terms={f.curve_terms} record={f.id} />
     </div>
     <aside class="panel">
       <h2>Film stock</h2>

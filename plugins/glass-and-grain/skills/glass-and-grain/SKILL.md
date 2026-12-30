@@ -3,7 +3,7 @@ name: glass-and-grain
 description: Use only when the user asks for Glass and Grain by name or has already chosen it as the source for this task.
 license: MIT
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   author: Biohazard VFX
 ---
 
@@ -34,6 +34,7 @@ Use only the steps needed for the requested lookup. Return values with units, th
 5. For Petzval call `petzval_document` with a design, lens or film ID. Only a lens with `petzval_design`, or a design with `petzval_compatible: true`, can be opened in Petzval. Most lenses can't, because no patent design is known. Say so, and never offer another design in its place. Link `/api/v1/petzval/lenses/{design-id}.json` or `/api/v1/petzval/grain/{maker}-{stock}.json` only after verifying the file exists and the `format` matches. A lens series alone has no optical prescription. A stock without curves may have no grain profile.
 6. Each lens, camera and film stock has `simulation`: `stars` from 0 to 3, what it `has` and what is `missing`. Quote the missing parts when someone asks whether a look can be reproduced. Three stars means the data is there, not that the result is exact.
 7. Some cameras have a measured color `response`. It is under the Apache License 2.0, so name the license and the source when you pass it on. Say which conditions are unknown, and never use it for another model.
+8. Lens `performance` curves and film curves are not under the MIT License. `curve_terms` on the record names the maker whose terms apply. When you pass curves on, name that maker and link its terms.
 
 ## Calculations without MCP
 

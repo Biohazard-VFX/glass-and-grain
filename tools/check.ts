@@ -10,7 +10,7 @@ for (const path of ["PRODUCT.md", "DESIGN.md", "docs/workspace.md", "spec", "spe
 const { catalog, problems } = load();
 const all = problems.length ? problems : check(catalog);
 for (const p of all) console.error(p);
-const { makers, ...kinds } = catalog;
+const { makers, terms, ...kinds } = catalog;
 console.log(Object.entries(kinds).map(([k, v]) => `${v.length} ${k}`).join(", "));
 if (all.length) {
   console.error(`${all.length} problems`);

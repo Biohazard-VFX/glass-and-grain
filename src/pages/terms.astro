@@ -1,16 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
-import { REPO } from "../catalog";
+import { REPO, terms } from "../catalog";
 import license from "../../LICENSE?raw";
 ---
 
-<Base title="Terms of use" description="Glass and Grain usage terms and MIT license.">
+<Base title="Terms of use" description="What is under the MIT License in Glass and Grain, and what stays under its maker's terms.">
   <div class="head">
     <h1>Terms of use</h1>
   </div>
   <article class="policy">
     <p>
-      Biohazard VFX publishes the Glass and Grain software and catalog under the MIT License. The website, API and MCP
+      Biohazard VFX publishes the Glass and Grain software and catalog under the MIT License, except the parts named below. The website, API and MCP
       server provide access to this reference. Patent examples and simulations do not certify a particular lens,
       camera or film batch.
     </p>
@@ -22,6 +22,25 @@ import license from "../../LICENSE?raw";
       The measured camera color response comes from the Academy Software Foundation and stays under the{" "}
       <a href={`${REPO}/blob/main/data/responses/LICENSE`}>Apache License 2.0</a>. Keep that license with it when you
       pass it on.
+    </p>
+    <h2 id="curves">Makers’ curves</h2>
+    <p>
+      We read the lens curves (vignetting, distortion and sharpness) and film curves from documents their makers
+      published. They are here for reference, with a link to each document. The MIT License doesn’t cover them, or the
+      film grain files worked out from them, and we can’t give you a license to them. Check the maker’s terms before you
+      reuse them. In the JSON, <code>curve_terms</code> says whose they are.
+    </p>
+    <dl>
+      {Object.values(terms).map((t) => (
+        <div>
+          <dt>{t.url ? <a href={t.url}>{t.name}</a> : t.name}</dt>
+          <dd>{t.says ?? "We found no terms on its site"}</dd>
+        </div>
+      ))}
+    </dl>
+    <p>
+      This is our short reading of each site, not the terms themselves. A listing here doesn’t mean the maker has given
+      permission. If something is yours and you want it removed, <a href="/takedown/">request a takedown</a>.
     </p>
     <h2>MIT License</h2>
     {license
@@ -36,3 +55,30 @@ import license from "../../LICENSE?raw";
     </p>
   </article>
 </Base>
+<style>
+  dl {
+    margin: 22px 0;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: minmax(130px, 1fr) minmax(0, 2.4fr);
+    gap: 2px 20px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  dt {
+    font-weight: 550;
+  }
+  dt a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 760px) {
+    dl div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

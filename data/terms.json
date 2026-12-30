@@ -1,0 +1,114 @@
+{
+  "agfa": {
+    "name": "Agfa",
+    "publishers": [
+      "Agfa-Gevaert"
+    ],
+    "says": "Private, noncommercial use, unless Agfa gives written permission",
+    "url": "https://www.agfa.com/corporate/privacy-and-legal-notice",
+    "read": "2026-12-29",
+    "permission": "none"
+  },
+  "filmotec": {
+    "name": "Filmotec",
+    "publishers": [
+      "Filmotec"
+    ],
+    "says": "Private, noncommercial use, unless the author agrees in writing",
+    "url": "https://filmotec.de/disclaimer/",
+    "read": "2026-12-29",
+    "permission": "none"
+  },
+  "foma": {
+    "name": "Foma",
+    "publishers": [
+      "FOMA BOHEMIA",
+      "FOMA BOHEMIA spol. s r.o."
+    ],
+    "read": "2026-12-29",
+    "permission": "none"
+  },
+  "fujifilm": {
+    "name": "Fujifilm",
+    "publishers": [
+      "Fujifilm",
+      "FUJIFILM Corporation",
+      "FUJIFILM / Fuji Photo Film Co., Ltd."
+    ],
+    "says": "Personal, noncommercial use, unless Fujifilm gives permission",
+    "url": "https://global.fujifilm.com/en/terms",
+    "read": "2026-12-29",
+    "permission": "none"
+  },
+  "harman": {
+    "name": "HARMAN technology (Ilford)",
+    "publishers": [
+      "HARMAN technology"
+    ],
+    "says": "Personal use. No extracts in another website or publication",
+    "url": "https://www.ilfordphoto.com/terms-of-use/",
+    "read": "2026-12-29",
+    "permission": "none"
+  },
+  "inoviscoat": {
+    "name": "InovisCoat",
+    "publishers": [
+      "InovisCoat"
+    ],
+    "says": "Private, noncommercial use, unless the author agrees in writing",
+    "url": "https://www.inoviscoat.de/kontakt/impressum",
+    "read": "2026-12-29",
+    "permission": "none"
+  },
+  "kodak": {
+    "name": "Kodak",
+    "publishers": [
+      "Kodak"
+    ],
+    "says": "Personal, noncommercial use. Product information also for noncommercial research, education and journalism",
+    "url": "https://www.kodak.com/en/company/page/site-terms/",
+    "read": "2026-12-29",
+    "permission": "none"
+  },
+  "kodak-alaris": {
+    "name": "Kodak Alaris",
+    "publishers": [
+      "Kodak Alaris"
+    ],
+    "says": "Personal, noncommercial use. No copying or republishing",
+    "url": "https://corporate.kodakalaris.com/Legal/Website-Terms-and-Conditions",
+    "read": "2026-12-29",
+    "permission": "none"
+  },
+  "leica": {
+    "name": "Leica",
+    "publishers": [
+      "Leica"
+    ],
+    "says": "No use without written consent",
+    "url": "https://leica-camera.com/en/legal-notices",
+    "read": "2026-12-29",
+    "permission": "none"
+  },
+  "sigma": {
+    "name": "SIGMA",
+    "publishers": [
+      "SIGMA"
+    ],
+    "says": "Personal, noncommercial use, unless SIGMA approves",
+    "url": "https://www.sigma-global.com/en/site-policy",
+    "read": "2026-12-29",
+    "permission": "none"
+  },
+  "zeiss": {
+    "name": "ZEISS",
+    "publishers": [
+      "ZEISS",
+      "Carl Zeiss"
+    ],
+    "says": "No reproduction without written permission",
+    "url": "https://www.zeiss.com/legal-notice",
+    "read": "2026-12-29",
+    "permission": "none"
+  }
+}

@@ -6,6 +6,7 @@
 | `petzval/lenses/` | Lens prescriptions Petzval opens as they are |
 | `petzval/grain/` | Film grain Petzval opens as it is |
 | `catalog.json` | Every record, with sources and evidence |
+| `MAKER-TERMS.md` | Which curves are not under the MIT License, and whose terms apply |
 
 ```c
 #define GLASS_AND_GRAIN_IMPLEMENTATION

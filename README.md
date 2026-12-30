@@ -71,4 +71,11 @@ Every push to `main` goes live. Pull requests get their own preview.
 
 ## License
 
-[MIT](LICENSE), data included, except the measured camera color response in [`data/responses`](data/responses), which is under the [Apache License 2.0](data/responses/LICENSE). Names of makers and products belong to their owners, and only identify what the data describes. None of them have endorsed this.
+[MIT](LICENSE), data included, with two exceptions:
+
+- The measured camera color response in [`data/responses`](data/responses) is under the [Apache License 2.0](data/responses/LICENSE).
+- The lens curves (`performance`) and film curves were read from documents their makers published, and stay under [each maker's terms](https://glassandgrain.dev/terms/#curves). The MIT License doesn't cover them, or the film grain files worked out from them. [`data/terms.json`](data/terms.json) lists the makers.
+
+Is something here yours? [Request a takedown](https://glassandgrain.dev/takedown/).
+
+Names of makers and products belong to their owners, and only identify what the data describes. None of them have endorsed this.
