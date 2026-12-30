@@ -1,0 +1,31 @@
+---
+import type { CurveTerms } from "~/lib/load";
+interface Props {
+  terms?: CurveTerms[];
+  record: string;
+}
+const { terms = [], record } = Astro.props;
+---
+
+{terms.length > 0 && (
+  <p class="note">
+    Curves published by {terms.map((t) => t.owner).join(" and ")}. They are not under our{" "}
+    <a href="/terms/#curves">MIT License</a>.
+    <span>
+      {terms.filter((t) => t.url).map((t) => <a href={t.url}>{t.owner} terms</a>)}
+      <a href={`/takedown/?record=${record}`}>Request removal</a>
+    </span>
+  </p>
+)}
+<style>
+  a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  span {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin-top: 4px;
+  }
+</style>

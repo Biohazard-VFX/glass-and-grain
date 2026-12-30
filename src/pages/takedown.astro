@@ -1,0 +1,54 @@
+---
+import Base from "../layouts/Base.astro";
+import { EMAIL, REPO } from "../catalog";
+---
+
+<Base title="Request a takedown" description="Ask for something to be removed from Glass and Grain.">
+  <div class="head">
+    <h1>Request a takedown</h1>
+  </div>
+  <article class="policy">
+    <p>
+      If something here is yours and you want it removed, email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. You don’t need
+      an account or a formal notice.
+    </p>
+    <p>
+      <a class="btn primary" data-takedown data-email={EMAIL} href={`mailto:${EMAIL}?subject=Takedown%20request`}>
+        Write the email
+      </a>
+    </p>
+    <h2>What to tell us</h2>
+    <ul>
+      <li>The page, product or document it’s about. “Everything from our company” is fine.</li>
+      <li>Who you are and how you’re connected to it.</li>
+    </ul>
+    <h2>What happens next</h2>
+    <p>
+      We take it down first and ask any questions afterwards. It comes off the website, API, MCP server and SDK
+      download. Older versions stay in the project’s public history on GitHub, so tell us if you want those removed too.
+    </p>
+    <p>
+      You can also ask us to correct something, credit it differently or publish it under terms you choose. If you’d
+      rather ask in public, <a href={`${REPO}/issues/new`}>open an issue on GitHub</a>.
+    </p>
+  </article>
+</Base>
+<style>
+  .policy .btn {
+    text-decoration: none;
+  }
+  ul {
+    padding-left: 20px;
+  }
+  li + li {
+    margin-top: 6px;
+  }
+</style>
+<script>
+  import { onPage } from "../on-page";
+  onPage<HTMLAnchorElement>("[data-takedown]", (link) => {
+    const record = new URLSearchParams(location.search).get("record");
+    const body = `What should be removed: ${record && /^[\w./-]{1,120}$/.test(record) ? record : ""}\n\nWho I am: \n`;
+    link.href = `mailto:${link.dataset.email}?subject=${encodeURIComponent("Takedown request")}&body=${encodeURIComponent(body)}`;
+  });
+</script>

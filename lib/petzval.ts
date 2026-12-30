@@ -159,7 +159,8 @@ export function petzvalGrain(f: Film) {
     source: `${f.sources[f.evidence.granularity.source!].title}. ${SITE}/films/${f.id}`,
     notes:
       `Strength comes from the maker's granularity and density curves, ${aperture_um === "unknown" ? `which don't state their measuring aperture. Kodak's usual ${USUAL_APERTURE} um is assumed` : `measured through a ${aperture_um} um aperture`}. ` +
-      "Clump size is an assumption: 7 um at a granularity of 8.1, growing with its square root. The scanner is assumed to pass 35 percent at 82 cycles per mm. The three layers are taken as independent.",
+      "Clump size is an assumption: 7 um at a granularity of 8.1, growing with its square root. The scanner is assumed to pass 35 percent at 82 cycles per mm. The three layers are taken as independent. " +
+      `The curves stay under their maker's terms, not the MIT License: ${SITE}/terms/`,
     stops: STOPS,
     strength: { red: red.strength, green: green.strength, blue: blue.strength },
     cycles_per_mm: CYCLES,

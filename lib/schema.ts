@@ -312,6 +312,16 @@ export const response = z.strictObject({
   blue: channel,
 }).describe("Measured color response of a camera");
 
+/** Whose curves we read, and what their own site allows. The MIT License doesn't cover them. */
+export const terms = z.record(slug, z.strictObject({
+  name: z.string(),
+  publishers: z.array(z.string()).min(1).describe("Names in sources this covers"),
+  says: z.string().optional().describe("What the terms allow, in a few words. Left out when we found none"),
+  url: z.url().optional(),
+  read: z.iso.date().describe("The day we read them, or looked for them"),
+  permission: z.enum(["none", "granted"]).describe("Whether the owner has told us we may publish the curves"),
+}));
+
 export const makers = z.record(slug, z.strictObject({ name: z.string(), url: z.url() }));
 
 export const KINDS = { cameras: camera, lenses: series, designs: design, films: film, formats: format, mounts: mount, colour, measurements: measurement, responses: response } as const;

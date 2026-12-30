@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { check } from "../lib/check";
 import { encode, pieceAt, pieces } from "../lib/curve";
 import { coverage, fieldOfView, fitsArea, rows, search } from "../lib/geometry";
-import { claimFor, load } from "../lib/load";
+import { claimFor, CURVES, load } from "../lib/load";
 import { measurement } from "../lib/schema";
 import { filmStars, lensStars } from "../lib/stars";
 import { atD, build, elements, field, firstOrder, length, positions } from "../lib/optics";
@@ -254,6 +254,16 @@ describe("simulation stars", () => {
     expect(catalog.responses.length).toBeGreaterThan(0);
     for (const r of catalog.responses) expect(r.license).toBe("Apache-2.0");
     expect(await Bun.file("data/responses/LICENSE").text()).toContain("Apache License");
+  });
+  test("every curve names the maker whose terms apply", () => {
+    const lens = catalog.lenses.find((s) => s.id === "sigma/ff-high-speed-prime")!.lenses[0];
+    expect(lens.curve_terms).toEqual([{ owner: "SIGMA", covers: ["performance"], says: expect.any(String), url: "https://www.sigma-global.com/en/site-policy", permission: "none" }]);
+    for (const l of catalog.lenses.flatMap((s) => s.lenses)) expect(l.curve_terms?.length ?? 0).toBe(l.performance ? 1 : 0);
+    for (const f of catalog.films) expect(f.curve_terms?.flatMap((t) => t.covers).sort() ?? []).toEqual(CURVES.filter((k) => f[k]).sort());
+  });
+  test("the checks stop curves from a maker whose terms nobody read", () => {
+    expect(broken((c) => delete c.terms.sigma)).toContain("isn't in data/terms.json");
+    expect(broken((c) => delete c.terms.kodak)).toContain("isn't in data/terms.json");
   });
   test("the checks catch a curve that doesn't fit its heights", () => {
     const change = (percent: number[]) => broken((c) => (c.lenses.find((s) => s.id === "arri/master-prime")!.lenses.find((l) => l.id === "75")!.performance = [{ ...falloff, percent }]));

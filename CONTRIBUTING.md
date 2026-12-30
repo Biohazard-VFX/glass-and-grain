@@ -29,8 +29,9 @@ The fields are in [`lib/schema.ts`](lib/schema.ts). The API serves them as [JSON
 
 1. **Read the original.** Use the maker's data sheet or manual, or the patent. Don't copy from another database, even a free one. Its license may not allow it, and its mistakes become ours.
 2. **Link to documents, don't add them.** The numbers in them are facts. The documents belong to their owners.
-3. **Leave out what you don't know.** Never guess to fill a field. List it in `gaps`.
-4. **Give evidence for everything.** `evidence` says where values came from. The closest path above a value wins, and `*` covers the rest:
+3. **Read the site's terms before you take curves from it.** If they reserve reuse, ask the owner first and wait for a yes. Every maker whose curves we hold is listed in [`data/terms.json`](data/terms.json), and `bun run check` stops curves from anyone who isn't.
+4. **Leave out what you don't know.** Never guess to fill a field. List it in `gaps`.
+5. **Give evidence for everything.** `evidence` says where values came from. The closest path above a value wins, and `*` covers the rest:
 
    ```json
    "evidence": {

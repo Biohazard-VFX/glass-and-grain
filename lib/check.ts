@@ -1,6 +1,6 @@
 /** Checks that a schema can't make. */
 import type { Catalog } from "./load";
-import { claimFor } from "./load";
+import { claimFor, CURVES } from "./load";
 import { pieceAt, pieces } from "./curve";
 import { build, firstOrder, positions, zoomed } from "./optics";
 import { KINDS, type Kind } from "./schema";
@@ -11,7 +11,7 @@ const SKIP = new Set(["id", "name", "maker", "notes", "gaps", "sources", "eviden
 function paths(value: unknown, at = ""): string[] {
   if (Array.isArray(value) && value.every((v) => typeof v !== "object" || v === null)) return [at];
   if (value && typeof value === "object")
-    return Object.entries(value).flatMap(([k, v]) => (k === "simulation" || (at === "" && SKIP.has(k)) ? [] : paths(v, at ? `${at}.${(v as { id?: string })?.id ?? k}` : k)));
+    return Object.entries(value).flatMap(([k, v]) => (k === "simulation" || k === "curve_terms" || (at === "" && SKIP.has(k)) ? [] : paths(v, at ? `${at}.${(v as { id?: string })?.id ?? k}` : k)));
   return [at];
 }
 
@@ -153,8 +153,22 @@ export function check(c: Catalog): string[] {
       if (r[k] === "unknown" && !r.gaps?.some((g) => g.toLowerCase().includes(words))) say(`${k} is unknown, so say so in gaps`);
   }
 
+  // Curves stay under their maker's terms, so we have to know whose they are.
+  const owned = (r: { sources: Record<string, { publisher: string }>; evidence: Parameters<typeof claimFor>[0] }, path: string) => {
+    const publisher = r.sources[claimFor(r.evidence, path)?.source ?? ""]?.publisher;
+    return Object.values(c.terms).some((t) => t.publishers.includes(publisher!)) ? undefined : `${path} was read from ${publisher ?? "an unnamed source"}, which isn't in data/terms.json. Read its terms first`;
+  };
+  for (const r of c.lenses) for (const l of r.lenses) {
+    const problem = l.performance && owned(r, `lenses.${l.id}.performance`);
+    if (problem) bad.push(`lenses/${r.id}: ${problem}`);
+  }
+
   for (const r of c.films) {
     const say = (text: string) => bad.push(`films/${r.id}: ${text}`);
+    for (const k of CURVES) {
+      const problem = r[k] && owned(r, k);
+      if (problem) say(problem);
+    }
     const same = (name: string, axis: unknown[], curves: Record<string, unknown[]>) => {
       for (const [k, v] of Object.entries(curves)) if (v.length !== axis.length) say(`${name} ${k} has ${v.length} points for ${axis.length} positions`);
     };

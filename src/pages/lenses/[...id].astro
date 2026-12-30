@@ -4,6 +4,7 @@ import Illumination from "../../components/Illumination.astro";
 import Frame from "../../components/Frame.astro";
 import Simulation from "../../components/Simulation.astro";
 import Plot from "../../components/Plot.astro";
+import CurveTerms from "../../components/CurveTerms.astro";
 import { cameras, formats, lenses, maker, measurements, mountNames, plural } from "../../catalog";
 import { stop, weight } from "../../index-data";
 export const getStaticPaths = () => lenses.map((s) => ({ params: { id: s.id }, props: { s } }));
@@ -197,7 +198,7 @@ const twin = (l: (typeof s.lenses)[number]) =>
         {charts(l).map((c, i) => (
           <Plot {...c} id={`${l.id.replace(/\./g, "-")}-curve-${i}`} height={320} />
         ))}
-        <p class="note">Published by {maker(s.maker)}.</p>
+        <CurveTerms terms={l.curve_terms} record={`${s.id}/${l.id}`} />
       </div>
     ))}
   </section>
