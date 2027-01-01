@@ -22,7 +22,7 @@ const tools = [
   {
     name: "get_record",
     title: "Get a full record",
-    description: "Read camera modes, lens specifications, optical prescriptions, film curves or measurements of one physical lens by catalog ID. A lens lists the ids of its measured copies. A few cameras carry their measured color response, which is under the Apache License 2.0. curve_terms names the makers whose own terms apply to a record's curves, which are not under the MIT License. simulation says how much of a lens, camera or film stock can be simulated, from 0 to 3 stars, and what is missing. Includes source links and flags for estimated or disputed values.",
+    description: "Read camera modes, lens specifications, optical prescriptions, film curves or measurements of one physical lens by catalog ID. A lens lists the ids of its measured copies. A few cameras carry their measured color response, which is under the Apache License 2.0, and some carry noise measured by Bill Claff of Photons to Photos: credit him when you pass it on. curve_terms names the makers whose own terms apply to a record's curves, which are not under the MIT License. simulation says how much of a lens, camera or film stock can be simulated, from 0 to 3 stars, and what is missing. Includes source links and flags for estimated or disputed values.",
     inputSchema: { type: "object", properties: { id }, required: ["id"] },
     annotations: readOnly,
   },
@@ -65,8 +65,9 @@ async function run(name: string, a: Arguments, c: Catalog, env: Env): Promise<un
     const key = wanted(a, "id");
     const camera = c.cameras.find((r) => r.id === key);
     const response = c.responses.find((r) => r.camera === key);
-    if (camera && response) return { kind: "cameras", ...camera, response };
-    for (const kind of ["cameras", "lenses", "designs", "films", "formats", "mounts", "colour", "measurements"] as const) {
+    const noise = c.noise.find((r) => r.camera === key);
+    if (camera) return { kind: "cameras", ...camera, ...(response && { response }), ...(noise && { noise }) };
+    for (const kind of ["lenses", "designs", "films", "formats", "mounts", "colour", "measurements"] as const) {
       const hit = (c[kind] as { id: string }[]).find((r) => r.id === key);
       if (hit) return { kind, ...hit };
     }

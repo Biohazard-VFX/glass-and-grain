@@ -312,6 +312,23 @@ export const response = z.strictObject({
   blue: channel,
 }).describe("Measured color response of a camera");
 
+const PROCESSING = ["none", "noise reduction", "scaling", "noise reduction and scaling"] as const;
+export const noise = z.strictObject({
+  ...record,
+  camera: key.describe("The camera in this catalog that was measured. Never a sibling with the same sensor"),
+  readouts: z.array(z.strictObject({
+    shutter: z.enum(["not stated", "electronic", "electronic first curtain"]),
+    bits: z.int().positive().describe("Bit depth of the raw file"),
+    full_well_e: z.number().positive().describe("Electrons that fill the raw file at full_well_iso. A photosite may hold more"),
+    full_well_iso: z.number().positive(),
+    iso: z.array(z.number().positive()).min(2).describe("ISO set on the camera"),
+    read_noise_e: z.array(z.number().positive()).describe("Input-referred read noise in electrons per photosite"),
+    saturation_e: z.array(z.number().positive()).describe("Electrons that fill the raw file at each ISO"),
+    extended: z.array(z.boolean()).describe("Whether the ISO is outside the camera's normal analog range"),
+    processing: z.array(z.enum(PROCESSING)).describe("What the camera had already done to the raw file. Noise reduction makes the sensor look quieter than it is"),
+  })).min(1),
+}).describe("Measured sensor noise of a camera, from raw still pictures");
+
 /** Whose curves we read, and what their own site allows. The MIT License doesn't cover them. */
 export const terms = z.record(slug, z.strictObject({
   name: z.string(),
@@ -324,7 +341,7 @@ export const terms = z.record(slug, z.strictObject({
 
 export const makers = z.record(slug, z.strictObject({ name: z.string(), url: z.url() }));
 
-export const KINDS = { cameras: camera, lenses: series, designs: design, films: film, formats: format, mounts: mount, colour, measurements: measurement, responses: response } as const;
+export const KINDS = { cameras: camera, lenses: series, designs: design, films: film, formats: format, mounts: mount, colour, measurements: measurement, responses: response, noise } as const;
 export type Kind = keyof typeof KINDS;
 export type Camera = z.infer<typeof camera> & { id: string };
 export type Series = z.infer<typeof series> & { id: string };
@@ -335,5 +352,6 @@ export type Mount = z.infer<typeof mount> & { id: string };
 export type Colour = z.infer<typeof colour> & { id: string };
 export type Measurement = z.infer<typeof measurement> & { id: string };
 export type Response = z.infer<typeof response> & { id: string };
+export type Noise = z.infer<typeof noise> & { id: string };
 export type Claim = z.infer<typeof claim>;
 export type Source = z.infer<typeof source>;

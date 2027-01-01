@@ -22,6 +22,7 @@ The path of a file is its id. `data/cameras/arri/alexa-35.json` is `arri/alexa-3
 | `formats/`, `mounts/`, `colour/` | Film gates, lens mounts, log curves and gamuts |
 | `measurements/<maker>/` | Tests of one physical lens |
 | `responses/<maker>/` | Measured color response of a camera, under the Apache License 2.0 |
+| `noise/<maker>/` | Measured read noise and full well of a camera |
 
 The fields are in [`lib/schema.ts`](lib/schema.ts). The API serves them as [JSON Schema](https://glassandgrain.dev/api/v1/schema/cameras.json).
 
@@ -78,7 +79,7 @@ A design is Petzval compatible when its table comes to a sharp focus at full ape
 Every lens, camera and film stock gets zero to three stars for how much of it can be simulated. The site works them out ([what earns a star](https://glassandgrain.dev/simulation/)). Records that earn stars help most:
 
 - **Lenses:** a patent design, or the maker's curves for vignetting, distortion and sharpness. Put the curves in the lens's `performance`, with the stop, the focus distance and, for a zoom, the focal length.
-- **Cameras:** log curve and gamut, and measured color response of that exact model.
+- **Cameras:** log curve and gamut, and measured color response and noise of that exact model.
 - **Film stocks:** tone curve, color sensitivity, sharpness, grain and dyes.
 
 ## Film curves

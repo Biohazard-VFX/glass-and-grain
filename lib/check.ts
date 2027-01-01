@@ -153,6 +153,19 @@ export function check(c: Catalog): string[] {
       if (r[k] === "unknown" && !r.gaps?.some((g) => g.toLowerCase().includes(words))) say(`${k} is unknown, so say so in gaps`);
   }
 
+  for (const r of c.noise) {
+    const say = (text: string) => bad.push(`noise/${r.id}: ${text}`);
+    if (r.id !== r.camera) say("the file must have the id of its camera");
+    if (!c.cameras.some((k) => k.id === r.camera)) say(`unknown camera ${r.camera}`);
+    if (new Set(r.readouts.map((q) => q.shutter)).size !== r.readouts.length) say("two readouts share a shutter");
+    for (const q of r.readouts) {
+      for (const k of ["read_noise_e", "saturation_e", "extended", "processing"] as const) if (q[k].length !== q.iso.length) say(`${q.shutter} ${k} has ${q[k].length} points for ${q.iso.length} ISO settings`);
+      if (q.iso.some((v, i) => i > 0 && v <= q.iso[i - 1])) say(`${q.shutter}: ISO settings must rise`);
+      if (q.saturation_e[q.iso.indexOf(q.full_well_iso)] !== q.full_well_e) say(`${q.shutter}: saturation at ISO ${q.full_well_iso} isn't the full well`);
+      if (q.read_noise_e.some((v, i) => v >= q.saturation_e[i])) say(`${q.shutter}: read noise can't fill the raw file`);
+    }
+  }
+
   // Curves stay under their maker's terms, so we have to know whose they are.
   const owned = (r: { sources: Record<string, { publisher: string }>; evidence: Parameters<typeof claimFor>[0] }, path: string) => {
     const publisher = r.sources[claimFor(r.evidence, path)?.source ?? ""]?.publisher;

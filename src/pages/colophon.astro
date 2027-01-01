@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
-import { REPO, cameras, designs, films, formats, lenses, maker, measurements, mounts, colour, plural, responses } from "../catalog";
+import { REPO, cameras, designs, films, formats, lenses, maker, measurements, mounts, colour, noise, plural, responses } from "../catalog";
 import type { Source } from "~/lib/schema";
 
 /** Sites other than the maker's that host a maker's document. */
@@ -37,13 +37,14 @@ const mirrors: Record<string, [name: string, url: string]> = {
 };
 
 const host = (s: Source) => new URL(s.url).host;
-const every = [cameras, lenses, designs, films, formats, mounts, colour, measurements, responses].flatMap((kind) =>
+const every = [cameras, lenses, designs, films, formats, mounts, colour, measurements, responses, noise].flatMap((kind) =>
   kind.flatMap((r) => Object.values(r.sources) as Source[]),
 );
 const unique = [...new Map(every.map((s) => [s.url, s])).values()];
 const patents = unique.filter((s) => host(s) === "patents.google.com");
 const european = unique.filter((s) => host(s) === "data.epo.org");
-const documents = unique.filter((s) => !patents.includes(s) && !european.includes(s));
+const measured = unique.filter((s) => host(s) === "www.photonstophotos.net");
+const documents = unique.filter((s) => !patents.includes(s) && !european.includes(s) && !measured.includes(s));
 const archived = documents.filter((s) => host(s) === "web.archive.org");
 const kept = Object.entries(mirrors)
   .filter(([h]) => documents.some((s) => host(s) === h))
@@ -78,6 +79,18 @@ const tools = [
     Every number here started in someone else’s document. Thank you to the people who wrote them, and to the people who
     kept them.
   </p>
+
+  <section>
+    <h2>Measurements</h2>
+    <div>
+      <p class="thanks">
+        <a href="https://www.photonstophotos.net/">Bill Claff, Photons to Photos <Icon name="external" /></a>
+      </p>
+      <p>
+        Measured the read noise and full well of {plural(noise.length, "camera")} here, and kindly lets us publish them.
+      </p>
+    </div>
+  </section>
 
   <section>
     <h2>Archives</h2>

@@ -18,6 +18,7 @@ const files: Record<string, unknown> = {
     version,
     license: "MIT, except responses and the curves read from makers' documents",
     other_licenses: { responses: { license: "Apache-2.0", text: "https://github.com/Biohazard-VFX/glass-and-grain/blob/main/data/responses/LICENSE" }, curves: { license: "Each maker's own terms, listed under curve_terms on the record", text: "https://glassandgrain.dev/terms/", list: "/api/v1/terms.json" } },
+    credits: { noise: { measured_by: "William J. Claff, Photons to Photos", url: "https://www.photonstophotos.net/", note: "Published here with his permission. Credit him when you pass it on." } },
     takedown: "https://glassandgrain.dev/takedown/",
     commit: process.env.CF_PAGES_COMMIT_SHA ?? null,
     counts: { ...Object.fromEntries(kinds.map((k) => [k, catalog[k].length])), individual_lenses: catalog.lenses.reduce((n, s) => n + s.lenses.length, 0) },
