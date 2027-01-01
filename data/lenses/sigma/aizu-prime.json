@@ -5,7 +5,8 @@
   "image_circle_mm": 46.3,
   "squeeze": 1,
   "mounts": [
-    "pl"
+    "pl",
+    "e"
   ],
   "lenses": [
     {
@@ -204,7 +205,7 @@
       "note": "Spherical lenses"
     }
   },
-  "notes": "Lengths and weights are for the PL mount, without the support foot. An E mount is also made.",
+  "notes": "Lengths and weights are for the PL mount, without the support foot.",
   "gaps": [
     "Entrance pupils",
     "Distortion and shading by focus and stop",

@@ -2,6 +2,7 @@
   "name": "D16",
   "maker": "digital-bolex",
   "sensor": {
+    "technology": "CCD",
     "photosites": [
       2336,
       1753
