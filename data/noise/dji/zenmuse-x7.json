@@ -1,0 +1,92 @@
+{
+  "name": "Zenmuse X7 noise",
+  "maker": "dji",
+  "camera": "dji/zenmuse-x7",
+  "readouts": [
+    {
+      "shutter": "not stated",
+      "bits": 16,
+      "full_well_e": 58247,
+      "full_well_iso": 100,
+      "iso": [
+        100,
+        200,
+        400,
+        800,
+        1600,
+        3200,
+        6400,
+        12800,
+        25600
+      ],
+      "read_noise_e": [
+        5.816,
+        3.891,
+        3.01,
+        2.657,
+        2.412,
+        2.412,
+        2.378,
+        2.412,
+        2.462
+      ],
+      "saturation_e": [
+        58247,
+        29124,
+        14562,
+        7281,
+        3640,
+        1820,
+        1820,
+        1820,
+        1820
+      ],
+      "extended": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "processing": [
+        "noise reduction",
+        "noise reduction",
+        "noise reduction",
+        "noise reduction",
+        "noise reduction",
+        "noise reduction",
+        "noise reduction and scaling",
+        "noise reduction and scaling",
+        "noise reduction and scaling"
+      ]
+    }
+  ],
+  "sources": {
+    "chart": {
+      "title": "Input-referred read noise versus ISO setting, DJI ZenMuse X7",
+      "publisher": "Photons to Photos",
+      "url": "https://www.photonstophotos.net/Charts/RN_e.htm#DJI%20ZenMuse%20X7_16",
+      "date": "2026-08-17",
+      "accessed": "2027-01-01",
+      "note": "Measured by William J. Claff, and published here with his permission"
+    }
+  },
+  "evidence": {
+    "*": {
+      "source": "chart",
+      "grade": "measured",
+      "note": "Measured by William J. Claff on raw still pictures. The numbers are the ones his page draws and lists. Above the base ISO, his page works saturation out from the full well."
+    }
+  },
+  "gaps": [
+    "Uncertainty",
+    "Number of bodies and their temperature",
+    "Which shutter was used, where it isn't stated",
+    "Read noise in video modes",
+    "Fixed pattern noise and differences between photosites"
+  ]
+}

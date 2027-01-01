@@ -76,6 +76,8 @@ Every push to `main` goes live. Pull requests get their own preview.
 - The measured camera color response in [`data/responses`](data/responses) is under the [Apache License 2.0](data/responses/LICENSE).
 - The lens curves (`performance`) and film curves were read from documents their makers published, and stay under [each maker's terms](https://glassandgrain.dev/terms/#curves). The MIT License doesn't cover them, or the film grain files worked out from them. [`data/terms.json`](data/terms.json) lists the makers.
 
+The camera noise in [`data/noise`](data/noise) was measured by Bill Claff of [Photons to Photos](https://www.photonstophotos.net/) and is here with his permission. Please credit him when you use it.
+
 Is something here yours? [Request a takedown](https://glassandgrain.dev/takedown/).
 
 Names of makers and products belong to their owners, and only identify what the data describes. None of them have endorsed this.

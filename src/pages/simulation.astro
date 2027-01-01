@@ -16,7 +16,7 @@ const levels = [
 ];
 const needs = [
   ["Lenses", "A patent design believed to be the lens", "Vignetting, distortion and sharpness curves from the maker", "One or two of those curves"],
-  ["Cameras", "Log curve and gamut, color response and noise", "Log curve and gamut, and one of the other two", "Log curve and gamut"],
+  ["Cameras", "Log curve and gamut, color response and noise", "Log curve and gamut, and one of the other two", "Any one of them"],
   ["Film stocks", "Tone curve, color sensitivity, sharpness, grain and, for color film, dyes", "Tone curve, color sensitivity, and sharpness or grain", "Any one of them"],
 ];
 const count = (list: { simulation: { stars: number } }[], n: number) => list.filter((r) => r.simulation.stars === n).length;
@@ -68,7 +68,7 @@ const count = (list: { simulation: { stars: number } }[], n: number) => list.fil
     <li>The site works the stars out from each record. Focal length, size, weight, close focus and image circle earn none.</li>
     <li>Three stars means the data is there, not that the result matches the real thing exactly. Patents leave out coatings, and the lens on sale can differ from its patent.</li>
     <li>A zoom needs a curve at two focal lengths or more for it to count.</li>
-    <li>No camera has more than two stars, because noise data hasn’t been added for any of them.</li>
+    <li>Camera noise was measured on raw still pictures. Video modes can differ.</li>
   </ul>
 </Base>
 <style>

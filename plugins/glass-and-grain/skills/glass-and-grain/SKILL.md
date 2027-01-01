@@ -3,7 +3,7 @@ name: glass-and-grain
 description: Use only when the user asks for Glass and Grain by name or has already chosen it as the source for this task.
 license: MIT
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
   author: Biohazard VFX
 ---
 
@@ -35,6 +35,7 @@ Use only the steps needed for the requested lookup. Return values with units, th
 6. Each lens, camera and film stock has `simulation`: `stars` from 0 to 3, what it `has` and what is `missing`. Quote the missing parts when someone asks whether a look can be reproduced. Three stars means the data is there, not that the result is exact.
 7. Some cameras have a measured color `response`. It is under the Apache License 2.0, so name the license and the source when you pass it on. Say which conditions are unknown, and never use it for another model.
 8. Lens `performance` curves and film curves are not under the MIT License. `curve_terms` on the record names the maker whose terms apply. When you pass curves on, name that maker and link its terms.
+9. Some cameras have measured `noise`: read noise and saturation in electrons at each ISO, from raw stills. Credit Bill Claff, Photons to Photos. Where `processing` isn't `none`, the camera had already altered the raw file. Don't apply it to a video mode or another model without saying so.
 
 ## Calculations without MCP
 

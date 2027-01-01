@@ -4,13 +4,26 @@ import Record from "../../components/Record.astro";
 import Specs from "../../components/Specs.astro";
 import Simulation from "../../components/Simulation.astro";
 import Plot from "../../components/Plot.astro";
-import { REPO, cameras, colour, maker, mountNames, responses } from "../../catalog";
+import { REPO, cameras, colour, maker, mountNames, noise as noises, responses } from "../../catalog";
 import { encode } from "~/lib/curve";
 export const getStaticPaths = () => cameras.map((c) => ({ params: { id: c.id }, props: { c } }));
 const { c } = Astro.props;
 const s = c.sensor,
   ei = c.exposure_index;
 const response = responses.find((r) => r.camera === c.id);
+const noise = noises.find((r) => r.camera === c.id);
+const shutters = { "not stated": "Shutter not stated", electronic: "Electronic shutter", "electronic first curtain": "Electronic first curtain" };
+/** ISO settings where the raw file had been through noise reduction, as ranges. */
+const reduced = (q: NonNullable<typeof noise>["readouts"][number]) => {
+  const runs: number[][] = [];
+  q.iso.forEach((v, i) => {
+    if (!q.processing[i].startsWith("noise reduction")) return;
+    if (i > 0 && q.processing[i - 1].startsWith("noise reduction")) runs.at(-1)!.push(v);
+    else runs.push([v]);
+  });
+  if (runs.length === 1 && runs[0].length === q.iso.length) return "All";
+  return runs.map((r) => (r.length > 1 ? `${r[0]}–${r.at(-1)}` : r[0])).join(", ") || "None";
+};
 const logs = (c.colour ?? []).map((id) => colour.find((k) => k.id === id)!);
 const name = `${maker(c.maker)} ${c.name}`;
 // Long mode lists open on one resolution. "8K 2.4:1" belongs to 8K.
@@ -165,6 +178,45 @@ const long = c.modes.length > 16 && resolutions.length > 1;
         <p class="note">Not documented: {response.gaps!.map((g) => g[0].toLowerCase() + g.slice(1)).join("; ")}.</p>
       </section>
     )}
+  {noise && (
+    <section class="block panel noise">
+      <Plot
+        title="Read noise"
+        x={{ label: "ISO", range: [32, 409600], ticks: [100, 400, 1600, 6400, 25600, 102400], log: true }}
+        y={{ label: "Electrons", range: [0.5, 20], ticks: [0.5, 1, 2, 5, 10, 20], log: true }}
+        lines={noise.readouts.map((q) => ({ name: shutters[q.shutter], x: q.iso, y: q.read_noise_e }))}
+      />
+      <table class="data stack">
+        <thead>
+          <tr>
+            <th>Shutter</th>
+            <th>Full well</th>
+            <th>Raw</th>
+            <th>ISO with noise reduction</th>
+          </tr>
+        </thead>
+        <tbody>
+          {noise.readouts.map((q) => (
+            <tr>
+              <th>{shutters[q.shutter].replace("Shutter not", "Not")}</th>
+              <td data-label="Full well">
+                {q.full_well_e.toLocaleString("en-US")} e⁻ at ISO {q.full_well_iso}
+              </td>
+              <td data-label="Raw">{q.bits}-bit</td>
+              <td data-label="Noise reduction">{reduced(q)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="note">
+        Measured on raw stills by Bill Claff, <a href={noise.sources.chart.url}>Photons to Photos</a>, and published with
+        his permission. <a href={`/api/v1/noise/${noise.id}.json`} data-astro-reload>JSON</a>
+      </p>
+      {noise.evidence.readouts?.disputed && (
+        <p class="note">His two charts for this camera disagree on the scale in electrons, so treat it as approximate.</p>
+      )}
+    </section>
+  )}
   {logs.length > 0 && (
     <section class="block panel">
       <h2>Color spaces</h2>
@@ -200,7 +252,8 @@ const long = c.modes.length > 16 && resolutions.length > 1;
   )}
 </Record>
 <style>
-  .response :global(figure) {
+  .response :global(figure),
+  .noise :global(figure) {
     max-width: 760px;
   }
   /* The chart's own colors are for the light film pages. */
@@ -213,7 +266,8 @@ const long = c.modes.length > 16 && resolutions.length > 1;
   .response :global(.line.blue) {
     stroke: #7ea6ff;
   }
-  .response .note a {
+  .response .note a,
+  .noise .note a {
     text-decoration: underline;
     text-underline-offset: 3px;
   }

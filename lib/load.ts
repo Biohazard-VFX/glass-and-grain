@@ -4,7 +4,7 @@ import { join, relative } from "node:path";
 import type { z } from "zod";
 import { petzvalCompatible } from "./petzval";
 import { cameraStars, filmStars, lensStars, type Simulation } from "./stars";
-import { type Camera, type Claim, type Colour, type Design, type Film, type Format, KINDS, type Kind, type Measurement, makers as makersSchema, terms as termsSchema, type Mount, type Response, type Series } from "./schema";
+import { type Camera, type Claim, type Colour, type Design, type Film, type Format, KINDS, type Kind, type Measurement, makers as makersSchema, terms as termsSchema, type Mount, type Noise, type Response, type Series } from "./schema";
 
 /** Curves on a record that stay under their maker's terms. They are not MIT. */
 export interface CurveTerms { owner: string; covers: string[]; says?: string; url?: string; permission: "none" | "granted" }
@@ -31,6 +31,8 @@ export interface Catalog {
   measurements: Measurement[];
   /** Measured color response, one per camera. Apache License 2.0, not MIT. */
   responses: Response[];
+  /** Measured sensor noise, one per camera. */
+  noise: Noise[];
 }
 
 const json = (path: string) => JSON.parse(readFileSync(path, "utf8"));
@@ -60,7 +62,7 @@ export function load(root = join(process.cwd(), "data")): { catalog: Catalog; pr
     if (lens) lens.l.petzval_design = d.id;
   }
   for (const s of done.lenses) for (const l of s.lenses) l.simulation = lensStars(l);
-  for (const r of done.cameras) r.simulation = cameraStars(r, done.responses.some((q) => q.camera === r.id));
+  for (const r of done.cameras) r.simulation = cameraStars(r, done.responses.some((q) => q.camera === r.id), done.noise.some((q) => q.camera === r.id));
   for (const r of done.films) r.simulation = filmStars(r);
   for (const s of done.lenses) for (const l of s.lenses) if (l.performance) l.curve_terms = curveTerms(done, s, [[`lenses.${l.id}.performance`, "performance"]]);
   for (const f of done.films) {

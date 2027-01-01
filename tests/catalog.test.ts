@@ -241,10 +241,27 @@ describe("simulation stars", () => {
     expect(broken((c) => delete dyed(c).normalization)).toContain("need a normalization");
     expect(broken((c) => (dyed(c).dyes!.cyan = dyed(c).dyes!.cyan.map((v) => v && v / 2)))).toContain("doesn't peak at 1");
   });
-  test("a camera earns a star for its log curve and one for its measured response", () => {
-    for (const c of catalog.cameras) expect(c.simulation.stars).toBe((Number(!!c.colour?.length) + Number(catalog.responses.some((r) => r.camera === c.id))) as 0 | 1 | 2);
-    expect(catalog.cameras.find((c) => c.id === "sony/a7s-iii")!.simulation).toMatchObject({ stars: 2, missing: ["Noise"] });
-    expect(catalog.cameras.find((c) => c.id === "sony/fx3")!.simulation.has).not.toContain("Color response");
+  test("a camera earns three stars with a log curve, color response and noise", () => {
+    for (const c of catalog.cameras) {
+      const has = [!!c.colour?.length, catalog.responses.some((r) => r.camera === c.id), catalog.noise.some((r) => r.camera === c.id)];
+      const count = has.filter(Boolean).length;
+      expect(c.simulation.stars).toBe((has[0] ? count : Math.min(count, 1)) as 0 | 1 | 2 | 3);
+    }
+    expect(catalog.cameras.find((c) => c.id === "sony/a7s-iii")!.simulation).toMatchObject({ stars: 3, missing: [] });
+    expect(catalog.cameras.find((c) => c.id === "sony/fx3")!.simulation.has).toEqual(["Log curve and gamut"]);
+    expect(catalog.cameras.find((c) => c.id === "dji/zenmuse-x7")!.simulation).toMatchObject({ stars: 1, has: ["Noise"] });
+  });
+  test("camera noise credits Bill Claff and links to his chart", () => {
+    expect(catalog.noise.length).toBe(28);
+    for (const r of catalog.noise) {
+      expect(r.sources.chart.url).toStartWith("https://www.photonstophotos.net/Charts/RN_e.htm#");
+      expect(r.sources.chart.note).toContain("William J. Claff");
+    }
+  });
+  test("the checks catch noise that doesn't fit its ISO settings or full well", () => {
+    expect(broken((c) => c.noise[0].readouts[0].read_noise_e.pop())).toContain("read_noise_e has");
+    expect(broken((c) => (c.noise[0].readouts[0].full_well_e *= 2))).toContain("isn't the full well");
+    expect(broken((c) => (c.noise[0].camera = "sony/a1"))).toContain("must have the id of its camera");
   });
   test("the checks catch a response on the wrong scale, or one that hides an unknown", () => {
     expect(broken((c) => (c.responses[0].green = c.responses[0].green.map((v) => v / 2)))).toContain("don't fit a shared scale");
