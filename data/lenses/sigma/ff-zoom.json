@@ -5,7 +5,6 @@
   "image_circle_mm": 43.3,
   "squeeze": 1,
   "mounts": [
-    "pl",
     "ef",
     "e"
   ],
@@ -153,7 +152,12 @@
     "*": {
       "source": "sheet",
       "grade": "published",
-      "note": "Close focus is from the image plane. Length is from the front of the lens to the mount flange. Weight is without the support foot."
+      "note": "Close focus is from the image plane. Length is from the front of the lens to the mount flange. Weight is without the support foot. Length and weight are for the Canon EF mount."
+    },
+    "mounts": {
+      "source": "sheet",
+      "grade": "published",
+      "note": "The sheet says the FF Zoom is not available in PL mount."
     },
     "squeeze": {
       "grade": "derived",

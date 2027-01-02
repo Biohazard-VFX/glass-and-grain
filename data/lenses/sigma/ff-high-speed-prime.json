@@ -6,7 +6,8 @@
   "squeeze": 1,
   "mounts": [
     "pl",
-    "ef"
+    "ef",
+    "e"
   ],
   "lenses": [
     {
@@ -868,7 +869,7 @@
       "note": "Read from the charts on SIGMA's sheet, which are drawn as lines. Sharpness is given wide open only and is the diffraction MTF, which is calculated from the design. The charts are marked in f-numbers. The sheet does not give the focus distance."
     }
   },
-  "notes": "Lengths and weights are for the PL mount, without the support foot. An E mount is also made.",
+  "notes": "Lengths and weights are for the PL mount, without the support foot.",
   "gaps": [
     "Sharpness stopped down",
     "Entrance pupils",
